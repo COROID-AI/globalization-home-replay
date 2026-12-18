@@ -2049,8 +2049,12 @@
                 "low": "低优先级",
                 "high": "高"
               },
+              "unsupported": "不支持",
               "unsupported_language": {
-                "language_picker": "编程语言"
+                "header": "您的语言不受支持",
+                "secondary": "您的语言 {language} 暂不支持。您可以选择其他语言继续。",
+                "language_picker": "编程语言",
+                "contribute": "为 {language} 的语音计划贡献力量"
               },
               "commands": {
                 "header": "语言支持",
@@ -2064,14 +2068,23 @@
                   "description": "将语音处理卸载到快速且私密的云端。提供最高准确度和最广泛的语言支持。Home Assistant 云是一项包含语音处理的订阅服务。"
                 },
                 "focused_local": {
-                  "label": "聚焦本地处理"
+                  "label": "聚焦本地处理",
+                  "description": "仅限于一组常见的家庭控制短语，这允许任何系统在本地离线处理语音。"
+                },
+                "full_local": {
+                  "label": "完整本地处理",
+                  "description": "完整的语音处理在本地完成，需要强大的处理能力才能达到足够的速度和准确性。"
                 }
               }
             },
             "success": {
+              "title": "已准备好为您提供帮助！",
+              "secondary": "在此进行任何最终自定义。您随时可以在设置页面的“语音助手”部分更改这些设置。",
               "test_wakeword": "测试",
               "edit_pipeline": "编辑",
-              "done": "已完成"
+              "try_tts": "试一试",
+              "done": "已完成",
+              "failed_rename": "重命名语音卫星失败：{error}"
             },
             "wake_word": {
               "title": "说出“{wakeword}”以唤醒设备",
@@ -2091,91 +2104,486 @@
               "title": "选择区域",
               "secondary": "当语音助手知道其所在位置后，就能更好地控制周围的设备。这样您就可以用简短的命令控制房间内的设备，例如“打开灯”。",
               "no_selection": "请选择一个区域"
+            },
+            "cloud": {
+              "title": "Home Assistant 云的强大能力"
+            },
+            "local": {
+              "title": "安装应用",
+              "secondary": "我们正在为您的系统准备本地语音处理功能。",
+              "failed_title": "应用安装失败",
+              "failed_secondary": "我们无法自动为您安装语音转文字和文字转语音应用。请阅读文档了解如何安装这些应用。",
+              "not_supported_title": "您的系统不支持应用安装",
+              "not_supported_secondary": "您的系统不支持自动安装本地 TTS 和 STT 提供商。请查阅文档，了解如何设置本地 TTS 和 STT 提供商。",
+              "full_local_pipeline": "完整本地助手",
+              "focused_local_pipeline": "聚焦本地助手",
+              "state": {
+                "installing_piper": "正在安装 Piper",
+                "starting_piper": "正在启动 Piper",
+                "setup_piper": "正在设置 Piper",
+                "installing_faster-whisper": "正在安装 Whisper",
+                "starting_faster-whisper": "正在启动 Whisper",
+                "setup_faster-whisper": "正在设置 Whisper",
+                "installing_speech-to-phrase": "正在安装 Speech-to-Phrase",
+                "starting_speech-to-phrase": "正在启动 Speech-to-Phrase",
+                "setup_speech-to-phrase": "正在设置 Speech-to-Phrase",
+                "creating_pipeline": "正在创建助手"
+              },
+              "errors": {
+                "failed_create_entry": "无法为 {app} 创建条目",
+                "could_not_find_entities": "找不到本地 TTS 和 STT 实体"
+              }
             }
           }
         },
         "devices": {
+          "add_prompt": "尚未使用此 {type} 添加过 {name}。",
+          "add_prompt_enabled": "您可以通过点击上方的 + 按钮添加一个。",
+          "add_prompt_disabled": "您可以重新启用该设备，然后通过点击上方的 + 按钮添加一个。",
+          "add_device": "添加设备",
+          "caption": "设备",
+          "linked_devices": {
+            "heading": "关联设备",
+            "description": "这些设备与此设备共享硬件，由其他集成管理。"
+          },
+          "description": "管理已配置的设备",
+          "config_entries_load_failed": "加载设备所用集成时发生未知错误。",
+          "device_info_heading": "设备信息",
+          "service_info_heading": "服务信息",
+          "edit_settings": "编辑设置",
+          "restore_entity_ids": "重新创建实体 ID",
+          "unnamed_device": "未命名 {type}",
+          "unknown_error": "未知错误",
           "name": "名称",
           "update": "更新",
+          "no_devices": "无设备",
+          "enabled_label": "启用 {type}",
+          "enabled_cause": "{cause} 使 {type} 处于禁用状态",
+          "enabled_description": "禁用的设备和服务将不会显示，其所属的实体也将被禁用。",
+          "open_configuration_url": "访问",
+          "set_up_voice_assistant": "设置语音助手",
+          "download_diagnostics": "下载诊断信息",
+          "download_diagnostics_integration": "下载 {integration} 诊断信息",
           "delete_device": "删除",
+          "delete_device_integration": "从 {integration} 中移除设备",
+          "cant_edit": "您只能编辑在界面中创建的项目。",
+          "device_not_found": "设备/服务未找到。",
+          "confirm_disable_config_entry_title": "是否禁用配置条目？",
+          "confirm_disable_config_entry_message": "配置条目 {name} 已无其他设备，是否改为禁用该配置条目？",
+          "update_device_error": "更新设备失败",
           "disabled": "已禁用",
           "delete": "删除",
           "automation": {
-            "automations_heading": "自动化任务"
+            "related_heading": "相关",
+            "automations_scripts_or_scenes": "自动化、脚本或场景",
+            "automations_heading": "自动化任务",
+            "automations": "自动化",
+            "no_automations": "无自动化",
+            "unknown_automation": "未知自动化",
+            "create": "使用 {type} 创建自动化",
+            "create_disable": "无法使用已禁用的 {type} 创建自动化",
+            "new": {
+              "title": "创建新自动化",
+              "description": "从零开始，创建一个空自动化"
+            },
+            "triggers": {
+              "no_triggers": "无触发器",
+              "unknown_trigger": "未知触发器"
+            },
+            "conditions": {
+              "no_conditions": "无条件",
+              "unknown_condition": "未知条件"
+            },
+            "actions": {
+              "no_actions": "无操作",
+              "unknown_action": "未知操作"
+            }
           },
           "entities": {
+            "entities": "实体",
+            "control": "控制项",
             "event": "事件数",
+            "sensor": "传感器",
+            "diagnostic": "诊断",
+            "notify": "通知器",
             "config": "配置",
-            "show_less": "显示更少"
+            "add_entities_lovelace": "添加到仪表板",
+            "none": "此设备没有实体",
+            "show_less": "显示更少",
+            "disabled_entities": "+{count} 个已禁用 {count,plural,other{实体}}",
+            "hidden": "隐藏"
           },
           "data_table": {
+            "icon": "图标",
+            "device": "设备",
+            "manufacturer": "制造商",
             "model": "模型",
             "integration": "集成",
+            "parent_device": "父设备",
+            "part_of_device": "属于 {name}",
+            "firmware_version": "固件",
+            "battery": "电池",
             "disabled_by": "已禁用",
+            "no_devices": "无设备",
+            "no_integration": "无集成",
             "unknown": "未知"
           },
+          "confirm_delete": "您确定要删除此设备吗？",
+          "confirm_delete_integration": "您确定要从 {integration} 中移除此设备吗？",
+          "error_delete": "删除设备时出错",
           "picker": {
-            "state": "状态"
+            "search": "搜索 {number,plural,other{设备}} {number}",
+            "state": "状态",
+            "bulk_actions": {
+              "move_area": "移动到区域",
+              "no_area": "无区域",
+              "add_area": "添加区域",
+              "delete_selected": {
+                "confirm_title": "是否删除选中的设备？",
+                "confirm_text": "您确定要删除这些设备吗？",
+                "confirm_partly_text": "您只能删除 {deletable} 个设备，共 {selected} 个。其余设备由不支持删除设备的集成提供。",
+                "partial_failure_title": "删除失败",
+                "partial_failure": "部分设备未能成功删除。请查看系统日志以获取更多信息。"
+              }
+            }
           },
           "esphome": {
+            "show_encryption_key": "显示加密密钥",
+            "encryption_key_title": "ESPHome 加密密钥",
+            "encryption_key_description": "这是您的 ESPHome 设备的加密密钥。请将其妥善保管，因为在将设备在 Home Assistant 实例之间迁移时可能需要该密钥。",
+            "setup_title": "设置您的 ESPHome 代理",
+            "setup_continue_title": "继续设置 {name}",
+            "setup_intro": "{count,plural,other{此适配器可在 Home Assistant 中解锁 {count} 项并发功能。现在进行设置，或随时返回此检查清单。}}",
             "setup_action": "设置",
             "setup_later": "稍后处理",
+            "setup_learn_more": "了解更多",
+            "setup_reminder_remaining": "再设置 {count} {count,plural,other{功能}}",
+            "setup_reminder_done": "全部已设置",
+            "setup_reminder_intro": "{count,plural,other{此适配器可在 Home Assistant 中解锁 {count} 个同时运行的功能。}}",
+            "setup_reminder_done_intro": "{count,plural,other{所有 {count} 个同时运行的功能均已配置。}}",
+            "setup_capability_bluetooth_title": "Bluetooth 代理",
+            "setup_capability_bluetooth_short": "扩展 Bluetooth 范围",
+            "setup_capability_bluetooth_description": "将附近的 Bluetooth 设备加入 Home Assistant。添加多个 Bluetooth 代理可改善家中各设备之间的连接。",
+            "setup_capability_audio_title": "通过 Sendspin 流式传输音频",
+            "setup_capability_audio_short": "使用 Music Assistant 实现同步多房间音效",
+            "setup_capability_audio_description": "借助 Music Assistant——一款可与 Home Assistant 配合使用的免费媒体库管理器——将此设备上的扬声器变为同步多房间播放器。可同步在每个房间内流式传输您的媒体库、Spotify 以及数十种其他音源。",
+            "setup_capability_connectivity_title": "连接 Z-Wave 适配器",
+            "setup_capability_connectivity_short": "ZWA-2 的网络连接",
+            "setup_capability_connectivity_description": "将 Connect ZWA-2 插入 USB 端口，即可通过以太网或 Wi-Fi 启用 Z-Wave 连接。将天线置于最佳位置，以获得更好的设备响应性。",
+            "setup_capability_serial_title": "通过串行方式控制设备",
+            "setup_capability_serial_short": "AV 接收器、放大器等",
+            "setup_capability_serial_description": "将串行设备加入 Home Assistant，即可控制 A/V 接收器和多区域放大器。",
+            "setup_audio_music_assistant": "Music Assistant",
+            "setup_audio_byline": "由 Open Home Foundation 提供",
+            "setup_audio_offer_title": "提升您的音乐体验",
+            "setup_audio_offer_body": "Music Assistant 是一款免费的媒体库管理器，可将此设备上的扬声器变为同步多房间播放器。Sendspin 通过它进行流式传输。",
+            "setup_audio_skip": "暂且跳过",
+            "setup_enable_stream_audio": "启用音频流式传输",
+            "setup_audio_sendspin": "Sendspin",
+            "setup_enabling_sendspin": "正在启用 Sendspin",
+            "setup_audio_benefit_multiroom": "同步多房间播放",
+            "setup_audio_benefit_lossless": "无损高解析度音频",
+            "setup_audio_benefit_album_art": "每个屏幕上都显示专辑封面",
+            "setup_install_music_assistant": "安装 Music Assistant",
+            "setup_installing_music_assistant": "正在安装 Music Assistant",
+            "setup_starting_music_assistant": "正在启动 Music Assistant",
+            "setup_discovering_music_assistant": "等待 Music Assistant 发现",
+            "setup_error_music_assistant": "无法安装 Music Assistant",
+            "setup_error_capabilities": "无法加载设备功能",
+            "setup_error_defer": "无法保存后续设置",
+            "setup_error_zwave": "此设备的 Z-Wave 设置目前不可用。稍后再试。",
             "setup_status_completed": "已完成",
+            "setup_zwave": "设置 Z-Wave",
             "setup_zwave_configured": "已配置",
-            "setup_serial_configured": "已配置"
+            "setup_what_are_adapters": "这是什么适配器？",
+            "setup_adapters_title": "添加 Z-Wave",
+            "setup_adapters_intro": "将 Home Assistant Connect 适配器插入代理的 USB 端口，即可添加无线无线电模块：",
+            "setup_adapter_zwa2": "连接 ZWA-2",
+            "setup_adapter_zwa2_description": "添加 Z-Wave 无线电模块。",
+            "setup_serial_configured": "已配置",
+            "setup_serial_port_ttl": "TTL",
+            "setup_serial_port_rs232": "RS-232",
+            "setup_serial_port_rs485": "RS-485",
+            "setup_serial_port_usb_serial": "USB 串行"
+          },
+          "disabled_by": {
+            "user": "用户",
+            "integration": "集成",
+            "config_entry": "配置条目",
+            "device": "父设备"
+          },
+          "connected_devices": {
+            "heading": "已连接设备",
+            "show_more": "+{count} 个设备未显示"
+          },
+          "child_devices": {
+            "heading": "子设备",
+            "show_more": "+{count} 个设备未显示"
+          },
+          "type": {
+            "device_heading": "设备",
+            "device": "设备",
+            "service_heading": "服务",
+            "service": "服务"
+          },
+          "script": {
+            "scripts_heading": "脚本",
+            "scripts": "脚本",
+            "no_scripts": "无脚本",
+            "create": "使用 {type} 创建脚本",
+            "create_disable": "无法使用已禁用的 {type} 创建脚本",
+            "new": {
+              "title": "创建新脚本",
+              "description": "从零开始，创建一个空脚本"
+            }
+          },
+          "scene": {
+            "scenes_heading": "场景",
+            "scenes": "场景",
+            "no_scenes": "无场景",
+            "create": "使用 {type} 创建场景",
+            "create_disable": "无法使用已禁用的 {type} 创建场景"
           }
         },
         "automation": {
           "caption": "自动化任务",
+          "description": "为您的家创建自定义行为规则",
           "trace": {
+            "select_trace": "选择跟踪记录",
+            "download_trace": "下载跟踪记录",
             "edit_automation": "编辑自动化规则",
+            "older_trace": "更早的跟踪记录",
+            "newer_trace": "更新的跟踪记录",
+            "previous_tracked_node": "上一个已跟踪节点",
+            "next_tracked_node": "下一个已跟踪节点",
+            "no_traces_found": "未找到跟踪记录",
+            "trace_no_longer_available": "所选跟踪记录不再可用",
+            "enter_downloaded_trace": "输入已下载的跟踪记录",
             "graph": {
+              "node_label": "{description}, {state}",
               "state": {
+                "executed": "已执行",
+                "not_executed": "未执行",
                 "passed": "已通过",
-                "failed": "失败"
+                "failed": "失败",
+                "passed_and_failed": "通过且失败",
+                "not_triggered": "未触发",
+                "error": "错误",
+                "disabled": "已禁用",
+                "repeated": "重复了{count}次"
               }
             },
             "path": {
-              "error": "错误：{error}"
+              "choose": "在左侧选择一个步骤以查看更多信息。",
+              "default_action_executed": "由于没有匹配的选项，已执行默认操作。",
+              "no_further_execution": "此步骤未执行，因此没有进一步的跟踪信息。",
+              "disabled_step": "此步骤已禁用并在执行过程中被跳过，因此没有进一步的跟踪信息。",
+              "iteration": "迭代 {number}",
+              "executed": "已执行：{time}",
+              "view_child_trace": "查看 {name} 的跟踪信息",
+              "error": "错误：{error}",
+              "template_errors": "模板错误：",
+              "result": "结果：",
+              "step_not_executed": "此步骤未执行。",
+              "not_triggered": "此触发器评估到了相关变更，但未触发自动化。原因见下方结果。",
+              "no_logbook_entries": "未找到与此步骤相关的活动记录。",
+              "no_variables_changed": "无变量变更",
+              "unable_to_find_config": "无法找到配置"
             },
             "messages": {
+              "no_action_executed": "{name}：未执行操作",
+              "default_action_executed": "{name}：已执行默认操作",
+              "action_executed": "{action} 操作已执行",
+              "option_executed": "选项 {option} 已执行",
               "error": "错误：{error}",
-              "if": "如果"
+              "execute_in_parallel": "并行执行",
+              "if": "如果",
+              "choose": "选择",
+              "still_running": "仍在运行",
+              "debugged": "已调试",
+              "finished": "结束于 {time}（运行时长：{executiontime} 秒）",
+              "aborted": "中止于 {time}（运行时长：{executiontime} 秒）",
+              "cancelled": "已取消于 {time}（运行时长：{executiontime} 秒）",
+              "stopped_failed_conditions": "因条件失败而停止，时间为 {time}（运行时长：{executiontime} 秒）",
+              "stopped_failed_single": "因仅允许单次执行而停止，时间为 {time}（运行时长：{executiontime} 秒）",
+              "stopped_failed_max_runs": "因达到最大并行运行次数而停止，时间为 {time}（运行时长：{executiontime} 秒）",
+              "stopped_error": "因遇到错误而停止，时间为 {time}（运行时长：{executiontime} 秒）",
+              "stopped_unknown_reason": "因未知原因 {reason} 而停止，时间为 {time}（运行时长：{executiontime} 秒）",
+              "evaluated_not_triggered": "于 {time} 评估到变更",
+              "not_triggered": "于 {time} 未触发。选择触发器步骤详情以查看原因。",
+              "disabled": "(已禁用)",
+              "triggered_by": "{triggeredBy, select, \n alias {{alias} 触发}\n other {已触发} \n} {triggeredPath, select, \n trigger {由 {trigger} 触发}\n other {手动触发} \n} 于 {time}",
+              "path_error": "无法提取路径 {path}。请下载跟踪信息并作为缺陷报告提交。",
+              "not_all_entries_are_related_automation_note": "显示的所有活动可能并非都与此自动化相关。",
+              "not_all_entries_are_related_script_note": "显示的所有活动可能并非都与此脚本相关。"
+            },
+            "tabs": {
+              "details": "步骤详情",
+              "timeline": "跟踪时间线",
+              "logbook": "相关活动",
+              "automation_config": "自动化配置",
+              "step_config": "步骤配置",
+              "changed_variables": "已更改的变量",
+              "blueprint_config": "蓝图配置",
+              "script_config": "脚本配置"
+            },
+            "picker": {
+              "still_running": "仍在运行",
+              "debugged": "已调试",
+              "finished": "已结束（运行时长：{executiontime}s）",
+              "aborted": "已中止（运行时长：{executiontime}s）",
+              "cancelled": "已取消（运行时长：{executiontime}s）",
+              "stopped_failed_conditions": "因条件失败而停止",
+              "stopped_failed_single": "因仅允许单次执行而停止",
+              "stopped_failed_max_runs": "因达到最大并行运行次数而停止",
+              "stopped_error": "因错误而停止：{error}（运行时长：{executiontime}s）",
+              "stopped_unknown_reason": "因未知原因停止（运行时长：{executiontime}s）",
+              "not_triggered": "未触发"
             }
           },
           "picker": {
+            "header": "自动化编辑器",
+            "introduction": "自动化编辑器允许您创建和编辑自动化。请点击下方链接阅读说明，以确保您已正确配置 Home Assistant。",
+            "learn_more": "了解更多关于自动化的信息",
+            "pick_automation": "选择要编辑的自动化",
+            "no_automations": "未找到任何自动化",
             "add_automation": "创建自动化规则",
+            "only_editable": "只有 automations.yaml 中的自动化才可编辑。",
+            "dev_only_editable": "只有已分配唯一 ID 的自动化才可调试。",
             "edit_automation": "编辑自动化规则",
+            "dev_automation": "调试自动化",
+            "show_info_automation": "显示关于自动化的信息",
             "show_settings": "设置",
+            "delete_confirm_title": "要删除自动化吗？",
+            "delete_confirm_text": "{name} 将被永久删除。",
             "disabled": "已禁用",
+            "filtered_by_blueprint": "蓝图：{name}",
+            "edit_category": "编辑类别",
+            "assign_category": "分配类别",
+            "no_category_support": "无法为此自动化分配类别",
+            "no_category_entity_reg": "要为自动化分配类别，该自动化需要具有唯一 ID。",
+            "search": "搜索 {number} {number,plural,other{自动化}}",
             "headers": {
+              "toggle": "启用/禁用",
               "name": "名称",
               "trigger": "触发器",
               "actions": "操作",
-              "state": "状态"
+              "state": "状态",
+              "icon": "图标"
             },
             "state": "状态",
             "bulk_action": "操作",
             "bulk_actions": {
+              "move_category": "移动到类别",
+              "no_category": "无类别",
+              "add_label": "添加标签",
               "enable": "启用",
               "disable": "禁用"
-            }
+            },
+            "empty_header": "开始自动化",
+            "empty_text_1": "自动化让 Home Assistant 自动响应您家中及周围发生的事情。",
+            "empty_text_2": "自动化以“当触发条件满足时则执行操作”的方式将触发器与操作连接起来，并支持可选条件。例如：“当日落且 {user} 在家时，则打开灯”。",
+            "migrate_automation": "迁移自动化？",
+            "migrate_automation_description": "您可以迁移此自动化，以便通过界面编辑它。迁移并保存后，您必须手动从配置中删除旧的自动化。是否要迁移此自动化？"
           },
           "dialog_new": {
             "header": "创建自动化规则",
+            "create_empty": "创建新自动化",
+            "create_empty_description": "从头开始创建一个空自动化",
+            "no_blueprints_match_search": "无匹配的蓝图",
+            "create_blueprint": "基于蓝图创建",
+            "create_blueprint_description": "发现社区蓝图",
             "blueprint_source": {
-              "author": "由 {author} 创建"
-            }
+              "author": "由 {author} 创建",
+              "local": "由您创建",
+              "community": "由社区提供",
+              "homeassistant": "由 Home Assistant 提供"
+            },
+            "discover_blueprint_tip": "发现更多社区蓝图"
           },
           "editor": {
+            "disabled": "自动化已禁用",
+            "read_only": "此自动化无法通过界面编辑，因为它未存储在 automations.yaml 文件中，或者没有 ID。",
+            "unavailable": "自动化不可用",
+            "migrate": "迁移",
+            "take_control": "接管控制",
+            "confirm_take_control": "您正在查看自动化配置的预览，是否要接管控制？",
+            "run": "运行操作",
+            "show_trace": "追踪记录",
+            "show_info": "更多信息",
+            "default_name": "新自动化",
+            "missing_name": "没有名称无法保存自动化",
+            "traces_not_available": "自动化需要 ID 才能跟踪历史记录。为您的自动化添加 ID，即可在追踪记录中查看它。",
+            "load_error_not_editable": "只有位于 automations.yaml 中的自动化才可编辑。",
+            "load_error_not_deletable": "只有位于 automations.yaml 中的自动化才可删除。",
+            "load_error_unknown": "加载自动化时出错 ({err_no})。",
+            "leave": {
+              "unsaved_new_title": "是否保存新自动化？",
+              "unsaved_new_text": "您可以保存更改，也可以删除此自动化。此操作无法撤销。",
+              "unsaved_confirm_title": "是否保存更改？",
+              "unsaved_confirm_text": "您已对此自动化做了一些更改。您可以保存这些更改，也可以放弃更改并离开。此操作无法撤销。"
+            },
+            "unsaved_confirm_title": "是否离开编辑器？",
+            "unsaved_confirm_text": "未保存的更改将会丢失。",
+            "automation_alias": "自动化名称",
+            "automation_settings": "自动化设置",
+            "collapse_all": "全部折叠",
+            "expand_all": "全部展开",
+            "icon": "图标",
+            "change_mode": "更改模式",
+            "edit_yaml": "用 YAML 编辑",
+            "edit_ui": "用可视化编辑器编辑",
+            "sidebar_label": "项目编辑器",
+            "copy_to_clipboard": "复制到剪贴板",
+            "unknown_entity": "未知实体",
+            "edit_unknown_device": "未知设备的编辑器不可用",
+            "switch_ui_yaml_error": "当前自动化中存在 YAML 错误，无法解析。切换到 UI 模式可能导致待处理更改丢失。请按“取消”以在继续前纠正任何错误，从而避免丢失待处理更改；若确定无误，则可继续。",
+            "type_automation": "自动化",
+            "type_script": "脚本",
+            "type_scene": "场景",
+            "type_scene_plural": "场景",
+            "new_automation_setup_failed_title": "新建 {type} 设置超时",
+            "new_automation_setup_failed_text": "您的新 {type} 已保存，但等待其设置完成已超时。这可能是由于解析您的 configuration.yaml 时出现错误，请检查工具面板中的配置。在修正此问题并重新加载 {types} 之前，您的 {type} 将不可见。对区域、类别或标签的更改未保存，必须重新应用。",
+            "new_automation_setup_keep_waiting": "您可以继续等待服务器响应，因为处理此 {type} 可能只是耗时异常地长。",
+            "new_automation_setup_timedout_success": "服务器已响应，现在已成功设置。您现在可以关闭此对话框。",
+            "item_pasted": "{item} 已粘贴",
+            "ctrl": "Ctrl",
+            "del": "Del",
+            "targets": "目标",
+            "select_target": "选择目标",
+            "time_sun": "时间与太阳",
+            "unassigned_entities": "未分配实体",
+            "unassigned_devices": "未分配设备",
+            "load_target_items_failed": "加载目标项失败，针对",
+            "other_areas": "其他区域",
+            "helpers": "辅助项",
             "triggers": {
+              "name": "触发器",
               "header": "时间",
+              "description": "触发器是发生在您家中或周边的具体事件，例如：“当太阳落山时”。在此处添加的任何触发器都会启动您的自动化。",
+              "learn_more": "了解更多关于触发器的信息",
+              "triggered": "已触发",
               "add": "添加触发器",
               "id": "Trigger ID",
               "optional": "可选",
+              "edit_id": "编辑 ID",
+              "re_order": "重新排序",
               "rename": "重命名",
+              "cut": "剪切",
               "copy": "复制",
+              "paste": "粘贴",
+              "change_alias": "重命名触发器",
+              "alias": "触发器名称",
+              "unsupported_platform": "平台 {platform} 不支持可视化编辑器",
+              "type_select": "触发器类型",
+              "triggering_event_detail": "触发事件详情",
               "trigger": "触发器",
+              "copied_to_clipboard": "触发器已复制到剪贴板",
+              "cut_to_clipboard": "触发器已剪切到剪贴板",
+              "trigger_index_tooltip": "此触发器的位置，用于在“由…触发”条件中引用它",
+              "trigger_index_aria_label": "触发器 {number}",
+              "select": "选择触发器",
+              "no_items_for_target": "无可用触发器用于",
               "groups": {
                 "time": {
                   "label": "时间"
@@ -2185,62 +2593,256 @@
                 },
                 "integrations": {
                   "label": "集成"
+                },
+                "device": {
+                  "label": "设备"
+                },
+                "entity": {
+                  "label": "实体"
+                },
+                "sun": {
+                  "label": "太阳"
                 }
               },
               "type": {
                 "calendar": {
-                  "label": "日历"
+                  "label": "日历",
+                  "start": "事件开始",
+                  "end": "事件结束",
+                  "offset": "偏移量（可选）",
+                  "before": "之前",
+                  "after": "之后",
+                  "description": {
+                    "picker": "当日历事件开始或结束时触发。",
+                    "full": "当{offsetChoice, select, \n before { 在 {offset} 之前}\n after { 在 {offset} 之后}\n other {}\n}日历事件{eventChoice, select, \n start { 开始}\n end { 结束}\n other { 开始或结束}\n}{hasCalendar, select, \n true { 在 {calendar} 中}\n other {}\n}"
+                  }
                 },
                 "device": {
-                  "trigger": "触发器"
+                  "label": "设备",
+                  "trigger": "触发器",
+                  "description": {
+                    "picker": "当设备发生某些事情时触发。很好的起点。"
+                  }
                 },
                 "geo_location": {
+                  "label": "地理位置",
                   "source": "来源",
                   "zone": "区域",
-                  "event": "事件"
+                  "event": "事件",
+                  "enter": "进入",
+                  "leave": "离开",
+                  "description": {
+                    "picker": "当由地理位置平台创建的实体进入区域或从区域中离开时触发。",
+                    "full": "当 {source} {event,select,enter{进入} leave{离开} other{}} {zone} {numberOfZones,plural,other{个区域}}"
+                  }
                 },
                 "event": {
-                  "event_type": "事件类型"
+                  "label": "收到手动事件",
+                  "event_type": "事件类型",
+                  "event_data": "事件数据",
+                  "context_users": "限制为由以下用户触发的事件",
+                  "context_user_picked": "触发事件的用户",
+                  "context_user_pick": "选择用户",
+                  "description": {
+                    "picker": "当接收到事件时触发（事件是跨 Home Assistant 使用的构建模块）。",
+                    "full": "当 {eventTypes} 事件触发时"
+                  }
                 },
                 "homeassistant": {
-                  "start": "启动"
+                  "label": "Home Assistant",
+                  "event": "事件：",
+                  "start": "启动",
+                  "description": {
+                    "picker": "当 Home Assistant 启动或关机时触发。",
+                    "started": "当 Home Assistant 启动时",
+                    "shutdown": "当 Home Assistant 关机时"
+                  },
+                  "shutdown": "关机"
                 },
                 "numeric_state": {
+                  "label": "数值状态越过阈值",
+                  "above": "高于",
+                  "below": "低于",
+                  "lower_limit": "下限",
+                  "upper_limit": "上限",
+                  "value_template": "值模板",
+                  "type_value": "固定数值",
+                  "type_input": "实体的值",
                   "for_type": {
                     "choices": {
                       "duration": "持续时间",
                       "template": "模板"
                     }
+                  },
+                  "description": {
+                    "picker": "当实体状态（或属性值）的数值超过给定阈值时触发。",
+                    "crossed_above": "{attribute, select, \n undefined {数值状态} \n other {{attribute}}\n} 超过 {above}{duration, select, \n undefined {} \n other { 针对 {duration}}\n}",
+                    "crossed_below": "{attribute, select, \n undefined {数值状态} \n other {{attribute}}\n} 低于 {below}{duration, select, \n undefined {} \n other { 针对 {duration}}\n}",
+                    "crossed_above_below": "{attribute, select, \n undefined {数值状态} \n other {{attribute}}\n} 超过 {above} 且低于 {below}{duration, select, \n undefined {} \n other { 针对 {duration}}\n}"
                   }
                 },
                 "persistent_notification": {
+                  "label": "持久通知",
+                  "notification_id": "通知 ID",
+                  "update_type": "更新类型",
                   "update_types": {
-                    "current": "当前"
+                    "added": "已添加",
+                    "removed": "已移除",
+                    "current": "当前",
+                    "updated": "已更新"
+                  },
+                  "description": {
+                    "picker": "当持久通知被添加或移除时触发。",
+                    "full": "当持久通知更新时"
                   }
                 },
                 "tag": {
-                  "label": "标签"
+                  "label": "标签",
+                  "description": {
+                    "picker": "扫描标签时触发（标签通常由 Companion 应用创建）。",
+                    "full": "扫描标签时",
+                    "known_tag": "扫描标签 {tag_name} 时"
+                  }
                 },
                 "template": {
-                  "label": "模板"
+                  "label": "模板",
+                  "value_template": "值模板",
+                  "for": "至少持续",
+                  "description": {
+                    "picker": "当模板求值为真时触发。",
+                    "full": "当模板从假变为真时{hasDuration, select, \n true { 持续 {duration}} \n other {}\n }"
+                  }
                 },
                 "time": {
+                  "type_value": "固定时间",
+                  "type_input": "日期/时间辅助项或时间戳类传感器的数值",
                   "label": "时间",
-                  "mode": "模式"
+                  "at": "在时间",
+                  "entity": "带时间戳的实体",
+                  "offset_by": "偏移 {offset}",
+                  "mode": "模式",
+                  "weekday": "星期几",
+                  "description": {
+                    "picker": "在指定时间或指定日期触发。",
+                    "full": "当时间等于 {time} 时{hasWeekdays, select, \n true { 在 {weekdays}} \n other {}\n}"
+                  }
                 },
                 "time_pattern": {
-                  "minutes": "分钟"
+                  "label": "时间模式",
+                  "help": "在数值前加上 \"/\" 即可在该数值能整除该数时匹配。使用 \"*\" 可匹配任意数值。",
+                  "hours": "小时",
+                  "minutes": "分钟",
+                  "seconds": "秒",
+                  "description": {
+                    "picker": "按定义的间隔定期触发。",
+                    "initial": "当时间模式匹配时",
+                    "invalid": "{parts} 的时间模式无效",
+                    "full": "触发器 {secondsChoice, select, \n every {每秒的每一下}\n every_interval {每 {seconds} 秒的每一下}\n on_the_xth {在第 {secondsWithOrdinal} 秒时}\n other {}\n} {minutesChoice, select, \n every {每分钟的每一下}\n every_interval {每 {minutes} 分钟的每一下}\n has_seconds {第 {minutesWithOrdinal} 分钟}\n on_the_xth {在第 {minutesWithOrdinal} 分钟时}\n other {}\n} {hoursChoice, select, \n every {每小时}\n every_interval {每 {hours} 小时}\n has_seconds_or_minutes {第 {hoursWithOrdinal} 小时}\n on_the_xth {在第 {hoursWithOrdinal} 小时时}\n other {}\n}",
+                    "ordinal": "{part,selectordinal,other{#th}}"
+                  }
                 },
                 "zone": {
-                  "label": "区域"
+                  "label": "区域",
+                  "entity": "带位置的实体",
+                  "enter": "进入",
+                  "leave": "离开",
+                  "description": {
+                    "picker": "当有人（或某物）进入或离开区域时触发。",
+                    "full": "当 {entity} {event,select,enter{进入} leave{离开} other{}} {zone} {numberOfZones,plural,other{个区域}}"
+                  }
                 },
                 "list": {
-                  "label": "列表视图"
+                  "label": "列表视图",
+                  "description": {
+                    "no_trigger": "当任意触发器匹配时",
+                    "full": "当任意 {count} {count,plural,other{个触发器}} 触发时"
+                  }
+                },
+                "state": {
+                  "label": "状态已更改",
+                  "attribute": "属性（可选）",
+                  "from": "从（可选）",
+                  "for": "至少持续",
+                  "to": "到（可选）",
+                  "any_state_ignore_attributes": "任意状态（忽略属性变化）",
+                  "description": {
+                    "picker": "当实体（或属性）的状态发生变化时触发。",
+                    "changed": "{hasAttribute, select, \n true {{attribute}} \n other {状态}\n}{anyChange, select, \n true { 或任意属性} \n other {}\n}已更改{fromChoice, select, \n fromUsed { 从 {fromString}}\n null { 从任意状态} \n other {}\n}{toChoice, select, \n toUsed { 到 {toString}} \n null { 到任意状态} \n other {}\n}{hasDuration, select, \n true { 持续 {duration}} \n other {}\n}"
+                  }
+                },
+                "mqtt": {
+                  "label": "MQTT",
+                  "topic": "主题",
+                  "payload": "有效载荷（可选）",
+                  "description": {
+                    "picker": "当在指定的 MQTT 主题上收到特定消息时触发。",
+                    "full": "当已收到 MQTT 消息时"
+                  }
+                },
+                "sun": {
+                  "label": "太阳",
+                  "sunrise": "日出",
+                  "sunset": "日落",
+                  "offset": "偏移量，以秒或 HH:MM:SS 表示（可选）",
+                  "description": {
+                    "picker": "当太阳落下或升起时触发。",
+                    "sets": "当太阳落下{hasDuration, select, \n true { 偏移 {duration}} \n other {}\n }",
+                    "rises": "当太阳升起{hasDuration, select, \n true { 偏移 {duration}} \n other {}\n }"
+                  }
+                },
+                "conversation": {
+                  "label": "语句",
+                  "no_punctuation": "语句中不应使用标点符号",
+                  "add_sentence": "添加语句",
+                  "delete": "删除语句",
+                  "confirm_delete": "确定要删除此语句吗？",
+                  "description": {
+                    "picker": "当 Assist 匹配到语音助手的某条语句时触发。",
+                    "empty": "当说出某条语句时",
+                    "single": "当说出语句“{sentence}”时",
+                    "multiple": "当说出语句“{sentence}”或 {count,plural,other{{count} 个其他语句}} 时"
+                  }
+                },
+                "webhook": {
+                  "copy_url": "将 URL 复制到剪贴板",
+                  "label": "Webhook",
+                  "local_only": "仅可从本地网络访问",
+                  "webhook_id": "Webhook ID",
+                  "webhook_id_helper": "将此 ID 当作密码对待：请保密并使其难以猜测。",
+                  "webhook_settings": "Webhook 设置",
+                  "description": {
+                    "picker": "当 Home Assistant 收到发往 Webhook 端点的 Web 请求时触发。",
+                    "full": "已接收到 Webhook 载荷时"
+                  }
                 }
+              },
+              "empty_search": {
+                "global": "未找到 {term} 的触发器和目标",
+                "item": "未找到 {term} 的触发器"
               }
             },
             "conditions": {
+              "name": "条件",
+              "header": "并且如果",
+              "description": "此处添加的所有条件都需满足，自动化才会运行。任一给定时刻，条件可能满足也可能不满足，例如：“如果 {user} 在家”。您可以使用构建块来创建更复杂的条件。",
+              "learn_more": "了解更多关于条件的信息",
+              "add": "添加条件",
+              "add_building_block": "添加构建块",
               "test": "测试",
+              "testing_error": "条件未通过",
+              "testing_pass": "条件通过",
+              "invalid_condition": "条件配置无效",
+              "validation_failed": "条件验证失败",
+              "test_failed": "测试条件时发生错误",
+              "change_alias": "重命名条件",
+              "alias": "条件名称",
+              "unsupported_condition": "条件 {condition} 不支持可视化编辑器",
+              "type_select": "条件类型",
+              "condition": "条件",
+              "copied_to_clipboard": "条件已复制到剪贴板",
+              "cut_to_clipboard": "条件已剪切到剪贴板",
+              "select": "选择条件",
+              "no_items_for_target": "无可用条件用于",
               "groups": {
                 "time": {
                   "label": "时间"
@@ -2250,41 +2852,196 @@
                 },
                 "integrations": {
                   "label": "集成"
+                },
+                "device": {
+                  "label": "设备"
+                },
+                "entity": {
+                  "label": "实体"
+                },
+                "sun": {
+                  "label": "太阳"
+                },
+                "building_blocks": {
+                  "label": "构建块"
                 }
               },
               "type": {
                 "state": {
-                  "label": "状态"
+                  "label": "状态",
+                  "for_unavailable_with_attribute": "按属性匹配时不可用。",
+                  "description": {
+                    "picker": "测试实体（或属性）是否处于特定状态。",
+                    "is": "{hasAttribute, select, \n true {{attribute}} \n other {状态}\n} 是 {states}{hasDuration, select, \n true { 对于 {duration}} \n other {}\n}"
+                  }
                 },
                 "sun": {
-                  "between": "时间段"
+                  "description": {
+                    "picker": "测试太阳是否在地平线以上或以下。",
+                    "between": "在 {afterChoice, select, \n sunrise { 日出}\n sunset { 日落}\n other {}\n}{afterOffsetChoice, select, \n offset { {afterOffset}}\n other {}\n} 与 {beforeChoice, select, \n sunrise { 日出}\n sunset { 日落}\n other {}\n}{beforeOffsetChoice, select, \n offset { {beforeOffset}}\n other {}\n} 之间",
+                    "before": "在 {beforeChoice, select, \n sunrise { 日出}\n sunset { 日落}\n other {}\n}{beforeOffsetChoice, select, \n offset { {beforeOffset}}\n other {}\n} 之前",
+                    "after": "在 {afterChoice, select, \n sunrise { 日出}\n sunset { 日落}\n other {}\n}{afterOffsetChoice, select, \n offset { {afterOffset}}\n other {}\n} 之后"
+                  },
+                  "before": "之前",
+                  "after": "之后",
+                  "between": "时间段",
+                  "before_offset": "之前偏移量（可选）",
+                  "after_offset": "之后偏移量（可选）",
+                  "sunrise": "日出",
+                  "sunset": "日落"
                 },
                 "trigger": {
+                  "label": "触发来源",
+                  "no_triggers": "此自动化中没有触发器。请先添加一个触发器。",
+                  "no_triggers_selected": "未选择触发器。",
                   "id": "触发器",
-                  "duplicate_ids_fix": "修复"
+                  "missing_trigger": "缺少触发器",
+                  "missing_triggers": "此条件引用了一个已不存在的触发器。取消勾选以清除它。",
+                  "duplicate_ids": "部分触发器共用同一个触发器 ID。避免重复使用触发器 ID 来分组触发器，改为在此处选择多个触发器。",
+                  "duplicate_ids_fix": "修复",
+                  "assign_unique_ids_title": "修复重复的触发器 ID？",
+                  "assign_unique_ids_description": "共享已使用 ID 的触发器会获得唯一 ID，使用该 ID 的条件会更新以匹配。未被任何内容使用的 ID 将被移除。直接使用 trigger.id 的模板或操作可能需要更新。",
+                  "description": {
+                    "picker": "测试自动化是否由特定触发器触发。",
+                    "summary": "如果由以下项触发"
+                  }
+                },
+                "and": {
+                  "label": "并且",
+                  "description": {
+                    "picker": "测试多个条件是否都为真。",
+                    "no_conditions": "如果多个条件匹配",
+                    "full": "如果 {count} {count,plural,other{条件匹配}}"
+                  }
+                },
+                "device": {
+                  "label": "设备",
+                  "condition": "条件",
+                  "description": {
+                    "picker": "由设备提供的一组条件。入门的好方法。"
+                  }
+                },
+                "not": {
+                  "label": "非",
+                  "description": {
+                    "picker": "测试条件是否为假。",
+                    "no_conditions": "如果没有条件匹配",
+                    "one_condition": "如果 1 个条件不匹配",
+                    "full": "如果 {count} 个条件都不匹配"
+                  }
+                },
+                "numeric_state": {
+                  "label": "数值状态",
+                  "description": {
+                    "picker": "测试实体状态（或属性值）的数值是否高于或低于给定阈值。",
+                    "is_above": "{attribute, select, \n undefined {数值状态} \n other {{attribute}}\n} 高于 {above}",
+                    "is_below": "{attribute, select, \n undefined {数值状态} \n other {{attribute}}\n} 低于 {below}",
+                    "is_above_below": "{attribute, select, \n undefined {数值状态} \n other {{attribute}}\n} 高于 {above} 且低于 {below}"
+                  }
+                },
+                "or": {
+                  "label": "或",
+                  "description": {
+                    "picker": "测试是否有任意条件为真。",
+                    "no_conditions": "如果有任意条件匹配",
+                    "full": "如果 {count} {count,plural,other{条件}} 中有任意一个匹配"
+                  }
+                },
+                "template": {
+                  "description": {
+                    "picker": "测试模板是否求值为真。",
+                    "full": "如果模板渲染出的值等于 true"
+                  }
+                },
+                "time": {
+                  "after": "之后",
+                  "before": "之前",
+                  "weekday": "星期几",
+                  "description": {
+                    "picker": "测试当前时间是在指定时间之前还是之后。",
+                    "full": "如果 {hasTime, select, \n after {时间在 {time_after} 之后}\n before {时间在 {time_before} 之前}\n after_before {时间在 {time_after} 之后且在前 {time_before} 之前}\n after_before_or {时间在 {time_after} 之后或在前 {time_before} 之前} \n other {}\n }{hasTimeAndDay, select, \n true { 且}\n other {}\n}{hasDay, select, \n true { 当天是 {day}}\n other {}\n}"
+                  }
+                },
+                "zone": {
+                  "description": {
+                    "picker": "测试某人（或某物）是否在区域中。",
+                    "full": "如果 {entity} {numberOfEntities,plural,other{是}} 在 {zone} {numberOfZones,plural,other{个区域中}}"
+                  }
                 }
+              },
+              "empty_search": {
+                "global": "未找到与 {term} 相关的条件、构建块和目标",
+                "item": "未找到与 {term} 相关的条件"
+              },
+              "live_test_state": {
+                "invalid": "条件无效",
+                "unknown": "条件状态未知"
+              },
+              "duration_priming": {
+                "entity_not_recorded": "所选实体中有一个或多个未被记录，因此无法使用其历史记录。重启或重新加载后，只有在这些实体处于匹配状态满整个时长之后，此条件才会变为真。",
+                "history_capped": "仅检查最近 {hours} 小时的历史记录。对于更长的时长，在重启或重新加载后，只有在这些实体处于匹配状态满整个时长之后，此条件才会变为真。"
               }
             },
             "actions": {
               "name": "操作",
+              "header": "然后执行",
+              "description": "在此添加的所有操作将在自动化运行时按顺序执行。操作通常控制您的一个区域、设备或实体，例如：“打开灯光”。您可以使用构建块来创建更复杂的操作序列。",
+              "learn_more": "了解更多关于操作的信息",
+              "add": "添加操作",
+              "add_building_block": "添加构建块",
+              "invalid_action": "无效操作",
+              "run": "运行操作",
+              "running_action": "正在运行操作",
+              "run_action_error": "运行操作时出错",
+              "run_action_success": "操作已成功运行",
+              "change_alias": "重命名操作",
+              "alias": "操作名称",
               "enable": "启用",
               "disable": "禁用",
               "disabled": "已禁用",
+              "unsupported_action": "此操作不支持可视化编辑器",
+              "type_select": "操作类型",
+              "continue_on_error": "出错时继续",
+              "continue_on_error_description": "如果此操作失败，下一个操作仍会运行。",
               "action": "操作",
+              "copied_to_clipboard": "操作已复制到剪贴板",
+              "cut_to_clipboard": "操作已剪切到剪贴板",
+              "select": "选择操作",
+              "no_items_for_target": "没有可用于",
               "groups": {
                 "generic": {
                   "label": "通用错误"
                 },
                 "integrations": {
                   "label": "集成"
+                },
+                "device_id": {
+                  "label": "设备"
+                },
+                "building_blocks": {
+                  "label": "构建块"
                 }
               },
               "type": {
                 "delay": {
-                  "delay": "持续时间"
+                  "label": "等待时间流逝（延迟）",
+                  "delay": "持续时间",
+                  "description": {
+                    "picker": "在继续操作序列之前等待一段时间。",
+                    "full": "延迟 {duration}",
+                    "duration_string": "持续 {string}",
+                    "duration_template": "基于模板",
+                    "duration_unknown": "一个时长"
+                  }
                 },
                 "device_id": {
-                  "action": "操作"
+                  "label": "设备",
+                  "action": "操作",
+                  "description": {
+                    "picker": "在设备上执行某项操作。入门的好方法。",
+                    "no_device": "设备操作",
+                    "perform_device_action": "使用{device}执行操作"
+                  }
                 },
                 "repeat": {
                   "label": "重复",
@@ -2292,22 +3049,200 @@
                   "type": {
                     "count": {
                       "label": "数量"
+                    },
+                    "while": {
+                      "label": "当",
+                      "conditions": "当条件"
+                    },
+                    "until": {
+                      "label": "直到",
+                      "conditions": "直到条件"
+                    },
+                    "for_each": {
+                      "label": "对于每个",
+                      "items": "对列表中的每个项"
                     }
+                  },
+                  "description": {
+                    "picker": "重复一系列操作。",
+                    "full": "重复操作{chosenAction}",
+                    "count": "{count} {count,plural,other{次}}",
+                    "while_count": "当{count} {count,plural,other{条件匹配}} 时",
+                    "until_count": "直到{count} {count,plural,other{条件匹配}} 时",
+                    "for_each": "对每个项：{items}"
                   }
                 },
                 "choose": {
-                  "sequence": "操作"
+                  "label": "选择",
+                  "default": "默认操作",
+                  "add_default": "添加默认操作",
+                  "option": "选项{number}",
+                  "add_option": "添加选项",
+                  "remove_option": "移除选项",
+                  "change_alias": "重命名选项",
+                  "alias": "选项名称",
+                  "delete_confirm_title": "要移除选项吗？",
+                  "option_description_additional": " {numberOfAdditionalConditions,plural,other{以及 {numberOfAdditionalConditions} 个更多条件}}",
+                  "conditions": "条件",
+                  "sequence": "操作",
+                  "option_label": "选项",
+                  "default_option_label": "默认操作",
+                  "option_description": "根据条件选择操作",
+                  "default_option_description": "如果没有其他选项匹配，则运行的可选操作",
+                  "description": {
+                    "picker": "根据条件选择要执行的操作（类似于“如果-那么”，但更强大）。",
+                    "full": "选择{number,plural,other{在{number}个选项之间}}",
+                    "no_action": "选择一个选项"
+                  }
                 },
                 "if": {
+                  "label": "如果-那么",
+                  "description": {
+                    "picker": "有条件地执行某项操作。",
+                    "if": "有条件地执行一个操作",
+                    "if_else": "有条件地执行一个操作，并默认执行另一个操作"
+                  },
                   "if": "如果",
-                  "then": "随后"
+                  "then": "随后",
+                  "else": "否则",
+                  "add_else": "添加否则分支"
                 },
                 "stop": {
-                  "label": "停止"
+                  "label": "停止",
+                  "stop": "停止原因",
+                  "response_variable": "用作响应的变量名称",
+                  "error": "因意外错误而停止",
+                  "description": {
+                    "picker": "停止操作序列。",
+                    "full": "停止{hasReason, select, \n true { 原因: {reason}} \n other {}\n }"
+                  }
                 },
                 "unknown": {
                   "label": "未知"
+                },
+                "service": {
+                  "label": "执行操作",
+                  "response_variable": "响应变量",
+                  "has_optional_response": "此操作可以返回响应；如果您想使用该响应，请输入用于保存响应的变量名称。",
+                  "has_response": "此操作返回响应，请输入用于保存响应的变量名称。",
+                  "description": {
+                    "picker": "以前称为调用服务。",
+                    "service_based_on_template": "基于 {targets} 上的模板执行操作",
+                    "service_based_on_name": "在 {targets} 上执行操作“{name}”",
+                    "service_name": "{name} 在 {targets} 上",
+                    "service_based_on_template_no_targets": "基于模板执行操作",
+                    "service_based_on_name_no_targets": "执行操作“{name}”",
+                    "service": "执行操作",
+                    "target_template": "模板化 {name}",
+                    "target_every_entity": "每个实体",
+                    "target_unknown_entity": "未知实体",
+                    "target_unknown_device": "未知设备",
+                    "target_unknown_area": "未知区域",
+                    "target_unknown_floor": "未知楼层",
+                    "target_unknown_label": "未知标签"
+                  }
+                },
+                "play_media": {
+                  "label": "播放媒体",
+                  "description": {
+                    "picker": "在媒体播放器上播放媒体。",
+                    "full": "在 {hasMediaPlayer, select, \n true {{mediaPlayer}} \n other {一个媒体播放器}\n } 上播放 {hasMedia, select, \n true {{media}} \n other {media}\n }"
+                  }
+                },
+                "wait_template": {
+                  "label": "等待模板",
+                  "wait_template": "等待模板",
+                  "timeout": "超时（可选）",
+                  "continue_timeout": "超时后继续",
+                  "description": {
+                    "picker": "等待模板求值为真，然后执行一系列操作。",
+                    "full": "等待模板求值为真"
+                  }
+                },
+                "wait_for_trigger": {
+                  "label": "等待触发器",
+                  "description": {
+                    "picker": "等待触发器以执行一系列操作。",
+                    "wait_for_a_trigger": "等待触发器",
+                    "wait_for_triggers": "等待{count,plural,other{{count} 触发器中的任意一个}}"
+                  }
+                },
+                "condition": {
+                  "label": "条件",
+                  "description": {
+                    "picker": "测试条件（若条件不满足，则停止该序列）。"
+                  }
+                },
+                "event": {
+                  "label": "手动触发事件",
+                  "description": {
+                    "picker": "手动触发事件（事件是跨Home Assistant使用的构建模块）。",
+                    "full": "手动触发事件{name}",
+                    "template": "基于模板"
+                  }
+                },
+                "repeat_count": {
+                  "label": "重复多次",
+                  "description": {
+                    "picker": "将一系列操作重复固定次数。"
+                  }
+                },
+                "repeat_while": {
+                  "label": "重复当",
+                  "description": {
+                    "picker": "只要条件满足，就重复一系列操作。每次运行该序列之前都会检查条件。"
+                  }
+                },
+                "repeat_until": {
+                  "label": "重复直到",
+                  "description": {
+                    "picker": "重复一系列操作，直到条件满足。每次运行该序列之后都会检查条件。"
+                  }
+                },
+                "repeat_for_each": {
+                  "label": "对每个重复",
+                  "description": {
+                    "picker": "对列表中的每个元素重复一系列操作。"
+                  }
+                },
+                "sequence": {
+                  "label": "按顺序运行",
+                  "description": {
+                    "picker": "按顺序运行一组操作。",
+                    "full": "按顺序运行{number} {number,plural,other{个操作}}"
+                  }
+                },
+                "parallel": {
+                  "label": "并行运行",
+                  "description": {
+                    "picker": "并行执行操作。",
+                    "full": "并行运行{number} {number,plural,other{个操作}}"
+                  }
+                },
+                "variables": {
+                  "label": "定义变量",
+                  "description": {
+                    "picker": "定义稍后在序列中使用的变量。",
+                    "full": "定义变量{names}"
+                  }
+                },
+                "check_condition": {
+                  "description": {
+                    "full": "测试: {condition}"
+                  }
+                },
+                "set_conversation_response": {
+                  "label": "设置对话响应",
+                  "description": {
+                    "picker": "如果自动化由对话触发器触发，则设置对话响应。",
+                    "template": "将对话响应设置为模板",
+                    "full": "将对话响应设置为'‘{response}’'"
+                  }
                 }
+              },
+              "empty_search": {
+                "global": "未找到与 {term} 相关的操作、构建块和目标",
+                "item": "未找到与 {term} 相关的操作"
               }
             },
             "alias": "名称",
@@ -2319,115 +3254,494 @@
             "show_more": "显示更多",
             "services": "服务",
             "generic": "通用错误",
+            "deprecated_migrated": {
+              "title": "已弃用选项已更新",
+              "description": "此自动化使用了已弃用的选项，这些选项已自动更新为新的等效选项。保存自动化以应用更改。"
+            },
             "description": {
-              "label": "描述"
+              "label": "描述",
+              "placeholder": "可选描述",
+              "add": "添加描述"
             },
             "row_options": {
-              "for": "用于 {duration}"
+              "for": "用于 {duration}",
+              "offset_before": "{offset} 之前",
+              "offset_after": "{offset} 之后",
+              "timeout": "超时 {duration}"
             },
             "note": {
-              "label": "备注"
+              "label": "备注",
+              "edit": "编辑备注",
+              "add": "添加备注"
             },
             "modes": {
               "label": "模式",
-              "queued": "已排队"
+              "learn_more": "了解模式",
+              "single": "单次",
+              "single_description": "不启动新的运行。发出警告。",
+              "restart": "重启",
+              "restart_description": "先停止上一次运行，再启动新的运行。",
+              "queued": "已排队",
+              "queued_description": "在所有之前的运行完成后，再启动新的运行。",
+              "parallel": "并行",
+              "parallel_description": "与之前的运行并行启动一个新的独立运行。"
             },
             "target_summary": {
-              "template": "模板"
+              "no_target": "未设置目标",
+              "targets": "{count} {count,plural,other{目标}}",
+              "invalid": "无效目标",
+              "all_entities": "所有实体",
+              "none_entities": "无实体",
+              "template": "模板",
+              "device_replaced": "已替换设备",
+              "device_replaced_description": "此设备已被一个或多个新设备替换。请更新此自动化以使用这些新设备。",
+              "types": {
+                "floor": "楼层"
+              }
+            },
+            "paste_toast_message": "已从剪贴板粘贴自动化",
+            "paste_invalid_yaml": "粘贴的值不是有效的 YAML",
+            "paste_invalid_config": "粘贴的自动化无法在可视化编辑器中编辑",
+            "blueprint": {
+              "header": "蓝图",
+              "blueprint_to_use": "要使用的蓝图",
+              "no_blueprints": "您没有任何蓝图",
+              "no_inputs": "此蓝图没有任何输入项。"
+            },
+            "max": {
+              "queued": "队列长度",
+              "parallel": "最大并行运行数"
+            },
+            "tabs": {
+              "target": "按目标",
+              "type": "按类型"
+            },
+            "empty_section_search": {
+              "block": "未找到 {term} 的块",
+              "entity": "未找到 {term} 的实体",
+              "device": "未找到 {term} 的设备",
+              "area": "未找到 {term} 的区域或楼层",
+              "label": "未找到 {term} 的标签"
+            },
+            "show_more_search": {
+              "trigger": "还有 {count} 个触发器...",
+              "condition": "还有 {count} 个条件...",
+              "action": "还有 {count} 个操作...",
+              "entity": "还有 {count} 个实体...",
+              "device": "还有 {count} 个设备..."
+            },
+            "dialog": {
+              "add_description": "添加描述",
+              "add_icon": "添加图标",
+              "add_category": "添加类别",
+              "add_labels": "添加标签",
+              "add_area": "添加区域"
+            },
+            "paste_confirm": {
+              "title": "已粘贴的自动化",
+              "text": "您希望如何粘贴您的自动化？"
             }
           }
         },
         "script": {
+          "caption": "脚本",
+          "description": "执行一系列操作",
           "trace": {
+            "edit_script": "编辑脚本",
             "loading": "加载中"
           },
           "picker": {
+            "header": "脚本编辑器",
+            "introduction": "脚本编辑器允许你创建和编辑脚本。请点击下方链接阅读说明，以确保已正确配置 Home Assistant。",
+            "learn_more": "了解更多关于脚本的信息",
+            "no_scripts": "未找到任何脚本",
+            "add_script": "创建脚本",
+            "run_script": "运行脚本",
             "run": "运行",
             "headers": {
               "name": "名称",
-              "state": "状态"
-            }
+              "state": "状态",
+              "icon": "图标"
+            },
+            "no_category_support": "无法为此脚本分配类别",
+            "no_category_entity_reg": "要为脚本分配类别，脚本需要具有唯一 ID。",
+            "empty_header": "创建你的第一个脚本",
+            "empty_text": "脚本是一系列操作，可从仪表板、自动化中运行，也可由语音触发。例如，一个 ''唤醒例程'' 脚本，会在延迟后逐渐点亮卧室灯光并打开百叶窗。",
+            "search": "搜索 {number} {number,plural,other{脚本}}",
+            "migrate_script": "迁移脚本？",
+            "migrate_script_description": "你可以迁移此脚本，以便通过界面编辑它。迁移并保存后，需要手动从配置中删除旧脚本。是否要迁移此脚本？"
           },
           "editor": {
             "alias": "名称",
+            "icon": "图标",
+            "introduction": "使用脚本来运行一系列操作。",
+            "confirm_take_control": "你正在查看脚本配置的预览，是否要取得控制权？",
+            "read_only": "此脚本无法通过界面编辑，因为它未存储在 ''scripts.yaml'' 文件中。",
+            "unavailable": "脚本不可用",
+            "migrate": "迁移",
             "field": {
+              "key": "字段键",
               "description": "描述",
               "required": "必填",
-              "default": "默认"
+              "default": "默认",
+              "selector": "选择器",
+              "yaml_error": "字段 YAML 格式无效。",
+              "key_not_null": "字段键不能为空。",
+              "key_not_unique": "字段键不能与另一个字段的值相同。",
+              "fields": "字段",
+              "link_help_fields": "了解更多关于字段的信息",
+              "add_fields": "添加字段",
+              "add_field": "添加字段",
+              "field": "字段",
+              "label": "字段",
+              "field_selector": "字段选择器"
+            },
+            "header": "脚本：{name}",
+            "default_name": "新脚本",
+            "load_error_not_editable": "只有 scripts.yaml 内的脚本才可编辑。",
+            "load_error_not_deletable": "只有 scripts.yaml 中的脚本才能删除。",
+            "load_error_unknown": "加载脚本时出错（{err_no}）。",
+            "delete_confirm_title": "删除脚本？",
+            "delete_confirm_text": "{name} 将被永久删除。",
+            "sequence": "序列",
+            "sequence_sentence": "此脚本的操作序列。",
+            "link_available_actions": "了解更多关于可用操作的信息",
+            "paste_toast_message": "已从剪贴板粘贴脚本",
+            "paste_invalid_yaml": "粘贴的值不是有效的 YAML",
+            "paste_invalid_config": "粘贴的脚本无法在可视化编辑器中编辑",
+            "deprecated_migrated": {
+              "description": "此脚本使用了已弃用的选项，这些选项已自动更新为新的等效选项。保存脚本以应用更改。"
+            },
+            "max": {
+              "queued": "队列长度",
+              "parallel": "最大并行运行数"
+            },
+            "leave": {
+              "unsaved_new_title": "保存新脚本？",
+              "unsaved_new_text": "您可以保存更改，也可以删除此脚本。此操作无法撤销。",
+              "unsaved_confirm_title": "保存更改？",
+              "unsaved_confirm_text": "您已对此脚本做了一些更改。您可以保存这些更改，也可以放弃更改并离开。此操作无法撤销。"
+            },
+            "paste_confirm": {
+              "title": "已粘贴的脚本",
+              "text": "您希望如何粘贴脚本？"
             }
+          },
+          "dialog_new": {
+            "header": "创建脚本",
+            "create_empty": "创建新脚本",
+            "create_empty_description": "从头开始创建一个空脚本"
           }
         },
         "scene": {
+          "caption": "场景",
+          "description": "捕获设备状态，之后可轻松恢复这些状态",
+          "activated": "已激活场景 {name}。",
           "picker": {
+            "header": "场景编辑器",
+            "introduction": "场景编辑器允许您创建和编辑场景。请点击下方链接阅读说明，以确保您已正确配置 Home Assistant。",
+            "learn_more": "了解更多关于场景的信息",
+            "pick_scene": "选择要编辑的场景",
+            "no_scenes": "未找到任何场景",
+            "add_scene": "创建场景",
+            "only_editable": "只有定义在 scenes.yaml 中的场景才可编辑。",
+            "edit_scene": "编辑场景",
             "apply": "应用",
+            "delete_scene": "删除场景",
+            "delete_confirm_title": "删除场景？",
+            "delete_confirm_text": "{name} 将被永久删除。",
+            "duplicate_scene": "复制场景",
             "headers": {
               "state": "状态",
-              "name": "名称"
-            }
+              "name": "名称",
+              "last_activated": "上次激活时间",
+              "icon": "图标"
+            },
+            "no_category_support": "无法为此场景分配类别",
+            "no_category_entity_reg": "要为场景分配类别，场景需要具有唯一 ID。",
+            "empty_header": "创建您的第一个场景",
+            "empty_text": "场景会捕获实体的状态，以便您之后能重新体验同一场景。例如，一个“看电视”场景会调暗客厅灯光、设置为暖白色并打开电视。",
+            "search": "搜索 {number} {number,plural,other{场景}}"
           },
           "editor": {
+            "review_mode": "审阅模式",
+            "review_mode_detail": "您可以调整场景的详细信息，并移除设备或实体。要完整编辑，请切换到实时编辑模式，该模式将应用场景。",
+            "live_edit": "实时编辑",
+            "live_edit_detail": "在实时编辑模式下，对此场景的所有更改都会实时应用到您的设备和实体上。",
+            "enter_live_mode_unsaved": "进入实时编辑模式之前，请先保存当前更改。",
+            "save_before_live": "保存并实时编辑",
+            "switch_to_review_mode": "切换到审阅模式",
+            "default_name": "新场景",
+            "load_error_not_editable": "只有 scenes.yaml 中的场景才可编辑。",
+            "load_error_unknown": "加载场景时出错（{err_no}）。",
             "save": "保存",
             "rename": "重命名",
+            "missing_name": "需要填写名称",
+            "unsaved_confirm_title": "离开编辑器？",
+            "unsaved_confirm_text": "未保存的更改将丢失。",
             "name": "名称",
-            "area": "地区"
+            "icon": "图标",
+            "area": "地区",
+            "devices": {
+              "header": "设备",
+              "introduction": "添加您希望纳入场景的设备。将每个设备中的所有实体设置为此场景所需的状态。",
+              "introduction_review": "要添加您希望纳入场景的设备，请切换到实时编辑模式。",
+              "add": "添加设备",
+              "delete": "移除设备"
+            },
+            "entities": {
+              "header": "实体",
+              "introduction": "可在此处添加单个实体。",
+              "introduction_review": "要向场景中添加单个实体，请切换到实时编辑模式。",
+              "without_device": "实体",
+              "add": "添加实体",
+              "delete": "移除实体"
+            }
           }
         },
         "cloud": {
+          "description_login": "已登录且已连接",
+          "description_not_login": "未登录",
+          "description_features": "外出时控制家居，并与 Alexa 和 Google Assistant 集成",
           "login": {
+            "title": "云登录",
+            "hero_title": "您的家居工具，对开放家居的支持",
+            "hero_lead": "轻松、安全且私密的方式，让您从 Home Assistant 中获得更多价值，也是为其开发提供资金的最简单方式。",
+            "trial_note": "免费试用一个月。无需预先提供支付信息。",
+            "partner_note": "本服务由我们的合作伙伴 {nabu_casa_link} 运营，该公司由 Home Assistant 的创始人创立。",
+            "feature_remote_title": "随时随地访问",
+            "feature_remote_body": "外出时，可安全且私密地访问您的 Home Assistant。无需路由器配置、端口转发或复杂的 VPN。",
+            "feature_backup_title": "备份妥善保存",
+            "feature_backup_body": "您最新的 Home Assistant 备份会自动存储于安全之处，且仅可通过您的私钥访问，随时可一键恢复完整系统。",
+            "feature_voice_control_title": "Alexa 和 Google Home 化繁为简",
+            "feature_voice_control_body": "助您轻松过渡到 Home Assistant，使用您的 Google 和 Alexa 扬声器控制所有设备。几分钟即可设置完成，无需数小时。",
+            "feature_voice_quality_title": "快速准确的语音控制",
+            "feature_voice_quality_body": "支持更多语言，并提高由 Home Assistant 驱动的您自己的私密语音助手的准确率。",
+            "feature_companion_title": "安全的应用连接",
+            "feature_companion_body": "您移动设备上的 Home Assistant 应用会建立通往家庭的安全连接，对您的位置和传感器数据进行加密。",
+            "feature_support_title": "支持 Home Assistant",
+            "feature_support_body": "您的订阅直接资助开放家居基金会，让 Home Assistant 保持独立，且不含广告或数据采集。",
             "sign_in": "登录",
+            "sign_in_lead": "登录您的 Nabu Casa 账户。",
             "email": "电子邮件",
+            "email_error_msg": "邮箱无效",
             "password": "密码",
+            "password_error_msg": "密码至少需 8 个字符",
             "totp_code_prompt_title": "双重身份验证",
-            "cancel": "取消"
+            "totp_code": "TOTP 代码",
+            "cancel": "取消",
+            "submit": "提交",
+            "forgot_password": "忘记密码？",
+            "alert_password_change_required": "登录前需要更改密码。",
+            "alert_email_confirm_necessary": "登录前需要确认邮箱。",
+            "alert_mfa_code_required": "需要输入双重身份验证代码。",
+            "alert_mfa_expired_or_not_started": "多重身份验证已过期，或尚未开始。请重试。",
+            "alert_totp_code_invalid": "双重身份验证代码无效。"
           },
           "register": {
+            "headline": "开始免费试用",
+            "information": "创建账户，即可开始使用 Home Assistant Cloud 的免费一个月试用。无需提供支付信息。",
+            "terms_notice": "创建账户即表示您同意我们的 {terms} 和 {privacy_policy}。",
+            "link_terms_conditions": "条款和条件",
             "link_privacy_policy": "隐私政策",
             "create_account": "创建账户",
             "email_address": "电子邮件地址",
-            "password": "密码"
+            "email_error_msg": "邮箱无效",
+            "password": "密码",
+            "password_error_msg": "密码至少需 8 个字符",
+            "start_trial": "开始试用",
+            "sign_in_instead": "改为登录",
+            "check_your_email": "查看您的邮件",
+            "confirm_email_body": "打开我们刚刚发送到 {email} 的邮件中的确认链接。",
+            "waiting_for_confirmation": "等待确认。我们将自动为您登录。",
+            "checking_confirmation": "正在检查您的确认信息…",
+            "auto_login_failed": "我们无法自动为您登录。请确认您的邮箱，然后登录。",
+            "nothing_arrived": "没收到？请检查垃圾邮件文件夹，或 {resend_link}。",
+            "resend_link": "重新发送确认邮件",
+            "clicked_confirm": "我已打开确认链接",
+            "verification_email_sent": "验证邮件已发送。请查看收件箱，获取激活账户的说明。"
           },
           "account": {
+            "thank_you_title": "谢谢！",
+            "getting_renewal_date": "正在获取续订日期…",
+            "funding_note": "每份 Cloud 订阅都会为 Open Home Foundation 提供资金，用于支付全职开发人员的薪酬，以支持 Home Assistant 项目并保持其独立性。无私募股权，无广告，无数据采集。",
             "email": "电子邮件",
+            "show_email": "显示邮箱",
+            "hide_email": "隐藏邮箱",
+            "renews": "于 {date} 续订",
+            "trial_ends": "试用期于 {date} 结束",
             "expired_label": "已过期",
+            "access_ends": "访问权限于 {date} 结束",
+            "subscription": "订阅",
             "status_unknown": "未知",
             "overview": {
+              "trial_title": "免费试用",
+              "trial_text": "在试用期结束前添加支付方式，以保留云端功能。",
+              "add_payment": "添加支付方式",
+              "expired_title": "订阅已过期",
+              "expired_text": "续订订阅以恢复远程访问、备份和语音功能。",
+              "renew": "续订订阅",
+              "canceled_title": "订阅已取消",
+              "canceled_text": "您的订阅已取消。您将保留云端功能至 {date}。",
+              "resubscribe": "重新订阅",
+              "features_title": "云端功能",
+              "features_intro": "体验 Home Assistant 的精华之处，同时为项目开发提供资金支持。可安全地从任意地点访问您的家庭环境，添加语音助手，保留异地备份，以及更多功能。由 Home Assistant 背后的团队打造。",
+              "feature_remote": "远程访问",
+              "feature_backups": "云端备份",
+              "feature_voice": "语音",
+              "feature_voice_sub": "文本转语音与语音转文本",
+              "feature_companion": "配套应用",
+              "feature_companion_sub": "位置与传感器",
+              "feature_alexa_google": "Alexa 与 Google",
+              "alexa_google_both": "已关联 Alexa 和 Google",
+              "alexa_google_alexa": "已关联 Alexa",
+              "alexa_google_google": "已关联 Google",
+              "alexa_google_none": "使用 Amazon Alexa 和 Google Assistant 控制您的家庭环境",
+              "feature_cameras": "摄像头与流媒体",
               "feature_webhooks": "Webhook",
               "webhooks_active": "{count} 个处于活跃状态",
               "on": "开启",
               "off": "关闭",
               "inactive": "未运行",
               "preparing": "正在准备",
-              "error": "错误"
+              "error": "错误",
+              "no_cloud_backup": "无云端备份",
+              "backup_failed": "备份失败",
+              "last_backup": "上次备份：{relative}"
             },
+            "download_support_package": "下载支持包",
+            "support_package_generating_preview": "正在生成预览",
+            "support_package_privacy_warning": "此文件可能包含有关您家居环境的个人数据。请勿与未经验证或不可信的各方共享这些文件。",
+            "reset_cloud_data": "重置云端数据",
+            "reset_data_confirm_title": "是否重置云端数据？",
+            "reset_data_confirm_text": "此操作将重置您的所有云端设置，包括远程连接、Google Assistant 和 Amazon Alexa 集成。此操作不可撤销。",
             "reset": "重置",
+            "reset_data_failed": "重置云端数据失败",
+            "thank_you_note": "正因为有像您这样的人，我们才能为所有人打造出色的家庭自动化体验。",
+            "nabu_casa_account": "Nabu Casa 账户",
+            "connection_status": "云端连接状态",
+            "manage_account": "管理账户",
             "sign_out": "退出登录",
+            "sign_out_confirm": "您确定要退出登录吗？",
             "integrations": "集成",
+            "integrations_introduction": "Home Assistant 云的集成可让您连接到云端服务，而无需在互联网上公开暴露您的 Home Assistant 实例。",
+            "integrations_introduction2": "请查看网站以获取 ",
+            "integrations_link_all_features": "所有可用功能",
+            "tip_moved_voice_assistants": "正在寻找 Google Assistant 和 Amazon Alexa 设置？它们已移至新的语音助手页面。",
             "connected": "已连接",
             "connecting": "正在连接…",
+            "fetching_subscription": "正在获取订阅信息…",
             "remote": {
+              "title": "远程访问",
+              "card_title": "远程连接",
               "connected": "已连接",
-              "not_connected": "未连接"
+              "not_connected": "未连接",
+              "reconnecting": "未连接。正在尝试重新连接。",
+              "access_is_being_prepared": "正在准备远程访问。就绪后将通知您。",
+              "cerificate_loading": "您的证书正在加载。",
+              "cerificate_loaded": "您的证书已加载，正在等待验证。",
+              "cerificate_error": "生成证书时出错，请检查日志。",
+              "info": "Home Assistant 云可在您离家时提供对您实例的安全远程访问。有关远程访问及这些设置的更多信息，请访问我们的安全文档。",
+              "info_instance_will_be_available": "您的实例将可通过您的 Nabu Casa URL 访问。",
+              "link_learn_how_it_works": "了解其工作原理",
+              "security_options": "安全选项",
+              "external_activation": "允许外部激活远程访问",
+              "external_activation_secondary": "如果您在此页面上禁用远程访问，但启用此设置，则可以通过您的 Nabu Casa 账户远程重新激活远程访问。",
+              "certificate_info": "证书信息",
+              "certificate_expire": "证书将在 {date} 续期",
+              "more_info": "更多详情",
+              "tip_custom_domain": "想使用自己的域名吗？",
+              "tip_custom_domain_link": "了解如何设置自定义域名。"
             },
             "not_connected": "未连接",
             "onboarding": {
+              "ready_title": "Home Assistant Cloud 已就绪",
+              "ready_text": "您的订阅可解锁让 Home Assistant 更强大、更私密且更互联的功能。现在进行设置，或随时回来操作。",
+              "start_setup": "开始设置",
               "review_later": "稍后审核",
+              "chip_remote": "远程访问",
+              "chip_backups": "云端备份",
+              "chip_voice": "语音助手",
+              "chip_streaming": "更流畅的流媒体",
+              "dialog_title": "充分利用 Home Assistant Cloud",
+              "dialog_intro": "Home Assistant Cloud 可实现多种功能。您可以随时按自己的节奏进行设置，也可随时回到此处。",
               "done": "已完成",
               "turn_on": "启用",
               "turn_off": "关闭",
+              "remote_title": "远程访问",
+              "remote_helper": "可从任意地点访问您的家庭环境",
+              "remote_body": "无需端口转发或 VPN，即可从任意设备安全访问您的 Home Assistant。",
+              "backup_title": "云端备份",
+              "backup_helper": "备份的异地副本",
+              "backup_none_body": "您尚未设置备份。请先创建备份，然后再回来将加密副本存储到云端。",
+              "backup_set_up": "设置备份",
+              "backup_body": "保留最新备份的加密异地副本，以便在首次启动时随时恢复。",
+              "voice_title": "语音助手",
+              "voice_helper": "Alexa、Google 和 Home Assistant 语音",
+              "voice_body": "用您的方式与家居对话。Home Assistant Cloud 为 Assist 提供快速、私密的语音功能，开箱即用；您还可以添加 Amazon Alexa 或 Google Assistant。",
+              "streaming_title": "更流畅的流媒体",
+              "streaming_helper": "更快、更可靠的摄像头画面",
+              "streaming_body": "通过安全连接，让摄像头画面和 Music Assistant 播放更快、更可靠。",
+              "ha_cloud_title": "Home Assistant Cloud",
+              "ha_cloud_sub": "用于 Assist 的快速、自然文本转语音和语音转文本",
               "included": "包含在内",
+              "learn_more": "了解更多",
               "active": "已激活",
-              "manage": "管理"
+              "manage": "管理",
+              "set_up": "设置 {name}",
+              "alexa_name": "Amazon Alexa",
+              "alexa_tagline": "通过 Echo 设备进行语音控制",
+              "alexa_bullet1": "通过语音从您的 Echo 控制设备",
+              "alexa_bullet2": "在您的 Alexa 例程中使用 Home Assistant",
+              "google_name": "Google Assistant",
+              "google_tagline": "使用 Nest 设备实现免手操作控制",
+              "google_bullet1": "通过语音从您的 Nest 音箱控制设备",
+              "google_bullet2": "将您的摄像头画面投射到 Nest Hub 显示屏上"
             },
             "backup": {
+              "title": "云端备份",
+              "card_title": "关于云端备份",
+              "cloud_info": "您可以选择将加密的 Home Assistant 备份存储在 Home Assistant Cloud 上。此功能已包含在您的订阅中，无需额外付费。",
+              "cloud_info_one_backup": "一个加密备份存储在云端。创建新备份时，旧版本会自动删除。",
+              "cloud_info_size_limit": "最大备份大小为 5 GB。如果备份超过此限制，您将收到通知。",
+              "cloud_info_encrypted": "存储在云端的备份始终加密。加密密钥包含在应急工具包中。",
+              "cloud_info_no_access": "Nabu Casa 无法访问您的数据或加密密钥。",
+              "link_learn_more": "了解更多",
               "configure": "配置",
-              "set_up": "设置"
+              "set_up": "设置",
+              "status_card_title": "我的备份",
+              "last_cloud_backup": "上次备份 {relative_time}",
+              "no_cloud_backups": "尚未上传任何备份",
+              "backup_encrypted": "已加密",
+              "backup_not_encrypted": "未加密",
+              "next_backup": "下次备份 {relative_time}",
+              "no_next_backup": "未安排自动备份",
+              "setup_card_title": "设置云端备份",
+              "setup_info": "您尚未设置自动云端备份。配置自动备份，以保障您的 Home Assistant 安全。"
             },
             "assist": {
+              "card_title": "Assist",
+              "description": "Assist 让您可以使用自然语言控制 Home Assistant。它基于开放的语音基础构建，并由社区提供的知识驱动。",
+              "link_learn_more": "了解更多",
               "configure": "配置"
             },
             "tts": {
+              "title": "文字转语音",
+              "card_title": "文字转语音",
+              "link_learn_more": "了解更多",
+              "tip": "您可以在自动化和脚本中使用“tts.cloud_say”操作来使用文字转语音功能。",
+              "description": "使用我们的文字转语音服务，让您的家与您对话，为您的家增添个性。您可以在自动化和脚本中使用 {service} 操作来使用此功能。",
+              "default_language": "使用的默认语言",
+              "default_language_description": "选择文字转语音输出的语言。",
+              "default_voice": "使用的默认语音",
+              "default_voice_description": "为所选语言选择一种语音。",
+              "try": "试用",
+              "unable_load_example": "无法加载示例。{error}",
+              "error_playing_audio": "播放音频时出错。",
               "dialog": {
+                "header": "试用文字转语音",
                 "message": "消息",
+                "example_message": "你好 {name}，您可以在任何受支持的媒体播放器上播放任意文本！",
                 "target": "目标值",
                 "target_browser": "浏览器",
                 "play": "播放",
@@ -2436,21 +3750,133 @@
             },
             "webhooks": {
               "title": "Webhook",
+              "info": "任何配置为由 webhook 触发的内容都可以获得一个可公开访问的 URL，这样您就可以从任意位置向 Home Assistant 回传数据，而无需将您的实例暴露到互联网上。",
+              "no_hooks_yet": "看起来您还没有 webhook。先配置一个 ",
+              "no_hooks_yet_link_integration": "基于 webhook 的集成",
+              "no_hooks_yet2": "或者创建一个 ",
+              "no_hooks_yet_link_automation": "webhook 自动化",
+              "link_learn_more": "了解更多关于创建由 webhook 驱动的自动化的信息",
               "loading": "加载中…",
-              "manage": "管理"
+              "manage": "管理",
+              "disable_hook_error_msg": "禁用 webhook 失败：",
+              "companion_title": "配套应用 webhook",
+              "companion_info": "Home Assistant 应用会为您连接的每台设备自动创建一个此类 webhook。拥有云订阅后，这些 webhook 就会变成 cloudhook，这样您的手机就可以从任意位置向家中发送位置和传感器更新。",
+              "about_title": "使用 webhook 可以做什么",
+              "about_info": "让外部服务向 Home Assistant 发送数据以触发自动化。每个 webhook 都有自己专用的私密 URL，且无需开放端口。",
+              "example_camera": "Netatmo 摄像头检测到移动时，Home Assistant 会立即作出反应。该集成会自动设置其自身的 webhook。",
+              "example_location": "像 OwnTracks 这样的位置应用会报告您已到家，并运行您的到达自动化。",
+              "example_ifttt": "IFTTT 小程序或 Node-RED 流可以触发场景或设备。",
+              "example_nfc": "轻触 NFC 标签或运行手机快捷方式即可触发自动化。",
+              "example_sms": "通过 Twilio 收到的短信会触发自动化。",
+              "about_note": "将 Webhook URL 视为密码，避免将其关联到解锁门等风险操作。"
+            },
+            "companion": {
+              "title": "配套应用",
+              "connected_title": "离家时保持连接",
+              "connected_intro": "借助 Home Assistant Cloud，即使您不在家，Home Assistant 应用也能持续与您的家居系统通信，因此无论您身在何处，您的自动化所依赖的数据都保持最新。",
+              "bullet_sensors": "即使您不在家，传感器数据和位置信息也保持最新。",
+              "bullet_presence": "像“我刚离开家”这样的存在感自动化在您外出时仍会继续运行。",
+              "bullet_alerts": "依赖手机的提醒，例如“电量低”，仍能按时触发。",
+              "bullet_secure": "所有数据均通过安全连接传输，无需端口转发，您的网络也不会有任何内容暴露。",
+              "bullet_push": "推送通知是独立的。它们由 Apple 和 Google 送达，即使没有此连接，也能到达您的手机。",
+              "learn_more": "了解更多",
+              "webhook_title": "自动 webhook",
+              "webhook_info_one": "设置 Home Assistant 应用时，系统会自动注册一个 webhook。在拥有云端订阅的情况下，该 webhook 会成为 cloudhook，即托管在 Home Assistant Cloud 上的唯一机密 URL。",
+              "webhook_info_two": "您的手机会用它从任意位置将位置和传感器更新发送回家中，无需开放端口，也无需暴露您的实例。您会在 Webhooks 下看到它；无需自行管理。"
+            },
+            "stt": {
+              "card_title": "语音转文字",
+              "description": "使用我们的语音转文字服务将口语转换为文本。Assist 会使用此功能来理解您的语音指令。",
+              "link_learn_more": "了解更多"
+            },
+            "ice_servers": {
+              "title": "WebRTC 连接",
+              "info": "通过安全连接，让摄像头画面和 Music Assistant 流媒体更快、更可靠。也供 go2rtc 使用。",
+              "link_learn_how_it_works": "了解其工作原理",
+              "link_learn_more": "了解更多"
+            },
+            "alexa": {
+              "title": "Alexa",
+              "info": "通过用于 Home Assistant Cloud 的 Alexa 集成，您可以通过任意支持 Alexa 的设备控制所有 Home Assistant 设备。",
+              "enable_ha_skill": "启用用于 Alexa 的 Home Assistant 技能",
+              "config_documentation": "配置文档",
+              "enable_state_reporting": "启用状态报告",
+              "info_state_reporting": "如果启用状态报告，Home Assistant 会将已公开实体的所有状态变化发送给 Amazon。这样您就能在 Alexa 应用中始终看到最新状态，还能利用状态变化来创建例程。",
+              "state_reporting_error": "无法 {enable_disable} 报告状态。",
+              "enable": "启用",
+              "disable": "禁用",
+              "not_configured_title": "继续设置 Alexa",
+              "not_configured_text": "在使用 Alexa 之前，您需要在 Alexa 应用中激活用于 Alexa 的 Home Assistant 技能。",
+              "expose_new_entities_info": "是否应自动向 Alexa 公开新实体？会公开未归类为安全设备的受支持设备。"
+            },
+            "google": {
+              "title": "Google Assistant",
+              "info": "通过用于 Home Assistant Cloud 的 Google Assistant 集成，您可以通过任意支持 Google Assistant 的设备控制所有 Home Assistant 设备。",
+              "http_use_ssl_warning_title": "本地通信不可用",
+              "http_use_ssl_warning_text": "由于您已为 HTTP 集成配置了 SSL 证书，Google 设备将无法与 Home Assistant 进行本地通信。",
+              "config_documentation": "配置文档",
+              "enable_state_reporting": "启用状态报告",
+              "info_state_reporting": "如果启用状态报告，Home Assistant 会将已公开实体的所有状态变化发送给 Google。这样可以加快语音命令响应速度，并让您在 Google 应用中始终看到最新状态。",
+              "security_devices": "安全设备",
+              "enter_pin_info": "请输入 PIN 码以与安全设备交互。安全设备包括门、车库门和锁。通过 Google Assistant 与安全设备交互时，系统会要求您说出或输入此 PIN 码。",
+              "devices_pin": "安全设备 PIN 码",
+              "enter_pin_hint": "输入 PIN 码以使用安全设备",
+              "show_entities": "显示实体",
+              "exposed_entities": "{number} {number,plural,other{实体}} 已公开",
+              "manual_config": "由于您在 configuration.yaml 中配置了实体过滤器，因此无法通过界面编辑已公开的实体。",
+              "enter_pin_error": "无法存储 PIN 码：",
+              "not_configured_title": "继续设置 Google Assistant",
+              "not_configured_text": "要开始使用 Google Assistant，请在智能手机上的 Google Home 应用中添加“由 Nabu Casa 提供的 Home Assistant Cloud”服务。",
+              "expose_new_entities": "公开新实体",
+              "expose_new_entities_info": "是否应自动向 Google Assistant 公开新实体？会公开未归类为安全设备的受支持设备。"
             }
           },
           "forgot_password": {
-            "email": "电子邮件"
+            "title": "忘记密码",
+            "subtitle": "忘记密码了",
+            "instructions": "请输入您的邮箱地址，我们将向您发送重置密码的链接。",
+            "email": "电子邮件",
+            "email_error_msg": "邮箱无效",
+            "send_reset_email": "发送重置邮件",
+            "check_your_email": "请查看您的邮箱，其中包含重置密码的说明。"
           },
           "dialog_certificate": {
+            "alternative_names": "备用名称：",
+            "certificate_information": "证书信息",
+            "certificate_expiration_date": "证书过期日期：",
+            "will_be_auto_renewed": "将自动续期",
+            "fingerprint": "证书指纹：",
             "close": "关闭"
           },
           "dialog_already_connected": {
-            "close": "关闭"
+            "heading": "账户已链接到其他 Home Assistant",
+            "info_backups": {
+              "title": "Home Assistant 云备份",
+              "description": "如果继续操作，您的云备份可能会被覆盖。我们强烈建议您在继续之前，从您的 Nabu Casa 账户页面下载当前备份。"
+            },
+            "description": "我们注意到，另一个实例当前已连接到您的 Home Assistant 云账户。您的 Home Assistant 云账户一次只能登录到一个 Home Assistant 实例。如果您在此登录，另一个实例及其云服务将被断开连接，且您需要亲自到场才能重新连接它。Nabu Casa 支持团队无法远程重新连接已断开连接的 Home Assistant 实例。",
+            "other_home_assistant": "其他 Home Assistant",
+            "instance_name": "实例名称",
+            "instance_version": "实例版本",
+            "ip_address": "IP 地址",
+            "connected_at": "连接时间",
+            "close": "关闭",
+            "login_here": "在此登录",
+            "obfuscated_ip": {
+              "show": "显示 IP 地址",
+              "hide": "隐藏 IP 地址"
+            }
           },
           "dialog_cloudhook": {
-            "close": "关闭"
+            "webhook_for": "{name} 的 Webhook",
+            "managed_by_integration": "此 Webhook 由集成管理，无法禁用。",
+            "info_disable_webhook": "如果您不再想使用此 Webhook，可以",
+            "link_disable_webhook": "禁用它",
+            "public_url": "公共地址",
+            "view_documentation": "查看文档",
+            "close": "关闭",
+            "confirm_disable_title": "禁用 Webhook",
+            "confirm_disable_text": "{name} 的 Webhook 将被禁用。"
           }
         },
         "labs": {
@@ -4346,28 +5772,90 @@
           "invalid_url": "URL 无效"
         },
         "blueprint": {
+          "caption": "蓝图",
+          "description": "管理蓝图",
           "overview": {
+            "header": "蓝图编辑器",
+            "introduction": "通过蓝图配置，您可以导入和管理您的蓝图。",
+            "learn_more": "了解更多关于使用蓝图的信息",
+            "error": "无法加载 {path}",
+            "blueprint_in_use_title": "此蓝图正在使用中，无法删除",
+            "blueprint_in_use_text": "删除此蓝图之前，请移除所有下方使用此蓝图的 {type}。{list}",
+            "blueprint_in_use_view_automation": "查看自动化",
+            "blueprint_in_use_view_script": "查看脚本",
+            "confirm_delete_title": "删除蓝图？",
+            "confirm_delete_text": "{name} 将被永久删除。",
+            "add_blueprint": "导入蓝图",
             "create_automation": "创建自动化规则",
             "headers": {
               "name": "名称",
               "type": "类型",
+              "file_name": "文件名",
               "usage_count": "正在使用"
             },
             "types": {
               "automation": "自动化",
               "script": "脚本"
+            },
+            "create_script": "创建脚本",
+            "view_automation": "显示使用此蓝图的自动化",
+            "view_script": "显示使用此蓝图的脚本",
+            "delete_blueprint": "删除蓝图",
+            "share_blueprint": "分享蓝图",
+            "share_blueprint_no_url": "无法分享蓝图：无源 URL",
+            "re_import_blueprint": "重新导入蓝图",
+            "re_import_blueprint_no_url": "无法重新导入蓝图：无源 URL",
+            "re_import_confirm_title": "重新导入蓝图",
+            "re_import_confirm_action": "重新导入",
+            "re_import_error_source_not_found": "无法重新导入蓝图：未找到源。",
+            "re_import_error_save": "无法重新导入蓝图：{error}。",
+            "re_import_success": "{name} 已成功重新导入。",
+            "discover_more": "发现更多蓝图",
+            "types_plural": {
+              "automation": "自动化",
+              "script": "脚本"
             }
           },
           "add": {
+            "header": "导入蓝图",
+            "import_header": "蓝图 '‘{name}’'",
+            "import_introduction": "通过粘贴以下地址，从 GitHub 和社区论坛导入其他用户的蓝图。",
+            "community_forums": "在社区论坛上查看蓝图",
             "url": "Blueprint address",
-            "import_btn": "预览"
+            "raw_blueprint": "蓝图内容",
+            "importing": "正在加载蓝图…",
+            "import_btn": "预览",
+            "saving": "正在导入蓝图…",
+            "save_btn": "导入蓝图",
+            "save_btn_override": "覆盖蓝图",
+            "override_title": "此蓝图已存在",
+            "override_description": "导入后将覆盖现有蓝图。如果更新后的蓝图不兼容，可能会导致你的自动化失效。需要手动调整自动化。",
+            "error_no_url": "请输入蓝图地址。",
+            "source_warning_title": "请检查此蓝图来源",
+            "source_warning_description": "此蓝图并非从 GitHub 或官方 Home Assistant 网站导入。仅在你信任此来源时才继续。",
+            "unsupported_blueprint": "此蓝图不受支持",
+            "file_name": "蓝图路径"
           }
         },
         "entities": {
+          "caption": "实体",
+          "description": "管理已知实体",
           "picker": {
+            "header": "实体",
+            "introduction": "Home Assistant 会保留一份注册表，记录其曾见过的每一个可唯一标识的实体。每个实体都会被分配一个实体 ID，该 ID 仅供此实体使用。",
+            "introduction2": "使用实体注册表来覆盖名称、更改实体 ID，或从 Home Assistant 中移除条目。",
+            "search": "搜索 {number} {number,plural,other{实体}}",
+            "unnamed_entity": "未命名实体",
+            "filtering_by_config_entry": "按配置条目筛选",
             "headers": {
+              "state_icon": "状态图标",
+              "entity": "实体",
+              "device": "设备",
               "integration": "集成",
+              "disabled_by": "禁用者",
               "status": "状态",
+              "domain": "域",
+              "availability": "可用性",
               "visibility": "可见性",
               "enabled": "已启用"
             },
@@ -4375,32 +5863,144 @@
               "available": "可用",
               "unavailable": "不可用",
               "enabled": "已启用",
-              "disabled": "已禁用"
+              "disabled": "已禁用",
+              "visible": "可见",
+              "hidden": "已隐藏",
+              "not_provided": "未提供",
+              "unmanageable": "不可管理"
+            },
+            "selected": "{number} 已选中",
+            "enable_selected": {
+              "button": "启用所选项",
+              "confirm_title": "您要启用 {number} {number,plural,other{实体}} 吗？",
+              "confirm_text": "如果它们当前已禁用，此操作将使其在 Home Assistant 中再次可用。"
+            },
+            "disable_selected": {
+              "button": "禁用所选项",
+              "confirm_title": "您要禁用 {number} {number,plural,other{实体}} 吗？",
+              "confirm_text": "已禁用的实体将不会添加到 Home Assistant 中。"
+            },
+            "restore_entity_id_selected": {
+              "button": "重建所选项的实体 ID",
+              "confirm_title": "重建实体 ID？",
+              "confirm_text": "您确定要更改这些实体的实体 ID 吗？您需要修改仪表板、自动化和脚本，以使用新的实体 ID。",
+              "changes": "以下实体 ID 将更新："
+            },
+            "delete_selected": {
+              "button": "删除所选项",
+              "confirm_title": "删除所选实体？",
+              "confirm_text": "您确定要删除这些实体吗？\n\n如果这些实体包含在您的仪表板和自动化中，请将其移除。",
+              "confirm_partly_text": "您只能删除 {deletable} 个 {selected} 个实体中的部分实体。其余实体需要集成停止提供它们，有时还需要 Home Assistant 重启。您确定要删除可删除的实体吗？\n\n如果这些实体包含在您的仪表板和自动化中，请将其移除。"
+            },
+            "hide_selected": {
+              "button": "隐藏所选项",
+              "confirm_title": "您要隐藏 {number} {number,plural,other{实体}} 吗？",
+              "confirm": "已隐藏的实体不会显示在您的仪表板上。仍会跟踪其历史记录，您仍可以通过操作与它们交互。"
+            },
+            "unhide_selected": {
+              "button": "取消隐藏所选项"
             }
           }
         },
         "person": {
           "caption": "人员",
+          "introduction": "管理 Home Assistant 识别的人员并控制其访问权限。",
+          "note_about_persons_configured_in_yaml": "通过 configuration.yaml 配置的人员无法通过界面编辑。",
+          "learn_more": "了解更多关于人员的信息",
+          "no_persons_created_yet": "看起来您尚未添加任何人员。",
+          "create_person": "创建人员",
+          "add_person": "添加人员",
           "confirm_delete_title": "确定要删除 {name} 吗？",
+          "confirm_delete_text": "此人员将被永久删除，属于此人员的所有设备都将变为未分配状态。",
+          "person_not_found_title": "未找到人员",
+          "person_not_found": "我们找不到您尝试编辑的人员。",
           "detail": {
+            "new_person": "添加人员",
             "name": "名称",
+            "name_error_msg": "姓名为必填项",
+            "linked_user": "关联用户",
+            "device_tracker_intro": "选择属于此人员的设备",
+            "no_device_tracker_available_intro": "当您拥有可指示人员存在的设备时，就可以在此处将它们分配给人员。您可以通过从集成页面添加存在检测集成来添加第一个设备。",
+            "link_presence_detection_integrations": "存在检测集成",
+            "link_integrations_page": "集成页面",
+            "device_tracker_picked": "跟踪设备",
+            "device_tracker_pick": "选择要跟踪的设备",
             "delete": "删除",
-            "update": "更新"
+            "update": "更新",
+            "confirm_delete_user_title": "删除用户账户",
+            "confirm_delete_user_text": "'‘{name}’' 的用户账户将被永久删除。您仍可以跟踪该用户，但该人员将无法再登录。",
+            "allow_login": "允许登录",
+            "allow_login_description": "允许使用用户名和密码访问。",
+            "select_user": "选择用户账户",
+            "create_new_user": "创建新用户名"
           }
         },
         "zone": {
           "caption": "展区",
+          "description": "管理您想要用于跟踪人员的区域",
+          "introduction": "区域允许您指定地球上的特定区域。当人员处于某个区域内时，状态将采用该区域的名称。区域也可在自动化设置中用作触发器或条件。",
+          "no_zones_created_yet": "看起来您尚未创建任何区域。",
+          "create_zone": "创建区域",
+          "confirm_delete": "您确定要删除此区域吗？",
+          "can_not_edit": "无法编辑区域",
+          "configured_in_yaml": "通过 configuration.yaml 配置的区域无法通过界面编辑。",
           "detail": {
+            "new_zone": "新区域",
             "name": "名称",
+            "icon": "图标",
+            "icon_error_msg": "图标格式应为 ''prefix:iconname''，例如：''mdi:home''",
+            "location": "地图位置",
+            "radius": "半径",
+            "latitude": "纬度",
+            "longitude": "经度",
+            "passive": "被动",
+            "passive_note": "被动区域在前端中隐藏，不会显示为人员或设备跟踪器的位置。如果您只想将其用于自动化，这很有用。",
+            "required_error_msg": "此字段为必填项",
             "delete": "删除",
             "create": "创建",
             "update": "更新"
-          }
+          },
+          "core_location_dialog": "Home Assistant 位置"
         },
         "integrations": {
           "caption": "集成",
+          "description": "管理与服务或设备的集成",
+          "integration": "集成",
+          "discovered": "已发现",
+          "discovered_devices": "{count,plural,other{# 个已发现设备}}",
+          "manage_discovered": "管理已发现的设备",
+          "manage_discovered_description": "忽略或配置先前发现的设备",
           "disabled": "已禁用",
+          "available_integrations": "可用集成",
+          "new_flow": "设置另一个 {integration} 实例",
+          "attention": "需要关注",
           "configured": "已配置",
+          "new": "选择品牌",
+          "confirm_new": "您想要设置 {integration} 吗？",
+          "add_integration": "添加集成",
+          "no_integrations": "看起来您尚未配置任何集成。按下方的按钮来添加您的第一个集成吧！",
+          "no_disabled_integrations": "无已禁用的集成",
+          "no_ignored_integrations": "无已忽略的集成",
+          "note_about_integrations": "没有集成匹配您的搜索条件，您想要设置的集成可能暂无法通过界面进行设置。",
+          "note_about_website_reference": "更多集成可在 ",
+          "home_assistant_website": "Home Assistant 网站",
+          "reconfigure": "重新配置",
+          "none": "尚未配置任何内容",
+          "none_found": "未找到集成",
+          "none_found_detail": "调整您的搜索条件。",
+          "integration_not_found": "未找到集成。",
+          "details": "集成详情",
+          "rename_dialog": "编辑此配置条目的名称",
+          "rename_input_label": "条目名称",
+          "search": "搜索集成",
+          "search_brand": "搜索品牌名称",
+          "search_helper": "搜索辅助项",
+          "add_zwave_js_device": "添加 Z-Wave 设备",
+          "add_zha_device": "添加 Zigbee 设备",
+          "add_matter_device": "添加 Matter 设备",
+          "what_device_type": "这是什么类型的设备？",
+          "what_to_add": "您想添加什么？",
+          "confirm_add_discovered": "要添加这些已发现的设备吗？",
           "config_entry": {
             "rename": "重命名",
             "configure": "配置",
@@ -4421,10 +6021,18 @@
           },
           "configure": "配置",
           "disable": {
+            "show_disabled": "显示已禁用的集成",
+            "disabled_integrations": "{number} 已禁用",
             "show": "显示"
           },
           "integration_page": {
+            "entries": "集成条目",
+            "entries_device": "设备",
+            "entries_hub": "中枢",
             "entries_service": "服务",
+            "entries_helper": "辅助项",
+            "entries_hardware": "硬件",
+            "no_entries": "无条目",
             "attention_entries": "需关注",
             "add_entry": "添加条目"
           },
@@ -4435,6 +6043,16 @@
             "preview": "预览",
             "error": "错误",
             "proceed": "继续"
+          },
+          "ignore": {
+            "ignore": "忽略",
+            "confirm_ignore_title": "要忽略 {name} 的发现吗？",
+            "confirm_ignore": "您确定不想设置此集成吗？您可以通过在右上角的溢出菜单中选择“显示已忽略的集成”来撤销此操作。",
+            "show_ignored": "显示已忽略的集成",
+            "ignored": "已忽略",
+            "confirm_delete_ignore_title": "要停止忽略 {name} 吗？",
+            "confirm_delete_ignore": "这样，当该集成被发现时，它会再次出现在您已发现的集成中。这可能需要重启，也可能需要一些时间。",
+            "stop_ignore": "停止忽略"
           }
         },
         "users": {
@@ -4746,6 +6364,9 @@
           "overview": {
             "connections": "连接"
           }
+        },
+        "domains": {
+          "caption": "域"
         }
       },
       "lovelace": {

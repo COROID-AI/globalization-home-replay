@@ -2027,32 +2027,163 @@
             },
             "check": {
               "title": "Bonjour !",
+              "secondary": "Au cours des prochaines étapes, nous allons personnaliser votre assistant vocal.",
+              "failed_title": "L'assistant vocal ne peut pas se connecter à Home Assistant",
+              "failed_secondary": "Pour lire l'audio, l'appareil de l'assistant vocal doit se connecter à Home Assistant afin de récupérer les fichiers. Notre test montre que l'appareil ne peut pas atteindre le serveur Home Assistant.",
+              "help": "Aidez-moi",
               "retry": "Réessayer"
             },
             "pipeline": {
+              "title": "Comment souhaitez-vous que votre voix soit traitée ?",
               "performance": {
+                "header": "Performance sur un système peu puissant",
                 "low": "Faible",
                 "high": "Élevé"
               },
+              "unsupported": "Non pris en charge",
               "unsupported_language": {
-                "language_picker": "Langage"
+                "header": "Votre langue n'est pas prise en charge",
+                "secondary": "Votre langue {language} n'est pas encore prise en charge. Vous pouvez sélectionner une autre langue pour continuer.",
+                "language_picker": "Langage",
+                "contribute": "Contribuer à l'initiative vocale pour {language}"
+              },
+              "commands": {
+                "header": "Prise en charge des langues",
+                "low": "Nécessite davantage de travail",
+                "ready": "Prêt à être utilisé",
+                "high": "Pris en charge intégralement"
+              },
+              "options": {
+                "cloud": {
+                  "label": "Home Assistant Cloud",
+                  "description": "Délègue le traitement de la parole à un cloud privé et rapide. Offre la plus haute précision et la plus large prise en charge des langues. Home Assistant Cloud est un service d'abonnement qui inclut le traitement vocal."
+                },
+                "focused_local": {
+                  "label": "Traitement local ciblé",
+                  "description": "Limité à une liste fixe d'expressions courantes de contrôle domestique, cela permet à tout système de traiter la parole localement et hors ligne."
+                },
+                "full_local": {
+                  "label": "Traitement local complet",
+                  "description": "Le traitement complet de la parole s'effectue localement, ce qui exige une puissance de traitement élevée pour obtenir une vitesse et une précision adéquates."
+                }
               }
             },
             "success": {
+              "title": "Prêt à assister !",
+              "secondary": "Effectuez ici les dernières personnalisations. Vous pourrez toujours modifier ces paramètres dans la section Assistants vocaux de la page des paramètres.",
               "test_wakeword": "Essai",
               "edit_pipeline": "Modifier",
-              "done": "Terminé"
+              "try_tts": "Essayer",
+              "done": "Terminé",
+              "failed_rename": "Échec du renommage du satellite vocal : {error}"
+            },
+            "wake_word": {
+              "title": "Dites « {wakeword} » pour réveiller l'appareil",
+              "secondary": "La configuration se poursuivra une fois l'appareil réveillé.",
+              "title_2": "Dites « {wakeword} » à nouveau",
+              "secondary_2": "Pour vous assurer que le mot de réveil fonctionne pour vous.",
+              "change_wake_word": "Modifier le mot de réveil",
+              "time_out": "Nous n'avons pas entendu le mot de réveil ; votre appareil est-il mis en sourdine ?",
+              "muted": "Votre appareil est mis en sourdine",
+              "muted_description": "Veuillez remettre votre appareil en mode sonore pour continuer."
+            },
+            "change_wake_word": {
+              "title": "Modifier le mot de réveil",
+              "secondary": "Voici les expressions que vous pouvez utiliser pour réveiller votre appareil et le faire commencer à écouter les commandes."
+            },
+            "area": {
+              "title": "Sélectionner une zone",
+              "secondary": "Lorsque votre assistant vocal connaît son emplacement, il peut mieux contrôler les appareils qui l'entourent. Cela vous permet de contrôler les appareils de la pièce avec des commandes courtes, comme « allumer les lumières ».",
+              "no_selection": "Veuillez sélectionner une zone"
+            },
+            "cloud": {
+              "title": "La puissance de Home Assistant Cloud"
+            },
+            "local": {
+              "title": "Installation d'applications",
+              "secondary": "Nous préparons votre système pour le traitement vocal local.",
+              "failed_title": "Échec de l'installation des applications",
+              "failed_secondary": "Nous n'avons pas pu installer automatiquement pour vous les applications de reconnaissance vocale et de synthèse vocale. Consultez la documentation pour savoir comment les installer.",
+              "not_supported_title": "L'installation d'applications n'est pas prise en charge sur votre système",
+              "not_supported_secondary": "Votre système ne permet pas d'installer automatiquement un fournisseur TTS et STT local. Découvrez comment configurer des fournisseurs TTS et STT locaux dans la documentation.",
+              "full_local_pipeline": "Assistant local complet",
+              "focused_local_pipeline": "Assistant local ciblé",
+              "state": {
+                "installing_piper": "Installation de Piper",
+                "starting_piper": "Démarrage de Piper",
+                "setup_piper": "Configuration de Piper",
+                "installing_faster-whisper": "Installation de Whisper",
+                "starting_faster-whisper": "Démarrage de Whisper",
+                "setup_faster-whisper": "Configuration de Whisper",
+                "installing_speech-to-phrase": "Installation de la conversion vocale en phrase",
+                "starting_speech-to-phrase": "Démarrage de la conversion vocale en phrase",
+                "setup_speech-to-phrase": "Configuration de la conversion vocale en phrase",
+                "creating_pipeline": "Création de l'assistant"
+              },
+              "errors": {
+                "failed_create_entry": "Échec de la création de l'entrée pour {app}",
+                "could_not_find_entities": "Impossible de trouver les entités TTS et STT locales"
+              }
             }
           }
         },
         "devices": {
+          "add_prompt": "Aucun {name} n'a encore été ajouté avec ce {type}.",
+          "add_prompt_enabled": "Vous pouvez en ajouter un en appuyant sur le bouton + ci-dessus.",
+          "add_prompt_disabled": "Vous pouvez réactiver l'appareil, puis en ajouter un en appuyant sur le bouton + ci-dessus.",
+          "add_device": "Ajouter un appareil",
+          "caption": "Appareils",
+          "linked_devices": {
+            "heading": "Appareils liés",
+            "description": "Ces appareils partagent le matériel avec cet appareil et sont gérés par d'autres intégrations."
+          },
+          "description": "Gérer les appareils configurés",
+          "config_entries_load_failed": "Une erreur inconnue s'est produite lors du chargement des intégrations pour vos appareils.",
+          "device_info_heading": "Informations sur l'appareil",
+          "service_info_heading": "Informations sur le service",
+          "edit_settings": "Modifier les paramètres",
+          "restore_entity_ids": "Recréer les ID d'entité",
+          "unnamed_device": "{type} sans nom",
+          "unknown_error": "Erreur inconnue",
           "name": "Nom",
           "update": "Mettre à jour",
+          "no_devices": "Aucun appareil",
+          "enabled_label": "Activer {type}",
+          "enabled_cause": "Le {type} est désactivé par {cause}",
+          "enabled_description": "Les appareils et services désactivés ne seront pas affichés, et les entités qui leur appartiennent seront également désactivées.",
+          "open_configuration_url": "Visiter",
+          "set_up_voice_assistant": "Configurer l'assistant vocal",
+          "download_diagnostics": "Télécharger les diagnostics",
+          "download_diagnostics_integration": "Télécharger les diagnostics de {integration}",
           "delete_device": "Supprimer",
+          "delete_device_integration": "Supprimer l'appareil de {integration}",
           "disabled": "Désactivé",
           "delete": "Supprimer",
           "automation": {
-            "automations_heading": "Automatisations"
+            "related_heading": "Associés",
+            "automations_scripts_or_scenes": "automatisations, scripts ou scènes",
+            "automations_heading": "Automatisations",
+            "automations": "automatisations",
+            "no_automations": "Aucune automatisation",
+            "unknown_automation": "Automatisation inconnue",
+            "create": "Créer une automatisation avec {type}",
+            "create_disable": "Impossible de créer une automatisation avec {type} désactivé",
+            "new": {
+              "title": "Créer une nouvelle automatisation",
+              "description": "Commencer avec une automatisation vide, de zéro"
+            },
+            "triggers": {
+              "no_triggers": "Aucun déclencheur",
+              "unknown_trigger": "Déclencheur inconnu"
+            },
+            "conditions": {
+              "no_conditions": "Aucune condition",
+              "unknown_condition": "Condition inconnue"
+            },
+            "actions": {
+              "no_actions": "Aucune action",
+              "unknown_action": "Action inconnue"
+            }
           },
           "entities": {
             "event": "Événements",
@@ -2073,57 +2204,283 @@
             "setup_status_completed": "Terminé",
             "setup_zwave_configured": "Configuré",
             "setup_serial_configured": "Configuré"
+          },
+          "disabled_by": {
+            "user": "utilisateur",
+            "integration": "intégration",
+            "config_entry": "entrée de configuration",
+            "device": "appareil parent"
+          },
+          "connected_devices": {
+            "heading": "Appareils connectés",
+            "show_more": "+{count} appareils non affichés"
+          },
+          "child_devices": {
+            "heading": "Sous-appareils",
+            "show_more": "+{count} appareils non affichés"
+          },
+          "type": {
+            "device_heading": "Appareil",
+            "device": "appareil",
+            "service_heading": "Service",
+            "service": "service"
+          },
+          "script": {
+            "scripts_heading": "Scripts",
+            "scripts": "scripts",
+            "no_scripts": "Aucun script",
+            "create": "Créer un script avec {type}",
+            "create_disable": "Impossible de créer un script avec {type} désactivé",
+            "new": {
+              "title": "Créer un nouveau script",
+              "description": "Commencer avec un script vide à partir de zéro"
+            }
+          },
+          "scene": {
+            "scenes_heading": "Scènes",
+            "scenes": "scènes"
           }
         },
         "automation": {
           "caption": "Automatisations",
+          "description": "Créez des règles de comportement personnalisées pour votre maison",
           "trace": {
+            "select_trace": "Sélectionner une trace",
+            "download_trace": "Télécharger la trace",
             "edit_automation": "Modifier l'automatisation",
+            "older_trace": "Trace plus ancienne",
+            "newer_trace": "Trace plus récente",
+            "previous_tracked_node": "Nœud suivi précédent",
+            "next_tracked_node": "Nœud suivi suivant",
+            "no_traces_found": "Aucune trace trouvée",
+            "trace_no_longer_available": "La trace choisie n'est plus disponible",
+            "enter_downloaded_trace": "Saisir la trace téléchargée",
             "graph": {
+              "node_label": "{description}, {state}",
               "state": {
+                "executed": "exécuté",
+                "not_executed": "non exécuté",
                 "passed": "approuvé",
-                "failed": "Échec"
+                "failed": "Échec",
+                "passed_and_failed": "réussi et échoué",
+                "not_triggered": "n'a pas été déclenché",
+                "error": "erreur",
+                "disabled": "désactivé",
+                "repeated": "répété {count} fois"
               }
             },
             "path": {
-              "error": "Erreur : {error}"
+              "choose": "Sélectionnez une étape à gauche pour obtenir plus d'informations.",
+              "default_action_executed": "L'action par défaut a été exécutée car aucune option ne correspondait.",
+              "no_further_execution": "Cette étape n'a pas été exécutée ; aucune autre information de trace n'est donc disponible.",
+              "disabled_step": "Cette étape a été désactivée et ignorée lors de l'exécution ; aucune autre information de trace n'est donc disponible.",
+              "iteration": "Itération {number}",
+              "executed": "Exécuté : {time}",
+              "view_child_trace": "Voir la trace de {name}",
+              "error": "Erreur : {error}",
+              "template_errors": "Erreurs de modèle :",
+              "result": "Résultat :",
+              "step_not_executed": "Cette étape n'a pas été exécutée.",
+              "not_triggered": "Ce déclencheur a détecté un changement pertinent, mais n'a pas déclenché l'automatisation. La raison est indiquée dans le résultat ci-dessous.",
+              "no_logbook_entries": "Aucune activité trouvée pour cette étape.",
+              "no_variables_changed": "Aucune variable modifiée",
+              "unable_to_find_config": "Impossible de trouver la configuration"
             },
             "messages": {
+              "no_action_executed": "{name} : Aucune action exécutée",
+              "default_action_executed": "{name} : Action par défaut exécutée",
+              "action_executed": "Action {action} exécutée",
+              "option_executed": "Option {option} exécutée",
               "error": "Erreur : {error}",
-              "if": "Si"
+              "execute_in_parallel": "Exécuter en parallèle",
+              "if": "Si",
+              "choose": "Choisir",
+              "still_running": "Toujours en cours",
+              "debugged": "Débogué",
+              "finished": "Terminé à {time} (durée d'exécution : {executiontime} secondes)",
+              "aborted": "Interrompu à {time} (durée d'exécution : {executiontime} secondes)",
+              "cancelled": "Annulé à {time} (durée d'exécution : {executiontime} secondes)",
+              "stopped_failed_conditions": "Arrêté car une condition a échoué à {time} (durée d'exécution : {executiontime} secondes)",
+              "stopped_failed_single": "Arrêté car une seule exécution est autorisée à {time} (durée d'exécution : {executiontime} secondes)",
+              "stopped_failed_max_runs": "Arrêté car le nombre maximal d'exécutions parallèles a été atteint à {time} (durée d'exécution : {executiontime} secondes)",
+              "stopped_error": "Arrêté car une erreur s'est produite à {time} (durée d'exécution : {executiontime} secondes)",
+              "stopped_unknown_reason": "Arrêté pour une raison inconnue {reason} à {time} (durée d'exécution : {executiontime} secondes)",
+              "evaluated_not_triggered": "Changement évalué à {time}",
+              "not_triggered": "Non déclenché à {time}. Sélectionnez les détails de l'étape de déclenchement pour voir pourquoi.",
+              "disabled": "(désactivé)",
+              "triggered_by": "{triggeredBy, select, \n alias {{alias} déclenché}\n other {Déclenché} \n} {triggeredPath, select, \n trigger {par {trigger}}\n other {manuellement} \n} à {time}",
+              "path_error": "Impossible d'extraire le chemin {path}. Téléchargez la trace et signalez-le comme bogue.",
+              "not_all_entries_are_related_automation_note": "Toutes les activités affichées ne sont pas nécessairement liées à cette automatisation.",
+              "not_all_entries_are_related_script_note": "Toutes les activités affichées ne sont pas nécessairement liées à ce script."
+            },
+            "tabs": {
+              "details": "Détails de l'étape",
+              "timeline": "Chronologie de la trace",
+              "logbook": "Activité associée",
+              "automation_config": "Configuration de l'automatisation",
+              "step_config": "Configuration de l'étape",
+              "changed_variables": "Variables modifiées",
+              "blueprint_config": "Configuration du plan bleu",
+              "script_config": "Configuration du script"
+            },
+            "picker": {
+              "still_running": "Toujours en cours",
+              "debugged": "Débogué",
+              "finished": "Terminé (durée d'exécution : {executiontime} s)",
+              "aborted": "Interrompu (durée d'exécution : {executiontime} s)",
+              "cancelled": "Annulé (durée d'exécution : {executiontime} s)",
+              "stopped_failed_conditions": "Arrêté car une condition a échoué",
+              "stopped_failed_single": "Arrêté car une seule exécution est autorisée",
+              "stopped_failed_max_runs": "Arrêté car le nombre maximal d'exécutions parallèles a été atteint",
+              "stopped_error": "Arrêté en raison d'une erreur : {error} (durée d'exécution : {executiontime} s)",
+              "stopped_unknown_reason": "Arrêté pour une raison inconnue (durée d'exécution : {executiontime} s)",
+              "not_triggered": "Non déclenché"
             }
           },
           "picker": {
+            "header": "Éditeur d'automatisation",
+            "introduction": "L'éditeur d'automatisation vous permet de créer et de modifier des automatisations. Veuillez suivre le lien ci-dessous pour lire les instructions afin de vous assurer que Home Assistant est configuré correctement.",
+            "learn_more": "En savoir plus sur les automatisations",
+            "pick_automation": "Sélectionnez l'automatisation à modifier",
+            "no_automations": "Aucune automatisation trouvée",
             "add_automation": "Créer une automatisation",
+            "only_editable": "Seules les automatisations situées dans automations.yaml sont modifiables.",
+            "dev_only_editable": "Seules les automatisations auxquelles un ID unique a été attribué peuvent être déboguées.",
             "edit_automation": "Modifier l'automatisation",
+            "dev_automation": "Déboguer l'automatisation",
+            "show_info_automation": "Afficher les informations sur l'automatisation",
             "show_settings": "Paramètres",
+            "delete_confirm_title": "Supprimer l'automatisation ?",
+            "delete_confirm_text": "{name} sera supprimé définitivement.",
             "disabled": "Désactivé",
+            "filtered_by_blueprint": "blueprint : {name}",
+            "edit_category": "Modifier la catégorie",
+            "assign_category": "Attribuer une catégorie",
+            "no_category_support": "Vous ne pouvez pas attribuer de catégorie à cette automatisation",
+            "no_category_entity_reg": "Pour attribuer une catégorie à une automatisation, celle-ci doit avoir un ID unique.",
+            "search": "Rechercher {number} {number,plural,one{automatisation} many{automatisations} other{automatisations}}",
             "headers": {
+              "toggle": "Activer/désactiver",
               "name": "Nom",
               "trigger": "Déclencheur",
-              "state": "État"
+              "actions": "Actions",
+              "state": "État",
+              "icon": "Icône"
             },
             "state": "État",
+            "bulk_action": "Action",
             "bulk_actions": {
+              "move_category": "Déplacer vers la catégorie",
+              "no_category": "Aucune catégorie",
+              "add_label": "Ajouter une étiquette",
               "enable": "Activer",
               "disable": "Désactiver"
-            }
+            },
+            "empty_header": "Commencez à automatiser",
+            "empty_text_1": "Les automatisations permettent à Home Assistant de répondre automatiquement aux événements qui se produisent dans votre maison et autour d'elle.",
+            "empty_text_2": "Les automatisations relient des déclencheurs à des actions selon le principe « quand déclencheur, alors action », avec des conditions facultatives. Par exemple : « Quand le soleil se couche et si {user} est à la maison, allumer les lumières ».",
+            "migrate_automation": "Migrer l'automatisation ?",
+            "migrate_automation_description": "Vous pouvez migrer cette automatisation afin de pouvoir la modifier depuis l'interface utilisateur. Une fois migrée et sauvegardée, vous devrez supprimer manuellement votre ancienne automatisation de votre configuration. Souhaitez-vous migrer cette automatisation ?"
           },
           "dialog_new": {
             "header": "Créer une automatisation",
+            "create_empty": "Créer une nouvelle automatisation",
+            "create_empty_description": "Commencer avec une automatisation vide, à partir de zéro",
+            "no_blueprints_match_search": "Aucun blueprint correspondant",
+            "create_blueprint": "Créer à partir d'un blueprint",
+            "create_blueprint_description": "Découvrir les blueprints de la communauté",
             "blueprint_source": {
-              "author": "Par {author}"
-            }
+              "author": "Par {author}",
+              "local": "Par vous",
+              "community": "Par la communauté",
+              "homeassistant": "Par Home Assistant"
+            },
+            "discover_blueprint_tip": "Découvrir plus de blueprints de la communauté"
           },
           "editor": {
+            "disabled": "L'automatisation est désactivée",
+            "read_only": "Cette automatisation ne peut pas être modifiée depuis l'interface utilisateur, car elle n'est pas stockée dans le fichier automations.yaml ou qu'elle n'a pas d'ID.",
+            "unavailable": "L'automatisation n'est pas disponible",
+            "migrate": "Migrer",
+            "take_control": "Prendre le contrôle",
+            "confirm_take_control": "Vous consultez un aperçu de la configuration de l'automatisation. Souhaitez-vous prendre le contrôle ?",
+            "run": "Exécuter les actions",
+            "show_trace": "Traces",
+            "show_info": "Plus d'infos",
+            "default_name": "Nouvelle automatisation",
+            "missing_name": "Impossible de sauvegarder l'automatisation sans nom",
+            "traces_not_available": "Les automatisations ont besoin d'un ID pour que l'historique soit suivi. Ajoutez un ID à votre automatisation pour qu'elle apparaisse dans les traces.",
+            "load_error_not_editable": "Seules les automatisations situées dans automations.yaml sont modifiables.",
+            "load_error_not_deletable": "Seules les automatisations situées dans automations.yaml peuvent être supprimées.",
+            "load_error_unknown": "Erreur lors du chargement de l'automatisation ({err_no}).",
+            "leave": {
+              "unsaved_new_title": "Sauvegarder la nouvelle automatisation ?",
+              "unsaved_new_text": "Vous pouvez sauvegarder vos modifications ou supprimer cette automatisation. Cette action est irréversible.",
+              "unsaved_confirm_title": "Sauvegarder les modifications ?",
+              "unsaved_confirm_text": "Vous avez apporté des modifications à cette automatisation. Vous pouvez sauvegarder ces modifications ou les abandonner et quitter. Cette action est irréversible."
+            },
+            "unsaved_confirm_title": "Quitter l'éditeur ?",
+            "unsaved_confirm_text": "Les modifications non sauvegardées seront perdues.",
+            "automation_alias": "Nom de l'automatisation",
+            "automation_settings": "Paramètres de l'automatisation",
+            "collapse_all": "Tout réduire",
+            "expand_all": "Tout développer",
+            "icon": "Icône",
+            "change_mode": "Changer le mode",
+            "edit_yaml": "Modifier en YAML",
+            "edit_ui": "Modifier dans l'éditeur visuel",
+            "sidebar_label": "Éditeur d'éléments",
+            "copy_to_clipboard": "Copier dans le presse-papiers",
+            "unknown_entity": "entité inconnue",
+            "edit_unknown_device": "L'éditeur n'est pas disponible pour un appareil inconnu",
+            "switch_ui_yaml_error": "Il y a actuellement des erreurs YAML dans l'automatisation, et celle-ci ne peut pas être analysée. Le passage en mode interface peut entraîner la perte des modifications en attente. Cliquez sur Annuler pour corriger les éventuelles erreurs avant de passer au mode interface afin d'éviter la perte des modifications en attente, ou continuez si vous êtes certain.",
+            "type_automation": "automatisation",
+            "type_script": "script",
+            "type_scene": "scène",
+            "type_scene_plural": "scènes",
+            "new_automation_setup_failed_title": "Délai d'attente dépassé lors de la configuration de la nouvelle {type}",
+            "new_automation_setup_failed_text": "Votre nouvelle {type} a été sauvegardée, mais l'attente de sa configuration a expiré. Cela peut être dû à des erreurs d'analyse de votre configuration.yaml ; veuillez vérifier la configuration dans le panneau Outils. Votre {type} ne sera pas visible tant que cela n'aura pas été corrigé et que {types} n'auront pas été rechargés. Les modifications apportées à la zone, à la catégorie ou aux étiquettes n'ont pas été sauvegardées et doivent être réappliquées.",
+            "new_automation_setup_keep_waiting": "Vous pouvez continuer à attendre une réponse du serveur, au cas où celui-ci mettrait simplement un temps inhabituellement long à traiter cette {type}.",
+            "new_automation_setup_timedout_success": "Le serveur a répondu et la configuration est désormais terminée avec succès. Vous pouvez maintenant fermer cette boîte de dialogue.",
+            "item_pasted": "{item} collé",
+            "ctrl": "Ctrl",
+            "del": "Suppr",
+            "targets": "Cibles",
+            "select_target": "Sélectionner une cible",
+            "time_sun": "Heure et soleil",
+            "unassigned_entities": "Entités non assignées",
+            "unassigned_devices": "Appareils non assignés",
+            "load_target_items_failed": "Échec du chargement des éléments cibles pour",
+            "other_areas": "Autres zones",
+            "services": "Services",
+            "helpers": "Utilitaires",
             "triggers": {
+              "name": "Déclencheurs",
               "header": "Date",
+              "description": "Un déclencheur est un événement spécifique qui se produit dans votre maison ou aux alentours, par exemple : « Au coucher du soleil ». Tout déclencheur ajouté ici lancera votre automatisation.",
+              "learn_more": "En savoir plus sur les déclencheurs",
+              "triggered": "Déclenché",
               "add": "Ajouter un déclencheur",
               "id": "Trigger ID",
               "optional": "Optionnel",
+              "edit_id": "Modifier l'ID",
+              "re_order": "Réorganiser",
               "rename": "Renommer",
+              "cut": "Couper",
               "copy": "Copier",
+              "paste": "Coller",
+              "change_alias": "Renommer le déclencheur",
+              "alias": "Nom du déclencheur",
+              "unsupported_platform": "Aucun support de l'éditeur visuel pour la plateforme : {platform}",
+              "type_select": "Type de déclencheur",
+              "triggering_event_detail": "Détail de l'événement déclencheur",
               "trigger": "Déclencheur",
+              "copied_to_clipboard": "Déclencheur copié dans le presse-papiers",
+              "cut_to_clipboard": "Déclencheur coupé dans le presse-papiers",
+              "trigger_index_tooltip": "Position de ce déclencheur, utilisée pour y faire référence dans la condition « Déclenché par »",
+              "trigger_index_aria_label": "Déclencheur {number}",
+              "select": "Sélectionner un déclencheur",
+              "no_items_for_target": "Aucun déclencheur disponible pour",
               "groups": {
                 "time": {
                   "label": "Heure"
@@ -2133,53 +2490,256 @@
                 },
                 "integrations": {
                   "label": "Intégrations"
+                },
+                "device": {
+                  "label": "Appareil"
+                },
+                "entity": {
+                  "label": "Entité"
+                },
+                "sun": {
+                  "label": "Soleil"
                 }
               },
               "type": {
                 "calendar": {
-                  "label": "Calendrier"
+                  "label": "Calendrier",
+                  "start": "Début de l'événement",
+                  "end": "Fin de l'événement",
+                  "offset": "Décalage (facultatif)",
+                  "before": "Avant",
+                  "after": "Après",
+                  "description": {
+                    "picker": "Se déclenche lorsqu'un événement du calendrier commence ou se termine.",
+                    "full": "Lorsque{offsetChoice,select,before{ c'est {offset} avant} after{ c'est {offset} après} other{}} un événement du calendrier{eventChoice,select,start{ commence} end{ se termine} other{ commence ou se termine}}{hasCalendar,select,true{ dans {calendar}} other{}}"
+                  }
                 },
                 "device": {
-                  "trigger": "Déclencheur"
+                  "label": "Appareil",
+                  "trigger": "Déclencheur",
+                  "description": {
+                    "picker": "Se déclenche lorsqu'un événement se produit sur un appareil. Un excellent moyen de commencer."
+                  }
                 },
                 "event": {
-                  "event_type": "Type d'événement"
+                  "label": "Événement manuel reçu",
+                  "event_type": "Type d'événement",
+                  "event_data": "Données de l'événement",
+                  "context_users": "Limiter aux événements déclenchés par",
+                  "context_user_picked": "Utilisateur qui déclenche l'événement",
+                  "context_user_pick": "Sélectionner un utilisateur",
+                  "description": {
+                    "picker": "Déclenchement lorsqu'un événement est reçu (les événements sont des éléments constitutifs utilisés dans Home Assistant).",
+                    "full": "Lorsque l'événement {eventTypes} est déclenché"
+                  }
                 },
                 "geo_location": {
-                  "event": "Événement"
+                  "label": "Géolocalisation",
+                  "source": "Source",
+                  "zone": "Zone",
+                  "event": "Événement",
+                  "enter": "Entrée",
+                  "leave": "Sortie",
+                  "description": {
+                    "picker": "Déclenchement lorsqu'une entité créée par une plateforme de géolocalisation apparaît dans une zone ou disparaît d'une zone.",
+                    "full": "Lorsque {source} {event,select,enter{entre} leave{sort} other{}} {zone} {numberOfZones,plural,one{zone} many{zones} other{zones}}"
+                  }
                 },
                 "homeassistant": {
-                  "start": "Démarrer"
+                  "label": "Home Assistant",
+                  "event": "Événement :",
+                  "start": "Démarrer",
+                  "description": {
+                    "picker": "Déclenchement lorsque Home Assistant démarre ou s'arrête.",
+                    "started": "Lorsque Home Assistant démarre",
+                    "shutdown": "Lorsque Home Assistant s'arrête"
+                  },
+                  "shutdown": "Arrêt"
                 },
                 "numeric_state": {
+                  "label": "État numérique : seuil franchi",
+                  "above": "Au-dessus",
+                  "below": "En dessous",
+                  "lower_limit": "Limite inférieure",
+                  "upper_limit": "Limite supérieure",
+                  "value_template": "Modèle de valeur",
+                  "type_value": "Nombre fixe",
+                  "type_input": "Valeur d'une entité",
                   "for_type": {
                     "choices": {
                       "duration": "Durée",
                       "template": "Modèle"
                     }
+                  },
+                  "description": {
+                    "picker": "Déclenchement lorsque la valeur numérique de l'état d'une entité (ou de la valeur d'un attribut) franchit un seuil donné.",
+                    "crossed_above": "{attribute, select, \n undefined {État numérique} \n other {{attribute}}\n} franchi au-dessus de {above}{duration, select, \n undefined {} \n other { pendant {duration}}\n}",
+                    "crossed_below": "{attribute, select, \n undefined {État numérique} \n other {{attribute}}\n} franchi en dessous de {below}{duration, select, \n undefined {} \n other { pendant {duration}}\n}",
+                    "crossed_above_below": "{attribute, select, \n undefined {État numérique} \n other {{attribute}}\n} franchi au-dessus de {above} et en dessous de {below}{duration, select, \n undefined {} \n other { pendant {duration}}\n}"
                   }
                 },
                 "persistent_notification": {
+                  "label": "Notification persistante",
+                  "notification_id": "ID de notification",
+                  "update_type": "Type de mise à jour",
                   "update_types": {
-                    "current": "actuel"
+                    "added": "ajoutée",
+                    "removed": "supprimée",
+                    "current": "actuel",
+                    "updated": "mise à jour"
+                  },
+                  "description": {
+                    "picker": "Déclenchement lorsqu'une notification persistante est ajoutée ou supprimée.",
+                    "full": "Lorsqu'une notification persistante est mise à jour"
                   }
                 },
                 "tag": {
-                  "label": "Étiquette"
+                  "label": "Étiquette",
+                  "description": {
+                    "picker": "Déclenchement lorsqu'une balise est scannée (les balises sont généralement créées depuis l'application Companion).",
+                    "full": "Lorsqu'une balise est scannée",
+                    "known_tag": "Lors du scan de la balise {tag_name}"
+                  }
                 },
                 "template": {
-                  "label": "Modèle"
+                  "label": "Modèle",
+                  "value_template": "Modèle de valeur",
+                  "for": "Pendant au moins",
+                  "description": {
+                    "picker": "Déclenchement lorsqu'un modèle évalue à vrai.",
+                    "full": "Lorsqu'un modèle passe de faux à vrai{hasDuration, select, \n true { pendant {duration}} \n other {}\n }"
+                  }
                 },
                 "time": {
-                  "label": "Heure"
+                  "type_value": "Heure fixe",
+                  "type_input": "Valeur d'un utilitaire date/heure ou d'un capteur de classe timestamp",
+                  "label": "Heure",
+                  "at": "À l'heure",
+                  "entity": "Entité avec horodatage",
+                  "offset_by": "décalage de {offset}",
+                  "mode": "Mode",
+                  "weekday": "Jours de la semaine",
+                  "description": {
+                    "picker": "Déclenchement à une heure précise ou à une date précise.",
+                    "full": "Lorsque l'heure est égale à {time}{hasWeekdays, select, \n true { le {weekdays}} \n other {}\n}"
+                  }
                 },
                 "list": {
-                  "label": "Liste"
+                  "label": "Liste",
+                  "description": {
+                    "no_trigger": "Lorsqu'un déclencheur correspond",
+                    "full": "Lorsque l'un des {count} {count,plural,one{déclencheur} many{déclencheurs} other{déclencheurs}} déclencheurs se déclenche"
+                  }
+                },
+                "state": {
+                  "label": "État modifié",
+                  "attribute": "Attribut (facultatif)",
+                  "from": "Depuis (facultatif)",
+                  "for": "Pendant au moins",
+                  "to": "Vers (facultatif)",
+                  "any_state_ignore_attributes": "Tout état (en ignorant les modifications d'attribut)",
+                  "description": {
+                    "picker": "Déclenchement lorsque l'état d'une entité (ou d'un attribut) change.",
+                    "changed": "{hasAttribute, select, \n true {{attribute}} \n other {État}\n}{anyChange, select, \n true { ou tout attribut} \n other {}\n} modifié{fromChoice, select, \n fromUsed { depuis {fromString}}\n null { depuis n'importe quel état} \n other {}\n}{toChoice, select, \n toUsed { vers {toString}} \n null { vers n'importe quel état} \n other {}\n}{hasDuration, select, \n true { pendant {duration}} \n other {}\n}"
+                  }
+                },
+                "mqtt": {
+                  "label": "MQTT",
+                  "topic": "Rubrique",
+                  "payload": "Charge utile (facultative)",
+                  "description": {
+                    "picker": "Déclenchement lorsqu'un message spécifique est reçu sur une rubrique MQTT donnée.",
+                    "full": "Lorsqu'un message MQTT a été reçu"
+                  }
+                },
+                "sun": {
+                  "label": "Soleil",
+                  "sunrise": "Lever du soleil",
+                  "sunset": "Coucher du soleil",
+                  "offset": "Décalage en secondes ou HH:MM:SS (facultatif)",
+                  "description": {
+                    "picker": "Déclenchement lorsque le soleil se couche ou se lève.",
+                    "sets": "Lorsque le soleil se couche{hasDuration, select, \n true { avec un décalage de {duration}} \n other {}\n }",
+                    "rises": "Lorsque le soleil se lève{hasDuration, select, \n true { avec un décalage de {duration}} \n other {}\n }"
+                  }
+                },
+                "conversation": {
+                  "label": "Phrase",
+                  "no_punctuation": "Vous ne devez pas utiliser de ponctuation dans votre phrase.",
+                  "add_sentence": "Ajouter une phrase",
+                  "delete": "Supprimer la phrase",
+                  "confirm_delete": "Êtes-vous sûr de vouloir supprimer cette phrase ?",
+                  "description": {
+                    "picker": "Déclenchement lorsque Assist reconnaît une phrase provenant d'un assistant vocal.",
+                    "empty": "Lorsqu'une phrase est prononcée",
+                    "single": "Lorsque la phrase '‘{sentence}’' est prononcée",
+                    "multiple": "Lorsque la phrase '‘{sentence}’' ou {count,plural,one{une autre} many{{count} autres} other{{count} autres}} sont prononcées"
+                  }
+                },
+                "time_pattern": {
+                  "label": "Modèle temporel",
+                  "help": "Précédez la valeur d'une barre oblique « / » pour déclencher chaque fois que la valeur est divisible par ce nombre. Utilisez « * » pour correspondre à n'importe quelle valeur.",
+                  "hours": "Heures",
+                  "minutes": "Minutes",
+                  "seconds": "Secondes",
+                  "description": {
+                    "picker": "Déclenchement périodique selon un intervalle défini.",
+                    "initial": "Lorsqu'un modèle temporel correspond",
+                    "invalid": "Modèle temporel invalide pour {parts}",
+                    "full": "Déclencher {secondsChoice, select, \n every {chaque seconde de }\n every_interval {toutes les {seconds} secondes de }\n on_the_xth {à la {secondsWithOrdinal}e seconde de }\n other {}\n} {minutesChoice, select, \n every {chaque minute}\n every_interval {toutes les {minutes} minutes de }\n has_seconds {la {minutesWithOrdinal}e minute de }\n on_the_xth {à la {minutesWithOrdinal}e minute de }\n other {}\n} {hoursChoice, select, \n every {chaque heure}\n every_interval {toutes les {hours} heures}\n has_seconds_or_minutes {la {hoursWithOrdinal}e heure}\n on_the_xth {à la {hoursWithOrdinal}e heure}\n other {}\n}",
+                    "ordinal": "{part,selectordinal,one{#st} other{#th}}"
+                  }
+                },
+                "webhook": {
+                  "copy_url": "Copier l'URL dans le presse-papiers",
+                  "label": "Webhook",
+                  "local_only": "Accessible uniquement depuis le réseau local",
+                  "webhook_id": "ID du webhook",
+                  "webhook_id_helper": "Traitez cet ID comme un mot de passe : gardez-le secret et rendez-le difficile à deviner.",
+                  "webhook_settings": "Paramètres du webhook",
+                  "description": {
+                    "picker": "Déclenchement lorsque Home Assistant reçoit une requête web sur un point de terminaison webhook.",
+                    "full": "Lorsqu'une charge utile de webhook a été reçue"
+                  }
+                },
+                "zone": {
+                  "label": "Zone",
+                  "entity": "Entité avec emplacement",
+                  "enter": "Entrée",
+                  "leave": "Sortie",
+                  "description": {
+                    "picker": "Déclenchement lorsque quelqu'un (ou quelque chose) entre dans une zone ou en sort.",
+                    "full": "Lorsque {entity} {event,select,enter{entre} leave{sort} other{}} {zone} {numberOfZones,plural,one{zone} many{zones} other{zones}}"
+                  }
                 }
+              },
+              "empty_search": {
+                "global": "Aucun déclencheur ni aucune cible trouvé pour {term}",
+                "item": "Aucun déclencheur trouvé pour {term}"
               }
             },
             "conditions": {
+              "name": "Conditions",
+              "header": "Et si",
+              "description": "Toutes les conditions ajoutées ici doivent être remplies pour que l'automatisation s'exécute. Une condition peut être remplie ou non à tout moment, par exemple : « Si {user} est à la maison ». Vous pouvez utiliser des blocs de construction pour créer des conditions plus complexes.",
+              "learn_more": "En savoir plus sur les conditions",
+              "add": "Ajouter une condition",
+              "add_building_block": "Ajouter un bloc de construction",
               "test": "Essai",
+              "testing_error": "La condition n'a pas été validée",
+              "testing_pass": "La condition est validée",
+              "invalid_condition": "Configuration de la condition invalide",
+              "validation_failed": "Échec de la validation de la condition",
+              "test_failed": "Une erreur s'est produite lors du test de la condition",
+              "change_alias": "Renommer la condition",
+              "alias": "Nom de la condition",
+              "unsupported_condition": "Aucun support d'éditeur visuel pour la condition : {condition}",
+              "type_select": "Type de condition",
+              "condition": "Condition",
+              "copied_to_clipboard": "Condition copiée dans le presse-papiers",
+              "cut_to_clipboard": "Condition coupée dans le presse-papiers",
+              "select": "Sélectionner une condition",
+              "no_items_for_target": "Aucune condition disponible pour",
               "groups": {
                 "time": {
                   "label": "Heure"
@@ -2189,19 +2749,134 @@
                 },
                 "integrations": {
                   "label": "Intégrations"
+                },
+                "device": {
+                  "label": "Appareil"
+                },
+                "entity": {
+                  "label": "Entité"
+                },
+                "sun": {
+                  "label": "Soleil"
+                },
+                "building_blocks": {
+                  "label": "Blocs de construction"
                 }
               },
               "type": {
                 "state": {
-                  "label": "État"
+                  "label": "État",
+                  "for_unavailable_with_attribute": "Non disponible lors d'une correspondance sur un attribut.",
+                  "description": {
+                    "picker": "Vérifie si une entité (ou un attribut) est dans un état spécifique.",
+                    "is": "{hasAttribute, select, \n true {{attribute}} \n other {État}\n} est {states}{hasDuration, select, \n true { pour {duration}} \n other {}\n}"
+                  }
                 },
                 "sun": {
-                  "between": "Entre"
+                  "description": {
+                    "picker": "Vérifie si le soleil est au-dessus ou en dessous de l'horizon.",
+                    "between": "Entre {afterChoice, select, \n sunrise { lever du soleil}\n sunset { coucher du soleil}\n other {}\n}{afterOffsetChoice, select, \n offset { {afterOffset}}\n other {}\n} et {beforeChoice, select, \n sunrise { lever du soleil}\n sunset { coucher du soleil}\n other {}\n}{beforeOffsetChoice, select, \n offset { {beforeOffset}}\n other {}\n}",
+                    "before": "Avant {beforeChoice, select, \n sunrise { lever du soleil}\n sunset { coucher du soleil}\n other {}\n}{beforeOffsetChoice, select, \n offset { {beforeOffset}}\n other {}\n}",
+                    "after": "Après {afterChoice, select, \n sunrise { lever du soleil}\n sunset { coucher du soleil}\n other {}\n}{afterOffsetChoice, select, \n offset { {afterOffset}}\n other {}\n}"
+                  },
+                  "before": "Avant",
+                  "after": "Après",
+                  "between": "Entre",
+                  "before_offset": "Décalage avant (facultatif)",
+                  "after_offset": "Décalage après (facultatif)",
+                  "sunrise": "Lever du soleil",
+                  "sunset": "Coucher du soleil"
                 },
                 "trigger": {
+                  "label": "Déclenché par",
+                  "no_triggers": "Aucun déclencheur dans cette automatisation. Ajoutez d'abord un déclencheur.",
+                  "no_triggers_selected": "Aucun déclencheur sélectionné.",
                   "id": "Déclencheur",
-                  "duplicate_ids_fix": "Correction"
+                  "missing_trigger": "Déclencheur manquant",
+                  "missing_triggers": "Cette condition fait référence à un déclencheur qui n'existe plus. Désélectionnez-la pour la supprimer.",
+                  "duplicate_ids": "Certains déclencheurs partagent le même identifiant de déclencheur. Évitez de réutiliser un identifiant de déclencheur pour regrouper les déclencheurs et sélectionnez plutôt plusieurs déclencheurs ici.",
+                  "duplicate_ids_fix": "Correction",
+                  "assign_unique_ids_title": "Corriger les identifiants de déclencheur en double ?",
+                  "assign_unique_ids_description": "Les déclencheurs qui partagent un identifiant déjà utilisé reçoivent un identifiant unique, et les conditions qui l'utilisent sont mises à jour pour correspondre. Les identifiants inutilisés sont supprimés. Les modèles ou actions qui utilisent directement trigger.id peuvent devoir être mis à jour.",
+                  "description": {
+                    "picker": "Vérifie si l'automatisation a été déclenchée par un déclencheur spécifique.",
+                    "summary": "Si déclenché par"
+                  }
+                },
+                "and": {
+                  "label": "Et",
+                  "description": {
+                    "picker": "Vérifie si plusieurs conditions sont remplies.",
+                    "no_conditions": "Si plusieurs conditions correspondent",
+                    "full": "Si {count} {count,plural,one{condition correspond} many{conditions correspondent} other{conditions correspondent}}"
+                  }
+                },
+                "device": {
+                  "label": "Appareil",
+                  "condition": "Condition",
+                  "description": {
+                    "picker": "Ensemble de conditions fourni par un appareil. Un excellent point de départ."
+                  }
+                },
+                "not": {
+                  "label": "Non",
+                  "description": {
+                    "picker": "Vérifie si une condition n'est pas remplie.",
+                    "no_conditions": "Si aucune condition ne correspond",
+                    "one_condition": "Si 1 condition ne correspond pas",
+                    "full": "Si aucune des {count} conditions ne correspond"
+                  }
+                },
+                "numeric_state": {
+                  "label": "État numérique",
+                  "description": {
+                    "picker": "Vérifie si la valeur numérique de l'état d'une entité (ou de la valeur d'un attribut) est supérieure ou inférieure à un seuil donné.",
+                    "is_above": "{attribute, select, \n undefined {État numérique} \n other {{attribute}}\n} est supérieur à {above}",
+                    "is_below": "{attribute, select, \n undefined {État numérique} \n other {{attribute}}\n} est inférieur à {below}",
+                    "is_above_below": "{attribute, select, \n undefined {État numérique} \n other {{attribute}}\n} est supérieur à {above} et inférieur à {below}"
+                  }
+                },
+                "or": {
+                  "label": "Ou",
+                  "description": {
+                    "picker": "Vérifie si au moins une condition est remplie.",
+                    "no_conditions": "Si une condition correspond",
+                    "full": "Si l'une de ces {count} {count,plural,one{condition} many{conditions} other{conditions}} correspond"
+                  }
+                },
+                "template": {
+                  "description": {
+                    "picker": "Vérifie si un modèle évalue à vrai.",
+                    "full": "Si le modèle renvoie une valeur égale à vrai"
+                  }
+                },
+                "time": {
+                  "after": "Après",
+                  "before": "Avant",
+                  "weekday": "Jours de la semaine",
+                  "description": {
+                    "picker": "Vérifie si l'heure actuelle est avant ou après une heure spécifiée.",
+                    "full": "Si {hasTime, select, \n after {l'heure est après {time_after}}\n before {l'heure est avant {time_before}}\n after_before {l'heure est après {time_after} et avant {time_before}}\n after_before_or {l'heure est après {time_after} ou avant {time_before}} \n other {}\n }{hasTimeAndDay, select, \n true { et le }\n other {}\n}{hasDay, select, \n true { jour est {day}}\n other {}\n}"
+                  }
+                },
+                "zone": {
+                  "description": {
+                    "picker": "Vérifie si quelqu'un (ou quelque chose) se trouve dans une zone.",
+                    "full": "Si {entity} {numberOfEntities,plural,one{est} many{est} other{est}} dans {zone} {numberOfZones,plural,one{zone} many{zones} other{zones}}"
+                  }
                 }
+              },
+              "empty_search": {
+                "global": "Aucune condition, aucun bloc ni aucune cible trouvés pour {term}",
+                "item": "Aucune condition trouvée pour {term}"
+              },
+              "live_test_state": {
+                "invalid": "La condition est invalide",
+                "unknown": "État de la condition inconnu"
+              },
+              "duration_priming": {
+                "entity_not_recorded": "Une ou plusieurs des entités sélectionnées ne sont pas enregistrées ; leur historique ne peut donc pas être utilisé. Après un redémarrage ou un rechargement, cette condition ne devient vraie que lorsque les entités ont été dans l'état correspondant pendant toute la durée.",
+                "history_capped": "Seules les dernières {hours} heures d'historique sont vérifiées. Pour des durées plus longues, après un redémarrage ou un rechargement, cette condition ne devient vraie que lorsque les entités ont été dans l'état correspondant pendant toute la durée."
               }
             },
             "alias": "Nom",
@@ -2213,137 +2888,733 @@
             "show_more": "Afficher plus",
             "generic": "Générique",
             "row_options": {
-              "for": "pour {duration}"
+              "for": "pour {duration}",
+              "offset_before": "{offset} avant",
+              "offset_after": "{offset} après",
+              "timeout": "délai d'attente {duration}"
             },
             "note": {
-              "label": "Remarque"
+              "label": "Remarque",
+              "edit": "Modifier la note",
+              "add": "Ajouter une note"
             },
             "modes": {
-              "queued": "En file d'attente"
+              "label": "Mode",
+              "learn_more": "En savoir plus sur les modes",
+              "single": "Simple",
+              "single_description": "Ne pas démarrer une nouvelle exécution. Émettre un avertissement.",
+              "restart": "Redémarrer",
+              "restart_description": "Démarrer une nouvelle exécution après avoir arrêté la précédente.",
+              "queued": "En file d'attente",
+              "queued_description": "Démarrer une nouvelle exécution après l'achèvement de toutes les exécutions précédentes.",
+              "parallel": "Parallèle",
+              "parallel_description": "Démarrer une nouvelle exécution indépendante en parallèle des exécutions précédentes."
             },
             "target_summary": {
-              "template": "Modèle"
+              "no_target": "Aucune cible définie",
+              "targets": "{count} {count,plural,one{cible} many{cibles} other{cibles}}",
+              "invalid": "Cible non valide",
+              "all_entities": "Toutes les entités",
+              "none_entities": "Aucune entité",
+              "template": "Modèle",
+              "device_replaced": "Appareil remplacé",
+              "device_replaced_description": "Cet appareil a été remplacé par un ou plusieurs nouveaux appareils. Mettez à jour cette automatisation pour les utiliser.",
+              "types": {
+                "floor": "Étages"
+              }
             },
             "actions": {
+              "name": "Actions",
+              "header": "Ensuite, faire",
+              "description": "Toutes les actions ajoutées ici seront exécutées séquentiellement lorsque l'automatisation s'exécutera. Une action contrôle généralement l'une de vos zones, de vos appareils ou de vos entités, par exemple : « Allumer les lumières ». Vous pouvez utiliser des blocs de construction pour créer des séquences d'actions plus complexes.",
+              "learn_more": "En savoir plus sur les actions",
+              "add": "Ajouter une action",
+              "add_building_block": "Ajouter un bloc de construction",
+              "invalid_action": "Action non valide",
+              "run": "Exécuter l'action",
+              "running_action": "Exécution de l'action",
+              "run_action_error": "Erreur lors de l'exécution de l'action",
+              "run_action_success": "Action exécutée avec succès",
+              "change_alias": "Renommer l'action",
+              "alias": "Nom de l'action",
               "enable": "Activer",
               "disable": "Désactiver",
               "disabled": "Désactivé",
+              "unsupported_action": "Aucun support de l'éditeur visuel pour cette action",
+              "type_select": "Type d'action",
+              "continue_on_error": "Continuer en cas d'erreur",
+              "continue_on_error_description": "Si cette action échoue, la prochaine action s'exécutera quand même.",
+              "action": "Action",
+              "copied_to_clipboard": "Action copiée dans le presse-papiers",
+              "cut_to_clipboard": "Action coupée dans le presse-papiers",
+              "select": "Sélectionner une action",
+              "no_items_for_target": "Aucune action disponible pour",
               "groups": {
                 "generic": {
                   "label": "Générique"
                 },
                 "integrations": {
                   "label": "Intégrations"
+                },
+                "device_id": {
+                  "label": "Appareil"
+                },
+                "building_blocks": {
+                  "label": "Blocs de construction"
                 }
               },
               "type": {
                 "delay": {
-                  "delay": "Durée"
+                  "label": "Attendre que le temps s'écoule (délai)",
+                  "delay": "Durée",
+                  "description": {
+                    "picker": "Attend une certaine durée avant de poursuivre la séquence d'actions.",
+                    "full": "Délai de {duration}",
+                    "duration_string": "pendant {string}",
+                    "duration_template": "basé sur un modèle",
+                    "duration_unknown": "une durée"
+                  }
                 },
                 "repeat": {
                   "label": "Répétition",
                   "type": {
                     "count": {
                       "label": "Nombre"
+                    },
+                    "while": {
+                      "label": "Tant que",
+                      "conditions": "Conditions tant que"
+                    },
+                    "until": {
+                      "label": "Jusqu'à",
+                      "conditions": "Conditions jusqu'à"
+                    },
+                    "for_each": {
+                      "label": "Pour chaque",
+                      "items": "Pour chaque élément de la liste"
                     }
+                  },
+                  "sequence": "Actions",
+                  "description": {
+                    "picker": "Répète une séquence d'actions.",
+                    "full": "Répéter une action {chosenAction}",
+                    "count": "{count} {count,plural,one{fois} many{fois} other{fois}}",
+                    "while_count": "tant que {count} {count,plural,one{condition correspond} many{conditions correspondent} other{conditions correspondent}} ",
+                    "until_count": "jusqu'à {count} {count,plural,one{condition correspond} many{conditions correspondent} other{conditions correspondent}} ",
+                    "for_each": "pour chaque élément : {items}"
                   }
                 },
                 "if": {
+                  "label": "Si-alors",
+                  "description": {
+                    "picker": "Effectue quelque chose de manière conditionnelle.",
+                    "if": "Exécuter une action de manière conditionnelle",
+                    "if_else": "Exécuter une action de manière conditionnelle et revenir par défaut à une autre action"
+                  },
                   "if": "Si",
-                  "then": "Ensuite"
+                  "then": "Ensuite",
+                  "else": "Sinon",
+                  "add_else": "Ajouter sinon"
                 },
                 "stop": {
-                  "label": "Arrêter"
+                  "label": "Arrêter",
+                  "stop": "Motif d'arrêt",
+                  "response_variable": "Nom de la variable à utiliser comme réponse",
+                  "error": "Arrêter en raison d'une erreur inattendue",
+                  "description": {
+                    "picker": "Arrête la séquence d'actions.",
+                    "full": "Arrêter {hasReason, select, \n true { car : {reason}} \n other {}\n }"
+                  }
                 },
                 "unknown": {
                   "label": "Inconnu"
+                },
+                "service": {
+                  "label": "Exécuter une action",
+                  "response_variable": "Variable de réponse",
+                  "has_optional_response": "Cette action peut renvoyer une réponse ; si vous souhaitez utiliser la réponse, saisissez le nom d'une variable dans laquelle la réponse sera enregistrée",
+                  "has_response": "Cette action renvoie une réponse ; saisissez le nom d'une variable dans laquelle la réponse sera enregistrée",
+                  "description": {
+                    "picker": "Anciennement appelé « appeler un service ».",
+                    "service_based_on_template": "Exécuter une action basée sur un modèle sur {targets}",
+                    "service_based_on_name": "Exécuter l'action '‘{name}’' sur {targets}",
+                    "service_name": "{name} sur {targets}",
+                    "service_based_on_template_no_targets": "Exécuter une action basée sur un modèle",
+                    "service_based_on_name_no_targets": "Exécuter l'action '‘{name}’'",
+                    "service": "Exécuter une action",
+                    "target_template": "{name} avec modèle",
+                    "target_every_entity": "chaque entité",
+                    "target_unknown_entity": "Entité inconnue",
+                    "target_unknown_device": "Appareil inconnu",
+                    "target_unknown_area": "Zone inconnue",
+                    "target_unknown_floor": "Étage inconnu",
+                    "target_unknown_label": "Étiquette inconnue"
+                  }
+                },
+                "play_media": {
+                  "label": "Lire du contenu multimédia",
+                  "description": {
+                    "picker": "Lit du contenu multimédia sur un lecteur multimédia.",
+                    "full": "Lire {hasMedia, select, \n true {{media}} \n other {media}\n } sur {hasMediaPlayer, select, \n true {{mediaPlayer}} \n other {un lecteur multimédia}\n }"
+                  }
+                },
+                "wait_template": {
+                  "label": "Attendre un modèle",
+                  "wait_template": "Modèle d'attente",
+                  "timeout": "Délai d'attente (facultatif)",
+                  "continue_timeout": "Continuer en cas de délai d'attente",
+                  "description": {
+                    "picker": "Attend que l'évaluation d'un modèle donne vrai pour exécuter une séquence d'actions.",
+                    "full": "Attendre qu'un modèle soit évalué comme vrai"
+                  }
+                },
+                "wait_for_trigger": {
+                  "label": "Attendre un déclencheur",
+                  "description": {
+                    "picker": "Attend un déclencheur pour exécuter une séquence d'actions.",
+                    "wait_for_a_trigger": "Attendre un déclencheur",
+                    "wait_for_triggers": "Attendre {count,plural,one{un déclencheur} many{l'un des {count} déclencheurs} other{l'un des {count} déclencheurs}}"
+                  }
+                },
+                "condition": {
+                  "label": "Condition",
+                  "description": {
+                    "picker": "Teste une condition (et arrête la séquence si la condition n'est pas remplie)."
+                  }
+                },
+                "event": {
+                  "label": "Déclencher un événement manuel",
+                  "description": {
+                    "picker": "Déclenche un événement manuellement (les événements sont un bloc de construction utilisé dans Home Assistant).",
+                    "full": "Déclencher manuellement l'événement {name}",
+                    "template": "basé sur un modèle"
+                  }
+                },
+                "device_id": {
+                  "label": "Appareil",
+                  "action": "Action",
+                  "description": {
+                    "picker": "Effectue une action sur un appareil. Un excellent point de départ.",
+                    "no_device": "Action sur l'appareil",
+                    "perform_device_action": "Exécuter l'action avec {device}"
+                  }
+                },
+                "repeat_count": {
+                  "label": "Répéter plusieurs fois",
+                  "description": {
+                    "picker": "Répète une séquence d'actions un nombre fixe de fois."
+                  }
+                },
+                "repeat_while": {
+                  "label": "Répéter tant que",
+                  "description": {
+                    "picker": "Répète une séquence d'actions tant qu'une condition est remplie. La condition est vérifiée avant chaque exécution de la séquence."
+                  }
+                },
+                "repeat_until": {
+                  "label": "Répéter jusqu'à",
+                  "description": {
+                    "picker": "Répète une séquence d'actions jusqu'à ce qu'une condition soit remplie. La condition est vérifiée après chaque exécution de la séquence."
+                  }
+                },
+                "repeat_for_each": {
+                  "label": "Répéter pour chaque",
+                  "description": {
+                    "picker": "Répète une séquence pour chaque élément d'une liste."
+                  }
+                },
+                "choose": {
+                  "label": "Choisir",
+                  "default": "Actions par défaut",
+                  "add_default": "Ajouter des actions par défaut",
+                  "option": "Option {number}",
+                  "add_option": "Ajouter une option",
+                  "remove_option": "Supprimer l'option",
+                  "change_alias": "Renommer l'option",
+                  "alias": "Nom de l'option",
+                  "delete_confirm_title": "Supprimer l'option ?",
+                  "option_description_additional": " {numberOfAdditionalConditions,plural,one{et 1 condition supplémentaire} many{et {numberOfAdditionalConditions} conditions supplémentaires} other{et {numberOfAdditionalConditions} conditions supplémentaires}}",
+                  "conditions": "Conditions",
+                  "sequence": "Actions",
+                  "option_label": "Option",
+                  "default_option_label": "Actions par défaut",
+                  "option_description": "Choisir les actions en fonction des conditions",
+                  "default_option_description": "Actions facultatives à exécuter si aucune autre option ne correspond",
+                  "description": {
+                    "picker": "Choisit ce qu'il faut faire en fonction des conditions (similaire à Si-alors, mais plus puissant).",
+                    "full": "Choisir {number,plural,one{une option} many{parmi {number} options} other{parmi {number} options}}",
+                    "no_action": "Choisir une option"
+                  }
+                },
+                "sequence": {
+                  "label": "Exécuter en séquence",
+                  "description": {
+                    "picker": "Exécute un groupe d'actions en séquence.",
+                    "full": "Exécuter {number} {number,plural,one{action} many{actions} other{actions}} en séquence"
+                  }
+                },
+                "parallel": {
+                  "label": "Exécuter en parallèle",
+                  "description": {
+                    "picker": "Exécute les actions en parallèle.",
+                    "full": "Exécuter {number} {number,plural,one{action} many{actions} other{actions}} en parallèle"
+                  }
+                },
+                "variables": {
+                  "label": "Définir des variables",
+                  "description": {
+                    "picker": "Définit des variables à utiliser ultérieurement dans la séquence.",
+                    "full": "Définir les variables {names}"
+                  }
+                },
+                "check_condition": {
+                  "description": {
+                    "full": "Test : {condition}"
+                  }
+                },
+                "set_conversation_response": {
+                  "label": "Définir la réponse de la conversation",
+                  "description": {
+                    "picker": "Définit la réponse d'une conversation si l'automatisation a été déclenchée par un déclencheur de conversation.",
+                    "template": "Définir la réponse de la conversation à l'aide d'un modèle",
+                    "full": "Définir la réponse de la conversation sur '‘{response}’'"
+                  }
                 }
+              },
+              "empty_search": {
+                "global": "Aucune action, aucun bloc ni aucune cible trouvé(e)s pour {term}",
+                "item": "Aucune action trouvée pour {term}"
               }
+            },
+            "paste_toast_message": "Automatisation collée depuis le presse-papiers",
+            "paste_invalid_yaml": "La valeur collée n'est pas un YAML valide",
+            "paste_invalid_config": "L'automatisation collée n'est pas modifiable dans l'éditeur visuel",
+            "deprecated_migrated": {
+              "title": "Options obsolètes mises à jour",
+              "description": "Cette automatisation utilisait des options obsolètes qui ont été mises à jour automatiquement vers leurs équivalents nouveaux. Enregistrez l'automatisation pour appliquer les modifications."
+            },
+            "description": {
+              "label": "Description",
+              "placeholder": "Description facultative",
+              "add": "Ajouter une description"
+            },
+            "blueprint": {
+              "header": "Plan",
+              "blueprint_to_use": "Plan à utiliser",
+              "no_blueprints": "Vous n'avez aucun plan",
+              "no_inputs": "Ce plan ne comporte aucune entrée."
+            },
+            "max": {
+              "queued": "Longueur de la file d'attente",
+              "parallel": "Nombre maximal d'exécutions parallèles"
+            },
+            "tabs": {
+              "target": "Par cible",
+              "type": "Par type"
+            },
+            "empty_section_search": {
+              "block": "Aucun bloc trouvé pour {term}",
+              "entity": "Aucune entité trouvée pour {term}",
+              "device": "Aucun appareil trouvé pour {term}",
+              "area": "Aucune zone ou aucun étage trouvé pour {term}",
+              "label": "Aucune étiquette trouvée pour {term}"
+            },
+            "show_more_search": {
+              "trigger": "{count} déclencheurs supplémentaires...",
+              "condition": "{count} conditions supplémentaires...",
+              "action": "{count} actions supplémentaires...",
+              "entity": "{count} entités supplémentaires...",
+              "device": "{count} appareils supplémentaires..."
+            },
+            "dialog": {
+              "add_description": "Ajouter une description",
+              "add_icon": "Ajouter une icône",
+              "add_category": "Ajouter une catégorie",
+              "add_labels": "Ajouter des étiquettes",
+              "add_area": "Ajouter une zone"
+            },
+            "paste_confirm": {
+              "title": "Automatisation collée",
+              "text": "Comment souhaitez-vous coller votre automatisation ?"
             }
           }
         },
         "script": {
+          "caption": "Scripts",
+          "description": "Exécuter une séquence d'actions",
           "trace": {
+            "edit_script": "Modifier le script",
             "loading": "Chargement"
           },
           "picker": {
+            "header": "Éditeur de scripts",
+            "introduction": "L'éditeur de scripts vous permet de créer et de modifier des scripts. Veuillez suivre le lien ci-dessous pour lire les instructions afin de vous assurer que Home Assistant est correctement configuré.",
+            "learn_more": "En savoir plus sur les scripts",
+            "no_scripts": "Aucun script trouvé",
+            "add_script": "Créer un script",
+            "run_script": "Exécuter le script",
             "run": "Exécuter",
             "headers": {
               "name": "Nom",
-              "state": "État"
-            }
+              "state": "État",
+              "icon": "Icône"
+            },
+            "no_category_support": "Vous ne pouvez pas attribuer de catégorie à ce script",
+            "no_category_entity_reg": "Pour attribuer une catégorie à un script, celui-ci doit avoir un identifiant unique.",
+            "empty_header": "Créez votre premier script",
+            "empty_text": "Un script est une séquence d'actions pouvant être exécutée depuis un tableau de bord, une automatisation ou déclenchée par la voix. Par exemple, un script ''Routine de réveil'' qui allume progressivement la lumière de la chambre et ouvre les stores après un délai.",
+            "search": "Rechercher {number} {number,plural,one{script} many{scripts} other{scripts}}",
+            "migrate_script": "Migrer le script ?",
+            "migrate_script_description": "Vous pouvez migrer ce script afin de le modifier depuis l'interface. Après la migration et la sauvegarde, vous devrez supprimer manuellement votre ancien script de votre configuration. Souhaitez-vous migrer ce script ?"
           },
           "editor": {
             "alias": "Nom",
+            "icon": "Icône",
+            "introduction": "Utilisez des scripts pour exécuter une séquence d'actions.",
+            "confirm_take_control": "Vous consultez un aperçu de la configuration du script ; souhaitez-vous prendre le contrôle ?",
+            "read_only": "Ce script ne peut pas être modifié depuis l'interface, car il n'est pas stocké dans le fichier ''scripts.yaml''.",
+            "unavailable": "Le script n'est pas disponible",
+            "migrate": "Migrer",
             "field": {
+              "key": "Clé du champ",
+              "description": "Description",
               "required": "Requis",
-              "default": "Par défaut"
+              "default": "Par défaut",
+              "selector": "Sélecteur",
+              "yaml_error": "Le YAML du champ a un format invalide.",
+              "key_not_null": "La clé du champ ne doit pas être vide.",
+              "key_not_unique": "La clé du champ ne doit pas avoir la même valeur qu'un autre champ.",
+              "fields": "Champs",
+              "link_help_fields": "En savoir plus sur les champs",
+              "add_fields": "Ajouter des champs",
+              "add_field": "Ajouter un champ",
+              "field": "champ",
+              "label": "Champ",
+              "field_selector": "Sélecteur de champ"
+            },
+            "header": "Script : {name}",
+            "default_name": "Nouveau script",
+            "load_error_not_editable": "Seuls les scripts situés dans scripts.yaml sont modifiables.",
+            "load_error_not_deletable": "Seuls les scripts présents dans scripts.yaml peuvent être supprimés.",
+            "load_error_unknown": "Erreur lors du chargement du script ({err_no}).",
+            "delete_confirm_title": "Supprimer le script ?",
+            "delete_confirm_text": "{name} sera supprimé définitivement.",
+            "sequence": "Séquence",
+            "sequence_sentence": "La séquence des actions de ce script.",
+            "link_available_actions": "En savoir plus sur les actions disponibles",
+            "paste_toast_message": "Script collé depuis le presse-papiers",
+            "paste_invalid_yaml": "La valeur collée n'est pas un YAML valide",
+            "paste_invalid_config": "Le script collé n'est pas modifiable dans l'éditeur visuel",
+            "deprecated_migrated": {
+              "description": "Ce script utilisait des options obsolètes qui ont été mises à jour automatiquement vers leurs équivalents nouveaux. Sauvegardez le script pour appliquer les modifications."
+            },
+            "max": {
+              "queued": "Longueur de la file d'attente",
+              "parallel": "Nombre maximal d'exécutions parallèles"
+            },
+            "leave": {
+              "unsaved_new_title": "Enregistrer le nouveau script ?",
+              "unsaved_new_text": "Vous pouvez enregistrer vos modifications ou supprimer ce script. Cette action est irréversible.",
+              "unsaved_confirm_title": "Enregistrer les modifications ?",
+              "unsaved_confirm_text": "Vous avez apporté des modifications à ce script. Vous pouvez enregistrer ces modifications ou les abandonner et quitter. Cette action est irréversible."
+            },
+            "paste_confirm": {
+              "title": "Script collé",
+              "text": "Comment souhaitez-vous coller votre script ?"
             }
+          },
+          "dialog_new": {
+            "header": "Créer un script",
+            "create_empty": "Créer un nouveau script",
+            "create_empty_description": "Commencer avec un script vide, de zéro"
           }
         },
         "scene": {
+          "caption": "Scènes",
+          "description": "Capturer les états des appareils et les rappeler facilement plus tard",
+          "activated": "Scène {name} activée.",
           "picker": {
+            "header": "Éditeur de scène",
+            "introduction": "L'éditeur de scène vous permet de créer et de modifier des scènes. Veuillez suivre le lien ci-dessous pour lire les instructions afin de vous assurer que Home Assistant est configuré correctement.",
+            "learn_more": "En savoir plus sur les scènes",
+            "pick_scene": "Sélectionner une scène à modifier",
+            "no_scenes": "Aucune scène trouvée",
+            "add_scene": "Créer une scène",
+            "only_editable": "Seules les scènes définies dans scenes.yaml sont modifiables.",
+            "edit_scene": "Modifier la scène",
             "apply": "Appliquer",
+            "delete_scene": "Supprimer la scène",
+            "delete_confirm_title": "Supprimer la scène ?",
+            "delete_confirm_text": "{name} sera supprimé définitivement.",
+            "duplicate_scene": "Dupliquer la scène",
             "headers": {
               "state": "État",
-              "name": "Nom"
-            }
+              "name": "Nom",
+              "last_activated": "Dernière activation",
+              "icon": "Icône"
+            },
+            "no_category_support": "Vous ne pouvez pas attribuer de catégorie à cette scène",
+            "no_category_entity_reg": "Pour attribuer une catégorie à une scène, celle-ci doit avoir un identifiant unique.",
+            "empty_header": "Créez votre première scène",
+            "empty_text": "Les scènes captent les états des entités afin que vous puissiez revivre la même scène plus tard. Par exemple, une scène « Regarder la télévision » qui atténue l'éclairage du salon, définit une couleur blanche chaude et allume la télévision.",
+            "search": "Rechercher {number} {number,plural,one{scène} many{scènes} other{scènes}}"
           },
           "editor": {
+            "review_mode": "Mode d'examen",
+            "review_mode_detail": "Vous pouvez ajuster les détails de la scène et supprimer des appareils ou des entités. Pour modifier complètement la scène, basculez vers la modification en direct, ce qui appliquera la scène.",
+            "live_edit": "Modification en direct",
+            "live_edit_detail": "En mode modification en direct, toutes les modifications apportées à cette scène sont appliquées en temps réel à vos appareils et entités.",
+            "enter_live_mode_unsaved": "Avant de passer en mode modification en direct, veuillez enregistrer vos modifications actuelles.",
+            "save_before_live": "Enregistrer et modifier en direct",
+            "switch_to_review_mode": "Basculer vers le mode d'examen",
+            "default_name": "Nouvelle scène",
+            "load_error_not_editable": "Seules les scènes situées dans scenes.yaml sont modifiables.",
+            "load_error_unknown": "Erreur lors du chargement de la scène ({err_no}).",
             "save": "Enregistrer",
             "rename": "Renommer",
+            "missing_name": "Un nom est requis",
+            "unsaved_confirm_title": "Quitter l'éditeur ?",
+            "unsaved_confirm_text": "Les modifications non enregistrées seront perdues.",
             "name": "Nom",
-            "area": "Zone"
+            "icon": "Icône",
+            "area": "Zone",
+            "devices": {
+              "header": "Appareils",
+              "introduction": "Ajoutez les appareils que vous souhaitez inclure dans votre scène. Définissez pour chaque appareil tous les états des entités sur l'état souhaité pour cette scène.",
+              "introduction_review": "Pour ajouter les appareils que vous souhaitez inclure dans votre scène, basculez vers le mode modification en direct.",
+              "add": "Ajouter un appareil",
+              "delete": "Supprimer l'appareil"
+            },
+            "entities": {
+              "header": "Entités",
+              "introduction": "Des entités individuelles peuvent être ajoutées ici.",
+              "introduction_review": "Pour ajouter des entités individuelles à votre scène, basculez vers le mode modification en direct.",
+              "without_device": "Entités",
+              "add": "Ajouter une entité",
+              "delete": "Supprimer l'entité"
+            }
           }
         },
         "cloud": {
+          "description_login": "Connecté et authentifié",
+          "description_not_login": "Non connecté",
+          "description_features": "Contrôler la maison en votre absence et intégrer Alexa et Google Assistant",
           "login": {
+            "title": "Connexion au cloud",
+            "hero_title": "Des outils pour votre maison, un soutien pour l'Open Home",
+            "hero_lead": "Le moyen simple, sécurisé et privé de tirer davantage parti de Home Assistant, et la manière la plus simple de financer son développement.",
+            "trial_note": "Essai gratuit d'un mois. Aucune information de paiement requise au préalable.",
+            "partner_note": "Ce service est géré par notre partenaire {nabu_casa_link}, une entreprise fondée par les fondateurs de Home Assistant.",
+            "feature_remote_title": "Accès depuis n'importe où",
+            "feature_remote_body": "Accédez de manière sécurisée et privée à votre Home Assistant lorsque vous êtes loin de chez vous. Aucune configuration de routeur, aucun redirection de port ni VPN complexe.",
+            "feature_backup_title": "Sauvegardes conservées en sécurité",
+            "feature_backup_body": "Votre dernière sauvegarde de Home Assistant est stockée automatiquement en lieu sûr et n'est accessible qu'avec votre clé privée ; elle permet de restaurer l'ensemble de votre système en un clic.",
+            "feature_voice_control_title": "Alexa et Google Home simplifiés",
+            "feature_voice_control_body": "Facilitez votre transition vers Home Assistant : utilisez vos haut-parleurs Google et Alexa pour contrôler tous vos appareils. La configuration ne prend que quelques minutes, pas des heures.",
+            "feature_voice_quality_title": "Commande vocale rapide et précise",
+            "feature_voice_quality_body": "Plus de langues et une plus grande précision pour votre propre assistant vocal privé, propulsé par Home Assistant.",
+            "feature_companion_title": "Connectivité applicative sécurisée",
+            "feature_companion_body": "L'application Home Assistant sur votre appareil mobile établit une connexion sécurisée avec votre domicile, chiffrant vos données de localisation et de capteurs.",
+            "feature_support_title": "Soutenez Home Assistant",
+            "feature_support_body": "Votre abonnement finance directement la Open Home Foundation, ce qui permet de garder Home Assistant indépendant et exempt de publicités ou de collecte de données.",
             "sign_in": "Se connecter",
+            "sign_in_lead": "Connectez-vous à votre compte Nabu Casa.",
             "email": "Courriel",
+            "email_error_msg": "Adresse e-mail non valide",
             "password": "Mot de passe",
+            "password_error_msg": "Les mots de passe doivent comporter au moins 8 caractères",
             "totp_code_prompt_title": "Authentification à deux facteurs",
-            "cancel": "Annuler"
+            "totp_code": "Code TOTP",
+            "cancel": "Annuler",
+            "submit": "Envoyer",
+            "forgot_password": "Mot de passe oublié ?",
+            "alert_password_change_required": "Vous devez changer votre mot de passe avant de vous connecter.",
+            "alert_email_confirm_necessary": "Vous devez confirmer votre adresse e-mail avant de vous connecter.",
+            "alert_mfa_code_required": "Vous devez saisir votre code d'authentification à deux facteurs.",
+            "alert_mfa_expired_or_not_started": "L'authentification multifacteur a expiré ou n'a pas été démarrée. Veuillez réessayer.",
+            "alert_totp_code_invalid": "Code d'authentification à deux facteurs non valide."
           },
           "account": {
+            "thank_you_title": "Merci !",
+            "getting_renewal_date": "Récupération de la date de renouvellement…",
+            "funding_note": "Chaque abonnement au cloud finance la Open Home Foundation, permettant de rémunérer à temps plein des développeurs qui travaillent sur le projet Home Assistant et le maintiennent indépendant. Pas de capital-investissement, pas de publicités, pas de collecte de données.",
             "email": "Courriel",
+            "show_email": "Afficher l'e-mail",
+            "hide_email": "Masquer l'e-mail",
+            "renews": "Renouvelle {date}",
+            "trial_ends": "L'essai se termine {date}",
             "expired_label": "Expiré",
+            "access_ends": "L'accès se termine {date}",
+            "subscription": "Abonnement",
             "status_unknown": "Inconnu",
             "overview": {
+              "trial_title": "Essai gratuit",
+              "trial_text": "Ajoutez un mode de paiement avant la fin de votre essai pour conserver vos fonctionnalités cloud.",
+              "add_payment": "Ajouter un mode de paiement",
+              "expired_title": "Abonnement expiré",
+              "expired_text": "Renouvelez votre abonnement pour restaurer l'accès à distance, les sauvegardes et la voix.",
+              "renew": "Renouveler l'abonnement",
+              "canceled_title": "Abonnement annulé",
+              "canceled_text": "Votre abonnement est annulé. Vous conserverez vos fonctionnalités cloud jusqu'à {date}.",
+              "resubscribe": "Souscrire à nouveau",
+              "features_title": "Fonctionnalités cloud",
+              "features_intro": "Le meilleur de Home Assistant, tout en finançant son développement. Accédez en toute sécurité à votre maison depuis n'importe où, ajoutez des assistants vocaux, conservez une sauvegarde hors site, et bien plus encore. Conçu par l'équipe derrière Home Assistant.",
+              "feature_remote": "Accès à distance",
+              "feature_backups": "Sauvegardes cloud",
+              "feature_voice": "Voix",
+              "feature_voice_sub": "Synthèse vocale et reconnaissance vocale",
+              "feature_companion": "Application compagnon",
+              "feature_companion_sub": "Localisation et capteurs",
+              "feature_alexa_google": "Alexa et Google",
+              "alexa_google_both": "Alexa et Google liés",
+              "alexa_google_alexa": "Alexa liée",
+              "alexa_google_google": "Google lié",
+              "alexa_google_none": "Contrôlez votre maison avec Amazon Alexa et Google Assistant",
+              "feature_cameras": "Caméras et diffusion en continu",
+              "feature_webhooks": "Webhooks",
               "webhooks_active": "{count} actif(s)",
               "on": "Activé",
               "off": "Désactivée",
               "inactive": "Inactif",
               "preparing": "En préparation",
-              "error": "Erreur"
+              "error": "Erreur",
+              "no_cloud_backup": "Pas de sauvegarde cloud",
+              "backup_failed": "Sauvegarde échouée",
+              "last_backup": "Dernière sauvegarde {relative}"
             },
+            "download_support_package": "Télécharger le paquet de support",
+            "support_package_generating_preview": "Génération de l'aperçu",
+            "support_package_privacy_warning": "Ce fichier peut contenir des données personnelles concernant votre maison. Évitez de le partager avec des tiers non vérifiés ou non dignes de confiance.",
+            "reset_cloud_data": "Réinitialiser les données cloud",
+            "reset_data_confirm_title": "Réinitialiser les données cloud ?",
+            "reset_data_confirm_text": "Cette action réinitialisera tous vos paramètres cloud, y compris votre connexion à distance ainsi que les intégrations Google Assistant et Amazon Alexa. Cette action est irréversible.",
             "reset": "Réinitialiser",
+            "reset_data_failed": "Échec de la réinitialisation des données cloud",
+            "thank_you_note": "C'est grâce à des personnes comme vous que nous pouvons offrir une excellente expérience d'automatisation domestique à tous.",
+            "nabu_casa_account": "Compte Nabu Casa",
+            "connection_status": "État de la connexion cloud",
+            "manage_account": "Gérer le compte",
             "sign_out": "Se déconnecter",
+            "sign_out_confirm": "Êtes-vous sûr de vouloir vous déconnecter ?",
             "integrations": "Intégrations",
+            "integrations_introduction": "Les intégrations du cloud Home Assistant vous permettent de vous connecter à des services cloud sans avoir à exposer publiquement votre instance Home Assistant sur Internet.",
+            "integrations_introduction2": "Consultez le site web pour ",
+            "integrations_link_all_features": " toutes les fonctionnalités disponibles",
+            "tip_moved_voice_assistants": "Vous cherchez les paramètres de Google Assistant et d'Amazon Alexa ? Ils ont été déplacés vers la nouvelle page des assistants vocaux.",
             "connected": "Connecté",
             "connecting": "En cours de connexion…",
+            "fetching_subscription": "Récupération de l'abonnement…",
             "remote": {
+              "title": "Accès à distance",
+              "card_title": "Connexion à distance",
               "connected": "Connecté",
-              "not_connected": "Non connecté"
+              "not_connected": "Non connecté",
+              "reconnecting": "Non connecté. Tentative de reconnexion.",
+              "access_is_being_prepared": "L'accès à distance est en cours de préparation. Nous vous informerons lorsqu'il sera prêt.",
+              "cerificate_loading": "Votre certificat est en cours de chargement.",
+              "cerificate_loaded": "Votre certificat est chargé, en attente de validation.",
+              "cerificate_error": "Une erreur s'est produite lors de la génération du certificat ; vérifiez vos journaux.",
+              "info": "Home Assistant Cloud offre un accès à distance sécurisé à votre instance lorsque vous êtes hors de chez vous. Pour plus d'informations sur l'accès à distance et ces paramètres, consultez notre documentation sur la sécurité.",
+              "info_instance_will_be_available": "Votre instance sera disponible à l'adresse URL Nabu Casa.",
+              "link_learn_how_it_works": "Découvrir le fonctionnement",
+              "security_options": "Options de sécurité",
+              "external_activation": "Autoriser l'activation externe de l'accès à distance",
+              "external_activation_secondary": "Si vous désactivez l'accès à distance sur cette page, le fait d'activer ce paramètre vous permettra de le réactiver à distance via votre compte Nabu Casa.",
+              "certificate_info": "Informations sur le certificat",
+              "certificate_expire": "Renouvellement du certificat à {date}",
+              "more_info": "Plus de détails",
+              "tip_custom_domain": "Vous souhaitez utiliser votre propre nom de domaine ?",
+              "tip_custom_domain_link": "Découvrir comment configurer un domaine personnalisé."
             },
             "not_connected": "Non connecté",
             "onboarding": {
+              "ready_title": "Home Assistant Cloud est prêt",
+              "ready_text": "Votre abonnement débloque des fonctionnalités qui rendent Home Assistant plus puissant, plus privé et plus connecté. Configurez-les maintenant, ou revenez à tout moment.",
+              "start_setup": "Commencer la configuration",
               "review_later": "Revoir plus tard",
+              "chip_remote": "Accès à distance",
+              "chip_backups": "Sauvegardes cloud",
+              "chip_voice": "Assistants vocaux",
+              "chip_streaming": "Diffusion en continu plus fluide",
+              "dialog_title": "Tirez le meilleur parti de Home Assistant Cloud",
+              "dialog_intro": "Home Assistant Cloud peut faire plusieurs choses. Configurez-les quand vous le souhaitez, à votre rythme, et revenez ici à tout moment.",
               "done": "Terminé",
               "turn_on": "Activer",
               "turn_off": "Désactiver",
+              "remote_title": "Accès à distance",
+              "remote_helper": "Accédez à votre maison depuis n'importe où",
+              "remote_body": "Accédez en toute sécurité à votre Home Assistant depuis n'importe quel appareil, sans redirection de port ni VPN.",
+              "backup_title": "Sauvegardes cloud",
+              "backup_helper": "Copie hors site de vos sauvegardes",
+              "backup_none_body": "Vous n'avez pas encore configuré de sauvegardes. Créez d'abord une sauvegarde, puis revenez pour stocker une copie chiffrée dans le cloud.",
+              "backup_set_up": "Configurer les sauvegardes",
+              "backup_body": "Conservez une copie chiffrée hors site de votre dernière sauvegarde, prête à être restaurée au premier démarrage.",
+              "voice_title": "Assistants vocaux",
+              "voice_helper": "Alexa, Google et la voix Home Assistant",
+              "voice_body": "Parlez à votre maison à votre manière. Home Assistant Cloud alimente une voix rapide et privée pour Assist dès la sortie de l'emballage, et vous pouvez ajouter Amazon Alexa ou Google Assistant.",
+              "streaming_title": "Diffusion en continu plus fluide",
+              "streaming_helper": "Flux de caméra plus rapides et plus fiables",
+              "streaming_body": "Rendez les flux de caméra et la lecture de Music Assistant plus rapides et plus fiables, via une connexion sécurisée.",
+              "ha_cloud_title": "Home Assistant Cloud",
+              "ha_cloud_sub": "Synthèse vocale et reconnaissance vocale naturelles et rapides pour Assist",
               "included": "Inclus",
+              "learn_more": "En savoir plus",
               "active": "Actif",
-              "manage": "Gérer"
+              "manage": "Gérer",
+              "set_up": "Configurer {name}",
+              "alexa_name": "Amazon Alexa",
+              "alexa_tagline": "Commande vocale avec les appareils Echo",
+              "alexa_bullet1": "Contrôlez les appareils depuis votre Echo par la voix",
+              "alexa_bullet2": "Utilisez Home Assistant dans vos routines Alexa",
+              "google_name": "Google Assistant",
+              "google_tagline": "Commande mains libres avec les appareils Nest",
+              "google_bullet1": "Contrôlez les appareils depuis vos haut-parleurs Nest par la voix",
+              "google_bullet2": "Transmettez l'image de vos caméras vers un écran Nest Hub"
             },
             "backup": {
+              "title": "Sauvegarde cloud",
+              "card_title": "À propos de la sauvegarde cloud",
+              "cloud_info": "Vous avez la possibilité de stocker une sauvegarde Home Assistant chiffrée sur le cloud Home Assistant. Celle-ci est incluse dans votre abonnement sans frais supplémentaires.",
+              "cloud_info_one_backup": "Une sauvegarde chiffrée est stockée dans le cloud. Lorsqu'une nouvelle sauvegarde est créée, l'ancienne version est supprimée automatiquement.",
+              "cloud_info_size_limit": "La taille maximale de la sauvegarde est de 5 Go. Si la sauvegarde dépasse cette limite, vous recevrez une notification.",
+              "cloud_info_encrypted": "Les sauvegardes stockées dans le cloud sont toujours chiffrées. La clé de chiffrement est incluse dans le kit d'urgence.",
+              "cloud_info_no_access": "Nabu Casa n'a pas accès à vos données ni à la clé de chiffrement.",
+              "link_learn_more": "En savoir plus",
               "configure": "Configurer",
-              "set_up": "Configurer"
+              "set_up": "Configurer",
+              "status_card_title": "Ma sauvegarde",
+              "last_cloud_backup": "Dernière sauvegarde cloud {relative_time}",
+              "no_cloud_backups": "Aucune sauvegarde téléversée pour l'instant",
+              "backup_encrypted": "Chiffrée",
+              "backup_not_encrypted": "Non chiffrée",
+              "next_backup": "Prochaine sauvegarde {relative_time}",
+              "no_next_backup": "Aucune sauvegarde automatique planifiée",
+              "setup_card_title": "Configurer la sauvegarde cloud",
+              "setup_info": "Vous n'avez pas encore configuré de sauvegardes automatiques vers le cloud. Configurez des sauvegardes automatiques pour protéger votre Home Assistant."
             },
             "assist": {
+              "card_title": "Assist",
+              "description": "Assist vous permet de contrôler Home Assistant à l'aide du langage naturel. Il repose sur une base vocale ouverte et est alimenté par les connaissances fournies par notre communauté.",
+              "link_learn_more": "En savoir plus",
               "configure": "Configurer"
             },
             "tts": {
+              "title": "Synthèse vocale",
+              "card_title": "Synthèse vocale",
+              "link_learn_more": "En savoir plus",
+              "tip": "Vous pouvez utiliser la synthèse vocale dans les automatisations et les scripts au moyen de l'action \"tts.cloud_say\".",
+              "description": "Donnez de la personnalité à votre maison en faisant parler celle-ci grâce à nos services de synthèse vocale. Vous pouvez utiliser cette fonctionnalité dans les automatisations et les scripts au moyen de l'action {service}.",
+              "default_language": "Langue par défaut à utiliser",
+              "default_language_description": "Sélectionnez la langue de la sortie de synthèse vocale.",
+              "default_voice": "Voix par défaut à utiliser",
+              "default_voice_description": "Choisissez une voix pour la langue sélectionnée.",
+              "try": "Essayer",
+              "unable_load_example": "Impossible de charger l'exemple. {error}",
+              "error_playing_audio": "Erreur lors de la lecture de l'audio.",
               "dialog": {
+                "header": "Essayer la synthèse vocale",
+                "message": "Message",
+                "example_message": "Bonjour {name}, vous pouvez lire n'importe quel texte sur n'importe quel lecteur multimédia pris en charge !",
                 "target": "Cible",
                 "target_browser": "Navigateur",
                 "play": "Lire",
@@ -2351,27 +3622,157 @@
               }
             },
             "webhooks": {
+              "title": "Webhooks",
+              "info": "Tout élément configuré pour être déclenché par un webhook peut recevoir une URL accessible publiquement, ce qui vous permet d'envoyer des données vers Home Assistant depuis n'importe où sans exposer votre instance à Internet.",
+              "no_hooks_yet": "Il semble que vous n'avez pas encore de webhooks. Commencez par configurer un ",
+              "no_hooks_yet_link_integration": "intégration basée sur les webhooks",
+              "no_hooks_yet2": " ou en créant un ",
+              "no_hooks_yet_link_automation": "automatisme de webhook",
+              "link_learn_more": "En savoir plus sur la création d'automatismes pilotés par les webhooks",
               "loading": "Chargement…",
-              "manage": "Gérer"
+              "manage": "Gérer",
+              "disable_hook_error_msg": "Échec de la désactivation du webhook :",
+              "companion_title": "Webhooks de l'application compagnon",
+              "companion_info": "L'application Home Assistant en crée automatiquement un pour chaque appareil que vous connectez. Avec votre abonnement cloud, ils deviennent des cloudhooks, de sorte que votre téléphone peut envoyer des mises à jour de localisation et de capteurs chez vous depuis n'importe où.",
+              "about_title": "Ce que vous pouvez faire avec les webhooks",
+              "about_info": "Permettez à un service externe d'envoyer des données dans Home Assistant pour déclencher un automatisme. Chacun dispose de sa propre URL secrète, sans port ouvert.",
+              "example_camera": "Une caméra Netatmo détecte un mouvement et Home Assistant réagit instantanément. L'intégration configure automatiquement son propre webhook.",
+              "example_location": "Une application de localisation comme OwnTracks signale que vous êtes à la maison et lance votre automatisme d'arrivée.",
+              "example_ifttt": "Une applet IFTTT ou un flux Node-RED déclenche une scène ou un appareil.",
+              "example_nfc": "Toucher une étiquette NFC ou exécuter un raccourci téléphone déclenche un automatisme.",
+              "example_sms": "Un SMS entrant via Twilio lance un automatisme.",
+              "about_note": "Traitez les URL des webhooks comme des mots de passe et évitez de les relier à quoi que ce soit de risqué, comme le déverrouillage d'une porte."
+            },
+            "companion": {
+              "title": "Application compagnon",
+              "connected_title": "Restez connecté hors de chez vous",
+              "connected_intro": "Avec le cloud Home Assistant, l'application Home Assistant continue de communiquer avec votre maison même lorsque vous êtes absent, afin que les données dont dépendent vos automatisations restent à jour où que vous soyez.",
+              "bullet_sensors": "Capteurs et localisation à jour, même lorsque vous êtes hors de chez vous.",
+              "bullet_presence": "Les automatisations de présence comme « Je viens de quitter la maison » continuent de s'exécuter pendant votre absence.",
+              "bullet_alerts": "Les alertes qui dépendent de votre téléphone, comme « batterie faible », continuent de se déclencher à l'heure.",
+              "bullet_secure": "Tout transite via une connexion sécurisée, sans redirection de port et sans rien d'exposé sur votre réseau.",
+              "bullet_push": "Les notifications push sont distinctes. Elles sont envoyées par Apple et Google et parviennent à votre téléphone même sans cette connexion.",
+              "learn_more": "En savoir plus",
+              "webhook_title": "Webhook automatique",
+              "webhook_info_one": "Lorsque vous configurez l'application Home Assistant, celle-ci enregistre automatiquement un webhook. Avec votre abonnement cloud, il devient un cloudhook : une URL secrète unique hébergée sur le cloud Home Assistant.",
+              "webhook_info_two": "Votre téléphone l'utilise pour renvoyer vers votre maison, depuis n'importe où, les mises à jour de localisation et de capteurs, sans ouvrir de ports ni exposer votre instance. Vous le verrez répertorié sous Webhooks ; pas besoin de le gérer vous-même."
+            },
+            "stt": {
+              "card_title": "Reconnaissance vocale",
+              "description": "Convertissez la parole en texte à l'aide de nos services de reconnaissance vocale. Assist utilise cette fonctionnalité pour comprendre vos commandes vocales.",
+              "link_learn_more": "En savoir plus"
+            },
+            "ice_servers": {
+              "title": "Connexions WebRTC",
+              "info": "Rend les flux vidéo des caméras et le streaming Music Assistant plus rapides et plus fiables, via une connexion sécurisée. Utilisé également par go2rtc.",
+              "link_learn_how_it_works": "Découvrir le fonctionnement",
+              "link_learn_more": "En savoir plus"
+            },
+            "alexa": {
+              "title": "Alexa",
+              "info": "Avec l'intégration Alexa pour Home Assistant Cloud, vous pourrez contrôler tous vos appareils Home Assistant au moyen de tout appareil compatible Alexa.",
+              "enable_ha_skill": "Activer la compétence Home Assistant pour Alexa",
+              "config_documentation": "Documentation de configuration",
+              "enable_state_reporting": "Activer la transmission d'état",
+              "info_state_reporting": "Si vous activez la transmission d'état, Home Assistant enverra toutes les modifications d'état des entités exposées à Amazon. Cela vous permettra de toujours voir les états les plus récents dans l'application Alexa et d'utiliser les modifications d'état pour créer des routines.",
+              "state_reporting_error": "Impossible de {enable_disable} transmettre l'état.",
+              "enable": "activer",
+              "disable": "désactiver",
+              "not_configured_title": "Continuer la configuration d'Alexa",
+              "not_configured_text": "Avant de pouvoir utiliser Alexa, vous devez activer la compétence Home Assistant pour Alexa dans l'application Alexa.",
+              "expose_new_entities_info": "Les nouvelles entités doivent-elles être exposées à Alexa automatiquement ? Expose les appareils pris en charge qui ne sont pas classés comme appareils de sécurité."
+            },
+            "google": {
+              "title": "Google Assistant",
+              "info": "Avec l'intégration Google Assistant pour Home Assistant Cloud, vous pourrez contrôler tous vos appareils Home Assistant via tout appareil compatible Google Assistant.",
+              "http_use_ssl_warning_title": "Communication locale non disponible",
+              "http_use_ssl_warning_text": "Les appareils Google ne pourront pas communiquer localement avec Home Assistant, car vous avez configuré un certificat SSL pour votre intégration HTTP.",
+              "config_documentation": "Documentation de configuration",
+              "enable_state_reporting": "Activer le rapport d'état",
+              "info_state_reporting": "Si vous activez le rapport d'état, Home Assistant enverra toutes les modifications d'état des entités exposées à Google. Cela accélère les commandes vocales et vous permet de toujours voir les états les plus récents dans l'application Google.",
+              "security_devices": "Appareils de sécurité",
+              "enter_pin_info": "Veuillez saisir un code PIN pour interagir avec les appareils de sécurité. Les appareils de sécurité comprennent les portes, les portes de garage et les serrures. On vous demandera de dire/saisir ce code PIN lorsque vous interagirez avec des appareils de sécurité via Google Assistant.",
+              "devices_pin": "Code PIN des appareils de sécurité",
+              "enter_pin_hint": "Saisissez un code PIN pour utiliser les appareils de sécurité",
+              "show_entities": "Afficher les entités",
+              "exposed_entities": "{number} {number,plural,one{entité} many{entités} other{entités}} exposée(s)",
+              "manual_config": "La modification des entités exposées via l'interface utilisateur est désactivée car vous avez configuré des filtres d'entités dans configuration.yaml.",
+              "enter_pin_error": "Impossible de stocker le code PIN :",
+              "not_configured_title": "Continuer la configuration de Google Assistant",
+              "not_configured_text": "Pour commencer à utiliser Google Assistant, ajoutez le service 'Home Assistant Cloud by Nabu Casa' dans l'application Google Home sur votre smartphone.",
+              "expose_new_entities": "Exposer les nouvelles entités",
+              "expose_new_entities_info": "Les nouvelles entités doivent-elles être exposées automatiquement à Google Assistant ? Expose les appareils pris en charge qui ne sont pas classés comme appareils de sécurité."
             }
           },
           "forgot_password": {
-            "email": "Courriel"
+            "title": "Mot de passe oublié",
+            "subtitle": "Vous avez oublié votre mot de passe",
+            "instructions": "Saisissez votre adresse e-mail ; nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+            "email": "Courriel",
+            "email_error_msg": "Adresse e-mail non valide",
+            "send_reset_email": "Envoyer l'e-mail de réinitialisation",
+            "check_your_email": "Consultez votre boîte e-mail pour obtenir les instructions permettant de réinitialiser votre mot de passe."
           },
           "register": {
+            "headline": "Commencez l'essai gratuit",
+            "information": "Créez un compte pour commencer votre essai gratuit d'un mois avec le cloud Home Assistant. Aucune information de paiement n'est nécessaire.",
+            "terms_notice": "En créant un compte, vous acceptez nos {terms} et {privacy_policy}.",
+            "link_terms_conditions": "Conditions générales",
             "link_privacy_policy": "Politique de confidentialité",
             "create_account": "Créer un compte",
             "email_address": "Adresse e-mail",
-            "password": "Mot de passe"
+            "email_error_msg": "Adresse e-mail non valide",
+            "password": "Mot de passe",
+            "password_error_msg": "Les mots de passe doivent comporter au moins 8 caractères",
+            "start_trial": "Commencer l'essai",
+            "sign_in_instead": "Se connecter à la place",
+            "check_your_email": "Consultez votre boîte e-mail",
+            "confirm_email_body": "Ouvrez le lien de confirmation présent dans l'e-mail que nous venons d'envoyer à {email}.",
+            "waiting_for_confirmation": "En attente de confirmation. Nous vous connecterons automatiquement.",
+            "checking_confirmation": "Vérification de votre confirmation…",
+            "auto_login_failed": "Impossible de vous connecter automatiquement. Confirmez votre adresse e-mail, puis connectez-vous.",
+            "nothing_arrived": "Rien n'est arrivé ? Vérifiez votre dossier de courrier indésirable ou {resend_link}.",
+            "resend_link": "renvoyer l'e-mail de confirmation",
+            "clicked_confirm": "J'ai ouvert le lien de confirmation",
+            "verification_email_sent": "E-mail de vérification envoyé. Consultez votre boîte de réception pour obtenir les instructions permettant d'activer votre compte."
           },
           "dialog_certificate": {
+            "alternative_names": "Noms alternatifs :",
+            "certificate_information": "Informations sur le certificat",
+            "certificate_expiration_date": "Date d'expiration du certificat :",
+            "will_be_auto_renewed": "sera renouvelé automatiquement",
+            "fingerprint": "Empreinte du certificat :",
             "close": "Fermer"
           },
           "dialog_already_connected": {
-            "close": "Fermer"
+            "heading": "Compte lié à un autre Home Assistant",
+            "info_backups": {
+              "title": "Sauvegardes Cloud Home Assistant",
+              "description": "Votre sauvegarde Cloud pourrait être écrasée si vous poursuivez. Nous vous recommandons vivement de télécharger votre sauvegarde actuelle depuis la page de votre compte Nabu Casa avant de continuer."
+            },
+            "description": "Nous avons remarqué qu'une autre instance est actuellement connectée à votre compte Cloud Home Assistant. Votre compte Cloud Home Assistant ne peut être utilisé pour se connecter qu'à une seule instance Home Assistant à la fois. Si vous vous connectez ici, l'autre instance sera déconnectée ainsi que ses services Cloud, et vous devrez être physiquement présent pour la reconnecter. Le support de Nabu Casa ne peut pas reconnecter à distance une instance Home Assistant déconnectée.",
+            "other_home_assistant": "Autre Home Assistant",
+            "instance_name": "Nom de l'instance",
+            "instance_version": "Version de l'instance",
+            "ip_address": "Adresse IP",
+            "connected_at": "Connecté à",
+            "close": "Fermer",
+            "login_here": "Se connecter ici",
+            "obfuscated_ip": {
+              "show": "Afficher l'adresse IP",
+              "hide": "Masquer l'adresse IP"
+            }
           },
           "dialog_cloudhook": {
-            "close": "Fermer"
+            "webhook_for": "Webhook pour {name}",
+            "managed_by_integration": "Ce webhook est géré par une intégration et ne peut pas être désactivé.",
+            "info_disable_webhook": "Si vous ne souhaitez plus utiliser ce webhook, vous pouvez",
+            "link_disable_webhook": "le désactiver",
+            "public_url": "Adresse publique",
+            "view_documentation": "Voir la documentation",
+            "close": "Fermer",
+            "confirm_disable_title": "Désactiver le webhook",
+            "confirm_disable_text": "Le webhook pour {name} sera désactivé."
           }
         },
         "labs": {
@@ -4267,19 +5668,69 @@
           "invalid_url": "URL non valide"
         },
         "blueprint": {
+          "caption": "Plans",
+          "description": "Gérer les plans",
           "overview": {
+            "header": "Éditeur de plans",
+            "introduction": "La configuration des plans vous permet d'importer et de gérer vos plans.",
+            "learn_more": "En savoir plus sur l'utilisation des plans",
+            "error": "{path} n'a pas pu être chargé",
+            "blueprint_in_use_title": "Ce plan est utilisé et ne peut pas être supprimé",
+            "blueprint_in_use_text": "Veuillez supprimer tous les {type} ci-dessous qui utilisent ce plan avant de le supprimer. {list}",
+            "blueprint_in_use_view_automation": "Afficher les automatisations",
+            "blueprint_in_use_view_script": "Afficher les scripts",
+            "confirm_delete_title": "Supprimer le plan ?",
+            "confirm_delete_text": "{name} sera supprimé de manière permanente.",
+            "add_blueprint": "Importer un plan",
             "create_automation": "Créer une automatisation",
             "headers": {
               "name": "Nom",
+              "type": "Type",
+              "file_name": "Nom du fichier",
               "usage_count": "En cours d'utilisation"
             },
             "types": {
-              "automation": "Automatisation"
+              "automation": "Automatisation",
+              "script": "Script"
+            },
+            "create_script": "Créer un script",
+            "view_automation": "Afficher les automatisations utilisant ce plan",
+            "view_script": "Afficher les scripts utilisant ce plan",
+            "delete_blueprint": "Supprimer le plan",
+            "share_blueprint": "Partager le plan",
+            "share_blueprint_no_url": "Impossible de partager le plan : aucune URL source",
+            "re_import_blueprint": "Réimporter le plan",
+            "re_import_blueprint_no_url": "Impossible de réimporter le plan : aucune URL source",
+            "re_import_confirm_title": "Réimporter le plan",
+            "re_import_confirm_action": "Réimporter",
+            "re_import_error_source_not_found": "Impossible de réimporter le plan : source introuvable.",
+            "re_import_error_save": "Impossible de réimporter le plan : {error}.",
+            "re_import_success": "{name} a été réimporté avec succès.",
+            "discover_more": "Découvrir d'autres plans",
+            "types_plural": {
+              "automation": "automatisations",
+              "script": "scripts"
             }
           },
           "add": {
+            "header": "Importer un plan",
+            "import_header": "Plan '‘{name}’'",
+            "import_introduction": "Importez les plans d'autres utilisateurs depuis GitHub et les forums de la communauté en collant l'adresse ci-dessous.",
+            "community_forums": "Consulter les plans sur les forums de la communauté",
             "url": "Blueprint address",
-            "import_btn": "Aperçu"
+            "raw_blueprint": "Contenu du plan",
+            "importing": "Chargement du plan…",
+            "import_btn": "Aperçu",
+            "saving": "Importation du plan…",
+            "save_btn": "Importer le plan",
+            "save_btn_override": "Remplacer le plan",
+            "override_title": "Ce plan existe déjà",
+            "override_description": "L'importer remplacera le plan existant. Si le plan mis à jour n'est pas compatible, il pourrait casser vos automatisations. Les automatisations devront être ajustées manuellement.",
+            "error_no_url": "Veuillez saisir l'adresse du plan.",
+            "source_warning_title": "Vérifier cette source du plan",
+            "source_warning_description": "Ce plan n'est pas importé depuis GitHub ou depuis un site web officiel de Home Assistant. Ne poursuivez que si vous faites confiance à cette source.",
+            "unsupported_blueprint": "Ce plan n'est pas pris en charge",
+            "file_name": "Chemin du plan"
           }
         },
         "entities": {
