@@ -1,14 +1,22 @@
 {
   "panel": {
+    "demo": "Demo",
+    "apps": "Apps",
+    "energy": "Energia",
     "calendar": "Calendário",
     "config": "Configurações",
     "states": "Visão geral",
     "map": "Mapear",
     "logbook": "Atividade",
     "history": "Histórico",
+    "todo": "Listas de tarefas",
+    "media_browser": "Mídia",
     "profile": "Perfil",
+    "light": "Luzes",
     "security": "Segurança",
+    "climate": "Clima",
     "home": "Visão geral",
+    "maintenance": "Manutenção",
     "notfound": "Página não encontrada"
   },
   "state": {
@@ -19,99 +27,191 @@
   },
   "state_badge": {
     "default": {
-      "error": "Erro"
+      "unknown": "Desc",
+      "unavailable": "Indisponível",
+      "error": "Erro",
+      "entity_not_found": "Entidade não encontrada"
     },
     "person": {
-      "home": "Início"
+      "home": "Início",
+      "not_home": "Ausente"
+    },
+    "alarm_control_panel": {
+      "armed": "Armado",
+      "disarmed": "Desarmar",
+      "pending": "Pend",
+      "arming": "Armando",
+      "disarming": "Desarmar",
+      "triggered": "Acionado"
     }
   },
   "groups": {
-    "owner": "Proprietário"
+    "owner": "Proprietário",
+    "system-admin": "Administradores",
+    "system-users": "Usuários",
+    "system-read-only": "Usuários somente leitura"
   },
   "config_entry": {
     "disabled_by": {
       "user": "Usuário",
-      "integration": "Integração"
+      "integration": "Integração",
+      "config_entry": "Entrada de configuração",
+      "device": "Dispositivo"
     },
     "hidden_by": {
       "user": "Usuário",
-      "integration": "Integração"
+      "integration": "Integração",
+      "device": "Dispositivo"
     }
   },
   "ui": {
     "init": {
       "loading": "Carregando...",
+      "migration": "A atualização do banco de dados está em andamento; o Home Assistant não será iniciado até que a atualização seja concluída.\n\nA atualização pode levar bastante tempo para ser concluída; aguarde com paciência.",
+      "project_from": "Um projeto do",
       "error": {
-        "retry_now": "Tentar novamente agora"
+        "title": "Não foi possível se conectar ao Home Assistant.",
+        "retrying": "Tentando novamente em {seconds,plural,one{# segundo} many{# segundos} other{# segundos}}...",
+        "retry_now": "Tentar novamente agora",
+        "nabu_casa": "É possível que você esteja vendo esta tela porque o seu Home Assistant não está conectado no momento. Você pode pedir que ele fique online a partir do seu {account_link}.",
+        "nabu_casa_account": "Página da conta Nabu Casa"
       }
     },
     "card": {
       "common": {
         "turn_on": "Ativar",
-        "turn_off": "Desativar"
+        "turn_off": "Desativar",
+        "toggle": "Alternar",
+        "entity_not_found": "Entidade não encontrada"
       },
       "alarm_control_panel": {
         "code": "Código",
         "clear_code": "Limpar",
+        "disarm": "Desarmar",
+        "arm": "Armar",
+        "arm_home": "Armar em casa",
+        "arm_away": "Armar fora",
+        "arm_night": "Armar noturno",
+        "arm_vacation": "Armar em férias",
+        "arm_custom_bypass": "Ignorar personalizado",
+        "modes_label": "Modos",
         "modes": {
+          "armed_away": "Fora",
           "armed_home": "Início",
           "armed_night": "Noite",
-          "armed_custom_bypass": "Personalizado"
+          "armed_vacation": "Férias",
+          "armed_custom_bypass": "Personalizado",
+          "disarmed": "Desarmado"
         }
       },
       "button": {
         "press": "Imprensa"
       },
       "climate": {
+        "currently": "Atualmente",
+        "on_off": "Ligar / desligar",
+        "target_temperature_entity": "{name} temperatura alvo",
+        "target_temperature_mode": "{name} temperatura alvo {mode}",
+        "current_temperature": "{name} temperatura atual",
+        "heating": "{name} aquecimento",
+        "cooling": "{name} resfriamento",
+        "drying": "{name} secagem",
+        "fan": "{name} apenas ventilador",
         "high": "alto",
         "low": "baixo",
         "mode": "Modo",
-        "target": "Alvo"
+        "preset": "Predefinição",
+        "target_label": "{action} para o alvo",
+        "target": "Alvo",
+        "humidity_target": "Umidade alvo"
       },
       "counter": {
         "actions": {
+          "increment": "Incrementar",
+          "decrement": "Decrementar",
           "reset": "Redefinir"
         }
       },
       "fan": {
+        "preset_mode": "Modo predefinido",
+        "oscillate": "Oscilar",
+        "direction": "Direção",
+        "forward": "Para frente",
+        "reverse": "Reversa",
         "speed": {
           "low": "Baixo",
           "medium": "Médio",
-          "high": "Alto"
+          "high": "Alto",
+          "numbered": "Velocidade {speed}"
         }
       },
       "humidifier": {
+        "humidity": "Umidade alvo",
         "state": "Estado",
-        "mode": "Modo"
+        "mode": "Modo",
+        "target_humidity_entity": "{name} umidade alvo",
+        "current_humidity_entity": "{name} umidade atual",
+        "humidifying": "{name} umidificando",
+        "drying": "{name} secando",
+        "on_entity": "{name} ligado"
       },
       "lawn_mower": {
         "actions": {
-          "pause": "Pausar"
+          "resume_mowing": "Retomar corte",
+          "start_mowing": "Iniciar corte",
+          "pause": "Pausar",
+          "dock": "Voltar à base"
         }
       },
       "lock": {
+        "lock": "Trancar",
+        "unlock": "Destrancar",
         "open": "Aberto",
+        "open_door": "Abrir porta",
+        "open_door_confirm": "Abrir mesmo?",
         "open_door_done": "Concluído"
       },
       "repairs": {
         "title": "Reparos",
+        "count_issues": "{count} {count,plural,one{problema} many{problemas} other{problemas}}",
         "no_issues": "Sem problemas"
       },
       "updates": {
         "title": "Atualizações",
+        "count_updates": "{count} {count,plural,one{atualização disponível} many{atualizações disponíveis} other{atualizações disponíveis}}",
         "no_updates": "Atualizado"
       },
       "media_player": {
         "source": "Fonte",
+        "sound_mode": "Modo de som",
+        "browse_media": "Navegar por mídia",
         "turn_on": "Ativar",
         "turn_off": "Desativar",
+        "power": "Energia",
         "media_play": "Reproduzir",
+        "media_play_pause": "Reproduzir/pausar",
         "media_pause": "Pausar",
         "media_stop": "Parar",
+        "media_next_track": "Próxima faixa",
+        "media_previous_track": "Faixa anterior",
+        "volume_up": "Aumentar volume",
+        "volume_down": "Diminuir volume",
         "volume_mute": "Silenciar",
+        "shuffle": "Aleatorizar",
         "repeat": "Repetir",
+        "media_volume_up": "Aumentar volume",
+        "media_volume_down": "Diminuir volume",
+        "media_volume_mute": "Silenciar volume",
+        "media_volume_unmute": "Ativar som do volume",
+        "repeat_set": "Modo de repetição",
+        "shuffle_set": "Aleatorizar",
+        "text_to_speak": "Texto para falar",
+        "nothing_playing": "Nada em reprodução",
+        "join": "Entrar",
+        "media_players": "Reprodutores de mídia",
         "select_all": "Selecionar todas",
-        "idle": "Inativo"
+        "idle": "Inativo",
+        "track_position": "Posição da faixa"
       },
       "persistent_notification": {
         "dismiss": "Ignorar"
@@ -121,8 +221,13 @@
       },
       "script": {
         "running_single": "Em execução…",
+        "running_queued": "{queued} enfileirado",
+        "running_parallel": "{active} em execução…",
         "cancel": "Cancelar",
-        "idle": "Inativo"
+        "cancel_multiple": "Cancelar {number}",
+        "cancel_all": "Cancelar tudo",
+        "idle": "Inativo",
+        "run_script": "Executar script"
       },
       "service": {
         "run": "Executar"
@@ -131,29 +236,146 @@
         "actions": {
           "start": "Iniciar",
           "pause": "Pausar",
-          "cancel": "Cancelar"
-        }
+          "cancel": "Cancelar",
+          "finish": "Concluir",
+          "restart": "Reiniciar",
+          "set": "Definir"
+        },
+        "presets": "Predefinições"
       },
       "vacuum": {
         "actions": {
+          "resume_cleaning": "Retomar limpeza",
+          "return_to_base": "Voltar à base",
+          "start_cleaning": "Iniciar limpeza",
           "turn_on": "Ativar",
           "turn_off": "Desativar"
         }
       },
       "water_heater": {
+        "on_off": "Ligar / desligar",
+        "target_temperature": "Temperatura alvo",
+        "away_mode": "Modo ausente",
         "mode": "Modo"
       },
       "weather": {
         "attributes": {
+          "dew_point": "Ponto de orvalho",
+          "air_pressure": "Pressão atmosférica",
+          "humidity": "Umidade",
           "temperature": "Temperatura",
-          "visibility": "Visibilidade"
+          "visibility": "Visibilidade",
+          "wind_speed": "Velocidade do vento",
+          "wind_gust_speed": "Velocidade das rajadas de vento",
+          "precipitation": "Precipitação"
         },
         "day": "Dia",
         "night": "Noite",
+        "forecast": "Previsão",
+        "forecast_daily": "Previsão diária",
+        "forecast_hourly": "Previsão horária",
+        "forecast_twice_daily": "Previsão duas vezes ao dia",
         "daily": "Diariamente",
         "hourly": "Horário",
+        "twice_daily": "Duas vezes ao dia",
         "high": "Alto",
-        "low": "Baixo"
+        "low": "Baixo",
+        "cardinal_direction": {
+          "e": "L",
+          "ene": "LNE",
+          "ese": "LSE",
+          "n": "N",
+          "ne": "NE",
+          "nne": "NNE",
+          "nw": "NO",
+          "nnw": "NNO",
+          "s": "S",
+          "se": "SE",
+          "sse": "SSE",
+          "ssw": "SSW",
+          "sw": "SW",
+          "w": "W",
+          "wnw": "WNW",
+          "wsw": "WSW"
+        }
+      },
+      "area": {
+        "area_not_found": "Área não encontrada."
+      },
+      "automation": {
+        "last_triggered": "Último acionamento",
+        "trigger": "Executar ações"
+      },
+      "camera": {
+        "not_available": "Imagem não disponível"
+      },
+      "cover": {
+        "position": "Posição",
+        "tilt_position": "Posição de inclinação",
+        "open_cover": "Abrir cobertura",
+        "close_cover": "Fechar cobertura",
+        "open_tilt_cover": "Abrir inclinação da cobertura",
+        "close_tilt_cover": "Fechar inclinação da cobertura",
+        "stop_cover": "Parar cobertura"
+      },
+      "date": {
+        "set_date": "Definir data"
+      },
+      "light": {
+        "brightness": "Brilho",
+        "color_temperature": "Temperatura de cor",
+        "hue": "Matiz",
+        "saturation": "Saturação",
+        "white_value": "Brilho do branco",
+        "color_brightness": "Brilho da cor",
+        "cold_white_value": "Brilho do branco frio",
+        "warm_white_value": "Brilho do branco quente",
+        "effect": "Efeito"
+      },
+      "logbook": {
+        "device_not_found": "{count,plural,one{Este cartão não usa mais nenhum dispositivo.} many{# dispositivos usados por este cartão não existem mais.} other{# dispositivos usados por este cartão não existem mais.}}"
+      },
+      "home-summary": {
+        "all_lights_off": "Todas desligadas",
+        "count_active_alerts": "{count} {count,plural,one{alerta ativo} many{alertas ativos} other{alertas ativos}}",
+        "count_lights_on": "{count} {count,plural,one{ligado} many{ligados} other{ligados}}",
+        "count_locks_unlocked": "{count} {count,plural,one{destrancado} many{destrancados} other{destrancados}}",
+        "count_alarms_disarmed": "{count} {count,plural,one{desarmado} many{desarmados} other{desarmados}}",
+        "count_warnings": "{count} {count,plural,one{aviso} many{avisos} other{avisos}}",
+        "all_secure": "Tudo seguro",
+        "no_media_playing": "Nenhum conteúdo em reprodução",
+        "count_media_playing": "{count} {count,plural,one{reproduzindo} many{reproduzindo} other{reproduzindo}}",
+        "count_maintenance_low_battery_issues": "{count} {count,plural,one{bateria fraca} many{baterias fracas} other{baterias fracas}}",
+        "count_maintenance_issues_unavailable_battery_entities": "{count} {count,plural,one{dispositivo indisponível} many{dispositivos indisponíveis} other{dispositivos indisponíveis}}",
+        "all_maintenance_good": "Tudo em ordem",
+        "count_persons_home": "{count} {count,plural,one{pessoa} many{pessoas} other{pessoas}} em casa",
+        "nobody_home": "Ninguém em casa"
+      },
+      "toggle-group": {
+        "all_off": "Todos desligados",
+        "all_on": "Todos ligados",
+        "some_on": "{on_count} de {total_count} {on_count,plural,one{ligado} many{ligados} other{ligados}}"
+      },
+      "discovered-devices": {
+        "title": "Dispositivos descobertos",
+        "count_devices": "{count} {count,plural,one{dispositivo para adicionar} many{dispositivos para adicionar} other{dispositivos para adicionar}}",
+        "no_devices": "Nenhum dispositivo para adicionar"
+      },
+      "select": {
+        "option": "Opção"
+      },
+      "update": {
+        "installing": "Instalando",
+        "installing_with_progress": "Instalando ({progress}%)",
+        "up_to_date": "Atualizado"
+      },
+      "text": {
+        "empty_value": "(valor vazio)"
+      },
+      "valve": {
+        "open_valve": "Abrir válvula",
+        "close_valve": "Fechar válvula",
+        "stop_valve": "Parar válvula"
       }
     },
     "common": {
@@ -163,7 +385,11 @@
       "loading": "Carregando",
       "refresh": "Atualizar",
       "cancel": "Cancelar",
+      "upload_file_too_large": "O arquivo enviado {name} é muito grande",
+      "upload_image_too_large": "A imagem enviada {name} é muito grande",
+      "unknown_error": "Erro desconhecido",
       "delete": "Excluir",
+      "delete_all": "Excluir tudo",
       "download": "Baixar",
       "duplicate": "Duplicata",
       "remove": "Remover",
@@ -172,45 +398,66 @@
       "update": "Atualizar",
       "hide": "Ocultar",
       "close": "Fechar",
+      "dismiss_alert": "Descartar alerta",
       "clear": "Limpar",
+      "leave": "Sair",
+      "stay": "Ficar",
       "next": "Próximo",
       "back": "Voltar",
       "undo": "Desfazer",
       "redo": "Refazer",
+      "move": "Mover",
       "save": "Salvar",
       "apply": "Aplicar",
       "add": "Adicionar",
       "auto": "Automático",
       "create": "Criar",
       "edit": "Editar",
+      "edit_item": "Editar {name}",
+      "submit": "Enviar",
       "rename": "Renomear",
       "reset": "Redefinir",
+      "ok": "OK",
       "yes": "Sim",
       "no": "Não",
       "not_now": "Não agora",
       "skip": "Ignorar",
+      "menu": "Menu",
+      "overflow_menu": "Menu de overflow",
       "help": "Ajuda",
+      "successfully_saved": "Salvo com sucesso",
+      "successfully_deleted": "Excluído com sucesso",
+      "deleting_failed": "Falha ao excluir",
       "error_required": "Obrigatório",
       "copied": "Copiado",
       "copied_clipboard": "Copiado para a área de transferência",
       "name": "Nome",
       "optional": "opcional",
       "default": "Padrão",
+      "dont_save": "Não salvar",
       "copy": "Copiar",
       "show": "Mostrar",
       "replace": "Substituir",
+      "append": "Anexar",
+      "supports_markdown": "Suporta {markdown_help_link}",
+      "markdown": "Markdown",
       "none": "Nenhum",
       "first": "Primeira",
       "last": "Última"
     },
     "components": {
       "safe_area_tool": {
+        "title": "Área segura",
         "top": "Superior",
         "presets": {
           "none": "Nenhum",
           "portrait": "Retrato",
           "landscape": "Paisagem"
-        }
+        },
+        "bottom": "Parte inferior",
+        "left": "Esquerda",
+        "right": "Direita",
+        "highlight": "Destacar"
       },
       "input": {
         "clear": "Limpar",
@@ -219,35 +466,81 @@
       },
       "selectors": {
         "serial_port": {
+          "enter_manually": "Inserir manualmente",
+          "device_in_area": "{device}, {area}",
+          "used_by": "Usado por {integrations}",
           "type": {
-            "unnamed": "Outro"
+            "recommended": "Recomendado para {integration}",
+            "serial_proxy": "Proxies serial",
+            "integration": "Fornecido pela integração",
+            "usb": "USB",
+            "embedded": "Integrado",
+            "unnamed": "Outro",
+            "not_recommended": "Não recomendado"
           }
         },
         "duration": {
-          "duration": "Duração"
+          "duration": "Duração",
+          "offset": {
+            "none": "Sem deslocamento",
+            "before": "Antes",
+            "after": "Depois"
+          },
+          "summary": {
+            "offset_negative": "{duration} antes",
+            "offset_positive": "{duration} depois",
+            "signed_negative": "-{duration}",
+            "signed_positive": "+{duration}"
+          }
         },
         "period": {
           "periods": {
-            "none": "Nenhum"
+            "none": "Nenhum",
+            "tomorrow": "Amanhã",
+            "next_week": "Próxima semana",
+            "next_month": "Próximo mês",
+            "next_7d": "Próximos 7 dias",
+            "next_30d": "Próximos 30 dias"
           }
         },
         "selector": {
+          "options": "Opções do seletor",
           "type": "Tipo",
+          "multiple": "Múltiplos",
           "mode": "Modo",
           "types": {
             "action": "Ação",
             "area": "Área",
+            "attribute": "Atributo",
+            "boolean": "Booleano",
+            "color_temp": "Temperatura de cor",
+            "condition": "Condição",
             "date": "Data",
+            "datetime": "Data e hora",
+            "device": "Dispositivo",
             "duration": "Duração",
+            "entity": "Entidade",
+            "icon": "Ícone",
             "location": "Localização",
+            "media": "Mídia",
             "number": "Número",
+            "object": "Objeto",
+            "color_rgb": "Cor RGB",
             "select": "Selecionar",
             "state": "Estado",
             "target": "Alvo",
             "template": "Modelo",
             "text": "Texto",
             "theme": "Tema",
-            "time": "Horário"
+            "time": "Horário",
+            "manual": "Entrada manual"
+          },
+          "duration_mode": {
+            "options": {
+              "positive": "Apenas positivos",
+              "signed": "Positivos ou negativos",
+              "offset": "Antes ou depois"
+            }
           }
         },
         "text": {
@@ -257,41 +550,136 @@
         "numeric_threshold": {
           "unit": "Unidade",
           "number": "Número",
+          "entity": "Entidade",
           "from": "De",
-          "to": "Até"
+          "to": "Até",
+          "row_label": {
+            "above": "acima de {value}",
+            "below": "abaixo de {value}",
+            "between": "entre {from} e {to}",
+            "outside": "fora de {from} e {to}"
+          },
+          "crossed": {
+            "type": "Dispara quando o valor passa",
+            "above": "Acima",
+            "below": "Abaixo",
+            "between": "No intervalo",
+            "outside": "Fora do intervalo"
+          },
+          "changed": {
+            "type": "Dispara quando o valor muda",
+            "any": "Qualquer alteração",
+            "above": "Acima",
+            "below": "Abaixo",
+            "between": "No intervalo",
+            "outside": "Fora do intervalo"
+          },
+          "is": {
+            "type": "Verifica se o valor é",
+            "above": "Acima",
+            "below": "Abaixo",
+            "between": "No intervalo",
+            "outside": "Fora do intervalo"
+          }
         },
         "automation_behavior": {
           "trigger": {
             "options": {
               "first": {
-                "label": "Primeira"
+                "label": "Primeira",
+                "row_label": "primeiro de",
+                "description": "Dispara na primeira vez em que qualquer alvo muda"
               },
               "all": {
-                "label": "Todos"
+                "label": "Todos",
+                "row_label": "todos de",
+                "description": "Dispara uma vez que todos os alvos tenham mudado"
+              },
+              "each": {
+                "label": "Cada",
+                "row_label": "cada um de",
+                "description": "Dispara uma vez para cada alvo que muda"
               }
             }
           },
           "condition": {
             "options": {
               "any": {
-                "label": "Qualquer"
+                "label": "Qualquer",
+                "row_label": "qualquer um de",
+                "description": "É verdadeiro se algum alvo corresponder ao estado desejado"
               },
               "all": {
-                "label": "Todos"
+                "label": "Todos",
+                "row_label": "todos de",
+                "description": "É verdadeiro se todos os alvos corresponderem ao estado desejado"
               }
             }
           }
+        },
+        "media": {
+          "pick_media_player": "Selecionar reprodutor de mídia",
+          "browse_not_supported": "O reprodutor de mídia não oferece suporte à navegação por mídia.",
+          "pick_media": "Escolher mídia",
+          "browse_media": "Navegar por mídia",
+          "manual": "Inserir o ID da mídia manualmente",
+          "media_content_id": "ID do conteúdo da mídia",
+          "media_content_type": "Tipo do conteúdo da mídia",
+          "media_content_id_detail": "O ID do conteúdo a ser reproduzido. Depende da plataforma.",
+          "media_content_type_detail": "O tipo do conteúdo a ser reproduzido, como imagem, música, programa de TV, vídeo, episódio, canal ou playlist."
+        },
+        "file": {
+          "upload_failed": "Falha no envio",
+          "unknown_file": "Arquivo desconhecido"
+        },
+        "image": {
+          "image": "imagem",
+          "select_image_with_label": "Selecionar {label}",
+          "upload": "Enviar imagem",
+          "url": "Local path or web URL"
+        },
+        "background": {
+          "yaml_info": "A imagem de fundo é definida por meio do editor YAML."
+        },
+        "template": {
+          "yaml_warning": "Parece que você pode estar digitando YAML neste campo de modelo (foi encontrado '‘{string}’'), o que provavelmente está incorreto. Este campo destina-se apenas a modelos (por exemplo, '{{ states(sensor.test) > 0 }}’).",
+          "learn_more": "Saiba mais sobre modelagem"
         }
       },
       "logbook": {
+        "entries_not_found": "Nenhuma atividade encontrada.",
+        "automation_triggered": "Disparado",
         "script_ran": "Executado",
+        "view_trace": "Visualizar rastreamento",
+        "numeric_state_of": "estado numérico de",
+        "state_of": "estado de",
+        "event": "evento",
+        "time": "hora",
+        "time_pattern": "padrão de hora",
+        "homeassistant_stopping": "Home Assistant parando",
+        "homeassistant_starting": "Home Assistant iniciando",
         "cause": {
-          "scheduled": "Programado"
+          "by": "Por {name}",
+          "by_automation": "Por automação: {name}",
+          "by_script": "Por script: {name}",
+          "by_state_change": "Por alteração de estado: {name}",
+          "scheduled": "Programado",
+          "via": "Via {name}"
         },
+        "retrieval_error": "Não foi possível carregar a atividade",
         "messages": {
+          "detected_event_no_type": "Evento detectado",
+          "pressed": "Pressionado",
+          "activated": "Ativado",
           "scanned": "Varrido",
           "updated": "Atualizado",
-          "ran": "Executado"
+          "sent": "Enviado",
+          "detected": "Detectado",
+          "transcribed": "Transcrito",
+          "spoke": "Falou",
+          "responded": "Respondeu",
+          "ran": "Executado",
+          "command_sent": "Comando enviado"
         }
       },
       "related-items": {
@@ -301,80 +689,189 @@
       },
       "entity": {
         "entity-picker": {
+          "choose_entity": "Escolha uma entidade",
+          "entity": "Entidade",
+          "add": "Adicionar entidade",
           "edit": "Editar",
-          "clear": "Limpar"
+          "clear": "Limpar",
+          "no_entities": "Você não tem nenhuma entidade",
+          "no_match": "Nenhuma entidade encontrada para {term}",
+          "show_entities": "Mostrar entidades",
+          "new_entity": "Cria uma nova entidade",
+          "placeholder": "Selecione uma entidade",
+          "create_helper": "Criar um novo {domain, select, \n undefined {} \n other {{domain} }\n }assistente",
+          "unknown": "Entidade desconhecida selecionada"
         },
         "entity-name-picker": {
           "types": {
-            "area": "Área"
+            "floor": "Andar",
+            "area": "Área",
+            "device": "Dispositivo",
+            "entity": "Entidade",
+            "area_missing": "Nenhuma área atribuída",
+            "floor_missing": "Nenhum andar atribuído",
+            "device_missing": "Nenhum dispositivo relacionado"
           },
+          "mode_composed": "Composto",
           "mode_custom": "Personalizado",
-          "add": "Adicionar"
+          "add": "Adicionar",
+          "search": "Pesquisar nome",
+          "custom_name": "Nome personalizado",
+          "no_more_parts": "Não há mais nada para adicionar"
         },
         "entity-state-picker": {
-          "state": "Estado"
+          "state": "Estado",
+          "add_custom_state": "Adicionar estado personalizado"
         },
         "entity-state-content-picker": {
-          "add": "Adicionar"
+          "add": "Adicionar",
+          "custom_attribute": "Atributo personalizado"
+        },
+        "entity-attribute-picker": {
+          "attribute": "Atributo",
+          "show_attributes": "Mostrar atributos"
         }
       },
       "target-picker": {
+        "add_target": "Adicionar destino",
         "remove": "Remover",
+        "remove_floor_id": "Remover andar",
+        "remove_area_id": "Remover área",
+        "remove_device_id": "Remover dispositivo",
+        "remove_entity_id": "Remover entidade",
+        "remove_label_id": "Remover rótulo",
+        "floor_not_found": "Andar não encontrado",
+        "area_not_found": "Área não encontrada",
+        "device_not_found": "Dispositivo não encontrado",
+        "entity_not_found": "Entidade não encontrada",
+        "label_not_found": "Rótulo não encontrado",
+        "device_replaced_headline": "Dispositivo substituído",
+        "device_replaced": "Substituído por {count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+        "device_replaced_by_one": "Substituído por {device}",
         "replace_update": "Atualizar",
+        "devices_count": "{count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+        "entities_count": "{count} {count,plural,one{entidade} many{entidades} other{entidades}}",
+        "entities_count_filtered": "{count}/{total} {total,plural,one{entidade} many{entidades} other{entidades}}",
+        "target_details": "Detalhes do destino",
+        "no_targets": "Nenhum destino",
+        "no_target_found": "Nenhum destino encontrado para {term}",
         "type": {
           "area": "Área",
-          "label": "Rótulo"
+          "areas": "Áreas",
+          "device": "Dispositivo",
+          "devices": "Dispositivos",
+          "entity": "Entidade",
+          "entities": "Entidades",
+          "label": "Rótulo",
+          "labels": "Rótulos",
+          "floor": "Andar"
         }
       },
       "time-format-picker": {
         "formats": {
+          "relative": "Relativo",
+          "total": "Total",
+          "datetime": "Data e hora",
           "time": "Horário",
           "date": "Data"
+        },
+        "style": "Estilo do formato de horário",
+        "styles": {
+          "short": "Curto",
+          "long": "Longo"
         }
       },
       "filter-entity-types": {
         "caption": "Tipo",
-        "expand": "Expandir"
+        "no_device_class": "Sem tipo",
+        "expand": "Expandir",
+        "collapse": "Recolher"
       },
       "subpage-data-table": {
+        "filters": "Filtros",
+        "show_results": "Mostrar {number} resultados",
         "clear_filter": "Limpar filtro",
+        "close_filter": "Fechar filtros",
+        "exit_selection_mode": "Sair do modo de seleção",
+        "enter_selection_mode": "Entrar no modo de seleção",
+        "sort_by": "Ordenar por {sortColumn}",
+        "group_by": "Agrupar por {groupColumn}",
+        "dont_group_by": "Não agrupar",
+        "collapse_all_groups": "Recolher tudo",
+        "expand_all_groups": "Expandir tudo",
         "select": "Selecionar",
-        "select_all": "Selecionar todas"
+        "selected": "Selecionado {selected}",
+        "select_all": "Selecionar todas",
+        "select_none": "Não selecionar nada",
+        "settings": "Personalizar tabela"
       },
       "config-entry-picker": {
         "config_entry": "Integração"
       },
       "conversation-agent-picker": {
-        "none": "Nenhum"
+        "conversation_agent": "Agente de conversação",
+        "none": "Nenhum",
+        "settings": "Configurações do agente"
       },
       "country-picker": {
-        "country": "País"
+        "country": "País",
+        "no_match": "Nenhum país encontrado para {term}",
+        "no_countries": "Nenhum país disponível"
       },
       "timezone-picker": {
-        "time_zone": "Fuso horário"
+        "time_zone": "Fuso horário",
+        "no_match": "Nenhum fuso horário encontrado para {term}",
+        "no_timezones": "Nenhum fuso horário disponível"
       },
       "pipeline-picker": {
-        "pipeline": "Assistente"
+        "pipeline": "Assistente",
+        "preferred": "Assistente preferido ({preferred})",
+        "last_used": "Último assistente usado"
       },
       "theme-picker": {
-        "theme": "Tema"
+        "theme": "Tema",
+        "no_theme": "Nenhum tema"
       },
       "language-picker": {
-        "language": "Idioma"
+        "language": "Idioma",
+        "no_match": "Nenhum idioma encontrado para {term}",
+        "no_languages": "Nenhum idioma disponível"
       },
       "tts-picker": {
+        "tts": "Síntese de fala",
         "none": "Nenhum"
       },
       "tts-voice-picker": {
+        "voice": "Voz",
         "none": "Nenhum"
       },
       "user-picker": {
-        "user": "Usuário"
+        "no_match": "Nenhum usuário encontrado para {term}",
+        "user": "Usuário",
+        "add_user": "Adicionar usuário",
+        "unknown": "Usuário desconhecido selecionado"
       },
       "device-picker": {
         "clear": "Limpar",
+        "toggle": "Alternar",
+        "show_devices": "Mostrar dispositivos",
+        "no_devices": "Nenhum dispositivo disponível",
+        "no_match": "Nenhum dispositivo encontrado para {term}",
+        "device": "Dispositivo",
+        "parent_device": "Dispositivo pai",
+        "unnamed_device": "Dispositivo sem nome",
+        "no_area": "Nenhuma área",
+        "placeholder": "Selecione um dispositivo",
+        "unknown": "Dispositivo desconhecido selecionado",
+        "device_replaced": "Dispositivo substituído",
+        "device_replaced_by_one": "Este dispositivo não existe mais. Foi substituído por {device}.",
+        "device_replaced_by_one_integration": "Este dispositivo não existe mais. Foi substituído por {device} de {integration}.",
+        "device_replaced_by_multiple": "Este dispositivo não existe mais. Foi substituído por {count} dispositivos; selecione aqui qual usar.",
         "replace_update": "Atualizar",
+        "replace_choose": "Escolher",
         "replaced_dialog": {
+          "title": "Substituir dispositivo",
+          "description": "Este dispositivo foi substituído por vários dispositivos. Escolha qual usar.",
           "recommended": "Recomendado"
         }
       },
@@ -476,6 +973,7 @@
         "class": {
           "app": "Aplicativo",
           "directory": "Biblioteca",
+          "url": "URL",
           "video": "Vídeo"
         }
       },
@@ -540,6 +1038,21 @@
       "suggest_with_ai": {
         "label": "Sugerir",
         "suggesting_2": "Sugirindo…"
+      },
+      "form": {
+        "validation_failed": "Falha na validação do formulário."
+      },
+      "currency-picker": {
+        "currency": "Moeda",
+        "no_match": "Nenhuma moeda encontrada para {term}",
+        "no_currencies": "Nenhuma moeda disponível"
+      },
+      "blueprint-picker": {
+        "select_blueprint": "Selecionar um blueprint"
+      },
+      "device-class-picker": {
+        "device_class": "Classe do dispositivo",
+        "add": "Adicionar classe de dispositivo"
       }
     },
     "panel": {
@@ -549,7 +1062,8 @@
           "documentation": "Documentação",
           "configure": "Configurar",
           "system_hardware": {
-            "name": "Nome"
+            "name": "Nome",
+            "id": "ID"
           }
         },
         "info": {
@@ -702,6 +1216,7 @@
             },
             "detail": {
               "title": "Título",
+              "url": "URL",
               "delete": "Excluir",
               "update": "Atualizar",
               "create": "Criar"
@@ -711,11 +1226,13 @@
             "caption": "Recursos",
             "picker": {
               "headers": {
+                "url": "URL",
                 "type": "Tipo",
                 "delete": "Excluir"
               }
             },
             "detail": {
+              "url": "URL",
               "delete": "Excluir",
               "update": "Atualizar",
               "create": "Criar"
@@ -870,6 +1387,7 @@
             "triggers": {
               "header": "Quando",
               "add": "Adicionar gatilho",
+              "id": "Trigger ID",
               "optional": "Opcional",
               "rename": "Renomear",
               "copy": "Copiar",
@@ -1219,6 +1737,7 @@
             "repositories": "Repositórios"
           },
           "repositories": {
+            "url": "URL",
             "add_title": "Adicionar repositório",
             "add": "Adicionar",
             "remove": "Remover"
@@ -1359,6 +1878,9 @@
             "retention_presets": {
               "custom": "Personalizado"
             }
+          },
+          "emergency_kit_file": {
+            "url": "URL:"
           },
           "encryption_key": {
             "download_emergency_kit_action": "Baixar",
@@ -1539,6 +2061,7 @@
             }
           },
           "add": {
+            "url": "Blueprint address",
             "import_btn": "Visualizar"
           }
         },
@@ -1631,6 +2154,7 @@
             "password": "Senha",
             "change_password": "Alterar senha",
             "update_user": "Atualizar",
+            "id": "ID",
             "owner": "Proprietário",
             "group": "Grupo",
             "active": "Ativo",
@@ -1964,6 +2488,9 @@
             "energy_devices_detail_graph": {
               "other": "Outro"
             }
+          },
+          "picture-elements": {
+            "url": "Open window to {url_path}"
           }
         },
         "unused_entities": {
@@ -2043,6 +2570,7 @@
             "actions": {
               "default_action": "Padrão",
               "navigate": "Navegar",
+              "url": "URL",
               "none": "Nada"
             }
           },
@@ -2181,6 +2709,7 @@
               "title": "Título",
               "theme": "Tema",
               "unit": "Unidade",
+              "url": "URL",
               "state": "Estado",
               "search": "Pesquisa",
               "features": "Recursos",
@@ -2364,6 +2893,11 @@
           "badge_picker": {
             "no_description": "Nenhuma descrição disponível.",
             "custom_badge": "Comunidade"
+          },
+          "strategy": {
+            "iframe": {
+              "url": "URL"
+            }
           }
         },
         "components": {
@@ -2856,6 +3390,65 @@
     },
     "notification_toast": {
       "dismiss": "Ignorar"
+    },
+    "backup": {
+      "upload_backup": "Fazer upload do backup"
+    },
+    "card_features": {
+      "area_controls": {
+        "light": {
+          "on": "Ligar as luzes da área",
+          "off": "Desligar as luzes da área"
+        },
+        "fan": {
+          "on": "Ligar os ventiladores da área",
+          "off": "Desligar os ventiladores da área"
+        },
+        "switch": {
+          "on": "Ligar os interruptores da área",
+          "off": "Desligar os interruptores da área"
+        },
+        "cover-awning": {
+          "on": "Abrir as coberturas de toldo da área",
+          "off": "Fechar as coberturas de toldo da área"
+        },
+        "cover-blind": {
+          "on": "Abrir as persianas da área",
+          "off": "Fechar as persianas da área"
+        },
+        "cover-curtain": {
+          "on": "Abrir as cortinas da área",
+          "off": "Fechar as cortinas da área"
+        },
+        "cover-damper": {
+          "on": "Abrir os amortecedores da área",
+          "off": "Fechar os amortecedores da área"
+        },
+        "cover-door": {
+          "on": "Abrir as portas da área",
+          "off": "Fechar as portas da área"
+        },
+        "cover-garage": {
+          "on": "Abrir a porta da garagem",
+          "off": "Fechar a porta da garagem"
+        },
+        "cover-gate": {
+          "on": "Abrir os portões da área",
+          "off": "Fechar os portões da área"
+        },
+        "cover-shade": {
+          "on": "Abrir as venezianas da área",
+          "off": "Fechar as venezianas da área"
+        },
+        "cover-shutter": {
+          "on": "Abrir as persianas da área",
+          "off": "Fechar as persianas da área"
+        },
+        "cover-window": {
+          "on": "Abrir as janelas da área",
+          "off": "Fechar as janelas da área"
+        }
+      }
     }
   },
   "landing-page": {

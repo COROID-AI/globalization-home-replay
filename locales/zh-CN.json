@@ -1,14 +1,22 @@
 {
   "panel": {
+    "demo": "演示",
+    "apps": "应用",
+    "energy": "能源",
     "calendar": "日历",
     "config": "设置",
     "states": "概览",
     "map": "图谱",
     "logbook": "活动记录",
     "history": "历史记录",
+    "todo": "待办事项列表",
+    "media_browser": "媒体",
     "profile": "个人资料",
+    "light": "灯光",
     "security": "安全",
+    "climate": "气候",
     "home": "概览",
+    "maintenance": "维护",
     "notfound": "页面未找到"
   },
   "state": {
@@ -19,74 +27,140 @@
   },
   "state_badge": {
     "default": {
-      "error": "错误"
+      "unknown": "未知",
+      "unavailable": "不可用",
+      "error": "错误",
+      "entity_not_found": "实体未找到"
     },
     "person": {
-      "home": "首页"
+      "home": "首页",
+      "not_home": "外出"
+    },
+    "alarm_control_panel": {
+      "armed": "已设防",
+      "disarmed": "撤防",
+      "pending": "待处理",
+      "arming": "设防中",
+      "disarming": "撤防",
+      "triggered": "触发"
     }
   },
   "groups": {
-    "owner": "所有者"
+    "owner": "所有者",
+    "system-admin": "管理员",
+    "system-users": "用户",
+    "system-read-only": "只读用户"
   },
   "config_entry": {
     "disabled_by": {
       "user": "用户",
-      "integration": "集成"
+      "integration": "集成",
+      "config_entry": "配置条目",
+      "device": "设备"
     },
     "hidden_by": {
       "user": "用户",
-      "integration": "集成"
+      "integration": "集成",
+      "device": "设备"
     }
   },
   "ui": {
     "init": {
       "loading": "正在加载...",
+      "migration": "数据库升级正在进行中，Home Assistant 在升级完成前不会启动。\n\n升级可能需要较长时间才能完成，请耐心等待。",
+      "project_from": "来自该项目的项目",
       "error": {
-        "retry_now": "立即重试"
+        "title": "无法连接到 Home Assistant。",
+        "retrying": "{seconds,plural,other{# 秒}} 后重试...",
+        "retry_now": "立即重试",
+        "nabu_casa": "您看到此屏幕可能是因为您的 Home Assistant 当前未连接。您可以从您的 {account_link} 让它上线。",
+        "nabu_casa_account": "Nabu Casa 账户页面"
       }
     },
     "card": {
       "common": {
         "turn_on": "启用",
-        "turn_off": "关闭"
+        "turn_off": "关闭",
+        "toggle": "切换",
+        "entity_not_found": "实体未找到"
       },
       "alarm_control_panel": {
         "code": "验证码",
         "clear_code": "清除",
+        "disarm": "撤防",
+        "arm": "设防",
+        "arm_home": "设居家防护",
+        "arm_away": "设外出防护",
+        "arm_night": "设夜间防护",
+        "arm_vacation": "设度假防护",
+        "arm_custom_bypass": "自定义旁路",
+        "modes_label": "模式",
         "modes": {
+          "armed_away": "外出",
           "armed_home": "首页",
           "armed_night": "夜色",
-          "armed_custom_bypass": "自定义"
+          "armed_vacation": "度假",
+          "armed_custom_bypass": "自定义",
+          "disarmed": "已撤防"
         }
       },
       "button": {
         "press": "媒体"
       },
       "climate": {
+        "currently": "当前",
+        "on_off": "开 / 关",
+        "target_temperature_entity": "{name} 目标温度",
+        "target_temperature_mode": "{name} 目标温度 {mode}",
+        "current_temperature": "{name} 当前温度",
+        "heating": "{name} 加热",
+        "cooling": "{name} 制冷",
+        "drying": "{name} 除湿",
+        "fan": "{name} 仅风扇",
         "high": "较高",
         "low": "低",
         "mode": "模式",
-        "target": "目标值"
+        "preset": "预设",
+        "target_label": "{action} 至目标",
+        "target": "目标值",
+        "humidity_target": "湿度目标"
       },
       "counter": {
         "actions": {
+          "increment": "增加",
+          "decrement": "减少",
           "reset": "重置"
         }
       },
       "fan": {
+        "preset_mode": "预设模式",
+        "oscillate": "摆动",
+        "direction": "方向",
+        "forward": "正向",
+        "reverse": "反向",
         "speed": {
           "low": "低优先级",
           "medium": "中",
-          "high": "高"
+          "high": "高",
+          "numbered": "速度 {speed}"
         }
       },
       "humidifier": {
+        "humidity": "目标湿度",
         "state": "状态",
-        "mode": "模式"
+        "mode": "模式",
+        "target_humidity_entity": "{name} 目标湿度",
+        "current_humidity_entity": "{name} 当前湿度",
+        "humidifying": "{name} 加湿",
+        "drying": "{name} 除湿",
+        "on_entity": "{name} 开启"
       },
       "lawn_mower": {
         "actions": {
-          "pause": "暂停"
+          "resume_mowing": "继续割草",
+          "start_mowing": "开始割草",
+          "pause": "暂停",
+          "dock": "返回基站"
         }
       },
       "lock": {
@@ -154,6 +228,38 @@
         "hourly": "每小时",
         "high": "高",
         "low": "低优先级"
+      },
+      "area": {
+        "area_not_found": "区域未找到。"
+      },
+      "automation": {
+        "last_triggered": "上次触发",
+        "trigger": "运行操作"
+      },
+      "camera": {
+        "not_available": "图像不可用"
+      },
+      "cover": {
+        "position": "位置",
+        "tilt_position": "倾斜位置",
+        "open_cover": "打开遮盖物",
+        "close_cover": "关闭遮盖物",
+        "open_tilt_cover": "打开遮盖物倾斜",
+        "close_tilt_cover": "关闭遮盖物倾斜",
+        "stop_cover": "停止遮盖物"
+      },
+      "date": {
+        "set_date": "设置日期"
+      },
+      "light": {
+        "brightness": "亮度",
+        "color_temperature": "色温",
+        "hue": "色相",
+        "saturation": "饱和度",
+        "white_value": "白光亮度",
+        "color_brightness": "颜色亮度",
+        "cold_white_value": "冷白光亮度",
+        "warm_white_value": "暖白光亮度"
       }
     },
     "common": {
@@ -283,6 +389,9 @@
               }
             }
           }
+        },
+        "image": {
+          "url": "Local path or web URL"
         }
       },
       "logbook": {
@@ -480,6 +589,7 @@
         "class": {
           "app": "应用",
           "directory": "库",
+          "url": "URL",
           "video": "视频"
         }
       },
@@ -553,7 +663,8 @@
           "documentation": "文档",
           "configure": "配置",
           "system_hardware": {
-            "name": "名称"
+            "name": "名称",
+            "id": "ID"
           }
         },
         "info": {
@@ -711,6 +822,7 @@
             },
             "detail": {
               "title": "标题",
+              "url": "URL",
               "delete": "删除",
               "update": "更新",
               "create": "创建"
@@ -720,11 +832,13 @@
             "caption": "资源",
             "picker": {
               "headers": {
+                "url": "URL",
                 "type": "类型",
                 "delete": "删除"
               }
             },
             "detail": {
+              "url": "URL",
               "delete": "删除",
               "update": "更新",
               "create": "创建"
@@ -883,6 +997,7 @@
             "triggers": {
               "header": "时间",
               "add": "添加触发器",
+              "id": "Trigger ID",
               "optional": "可选",
               "rename": "重命名",
               "copy": "复制",
@@ -1240,6 +1355,7 @@
             "repositories": "代码库"
           },
           "repositories": {
+            "url": "URL",
             "add_title": "添加代码仓库",
             "add": "添加",
             "remove": "删除"
@@ -1388,6 +1504,9 @@
             "retention_presets": {
               "custom": "自定义"
             }
+          },
+          "emergency_kit_file": {
+            "url": "URL:"
           },
           "encryption_key": {
             "download_emergency_kit_action": "下载",
@@ -1573,6 +1692,7 @@
             }
           },
           "add": {
+            "url": "Blueprint address",
             "import_btn": "预览"
           }
         },
@@ -1666,6 +1786,7 @@
             "password": "密码",
             "change_password": "更改密码",
             "update_user": "更新",
+            "id": "ID",
             "owner": "所有者",
             "group": "组",
             "active": "已激活",
@@ -2010,6 +2131,9 @@
             "energy_devices_detail_graph": {
               "other": "其他"
             }
+          },
+          "picture-elements": {
+            "url": "Open window to {url_path}"
           }
         },
         "unused_entities": {
@@ -2097,6 +2221,7 @@
             "actions": {
               "default_action": "默认",
               "navigate": "导航",
+              "url": "URL",
               "none": "无"
             }
           },
@@ -2243,6 +2368,7 @@
               "title": "标题",
               "theme": "主题",
               "unit": "单元测试",
+              "url": "URL",
               "state": "状态",
               "search": "搜索",
               "features": "功能特性",
@@ -2430,6 +2556,11 @@
           "badge_picker": {
             "no_description": "暂无可用描述。",
             "custom_badge": "社区"
+          },
+          "strategy": {
+            "iframe": {
+              "url": "URL"
+            }
           }
         },
         "components": {
@@ -2928,6 +3059,9 @@
     },
     "notification_toast": {
       "dismiss": "忽略"
+    },
+    "backup": {
+      "upload_backup": "上传备份"
     }
   },
   "landing-page": {
