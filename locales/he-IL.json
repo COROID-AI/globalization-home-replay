@@ -1,14 +1,22 @@
 {
   "panel": {
+    "demo": "דמו",
+    "apps": "אפליקציות",
+    "energy": "אנרגיה",
     "calendar": "לוח שנה",
     "config": "הגדרות",
     "states": "סקירה כללית",
     "map": "מפה",
     "logbook": "פעילות חיובית",
     "history": "היסטוריה",
+    "todo": "רשימות מטלות",
+    "media_browser": "מדיה",
     "profile": "פרופיל",
+    "light": "אורות",
     "security": "אבטחה",
+    "climate": "אקלים",
     "home": "סקירה כללית",
+    "maintenance": "תחזוקה",
     "notfound": "הדף לא נמצא"
   },
   "state": {
@@ -19,99 +27,191 @@
   },
   "state_badge": {
     "default": {
-      "error": "שגיאה"
+      "unknown": "לא ידוע",
+      "unavailable": "לא זמין",
+      "error": "שגיאה",
+      "entity_not_found": "ישות לא נמצאה"
     },
     "person": {
-      "home": "בית"
+      "home": "בית",
+      "not_home": "בחוץ"
+    },
+    "alarm_control_panel": {
+      "armed": "מאובטח",
+      "disarmed": "ביטול אבטחה",
+      "pending": "ממתין",
+      "arming": "מאובטח כעת",
+      "disarming": "ביטול אבטחה",
+      "triggered": "הופעל"
     }
   },
   "groups": {
-    "owner": "בעלים"
+    "owner": "בעלים",
+    "system-admin": "מנהלים",
+    "system-users": "משתמשים",
+    "system-read-only": "משתמשים לקריאה בלבד"
   },
   "config_entry": {
     "disabled_by": {
       "user": "משתמש",
-      "integration": "אינטגרציה"
+      "integration": "אינטגרציה",
+      "config_entry": "רשומת תצורה",
+      "device": "התקן"
     },
     "hidden_by": {
       "user": "משתמש",
-      "integration": "אינטגרציה"
+      "integration": "אינטגרציה",
+      "device": "התקן"
     }
   },
   "ui": {
     "init": {
       "loading": "טוען...",
+      "migration": "שדרוג מסד הנתונים בעיצומו; Home Assistant לא יתחיל עד שהשדרוג יסתיים.\n\nייתכן שיידרש זמן רב להשלמת השדרוג; אנא היו סבלניים.",
+      "project_from": "פרויקט מה",
       "error": {
-        "retry_now": "נסה שוב כעת"
+        "title": "לא ניתן להתחבר ל-Home Assistant.",
+        "retrying": "מנסים שוב בעוד {seconds,plural,one{# שנייה} two{# שניות} other{# שניות}}...",
+        "retry_now": "נסה שוב כעת",
+        "nabu_casa": "ייתכן שאתם רואים את המסך הזה מכיוון ש-Home Assistant שלכם אינו מחובר כרגע. ניתן לבקש ממנו להתחבר מ-{account_link} שלכם.",
+        "nabu_casa_account": "דף חשבון Nabu Casa"
       }
     },
     "card": {
       "common": {
         "turn_on": "הפעל",
-        "turn_off": "כיבוי"
+        "turn_off": "כיבוי",
+        "toggle": "הפעלה/כיבוי",
+        "entity_not_found": "ישות לא נמצאה"
       },
       "alarm_control_panel": {
         "code": "קוד",
         "clear_code": "נקה",
+        "disarm": "ביטול אבטחה",
+        "arm": "אבטחה",
+        "arm_home": "אבטחה בבית",
+        "arm_away": "אבטחה בחוץ",
+        "arm_night": "אבטחה לילית",
+        "arm_vacation": "אבטחה לחופשה",
+        "arm_custom_bypass": "עקיפה מותאמת אישית",
+        "modes_label": "מצבים",
         "modes": {
+          "armed_away": "בחוץ",
           "armed_home": "בית",
           "armed_night": "לילה",
-          "armed_custom_bypass": "מותאם אישית"
+          "armed_vacation": "חופשה",
+          "armed_custom_bypass": "מותאם אישית",
+          "disarmed": "לא מאובטח"
         }
       },
       "button": {
         "press": "עיתונות"
       },
       "climate": {
+        "currently": "כעת",
+        "on_off": "מופעל / כבוי",
+        "target_temperature_entity": "{name} טמפרטורת יעד",
+        "target_temperature_mode": "{name} טמפרטורת יעד {mode}",
+        "current_temperature": "{name} טמפרטורה נוכחית",
+        "heating": "{name} חימום",
+        "cooling": "{name} קירור",
+        "drying": "{name} ייבוש",
+        "fan": "{name} מאוורר בלבד",
         "high": "גבוה",
         "low": "נמוך",
         "mode": "מצב",
-        "target": "יעד"
+        "preset": "הגדרה מוקדמת",
+        "target_label": "{action} ליעד",
+        "target": "יעד",
+        "humidity_target": "יעד לחות"
       },
       "counter": {
         "actions": {
+          "increment": "הגדלה",
+          "decrement": "הקטנה",
           "reset": "אפס"
         }
       },
       "fan": {
+        "preset_mode": "מצב מוגדר מראש",
+        "oscillate": "תנודה",
+        "direction": "כיוון",
+        "forward": "קדימה",
+        "reverse": "אחורה",
         "speed": {
           "low": "נמוך",
           "medium": "בינוני",
-          "high": "גבוה"
+          "high": "גבוה",
+          "numbered": "מהירות {speed}"
         }
       },
       "humidifier": {
+        "humidity": "לחות יעד",
         "state": "מצב",
-        "mode": "מצב"
+        "mode": "מצב",
+        "target_humidity_entity": "{name} לחות יעד",
+        "current_humidity_entity": "{name} לחות נוכחית",
+        "humidifying": "{name} הוספת לחות",
+        "drying": "{name} ייבוש",
+        "on_entity": "{name} מופעל"
       },
       "lawn_mower": {
         "actions": {
-          "pause": "השהה"
+          "resume_mowing": "המשך גיזום",
+          "start_mowing": "התחל גיזום",
+          "pause": "השהה",
+          "dock": "חזור לתחנה"
         }
       },
       "lock": {
+        "lock": "נעילה",
+        "unlock": "פתיחה",
         "open": "פתוח",
+        "open_door": "פתח דלת",
+        "open_door_confirm": "באמת לפתוח?",
         "open_door_done": "הושלם"
       },
       "repairs": {
         "title": "תיקונים",
+        "count_issues": "{count} {count,plural,one{בעיה} two{בעיות} other{בעיות}}",
         "no_issues": "אין בעיות."
       },
       "updates": {
         "title": "עדכונים",
+        "count_updates": "{count} {count,plural,one{עדכון זמין} two{עדכונים זמינים} other{עדכונים זמינים}}",
         "no_updates": "מעודכן"
       },
       "media_player": {
         "source": "מקור",
+        "sound_mode": "מצב שמע",
+        "browse_media": "עיון במדיה",
         "turn_on": "הפעל",
         "turn_off": "כיבוי",
+        "power": "הפעלה",
         "media_play": "הפעלה",
+        "media_play_pause": "נגן/השהה",
         "media_pause": "השהה",
         "media_stop": "לעצור",
+        "media_next_track": "רצועה הבאה",
+        "media_previous_track": "רצועה קודמת",
+        "volume_up": "הגברת עוצמת הקול",
+        "volume_down": "הנמכת עוצמת הקול",
         "volume_mute": "השתיקו",
+        "shuffle": "ערבוב",
         "repeat": "חזור",
+        "media_volume_up": "הגברת עוצמת הקול",
+        "media_volume_down": "הנמכת עוצמת הקול",
+        "media_volume_mute": "השתקת עוצמת הקול",
+        "media_volume_unmute": "ביטול השתקת עוצמת הקול",
+        "repeat_set": "מצב חזרה",
+        "shuffle_set": "ערבוב",
+        "text_to_speak": "טקסט לדיבור",
+        "nothing_playing": "אין דבר מתנגן",
+        "join": "הצטרפות",
+        "media_players": "נגני מדיה",
         "select_all": "בחר הכל",
-        "idle": "רגוע"
+        "idle": "רגוע",
+        "track_position": "מיקום הרצועה"
       },
       "persistent_notification": {
         "dismiss": "הסתר"
@@ -121,8 +221,13 @@
       },
       "script": {
         "running_single": "בתהליך…",
+        "running_queued": "{queued} בתור",
+        "running_parallel": "{active} פועל…",
         "cancel": "בטל",
-        "idle": "רגוע"
+        "cancel_multiple": "ביטול {number}",
+        "cancel_all": "ביטול הכול",
+        "idle": "רגוע",
+        "run_script": "הפעלת סקריפט"
       },
       "service": {
         "run": "הפעל"
@@ -131,29 +236,134 @@
         "actions": {
           "start": "התחל",
           "pause": "השהה",
-          "cancel": "בטל"
-        }
+          "cancel": "בטל",
+          "finish": "סיום",
+          "restart": "הפעלה מחדש",
+          "set": "הגדרה"
+        },
+        "presets": "הגדרות מוקדמות"
       },
       "vacuum": {
         "actions": {
+          "resume_cleaning": "המשך ניקוי",
+          "return_to_base": "חזרה לבסיס",
+          "start_cleaning": "התחלת ניקוי",
           "turn_on": "הפעל",
           "turn_off": "כיבוי"
         }
       },
       "water_heater": {
+        "on_off": "מופעל / כבוי",
+        "target_temperature": "טמפרטורת יעד",
+        "away_mode": "מצב היעדרות",
         "mode": "מצב"
       },
       "weather": {
         "attributes": {
+          "dew_point": "נקודת טל",
+          "air_pressure": "לחץ אוויר",
+          "humidity": "לחות",
           "temperature": "טמפרטורה",
-          "visibility": "נראות"
+          "visibility": "נראות",
+          "wind_speed": "מהירות רוח",
+          "wind_gust_speed": "מהירות משב רוח",
+          "precipitation": "משקעים"
         },
         "day": "יום",
         "night": "לילה",
         "daily": "יומי",
         "hourly": "שעתי",
         "high": "גבוה",
-        "low": "נמוך"
+        "low": "נמוך",
+        "cardinal_direction": {
+          "e": "מזרח",
+          "ene": "מזרח-צפון-מזרח",
+          "ese": "מזרח-דרום-מזרח",
+          "n": "צפון",
+          "ne": "צפון-מזרח",
+          "nne": "צפון-צפון-מזרח",
+          "nw": "צפון-מערב",
+          "nnw": "צפון-צפון-מערב",
+          "s": "דרום"
+        }
+      },
+      "area": {
+        "area_not_found": "אזור לא נמצא."
+      },
+      "automation": {
+        "last_triggered": "הופעל לאחרונה",
+        "trigger": "הפעל פעולות"
+      },
+      "camera": {
+        "not_available": "תמונה לא זמינה"
+      },
+      "cover": {
+        "position": "מיקום",
+        "tilt_position": "מיקום הטייה",
+        "open_cover": "פתח כיסוי",
+        "close_cover": "סגור כיסוי",
+        "open_tilt_cover": "פתח הטיית הכיסוי",
+        "close_tilt_cover": "סגור הטיית הכיסוי",
+        "stop_cover": "עצור כיסוי"
+      },
+      "date": {
+        "set_date": "קבע תאריך"
+      },
+      "light": {
+        "brightness": "בהירות",
+        "color_temperature": "טמפרטורת צבע",
+        "hue": "גוון",
+        "saturation": "רוויה",
+        "white_value": "בהירות לבן",
+        "color_brightness": "בהירות צבע",
+        "cold_white_value": "בהירות לבן קר",
+        "warm_white_value": "בהירות לבן חם",
+        "effect": "אפקט"
+      },
+      "logbook": {
+        "device_not_found": "{count,plural,one{התקן שבו משתמשה הכרטיס הזה כבר לא קיים.} two{# התקנים שבהם משתמש הכרטיס הזה כבר לא קיימים.} other{# התקנים שבהם משתמש הכרטיס הזה כבר לא קיימים.}}"
+      },
+      "home-summary": {
+        "all_lights_off": "הכול כבוי",
+        "count_active_alerts": "{count} {count,plural,one{התראה פעילה} two{התראות פעילות} other{התראות פעילות}}",
+        "count_lights_on": "{count} {count,plural,one{דלוק} two{דלוק} other{דלוק}}",
+        "count_locks_unlocked": "{count} {count,plural,one{לא נעול} two{לא נעול} other{לא נעול}}",
+        "count_alarms_disarmed": "{count} {count,plural,one{מנוטרל} two{מנוטרל} other{מנוטרל}}",
+        "count_warnings": "{count} {count,plural,one{אזהרה} two{אזהרות} other{אזהרות}}",
+        "all_secure": "הכול מאובטח",
+        "no_media_playing": "אין מדיה מתנגנת",
+        "count_media_playing": "{count} {count,plural,one{מתנגן} two{מתנגן} other{מתנגן}}",
+        "count_maintenance_low_battery_issues": "{count} {count,plural,one{סוללה חלשה} two{סוללות חלשות} other{סוללות חלשות}}",
+        "count_maintenance_issues_unavailable_battery_entities": "{count} {count,plural,one{התקן לא זמין} two{התקנים לא זמינים} other{התקנים לא זמינים}}",
+        "all_maintenance_good": "הכול בסדר",
+        "count_persons_home": "{count} {count,plural,one{אדם} two{אנשים} other{אנשים}} בבית",
+        "nobody_home": "אף אחד לא בבית"
+      },
+      "toggle-group": {
+        "all_off": "הכול כבוי",
+        "all_on": "הכול דלוק",
+        "some_on": "{on_count} מתוך {total_count} {on_count,plural,one{דלוק} two{דלוק} other{דלוק}}"
+      },
+      "discovered-devices": {
+        "title": "התקנים שהתגלו",
+        "count_devices": "{count} {count,plural,one{התקן להוספה} two{התקנים להוספה} other{התקנים להוספה}}",
+        "no_devices": "אין התקנים להוספה"
+      },
+      "select": {
+        "option": "אפשרות"
+      },
+      "update": {
+        "installing": "התקנה",
+        "installing_with_progress": "התקנה ({progress}%)",
+        "up_to_date": "מעודכן"
+      },
+      "text": {
+        "empty_value": "(ערך ריק)"
+      },
+      "valve": {
+        "open_valve": "פתיחת שסתום",
+        "close_valve": "סגירת שסתום",
+        "stop_valve": "עצירת שסתום"
       }
     },
     "common": {
@@ -283,6 +493,9 @@
               }
             }
           }
+        },
+        "image": {
+          "url": "Local path or web URL"
         }
       },
       "logbook": {
@@ -562,6 +775,119 @@
             "help": "עזרה"
           }
         },
+        "zwave_js": {
+          "navigation": {
+            "statistics": "נתונים סטטיסטיים"
+          },
+          "common": {
+            "network": "רשת",
+            "source": "מקור",
+            "back": "חזור"
+          },
+          "dashboard": {
+            "options_title": "אפשרויות",
+            "analytics_title": "נתונים אנליטיים",
+            "analytics_on": "מופעל",
+            "analytics_off": "מושבת",
+            "server_url": "כתובת שרת",
+            "remove_node_action": "הסר",
+            "nvm_backup": {
+              "download_action": "הורדה",
+              "restore_action": "שחזור"
+            }
+          },
+          "device_info": {
+            "node_ready": "מוכן",
+            "device_config": "הגדרה",
+            "update_firmware": "עדכן",
+            "unknown": "לא ידוע",
+            "zwave_plus_version": "גרסה {version}",
+            "node_statistics": "נתונים סטטיסטיים"
+          },
+          "route_statistics": {
+            "route_failed_between": {
+              "not_applicable": "לא זמין"
+            }
+          },
+          "rssi": {
+            "rssi_error": {
+              "NotAvailable": "לא זמין"
+            }
+          },
+          "node_config": {
+            "size": "גודל",
+            "value": "ערך",
+            "format": "פורמט",
+            "default": "ברירת מחדל",
+            "reset_to_default": {
+              "dialog": {
+                "reset": "אפס",
+                "cancel": "בטל"
+              }
+            }
+          },
+          "add_node": {
+            "qr": {
+              "manual": {
+                "placeholder": "קוד"
+              }
+            },
+            "configure_device": {
+              "device_name": "שם",
+              "device_area": "אזור"
+            }
+          },
+          "provisioned": {
+            "name": "שם",
+            "included": "כלול",
+            "active": "פעיל"
+          },
+          "security_classes": {
+            "None": {
+              "title": "אין"
+            }
+          },
+          "rebuild_network_routes": {
+            "progress": {
+              "failed": "{count} נכשל"
+            }
+          },
+          "update_firmware": {
+            "finished_status": {
+              "Error_Timeout": "פקיעת זמן ביצוע",
+              "OK": "הצלחה"
+            }
+          },
+          "visualization": {
+            "node_id": "מזהה צומת",
+            "model": "דגם",
+            "status": "סטטוס",
+            "version": "גרסה",
+            "area": "אזור"
+          },
+          "node_status": {
+            "0": "לא ידוע"
+          },
+          "credentials": {
+            "users": {
+              "name": "שם",
+              "type": "סוג",
+              "user_types": {
+                "general": {
+                  "label": "כללי"
+                }
+              }
+            },
+            "credential_types": {
+              "pin_code": "קוד PIN",
+              "password": "סיסמה"
+            },
+            "credential_data": {
+              "pin_code": "קוד PIN",
+              "password": "סיסמה"
+            }
+          }
+        },
         "logs": {
           "clear": "נקה",
           "refresh": "רענן",
@@ -766,6 +1092,7 @@
             "triggers": {
               "header": "זמן",
               "add": "הוסף מניע",
+              "id": "Trigger ID",
               "optional": "אופציונלי",
               "rename": "שנה שם",
               "copy": "העתק",
@@ -1267,6 +1594,9 @@
               "custom": "מותאם אישית"
             }
           },
+          "emergency_kit_file": {
+            "url": "URL:"
+          },
           "encryption_key": {
             "download_emergency_kit_action": "הורדה",
             "show_encryption_key_action": "הצג",
@@ -1442,7 +1772,8 @@
           "documentation": "תיעוד",
           "configure": "הגדרה",
           "system_hardware": {
-            "name": "שם"
+            "name": "שם",
+            "id": "ID"
           }
         },
         "blueprint": {
@@ -1459,6 +1790,7 @@
             }
           },
           "add": {
+            "url": "Blueprint address",
             "import_btn": "תצוגה מקדימה"
           }
         },
@@ -1541,8 +1873,37 @@
           "is_owner": "בעלים",
           "picker": {
             "headers": {
-              "username": "שם משתמש"
+              "username": "שם משתמש",
+              "group": "קבוצה",
+              "system": "מערכת",
+              "is_active": "פעיל"
             }
+          },
+          "editor": {
+            "username": "שם משתמש",
+            "password": "סיסמה",
+            "change_password": "שנה סיסמה",
+            "update_user": "עדכן",
+            "id": "ID",
+            "owner": "בעלים",
+            "group": "קבוצה",
+            "active": "פעיל",
+            "confirm_user_deletion_title": "למחוק את {name}?"
+          },
+          "add_user": {
+            "password": "סיסמה",
+            "password_not_match": "הסיסמאות אינן תואמות",
+            "local_only": "מקומי בלבד",
+            "create": "צור"
+          },
+          "change_password": {
+            "caption": "שנה סיסמה",
+            "new_password": "סיסמה חדשה",
+            "change": "שנו",
+            "password_no_match": "הסיסמאות אינן תואמות"
+          },
+          "change_username": {
+            "change": "שנו"
           }
         },
         "infrared": {
@@ -1552,6 +1913,7 @@
           "last_used": "שימש לאחרונה"
         },
         "zeroconf": {
+          "name": "שם",
           "type": "סוג"
         },
         "zha": {
@@ -1560,47 +1922,857 @@
           },
           "configuration_page": {
             "download_backup_action": "הורדה",
-            "options_title": "אפשרויות"
+            "options_title": "אפשרויות",
+            "custom_seconds": "מותאם אישית",
+            "timeout_custom": "מותאם אישית"
+          },
+          "device_page": {
+            "tabs": {
+              "signature": "חתימה"
+            }
+          },
+          "clusters": {
+            "tabs": {
+              "commands": "פקודות"
+            }
+          },
+          "device_pairing_card": {
+            "CONFIGURED_status_text": "מתחיל תהליך"
+          },
+          "groups": {
+            "endpoint": "נקודת קצה"
+          },
+          "visualization": {
+            "area": "אזור",
+            "coordinator": "הרכז"
+          },
+          "neighbors": {
+            "name": "שם",
+            "depth": "עומק"
+          }
+        },
+        "application_credentials": {
+          "editor": {
+            "add": "הוסף",
+            "domain": "אינטגרציה",
+            "name": "שם",
+            "client_id": "מזהה לקוח של OAuth"
+          },
+          "picker": {
+            "headers": {
+              "name": "שם",
+              "client_id": "מזהה לקוח של OAuth",
+              "application": "אינטגרציה"
+            }
+          }
+        },
+        "mqtt": {
+          "publish": "פרסם"
+        },
+        "bluetooth": {
+          "status_warning": "אזהרה",
+          "scanning_mode_none": "אין",
+          "address": "כתובת",
+          "name": "שם",
+          "source": "מקור",
+          "updated": "עודכן",
+          "area": "אזור",
+          "scanners": "סורקים",
+          "navigation": {
+            "connections": "חיבורים"
+          }
+        },
+        "radio_frequency": {
+          "name": "שם",
+          "type": "סוג",
+          "last_used": "שימש לאחרונה"
+        },
+        "serial": {
+          "connected": "מחובר",
+          "available": "זמין",
+          "disconnected": "מנותק",
+          "fields": {
+            "description": "תיאור"
+          }
+        },
+        "modbus": {
+          "connections": "חיבורים",
+          "state_connected": "מחובר",
+          "state_not_connected": "לא מחובר",
+          "state_open": "פתוח",
+          "state_closed": "סגור"
+        },
+        "thread": {
+          "more_info": "מידע נוסף"
+        },
+        "ssdp": {
+          "name": "שם"
+        },
+        "matter": {
+          "panel": {
+            "options_title": "אפשרויות",
+            "mobile_app_commisioning_action": "התחל",
+            "commission_device_action": "הוסף",
+            "add_shared_device_action": "הוסף",
+            "prompts": {
+              "network_name": {
+                "confirm": "המשך"
+              },
+              "passcode": {
+                "input_label": "קוד"
+              },
+              "commission_device": {
+                "input_label": "קוד",
+                "confirm": "הוסף"
+              }
+            }
+          },
+          "visualization": {
+            "node_id": "מזהה צומת",
+            "network": "רשת",
+            "role": "תפקיד",
+            "status": "סטטוס",
+            "model": "דגם",
+            "area": "אזור",
+            "last_seen": "נצפה לאחרונה",
+            "strength": {
+              "strong": "חזק",
+              "medium": "בינוני",
+              "weak": "חלש",
+              "none": "אין",
+              "unknown": "לא ידוע"
+            },
+            "roles": {
+              "unassigned": "לא שויך"
+            }
+          },
+          "device_info": {
+            "node_id": "מזהה צומת"
+          },
+          "network_type": {
+            "unknown": "לא ידוע"
+          },
+          "node_type": {
+            "unknown": "לא ידוע"
+          },
+          "open_commissioning_window": {
+            "copy_code": "העתיקו קוד"
+          },
+          "lock": {
+            "users": {
+              "name": "שם",
+              "status": "סטטוס",
+              "type": "סוג",
+              "credentials": "פרטי גישה",
+              "user_status": {
+                "available": "זמין",
+                "occupied_enabled": "מופעל",
+                "occupied_disabled": "מושבת"
+              }
+            },
+            "credentials": {
+              "type": "סוג",
+              "data": "קוד PIN",
+              "types": {
+                "pin": "קוד PIN"
+              }
+            },
+            "events": {
+              "sources": {
+                "manual": "ידני",
+                "auto": "אוטומטי"
+              }
+            }
+          }
+        },
+        "tips": {
+          "join_chat": "שיחה",
+          "join_blog": "בלוג"
+        },
+        "analytics": {
+          "caption": "נתונים אנליטיים",
+          "preferences": {
+            "base": {
+              "title": "ניתוחים בסיסיים"
+            },
+            "usage": {
+              "title": "שימוש"
+            },
+            "snapshots": {
+              "alert": {
+                "title": "חשוב"
+              }
+            }
+          }
+        },
+        "entity_id_format": {
+          "card": {
+            "preview": "דוגמאות",
+            "examples": {
+              "thermostat": {
+                "entity": "טמפרטורה"
+              }
+            },
+            "editor": {
+              "label": "פורמט",
+              "add": "הוסף"
+            }
+          }
+        },
+        "labs": {
+          "enable": "הפעל",
+          "disable": "נטרל"
+        },
+        "network": {
+          "caption": "רשת",
+          "supervisor": {
+            "open": "פתוח",
+            "static": "סטטי",
+            "auto": "אוטומטי",
+            "disabled": "מושבת",
+            "custom_dns": "מותאם אישית"
+          },
+          "http": {
+            "save": "שמור",
+            "sections": {
+              "advanced": "אפשרויות נוספות"
+            }
+          }
+        },
+        "storage": {
+          "caption": "אחסון",
+          "used_space": "אחסון",
+          "segments": {
+            "system": "מערכת",
+            "share": "שתף"
+          },
+          "network_mounts": {
+            "documentation": "תיעוד",
+            "connect": "חבר",
+            "update": "עדכן",
+            "mount_usage": {
+              "share": "שתף"
+            },
+            "options": {
+              "name": {
+                "title": "שם"
+              },
+              "type": {
+                "title": "סוג"
+              },
+              "usage": {
+                "title": "שימוש"
+              },
+              "read_only": {
+                "title": "קריאה בלבד"
+              },
+              "username": {
+                "title": "שם משתמש"
+              },
+              "password": {
+                "title": "סיסמה"
+              }
+            }
+          }
+        },
+        "lorawan": {
+          "application": "יישום",
+          "overview": {
+            "connections": "חיבורים"
           }
         }
       },
       "lovelace": {
         "strategy": {
           "light": {
+            "on": "מופעל",
             "off": "מושבת"
           },
           "security": {
             "activity": "פעילות חיובית"
+          },
+          "areas": {
+            "groups": {
+              "security": "אבטחה",
+              "actions": "פעולות"
+            }
+          },
+          "home": {
+            "summary_list": {
+              "alerts": "התרעות"
+            },
+            "automations": "אוטומציות"
+          }
+        },
+        "cards": {
+          "todo-list": {
+            "unchecked_items": "פעיל",
+            "checked_items": "הושלם",
+            "add_item": "הוסף פריט",
+            "today": "היום"
+          },
+          "picture-elements": {
+            "url": "Open window to {url_path}"
+          },
+          "map": {
+            "overview": {
+              "people": "אנשים",
+              "zones": "אזורים",
+              "activity": "פעילות חיובית",
+              "show_more": "הצג עוד",
+              "no_activity": "אין פעילות לאחרונה"
+            }
+          },
+          "energy": {
+            "loading": "טוען…",
+            "energy_sources_table": {
+              "source": "מקור",
+              "cost": "עלות"
+            },
+            "energy_devices_graph": {
+              "total_energy_usage": "סך הכול"
+            },
+            "energy_devices_detail_graph": {
+              "other": "אחר"
+            }
+          }
+        },
+        "unused_entities": {
+          "state_icon": "מצב"
+        },
+        "menu": {
+          "help": "עזרה",
+          "exit_edit_mode": "הושלם",
+          "close": "סגור",
+          "create_automation": "צור אוטומציה"
+        },
+        "editor": {
+          "common": {
+            "edit": "ערוך",
+            "clear": "נקה",
+            "add": "הוסף",
+            "none": "אין"
+          },
+          "raw_editor": {
+            "save": "שמור",
+            "unsaved_changes": "שינויים לא נשמרו",
+            "saved": "נשמר",
+            "reload": "טען מחדש"
+          },
+          "edit_lovelace": {
+            "title": "כותרת"
+          },
+          "edit_view": {
+            "tab_settings": "הגדרות",
+            "tab_visibility": "נראות",
+            "type": "פיסוק",
+            "convert_view_action": "צור",
+            "background": {
+              "size": {
+                "options": {
+                  "auto": "המקורית"
+                }
+              },
+              "attachment": {
+                "options": {
+                  "fixed": "תוקן"
+                }
+              }
+            }
+          },
+          "edit_view_header": {
+            "settings": {
+              "layout": "פיסוק",
+              "badges_position_options": {
+                "top": "מעל"
+              }
+            }
+          },
+          "edit_card": {
+            "unsaved_changes": "יש לך שינויים לא שמורים",
+            "edit": "ערוך",
+            "clear": "נקה",
+            "delete": "מחק",
+            "copy": "העתק",
+            "duplicate": "כפילות",
+            "options": "אפשרויות נוספות",
+            "tab_config": "תצורה",
+            "tab_visibility": "נראות",
+            "tab_layout": "פיסוק"
+          },
+          "select_view": {
+            "dashboard_label": "לוח בקרה",
+            "views_label": "צפייה"
+          },
+          "error_section": {
+            "title": "שגיאה"
+          },
+          "edit_section": {
+            "tab_strategy": "תצורה",
+            "settings": {
+              "background_color_default": "ברירת מחדל",
+              "theme": "עיצוב"
+            }
+          },
+          "save_config": {
+            "close": "סגור"
+          },
+          "action-editor": {
+            "pipeline_id": "עוזר",
+            "actions": {
+              "default_action": "ברירת מחדל",
+              "navigate": "ניווט",
+              "url": "כתובת URL",
+              "none": "שום דבר"
+            }
+          },
+          "condition-editor": {
+            "condition": {
+              "view_columns": {
+                "max": "מקסימלי"
+              },
+              "screen": {
+                "breakpoints_list": {
+                  "mobile": "נייד",
+                  "tablet": "טאבלט",
+                  "desktop": "שולחן עבודה"
+                }
+              },
+              "time": {
+                "label": "זמן"
+              },
+              "location": {
+                "label": "מיקום",
+                "target": "אזורים"
+              },
+              "user": {
+                "label": "משתמש"
+              },
+              "template": {
+                "label": "תבנית"
+              },
+              "zone": {
+                "label": "אזור"
+              }
+            }
+          },
+          "card": {
+            "entities": {
+              "secondary_info_values": {
+                "last-updated": "עודכן לאחרונה",
+                "state": "מצב",
+                "area": "אזור"
+              },
+              "entity_row": {
+                "button": "כפתור"
+              }
+            },
+            "area": {
+              "name": "אזור"
+            },
+            "calendar": {
+              "name": "לוח שנה",
+              "views": {
+                "dayGridWeek": "שבוע",
+                "dayGridDay": "יום"
+              },
+              "add_event": {
+                "size": {
+                  "s": "קטן",
+                  "m": "בינוני",
+                  "l": "גדול"
+                }
+              }
+            },
+            "conditional": {
+              "card": "כרטיס"
+            },
+            "config": {
+              "optional": "אופציונלי"
+            },
+            "empty_state": {
+              "style": "סגנון",
+              "content": "תוכן",
+              "style_options": {
+                "card": "כרטיס"
+              }
+            },
+            "button": {
+              "name": "כפתור"
+            },
+            "glance": {
+              "columns": "עמודות"
+            },
+            "grid": {
+              "title": "כותרת",
+              "columns": "עמודות"
+            },
+            "logbook": {
+              "name": "פעילות חיובית",
+              "name_detail_options": {
+                "auto": "אוטומטי",
+                "none": "אין"
+              }
+            },
+            "energy-date-selection": {
+              "vertical_opening_directions": {
+                "auto": "אוטומטי",
+                "up": "פעיל",
+                "down": "לא פעיל"
+              },
+              "opening_directions": {
+                "auto": "אוטומטי"
+              }
+            },
+            "energy-sankey": {
+              "layout_directions": {
+                "auto": "אוטומטי"
+              }
+            },
+            "statistics-graph": {
+              "period": "תקופה",
+              "unit": "יחידה",
+              "stat_type_labels": {
+                "state": "מצב",
+                "change": "שנו"
+              },
+              "chart_type_labels": {
+                "line": "שורה"
+              },
+              "periods": {
+                "auto": "אוטומטי",
+                "hour": "שעה",
+                "day": "יום",
+                "week": "שבוע"
+              }
+            },
+            "statistic": {
+              "period": "תקופה",
+              "stat_type_labels": {
+                "change": "שנו"
+              },
+              "periods": {
+                "today": "היום",
+                "yesterday": "אתמול",
+                "this_week": "השבוע",
+                "last_month": "חודש שעבר",
+                "last_year": "שנה שעברה"
+              }
+            },
+            "light": {
+              "name": "בהיר"
+            },
+            "generic": {
+              "maximum": "מקסימלי",
+              "manual": "ידני",
+              "name": "שם",
+              "title": "כותרת",
+              "theme": "עיצוב",
+              "unit": "יחידה",
+              "url": "כתובת URL",
+              "state": "מצב",
+              "search": "חיפוש",
+              "features": "תכונות",
+              "actions": "פעולות",
+              "content": "תוכן",
+              "camera_view_options": {
+                "auto": "אוטומטי",
+                "live": "בזמן אמת"
+              }
+            },
+            "heading": {
+              "heading_style_options": {
+                "title": "כותרת",
+                "subtitle": "כותרת משנה"
+              },
+              "entity_config": {
+                "visibility": "נראות"
+              },
+              "button_config": {
+                "text": "טקסט",
+                "visibility": "נראות"
+              }
+            },
+            "shortcut": {
+              "label": "תווית",
+              "card_description": "תיאור",
+              "text": "טקסט"
+            },
+            "map": {
+              "name": "מפה",
+              "show_all": "הצג הכול",
+              "source": "מקור",
+              "theme_modes": {
+                "auto": "אוטומטי",
+                "light": "בהיר",
+                "dark": "כהה"
+              },
+              "map_styles": {
+                "default": "ברירת מחדל"
+              },
+              "label_modes": {
+                "name": "שם",
+                "state": "מצב"
+              }
+            },
+            "markdown": {
+              "content": "תוכן",
+              "style": "סגנון",
+              "style_options": {
+                "card": "כרטיס"
+              }
+            },
+            "clock": {
+              "name": "שעון",
+              "clock_sizes": {
+                "small": "קטן",
+                "medium": "בינוני",
+                "large": "גדול"
+              },
+              "date": {
+                "label": "תאריך",
+                "sections": {
+                  "weekday": "יום בשבוע",
+                  "day": "יום"
+                }
+              },
+              "ticks": {
+                "none": {
+                  "label": "אין"
+                },
+                "hour": {
+                  "label": "שעה"
+                }
+              },
+              "face_style": {
+                "numbers_upright": {
+                  "label": "מספרים"
+                }
+              }
+            },
+            "sensor": {
+              "graph_options": {
+                "none": "אין",
+                "line": "שורה"
+              }
+            },
+            "todo-list": {
+              "sort_modes": {
+                "none": "ברירת מחדל",
+                "manual": "ידני"
+              }
+            },
+            "weather-forecast": {
+              "daily": "יומי",
+              "hourly": "שעתי"
+            }
+          },
+          "elements": {
+            "style": "סגנון",
+            "filter": "סנן"
+          },
+          "badge": {
+            "entity": {
+              "displayed_elements_options": {
+                "name": "שם",
+                "state": "מצב"
+              }
+            },
+            "generic": {
+              "manual": "ידני"
+            }
+          },
+          "features": {
+            "name": "תכונות",
+            "types": {
+              "button": {
+                "label": "כפתור"
+              },
+              "media-player-source": {
+                "sources": "מקורות"
+              },
+              "vacuum-commands": {
+                "commands": "פקודות"
+              },
+              "climate-preset-modes": {
+                "style": "סגנון"
+              },
+              "counter-actions": {
+                "actions": "פעולות",
+                "actions_list": {
+                  "reset": "אפס"
+                }
+              },
+              "select-options": {
+                "options": "אפשרויות"
+              },
+              "numeric-input": {
+                "style": "סגנון"
+              },
+              "lawn-mower-commands": {
+                "commands": "פקודות"
+              },
+              "update-actions": {
+                "backup_options": {
+                  "ask": "לשאול"
+                }
+              },
+              "area-controls": {
+                "controls_options": {
+                  "cover-gate": "שערים"
+                }
+              },
+              "temperature-forecast": {
+                "forecast_type_options": {
+                  "daily": "יומי",
+                  "hourly": "שעתי"
+                }
+              },
+              "precipitation-forecast": {
+                "precipitation_type_options": {
+                  "amount": "סכום"
+                }
+              }
+            }
+          },
+          "heading-badges": {
+            "types": {
+              "button": {
+                "label": "כפתור"
+              }
+            }
+          },
+          "strategy": {
+            "iframe": {
+              "url": "כתובת URL"
+            }
+          },
+          "cardpicker": {
+            "no_description": "אין תיאור זמין.",
+            "suggestions_title": "הצעות",
+            "community_title": "קהילה",
+            "suggestions": {
+              "periods": {
+                "last_7d": "7 הימים האחרונים",
+                "last_30d": "30 הימים האחרונים",
+                "last_year": "שנה שעברה"
+              }
+            }
+          },
+          "badge_picker": {
+            "no_description": "אין תיאור זמין.",
+            "custom_badge": "קהילה"
+          }
+        },
+        "components": {
+          "energy_period_selector": {
+            "now": "כעת",
+            "previous": "קודם",
+            "next": "הבא"
           }
         }
       },
       "profile": {
+        "localization_header": "לוקליזציה",
+        "browser_settings": "דפדפן זה",
         "customize_sidebar": {
           "button": "ערוך"
         },
         "language": {
-          "header": "שפה"
+          "header": "שפה",
+          "dropdown_label": "שפה"
         },
         "themes": {
+          "header": "עיצוב",
           "dropdown_label": "עיצוב",
           "dark_mode": {
-            "auto": "אוטומטי"
+            "auto": "אוטומטי",
+            "light": "בהיר",
+            "dark": "כהה"
           }
         },
         "mfa": {
+          "disable": "נטרל",
           "enable": "הפעל"
         },
         "mfa_setup": {
           "close": "סגור"
+        },
+        "tabs": {
+          "security": "אבטחה"
+        },
+        "edit_profile": {
+          "name": "שם"
+        },
+        "number_format": {
+          "formats": {
+            "none": "אין"
+          }
+        },
+        "time_format": {
+          "formats": {
+            "24": "24 שעות"
+          }
+        },
+        "time_zone": {
+          "header": "אזור זמן",
+          "dropdown_label": "אזור זמן"
+        },
+        "dashboard": {
+          "header": "לוח בקרה",
+          "dropdown_label": "לוח בקרה",
+          "lovelace": "סקירה כללית",
+          "home": "בית"
+        },
+        "change_password": {
+          "header": "שנה סיסמה",
+          "current_password": "סיסמה נוכחית",
+          "new_password": "סיסמה חדשה",
+          "confirm_new_password": "אשר סיסמה חדשה",
+          "error_required": "נדרש"
+        },
+        "refresh_tokens": {
+          "created_at": "נוצר {date}",
+          "expires_in": "תוקף הפעילות מסתיים ב-{date}"
+        },
+        "long_lived_access_tokens": {
+          "created": "נוצר {date}",
+          "create": "יצירת אסימון",
+          "name": "שם"
         }
       },
       "page-onboarding": {
+        "back": "חזור",
         "next": "הבא",
         "help": "עזרה",
         "user": {
           "required_field": "נדרש",
           "data": {
-            "name": "שם"
+            "name": "שם",
+            "username": "שם משתמש",
+            "password": "סיסמה"
+          },
+          "create_account": "צור חשבון",
+          "error": {
+            "password_not_match": "הסיסמאות אינן תואמות"
+          }
+        },
+        "core-config": {
+          "osm_privacy_policy": "מדיניות פרטיות",
+          "location_name_default": "בית",
+          "finish": "הבא"
+        },
+        "analytics": {
+          "finish": "הבא"
+        },
+        "restore": {
+          "folders": "תיקיות",
+          "restore": "שחזור",
+          "retry": "נסה שוב",
+          "details": {
+            "summary": {
+              "content": "תוכן"
+            }
           }
         }
       },
@@ -1608,6 +2780,10 @@
         "setup": {
           "next": "הבא",
           "back": "חזור"
+        },
+        "title": {
+          "overview": "תקציר",
+          "now": "כעת"
         }
       },
       "history": {
@@ -1615,13 +2791,76 @@
       },
       "marketplace": {
         "warning": {
-          "go_back": "חזור"
+          "go_back": "חזור",
+          "continue": "המשך"
         },
         "filters": {
+          "status": "סטטוס",
+          "type": "סוג",
           "source": "מקור"
         },
         "dialog_custom_repositories": {
           "type": "סוג"
+        },
+        "common": {
+          "install": "התקנה",
+          "reload": "טען מחדש",
+          "repository": "מאגר",
+          "retry": "נסה שוב",
+          "show": "הצג פרטים",
+          "type": {
+            "integration": "אינטגרציה",
+            "plugin": "לוח בקרה",
+            "theme": "עיצוב",
+            "template": "תבנית"
+          }
+        },
+        "dashboard": {
+          "repository_not_found": "מאגר לא נמצא"
+        },
+        "github": {
+          "connect": "חבר את ה-GitHub"
+        },
+        "column": {
+          "name": "שם המאגר",
+          "installed_version": "גרסה מותקנת",
+          "status": "סטטוס",
+          "type": "סוג",
+          "source": "מקור",
+          "last_updated": "פעילות חיובית",
+          "actions": "פעולות"
+        },
+        "dialog_install": {
+          "release": "גרסה"
+        },
+        "discover": {
+          "popular": "פופולרי"
+        },
+        "tabs": {
+          "discover": "גילוי",
+          "browse": "עיון",
+          "installed": "מותקנת"
+        },
+        "repository": {
+          "status": {
+            "not_installed": "לא מותקנת"
+          },
+          "next_step": {
+            "set_up": "הגדר"
+          }
+        },
+        "repository_status": {
+          "installed": "מותקנת",
+          "new": "חדש",
+          "default": "זמין"
+        },
+        "menu": {
+          "documentation": "תיעוד"
+        },
+        "dialog": {
+          "error": {
+            "title": "שגיאה"
+          }
         }
       },
       "app": {
@@ -1639,6 +2878,63 @@
           "severity": {
             "label": "חומרת הבעיה",
             "warning": "אזהרה"
+          }
+        }
+      },
+      "todo": {
+        "create_list": "צור רשימה",
+        "add_item": "הוסף פריט"
+      },
+      "page-authorize": {
+        "initializing": "מתחיל תהליך",
+        "help": "עזרה",
+        "form": {
+          "unknown_error": "אירעה שגיאה",
+          "previous": "קודם",
+          "error": "שגיאה: {error}",
+          "hide_password": "הסתיר סיסמה",
+          "show_password": "הצג סיסמה",
+          "providers": {
+            "homeassistant": {
+              "step": {
+                "init": {
+                  "data": {
+                    "username": "שם משתמש",
+                    "password": "סיסמה"
+                  }
+                }
+              }
+            },
+            "trusted_networks": {
+              "step": {
+                "init": {
+                  "data": {
+                    "user": "משתמש"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "page-demo": {
+        "cards": {
+          "demo": {
+            "demo_by": "על ידי {name}"
+          }
+        },
+        "config": {
+          "arsaboo": {
+            "labels": {
+              "information": "מידע",
+              "activity": "פעילות חיובית",
+              "volume": "עוצמת קול"
+            }
+          },
+          "sections": {
+            "titles": {
+              "updates": "עדכונים"
+            }
           }
         }
       }
@@ -1861,6 +3157,20 @@
     },
     "notification_toast": {
       "dismiss": "הסתר"
+    },
+    "backup": {
+      "upload_backup": "העלה גיבוי"
+    }
+  },
+  "landing-page": {
+    "show_details": "הצג פרטים",
+    "hide_details": "הסתיר פרטים",
+    "network_issue": {
+      "failed": "נכשל",
+      "error": "שגיאה"
+    },
+    "logs": {
+      "retry": "נסה שוב"
     }
   }
 }
