@@ -9156,20 +9156,55 @@
               }
             },
             "sensor": {
+              "name": "Capteur",
+              "show_more_detail": "Afficher plus de détails",
+              "graph_type": "Type de graphique",
               "graph_options": {
                 "none": "Aucun",
                 "line": "Ligne"
-              }
+              },
+              "description": "Cette carte vous donne un aperçu rapide de l'état d'un capteur, avec un graphique optionnel permettant de visualiser l'évolution dans le temps.",
+              "limit_min": "Valeur minimale",
+              "limit_max": "Valeur maximale"
             },
             "todo-list": {
+              "name": "Liste de tâches",
+              "description": "Cette carte vous permet d'ajouter, de modifier, de cocher et de supprimer des éléments de votre liste de tâches.",
+              "integration_not_loaded": "Cette carte nécessite que l'intégration `todo` soit configurée.",
+              "hide_completed": "Masquer les éléments terminés",
+              "hide_create": "Masquer le champ « Ajouter un élément »",
+              "hide_section_headers": "Masquer les en-têtes de section",
+              "hide_section_headers_helper": "Supprime les en-têtes de section « Actif » et « Terminé » ainsi leurs menus contextuels.",
+              "display_order": "Ordre d'affichage",
+              "due_date_period": "Date d'échéance",
+              "due_date_period_helper": "Filtrer les éléments sur ceux dont la date d'échéance se situe dans la période sélectionnée.",
+              "item_tap_action": "Comportement au tap sur un élément",
               "sort_modes": {
                 "none": "Par défaut",
-                "manual": "Manuel"
+                "manual": "Manuel",
+                "alpha_asc": "Alphabétique (A-Z)",
+                "alpha_desc": "Alphabétique (Z-A)",
+                "duedate_asc": "Date d'échéance (du plus proche au plus lointain)",
+                "duedate_desc": "Date d'échéance (du plus lointain au plus proche)"
+              },
+              "actions": {
+                "edit": "Par défaut (modifier l'élément)",
+                "toggle": "Basculer l'élément"
               }
             },
             "weather-forecast": {
+              "name": "Prévision météo",
+              "description": "Cette carte affiche la météo. Très utile à inclure sur les interfaces que l'on affiche au mur.",
+              "weather_to_show": "Météo à afficher",
+              "show_both": "Afficher la météo actuelle et la prévision",
+              "show_only_current": "Afficher uniquement la météo actuelle",
+              "show_only_forecast": "Afficher uniquement la prévision",
+              "forecast_type": "Sélectionner le type de prévision",
+              "forecast_slots": "Nombre maximal d'éléments de prévision à afficher",
+              "no_type": "Aucun type",
               "daily": "Quotidiennement",
-              "hourly": "Toutes les heures"
+              "hourly": "Toutes les heures",
+              "twice_daily": "Deux fois par jour"
             },
             "alarm-panel": {
               "name": "Panneau d'alarme",
@@ -9330,75 +9365,427 @@
               "name": "Éléments d'image",
               "description": "Cette carte est l'un des types de cartes les plus polyvalents. Elle permet de positionner des icônes, du texte ou même des actions sur une image en fonction des coordonnées.",
               "card_options": "Options de la carte",
-              "elements": "Éléments"
+              "elements": "Éléments",
+              "new_element": "Ajouter un nouvel élément",
+              "confirm_delete_element": "Êtes-vous sûr de vouloir supprimer l'élément {type} ?",
+              "dark_mode_image": "Chemin de l'image en mode sombre",
+              "state_filter": "Filtre d'état",
+              "dark_mode_filter": "Filtre d'état en mode sombre",
+              "position_hint": "Cliquez sur l'aperçu de l'image pour positionner cet élément",
+              "element_types": {
+                "state-badge": "Badge d'état",
+                "state-icon": "Icône d'état",
+                "state-label": "Étiquette d'état",
+                "service-button": "Bouton d'exécution d'une action",
+                "action-button": "Bouton d'exécution d'une action",
+                "icon": "Icône",
+                "image": "Image",
+                "conditional": "Conditionnel"
+              }
+            },
+            "picture-entity": {
+              "name": "Entité image",
+              "description": "Cette carte affiche une entité sous forme d'image. Au lieu d'images provenant d'une URL, elle peut aussi afficher l'image d'entités de caméra."
+            },
+            "picture-glance": {
+              "name": "Aperçu image",
+              "description": "Cette carte vous permet de définir une image à utiliser pour naviguer vers divers chemins de votre interface ou pour exécuter une action.",
+              "state_entity": "Entité d'état"
+            },
+            "plant-status": {
+              "name": "État des plantes",
+              "description": "Cette carte est destinée à tous les passionnés de botanique."
+            },
+            "thermostat": {
+              "name": "Thermostat",
+              "description": "Cette carte permet de contrôler une entité de climatisation ou de chauffe-eau pour le chauffage ou le refroidissement, et de définir son mode et sa température souhaitée.",
+              "show_current_as_primary": "Afficher la température actuelle comme information principale"
+            },
+            "tile": {
+              "name": "Tuile",
+              "description": "Cette carte vous donne un aperçu rapide d'une entité. Elle permet de basculer l'entité, d'afficher la boîte de dialogue Plus d'informations ou de déclencher des actions personnalisées.",
+              "color": "Couleur",
+              "color_helper": "L'état inactif (par exemple, désactivé ou fermé) ne sera pas coloré.",
+              "icon_tap_action": "Comportement au tap sur l'icône",
+              "icon_hold_action": "Comportement au maintien de l'icône",
+              "icon_double_tap_action": "Comportement au double tap sur l'icône",
+              "show_entity_picture": "Afficher l'image de l'entité",
+              "hide_state": "Masquer l'état",
+              "state_content": "Contenu de l'état",
+              "features_position": "Position des fonctionnalités",
+              "features_position_helper_vertical": "Toujours affiché en bas si la disposition du contenu est verticale",
+              "content_layout": "Disposition du contenu",
+              "features_position_options": {
+                "bottom": "En bas",
+                "bottom_description": "Affiche toutes les fonctionnalités empilées",
+                "inline": "En ligne",
+                "inline_description": "Affiche les fonctionnalités en deux colonnes, en commençant à côté du nom"
+              },
+              "content_layout_options": {
+                "horizontal": "Horizontale",
+                "vertical": "Verticale"
+              }
+            },
+            "vertical-stack": {
+              "name": "Empilement vertical",
+              "description": "Cette carte vous permet de regrouper plusieurs cartes afin qu'elles se trouvent toujours dans la même colonne."
             }
           },
           "elements": {
+            "style": "Style",
+            "prefix": "Préfixe",
+            "suffix": "Suffixe",
+            "state_image": "Image d'état",
             "filter": "Filtrer"
           },
           "badge": {
             "entity": {
+              "name": "Entité",
+              "description": "Le badge d'entité vous donne un aperçu rapide d'une entité.",
+              "show_entity_picture": "Afficher l'image de l'entité",
+              "state_content": "Contenu de l'état",
+              "displayed_elements": "Éléments affichés",
               "displayed_elements_options": {
+                "icon": "Icône",
                 "name": "Nom",
                 "state": "État"
               }
             },
             "generic": {
-              "manual": "Manuel"
+              "manual": "Manuel",
+              "manual_description": "Vous devez ajouter un badge communautaire ou vous souhaitez simplement écrire le YAML manuellement ?",
+              "paste": "Coller depuis le presse-papiers",
+              "paste_description": "Coller un badge {type} depuis le presse-papiers",
+              "suggested_badges": "Badges suggérés",
+              "other_badges": "Autres badges",
+              "custom_badges": "Badges communautaires"
+            },
+            "shortcut": {
+              "name": "Raccourci",
+              "description": "Un badge qui déclenche une navigation vers une page, l'ouverture d'une URL ou l'exécution d'une action."
             }
           },
           "features": {
             "name": "Fonctionnalités",
+            "not_compatible": "Non compatible",
+            "no_compatible_available": "Aucune fonctionnalité compatible disponible pour cette entité",
+            "add": "Ajouter une fonctionnalité",
+            "edit": "Modifier une fonctionnalité",
+            "remove": "Supprimer une fonctionnalité",
             "types": {
               "button": {
                 "label": "Bouton"
               },
               "vacuum-commands": {
+                "label": "Commandes de l'aspirateur",
+                "customize": "Personnaliser les commandes",
                 "commands": "Commandes"
               },
               "counter-actions": {
+                "label": "Actions du compteur",
+                "customize": "Personnaliser les actions",
+                "actions": "Actions",
                 "actions_list": {
+                  "increment": "Incrémenter",
+                  "decrement": "Décrémenter",
                   "reset": "Réinitialiser"
                 }
               },
               "lawn-mower-commands": {
-                "commands": "Commandes"
-              },
-              "update-actions": {
-                "backup_options": {
-                  "ask": "Demander"
+                "label": "Commandes de tondeuse robot",
+                "customize": "Personnaliser les commandes",
+                "commands": "Commandes",
+                "commands_list": {
+                  "start_pause": "Démarrer/Pause"
                 }
               },
+              "update-actions": {
+                "label": "Actions de mise à jour",
+                "backup": "Sauvegarde",
+                "backup_options": {
+                  "ask": "Demander"
+                },
+                "backup_not_supported": "La sauvegarde n'est pas prise en charge."
+              },
               "area-controls": {
+                "label": "Contrôles d'aire",
+                "customize_controls": "Personnaliser les contrôles",
+                "controls": "Contrôles",
                 "controls_options": {
-                  "cover-gate": "Portefeuilles"
+                  "light": "Éclairages",
+                  "fan": "Ventilateurs",
+                  "switch": "Interrupteurs",
+                  "cover-awning": "Auvents",
+                  "cover-blind": "Stores",
+                  "cover-curtain": "Rideaux",
+                  "cover-damper": "Dampers",
+                  "cover-door": "Portes",
+                  "cover-garage": "Portes de garage",
+                  "cover-gate": "Portefeuilles",
+                  "cover-shade": "Parasols",
+                  "cover-shutter": "Volets",
+                  "cover-window": "Fenêtres"
+                },
+                "no_compatible_controls": "Aucun contrôle compatible disponible pour cette zone",
+                "sections": {
+                  "domain": "Domaines",
+                  "entity": "Entités"
                 }
               },
               "temperature-forecast": {
+                "label": "Prévision de température",
+                "no_forecast": "Aucune donnée de prévision disponible",
+                "failed_to_load": "Échec du chargement de la prévision : {error}",
+                "forecast_type": "Type de prévision",
                 "forecast_type_options": {
                   "daily": "Quotidiennement",
+                  "twice_daily": "Deux fois par jour",
                   "hourly": "Toutes les heures"
-                }
+                },
+                "color": "Couleur",
+                "show_labels": "Afficher les étiquettes"
               },
               "precipitation-forecast": {
+                "label": "Prévision de précipitations",
+                "precipitation_type": "Type de précipitation",
                 "precipitation_type_options": {
-                  "amount": "Montant"
+                  "amount": "Montant",
+                  "probability": "Probabilité"
                 }
+              },
+              "cover-open-close": {
+                "label": "Ouvrir/Fermer le couvre-objet"
+              },
+              "cover-position": {
+                "label": "Position du couvre-objet"
+              },
+              "cover-position-favorite": {
+                "label": "Positions favorites du couvre-objet",
+                "description": "Cette fonctionnalité utilise les positions favorites du couvre-objet. Pour les modifier, ouvrez la boîte de dialogue Informations supplémentaires du couvre-objet et maintenez enfoncée une position favorite."
+              },
+              "cover-tilt": {
+                "label": "Inclinaison du couvre-objet"
+              },
+              "cover-tilt-favorite": {
+                "label": "Positions d'inclinaison favorites du couvre-objet",
+                "description": "Cette fonctionnalité utilise les positions d'inclinaison favorites du couvre-objet. Pour les modifier, ouvrez la boîte de dialogue Informations supplémentaires du couvre-objet et maintenez enfoncée une position favorite."
+              },
+              "cover-tilt-position": {
+                "label": "Position d'inclinaison du couvre-objet"
+              },
+              "date-set": {
+                "label": "Définir la date"
+              },
+              "fan-oscillate": {
+                "label": "Oscillation du ventilateur"
+              },
+              "fan-direction": {
+                "label": "Direction du ventilateur"
+              },
+              "fan-speed": {
+                "label": "Vitesse du ventilateur"
+              },
+              "alarm-modes": {
+                "label": "Modes d'alarme",
+                "customize_modes": "Personnaliser les modes d'alarme"
+              },
+              "light-brightness": {
+                "label": "Luminosité de l'éclairage"
+              },
+              "light-color": {
+                "label": "Couleur de l'éclairage",
+                "controls": "Commandes",
+                "controls_list": {
+                  "hue": "Teinte",
+                  "saturation": "Saturation",
+                  "hue_saturation": "Teinte et saturation"
+                }
+              },
+              "light-color-favorites": {
+                "label": "Couleurs favorites de l'éclairage",
+                "description": "Cette fonctionnalité utilise les couleurs favorites de l'éclairage. Pour les modifier, ouvrez la boîte de dialogue Informations supplémentaires de l'éclairage et maintenez enfoncée une couleur favorite."
+              },
+              "light-color-temp": {
+                "label": "Température de couleur de l'éclairage"
+              },
+              "light-effect": {
+                "label": "Effet lumineux",
+                "effects": "Effets",
+                "customize": "Personnaliser les effets"
+              },
+              "lock-commands": {
+                "label": "Commandes de verrouillage"
+              },
+              "lock-open-door": {
+                "label": "Déverrouiller la porte"
+              },
+              "media-player-playback": {
+                "label": "Commandes de lecture du lecteur multimédia",
+                "customize": "Personnaliser les commandes",
+                "controls": "Commandes",
+                "hide_disabled_controls": "Masquer les commandes désactivées",
+                "hide_disabled_controls_helper": "Masquer les commandes qui ne s'appliquent pas à l'état actuel au lieu de les afficher comme désactivées"
+              },
+              "media-player-sound-mode": {
+                "label": "Mode sonore du lecteur multimédia",
+                "sound_modes": "Modes sonores",
+                "customize": "Personnaliser les modes sonores"
+              },
+              "media-player-source": {
+                "label": "Source du lecteur multimédia",
+                "sources": "Sources",
+                "customize": "Personnaliser les sources"
+              },
+              "media-player-volume-buttons": {
+                "label": "Boutons de volume du lecteur multimédia",
+                "step": "Taille du pas",
+                "show_mute_button": "Afficher le bouton muet"
+              },
+              "media-player-volume-slider": {
+                "label": "Curseur de volume du lecteur multimédia",
+                "show_mute_button": "Afficher le bouton muet"
+              },
+              "vacuum-fan-speed": {
+                "label": "Vitesse du ventilateur de l'aspirateur",
+                "fan_speeds": "Vitesses du ventilateur",
+                "customize": "Personnaliser les vitesses du ventilateur"
+              },
+              "valve-open-close": {
+                "label": "Ouverture/fermeture de la vanne"
+              },
+              "valve-position-favorite": {
+                "label": "Positions favorites de la vanne",
+                "description": "Cette fonctionnalité utilise les positions favorites de la vanne. Pour les modifier, ouvrez la boîte de dialogue Plus d'informations de la vanne et maintenez enfoncée une position favorite."
+              },
+              "valve-position": {
+                "label": "Position de la vanne"
+              },
+              "climate-fan-modes": {
+                "label": "Modes de ventilation du climatiseur",
+                "customize_modes": "Personnaliser les modes de ventilation",
+                "fan_modes": "Modes de ventilation"
+              },
+              "climate-swing-modes": {
+                "label": "Modes d'oscillation du climatiseur",
+                "swing_modes": "Modes d'oscillation",
+                "customize_modes": "Personnaliser les modes d'oscillation"
+              },
+              "climate-swing-horizontal-modes": {
+                "label": "Modes d'oscillation horizontale du climatiseur",
+                "swing_horizontal_modes": "Modes d'oscillation horizontale",
+                "customize_modes": "Personnaliser les modes d'oscillation horizontale"
+              },
+              "climate-hvac-modes": {
+                "label": "Modes HVAC du climatiseur",
+                "hvac_modes": "Modes HVAC",
+                "customize_modes": "Personnaliser les modes HVAC"
+              },
+              "climate-preset-modes": {
+                "label": "Modes prédéfinis du climatiseur",
+                "style": "Style",
+                "customize_modes": "Personnaliser les modes prédéfinis",
+                "preset_modes": "Modes prédéfinis",
+                "style_list": {
+                  "dropdown": "Menu déroulant",
+                  "icons": "Icônes"
+                }
+              },
+              "timer-actions": {
+                "label": "Actions du minuteur"
+              },
+              "timer-presets": {
+                "label": "Préréglages du minuteur",
+                "description": "Cette fonctionnalité utilise les préréglages du minuteur. Pour les gérer, ouvrez la boîte de dialogue Informations complémentaires du minuteur et sélectionnez « Modifier les préréglages » dans le menu d'options supplémentaires."
+              },
+              "fan-preset-modes": {
+                "label": "Modes prédéfinis du ventilateur"
+              },
+              "humidifier-toggle": {
+                "label": "Commutateur d'humidificateur"
+              },
+              "humidifier-modes": {
+                "label": "Modes de l'humidificateur",
+                "customize_modes": "Personnaliser les modes",
+                "modes": "Modes"
+              },
+              "select-options": {
+                "label": "Options de sélection",
+                "options": "Options",
+                "customize_options": "Personnaliser les options",
+                "style_list": {
+                  "buttons": "Boutons"
+                }
+              },
+              "toggle": {
+                "label": "Commutateur"
+              },
+              "numeric-input": {
+                "label": "Saisie numérique",
+                "style": "Style",
+                "style_list": {
+                  "buttons": "Boutons",
+                  "buttons_description": "Modifier la valeur par incréments avec les boutons moins et plus",
+                  "slider": "Curseur",
+                  "slider_description": "Glisser pour définir la valeur"
+                }
+              },
+              "target-temperature": {
+                "label": "Température cible"
+              },
+              "target-humidity": {
+                "label": "Humidité cible"
+              },
+              "water-heater-operation-modes": {
+                "label": "Modes de fonctionnement du chauffe-eau",
+                "operation_modes": "Modes de fonctionnement",
+                "customize_modes": "Personnaliser les modes de fonctionnement"
+              },
+              "bar-gauge": {
+                "label": "Jauge à barre",
+                "min": "Valeur minimale",
+                "max": "Valeur maximale"
+              },
+              "trend-graph": {
+                "label": "Graphique de tendance",
+                "detail": "Afficher plus de détails"
               }
             }
           },
           "heading-badges": {
+            "add": "Ajouter un badge",
+            "no_entity": "Aucune entité sélectionnée",
+            "entity_not_found": "Entité introuvable",
             "types": {
               "button": {
                 "label": "Bouton"
+              },
+              "entity": {
+                "label": "Entité"
               }
             }
           },
           "cardpicker": {
             "no_description": "Aucune description disponible.",
+            "domain": "Domaine",
+            "entity": "Entité",
+            "by_entity": "Par entité",
+            "by_card": "Par carte",
+            "search_entities": "Rechercher des entités",
+            "entities": "Entités",
+            "devices": "Appareils",
+            "browse_cards": "Parcourir toutes les cartes",
+            "more_cards": "+{count} de plus",
+            "content_empty_title": "Sélectionnez une entité pour voir les suggestions",
+            "content_empty_description": "Ou parcourez tous les types de cartes.",
+            "no_search_results_title": "Aucune entité ne correspond à votre recherche",
+            "no_search_results_description": "Essayez un autre mot-clé.",
+            "selected_entity": "Entité sélectionnée",
+            "suggestions_title": "Suggestions",
             "community_title": "Communauté",
+            "not_found": "Vous ne trouvez pas la carte souhaitée ?",
             "suggestions": {
               "periods": {
+                "last_24h": "Dernières 24 heures",
                 "last_7d": "Derniers 7 jours",
                 "last_30d": "Derniers 30 jours",
                 "last_year": "L'année dernière"
@@ -9407,11 +9794,44 @@
           },
           "badge_picker": {
             "no_description": "Aucune description disponible.",
-            "custom_badge": "Communauté"
+            "custom_badge": "Communauté",
+            "domain": "Domaine",
+            "entity": "Entité",
+            "by_entity": "Par entité",
+            "by_badge": "Par badge",
+            "with_name": "Avec nom",
+            "content_empty_description": "Ou parcourez tous les types de badges.",
+            "browse_badges": "Parcourir tous les badges",
+            "not_found": "Vous ne trouvez pas le badge souhaité ?"
           },
           "strategy": {
             "iframe": {
               "url": "URL"
+            },
+            "common_controls": {
+              "limit": "Nombre maximal de cartes",
+              "limit_helper": "Par défaut : 8 cartes",
+              "entities": "Entités",
+              "include_entities": "Toujours inclure",
+              "include_entities_helper": "Affichées en premier, dans l'ordre que vous choisissez, dans la limite du nombre de cartes",
+              "exclude_entities": "Exclure des suggestions",
+              "exclude_entities_helper": "Ces entités ne seront pas suggérées en fonction de votre activité",
+              "hide_empty": "Masquer si vide"
+            },
+            "original-states": {
+              "areas": "Zones à afficher",
+              "hide_entities_without_area": "Masquer les entités sans zone",
+              "hide_energy": "Masquer l'énergie"
+            },
+            "areas": {
+              "areas_display": "Zones à afficher",
+              "no_entities": "Aucune entité dans ce groupe ; la section ne sera pas affichée",
+              "use_compact_card": "Utiliser la carte compacte",
+              "use_large_card": "Utiliser la carte grande"
+            },
+            "home": {
+              "favorite_entities": "Entités favorites",
+              "add_favorite_entity": "Ajouter aux favoris"
             }
           },
           "edit_view_footer": {
@@ -9484,13 +9904,62 @@
           "strategy-editor": {
             "header": "Modifier le tableau de bord",
             "take_control": "Prendre le contrôle"
+          },
+          "entities": {
+            "name": "Entités",
+            "add": "Ajouter une entité",
+            "edit": "Modifier une entité",
+            "remove": "Supprimer une entité",
+            "form-label": "Modifier une entité"
+          },
+          "badges": {
+            "name": "Badges",
+            "edit": "Modifier un badge",
+            "remove": "Supprimer un badge"
+          },
+          "view": {
+            "panel_mode": {
+              "warning_multiple_cards": "Cette vue contient plus d'une carte, mais une vue panneau ne peut afficher que 1 carte."
+            }
+          },
+          "header-footer": {
+            "header": "En-tête",
+            "footer": "Pied de page",
+            "choose_header_footer": "Choisissez un {type}",
+            "types": {
+              "graph": {
+                "name": "Graphique"
+              },
+              "picture": {
+                "name": "Image"
+              },
+              "buttons": {
+                "name": "Boutons"
+              }
+            }
+          },
+          "sub-element-editor": {
+            "types": {
+              "header": "Éditeur d'en-tête",
+              "footer": "Éditeur de pied de page",
+              "row": "Éditeur de ligne d'entité",
+              "feature": "Éditeur de fonctionnalité",
+              "element": "Éditeur d'élément",
+              "heading-badge": "Éditeur de badge d'en-tête",
+              "element_type": "{type} éditeur d'élément"
+            }
           }
         },
         "components": {
           "energy_period_selector": {
             "now": "Maintenant",
             "previous": "Précédent",
-            "next": "Suivant"
+            "next": "Suivant",
+            "compare": "Comparer les données"
+          },
+          "timestamp-display": {
+            "invalid": "Horodatage invalide",
+            "invalid_format": "Format d'affichage invalide"
           }
         },
         "add_entities": {
@@ -9511,133 +9980,454 @@
         "reload_resources": {
           "refresh_header": "Souhaitez-vous actualiser ?",
           "refresh_body": "Vous devez actualiser la page pour terminer le rechargement. Souhaitez-vous actualiser maintenant ?"
+        },
+        "reload_lovelace": "Recharger l'interface",
+        "warning": {
+          "attribute_not_found": "L'attribut {attribute} n'est pas disponible dans : {entity}",
+          "attribute_not_numeric": "L'attribut {attribute} n'est pas numérique",
+          "entity_not_found": "Entité non disponible : {entity}",
+          "entity_non_numeric": "L'entité n'est pas numérique : {entity}",
+          "entity_unavailable": "L'entité est actuellement indisponible : {entity}",
+          "starting": "Home Assistant démarre. Tout n'est peut-être pas encore disponible."
+        },
+        "externally_updated_toast": {
+          "message": "Le tableau de bord a été mis à jour dans une autre session. Le rafraîchissement annulera vos modifications non enregistrées."
         }
       },
       "profile": {
+        "is_owner": "Vous êtes propriétaire.",
+        "user_preferences_header": "Apparence",
+        "user_preferences_description": "Tableau de bord et barre latérale par défauts",
+        "user_preferences_detail": "Les paramètres suivants sont liés à votre compte et seront conservés entre toutes les sessions et sur tous les appareils.",
         "localization_header": "Localisation",
+        "localization_description": "Langue, fuseau horaire, date, heure et formats numériques",
+        "localization_detail": "Ces paramètres sont liés à votre compte et déterminent l'affichage des dates, des heures et des nombres.",
+        "mobile_app_settings": "Cette application mobile",
         "browser_settings": "Ce navigateur",
+        "browser_description": "Notifications, affichage et raccourcis",
+        "security_description": "Mot de passe, authentification multifacteur et jetons d'accès",
+        "client_settings_detail": "Les paramètres suivants sont locaux à ce client uniquement et peuvent revenir aux valeurs par défaut à la déconnexion ou lorsque les données locales sont effacées.",
+        "logout": "Se déconnecter",
+        "logout_title": "Se déconnecter ?",
+        "logout_text": "Êtes-vous sûr de vouloir vous déconnecter ?",
         "customize_sidebar": {
+          "header": "Modifier l'ordre et masquer des éléments de la barre latérale",
+          "description": "Vous pouvez aussi maintenir enfoncé l'en-tête de la barre latérale pour activer le mode édition.",
           "button": "Modifier"
         },
         "language": {
           "header": "Langage",
+          "link_promo": "Aider à la traduction",
           "dropdown_label": "Langage"
         },
         "themes": {
           "header": "Thème",
+          "error_no_theme": "Aucun thème disponible.",
+          "link_promo": "En savoir plus sur les thèmes",
           "dropdown_label": "Thème",
+          "migrate_header": "Migrer les paramètres de thème",
+          "migrate_description": "Enregistrez votre sélection de thème dans votre profil utilisateur Home Assistant.",
+          "migrate_button": "Migrer",
+          "migrate_success": "Paramètres de thème migrés.",
+          "migrate_failed": "Échec de la migration des paramètres de thème.",
+          "theme_mode": "Mode de thème",
+          "colors": "Couleurs personnalisées",
           "dark_mode": {
             "auto": "Automatique",
             "light": "Clair",
             "dark": "Sombre"
-          }
+          },
+          "primary_color": "Couleur principale",
+          "accent_color": "Couleur d'accentuation",
+          "reset": "Réinitialiser les couleurs",
+          "use_default": "Utiliser le thème par défaut"
         },
         "mfa": {
+          "header": "Modules d'authentification multifacteur",
           "disable": "Désactiver",
-          "enable": "Activer"
+          "enable": "Activer",
+          "confirm_disable": "Êtes-vous sûr de vouloir désactiver {name} ?"
         },
         "mfa_setup": {
-          "close": "Fermer"
+          "title_aborted": "Annulé",
+          "title_success": "Succès !",
+          "step_done": "Configuration terminée pour {step}",
+          "close": "Fermer",
+          "submit": "Envoyer"
         },
         "tabs": {
           "security": "Sécurité"
         },
         "edit_profile": {
-          "name": "Nom"
+          "button": "Modifier le profil",
+          "title": "Modifier le profil",
+          "name": "Nom",
+          "name_helper": "Ce nom est également utilisé pour la personne associée à votre utilisateur.",
+          "name_helper_yaml": "Votre personne est configurée en YAML ; seul votre nom d'utilisateur est modifié.",
+          "name_error_msg": "Le nom est obligatoire",
+          "no_person": "Votre utilisateur n'est pas associé à une personne ; vous ne pouvez donc pas ajouter de photo. Demandez à un administrateur d'associer votre utilisateur à une personne.",
+          "picture_not_editable": "Votre personne est configurée en YAML ; sa photo ne peut pas être modifiée ici."
         },
         "number_format": {
+          "header": "Format des nombres",
+          "dropdown_label": "Format des nombres",
+          "description": "Choisissez la manière dont les nombres sont formatés.",
           "formats": {
+            "language": "Automatique (utiliser les paramètres de langue)",
+            "system": "Utiliser la locale du système",
+            "comma_decimal": "1,234,567.89",
+            "decimal_comma": "1.234.567,89",
+            "quote_decimal": "1'234'567.89",
+            "space_comma": "1 234 567,89",
             "none": "Aucun"
           }
         },
         "time_format": {
+          "header": "Format de l'heure",
+          "dropdown_label": "Format de l'heure",
+          "description": "Choisissez la manière dont les heures sont formatées.",
           "formats": {
+            "language": "Automatique (utiliser les paramètres de langue)",
+            "system": "Utiliser la locale du système",
+            "12": "12 heures (AM/PM)",
             "24": "24 heures"
           }
         },
         "time_zone": {
           "header": "Fuseau horaire",
-          "dropdown_label": "Fuseau horaire"
+          "dropdown_label": "Fuseau horaire",
+          "description": "Choisissez le fuseau horaire à utiliser pour l'affichage des heures.",
+          "options": {
+            "local": "Utiliser votre fuseau horaire local ({timezone})",
+            "server": "Utiliser le fuseau horaire du serveur ({timezone})"
+          }
         },
         "dashboard": {
           "header": "Tableau de bord",
+          "description": "Sélectionnez un tableau de bord par défaut à afficher.",
           "dropdown_label": "Tableau de bord",
           "lovelace": "Aperçu",
-          "home": "Accueil"
+          "home": "Accueil",
+          "system": "Automatique (utiliser les paramètres du système)"
         },
         "change_password": {
           "header": "Changer de mot de passe",
           "current_password": "Mot de passe actuel",
           "new_password": "Nouveau mot de passe",
           "confirm_new_password": "Confirmer le nouveau mot de passe",
-          "error_required": "Requis"
+          "error_required": "Requis",
+          "submit": "Envoyer",
+          "error_new_mismatch": "Les valeurs du nouveau mot de passe saisies ne correspondent pas",
+          "error_new_is_old": "Le nouveau mot de passe doit être différent du mot de passe actuel",
+          "success": "Mot de passe modifié avec succès",
+          "logout_all_sessions": "Voulez-vous vous déconnecter de tous les appareils ?",
+          "logout_all_sessions_text": "Vous devrez vous reconnecter sur tous les appareils avec votre nouveau mot de passe, y compris celui-ci.",
+          "delete_failed": "Impossible de se déconnecter de tous les appareils"
         },
         "refresh_tokens": {
+          "header": "Jetons de rafraîchissement",
+          "description": "Chaque jeton de rafraîchissement représente une session de connexion. Les jetons de rafraîchissement seront supprimés automatiquement lorsque vous vous déconnecterez. Les jetons de rafraîchissement inutilisés seront supprimés automatiquement après 90 jours. Les jetons de rafraîchissement suivants sont actuellement actifs pour votre compte.",
+          "ios_app": "Application iOS",
+          "android_app": "Application Android",
+          "current_session": "Votre session actuelle",
           "created_at": "Créé {date}",
-          "expires_in": "Date d'expiration : {date}"
+          "last_used": "Dernière utilisation : {date} depuis {location}",
+          "not_used": "Jamais utilisé",
+          "expires_in": "Date d'expiration : {date}",
+          "never_expires": "Ne expire jamais",
+          "disable_token_expiration": "Désactiver l'expiration des jetons",
+          "enable_token_expiration": "Activer l'expiration des jetons",
+          "confirm_disable_token_expiration_title": "Désactiver l'expiration des jetons ?",
+          "confirm_disable_token_expiration_text": "Le jeton de rafraîchissement pour '‘{name}’' n'expirera jamais. La désactivation de l'expiration des jetons peut réduire la sécurité. Ne désactivez l'expiration des jetons que sur les appareils peu utilisés (+90 jours entre deux utilisations).",
+          "disable_expiration_failed": "Échec de la désactivation de l'expiration du jeton de rafraîchissement",
+          "enable_expiration_failed": "Échec de l'activation de l'expiration du jeton de rafraîchissement",
+          "confirm_delete_title": "Supprimer le jeton de rafraîchissement ?",
+          "confirm_delete_text": "Le jeton de rafraîchissement pour '‘{name}’' sera supprimé définitivement. L'appareil associé n'aura plus accès.",
+          "delete_all_tokens": "Supprimer tous les jetons",
+          "confirm_delete_all_title": "Supprimer tous les jetons de rafraîchissement ?",
+          "confirm_delete_all": "Êtes-vous sûr de vouloir supprimer tous les jetons de rafraîchissement ? Ces appareils associés n'auront plus accès. Votre session actuelle et vos jetons d'accès à longue durée de vie ne seront pas supprimés.",
+          "delete_failed": "Échec de la suppression du jeton de rafraîchissement.",
+          "current_token_tooltip": "Impossible de supprimer le jeton de rafraîchissement actuel"
         },
         "long_lived_access_tokens": {
+          "header": "Jetons d'accès à longue durée de vie",
+          "description": "Créez des jetons d'accès à longue durée de vie pour permettre à vos scripts d'interagir avec votre instance Home Assistant. Chaque jeton sera valide pendant 10 ans à compter de sa création. Les jetons d'accès à longue durée de vie suivants sont actuellement actifs.",
+          "learn_auth_requests": "Apprenez à effectuer des requêtes authentifiées.",
           "created": "Créé {date}",
+          "confirm_delete_title": "Supprimer le jeton d'accès à longue durée de vie ?",
+          "confirm_delete_text": "Êtes-vous sûr de vouloir supprimer le jeton d'accès à longue durée de vie pour {name} ?",
+          "delete_failed": "Échec de la suppression du jeton d'accès.",
           "create": "Créer un jeton",
-          "name": "Nom"
+          "created_title": "Jeton créé : {name}",
+          "create_failed": "Échec de la création du jeton d'accès.",
+          "name": "Nom",
+          "name_exists": "Un jeton portant ce nom existe déjà.",
+          "prompt_name": "Donnez un nom au jeton",
+          "prompt_copy_token": "Copiez votre jeton d'accès. Il ne sera plus affiché par la suite.",
+          "empty_state": "Vous n'avez pas encore de jetons d'accès à longue durée de vie.",
+          "qr_code_image": "Code QR pour le jeton {name}",
+          "generate_qr_code": "Générer un code QR"
+        },
+        "force_narrow": {
+          "header": "Masquer toujours la barre latérale",
+          "description": "Cela masquera la barre latérale par défaut, comme sur les appareils mobiles."
+        },
+        "vibrate": {
+          "header": "Vibration",
+          "description": "Activer ou désactiver la vibration sur cet appareil lors de la commande des appareils."
+        },
+        "enable_shortcuts": {
+          "header": "Raccourcis clavier",
+          "description": "Activer ou désactiver les raccourcis clavier permettant d'exécuter diverses actions dans l'interface utilisateur."
+        },
+        "suspend": {
+          "header": "Suspendre les connexions en arrière-plan",
+          "description": "Pour les fenêtres masquées ou les onglets en arrière-plan, fermer la connexion au serveur après 5 minutes."
+        },
+        "push_notifications": {
+          "header": "Recevoir des notifications",
+          "description": "Activer les notifications navigateur HTML5 sur cet appareil.",
+          "error_load_platform": "Configurer notify.html5.",
+          "error_not_supported": "Votre navigateur ne prend pas en charge les notifications push.",
+          "push_notifications": "Notifications push",
+          "link_promo": "En savoir plus",
+          "add_device_prompt": {
+            "title": "Comment devrait s'appeler cet appareil ?",
+            "input_label": "Nom de l'appareil"
+          }
+        },
+        "date_format": {
+          "header": "Format de la date",
+          "dropdown_label": "Format de la date",
+          "description": "Choisissez la manière dont les dates sont formatées.",
+          "formats": {
+            "language": "Automatique (utiliser les paramètres de langue)",
+            "system": "Utiliser la locale du système",
+            "DMY": "Jour-Mois-Année",
+            "MDY": "Mois-Jour-Année",
+            "YMD": "Année-Mois-Jour"
+          }
+        },
+        "first_weekday": {
+          "header": "Premier jour de la semaine",
+          "dropdown_label": "Premier jour de la semaine",
+          "description": "Choisissez le jour de début des calendriers.",
+          "values": {
+            "language": "Automatique (utiliser les paramètres de langue)"
+          }
+        },
+        "entity_id_picker": {
+          "title": "Afficher les ID d'entité dans le sélecteur",
+          "description": "Affiche les ID d'entité complets lors de la sélection d'entités dans une liste de menus."
         }
       },
       "page-onboarding": {
+        "integration": {
+          "header": "Nous avons trouvé des appareils compatibles !",
+          "intro": "Ils se trouvent sur votre réseau local. Certains sont déjà ajoutés ; d'autres peuvent nécessiter une configuration supplémentaire.",
+          "more_integrations": "+{count} de plus",
+          "finish": "Terminer",
+          "all_set": "Tout est prêt !",
+          "lets_start": "Lancons votre aventure de maison intelligente privée."
+        },
+        "intro": "Êtes-vous prêt à réveiller votre maison, à reprendre le contrôle de votre vie privée et à rejoindre une communauté mondiale de bricoleurs ?",
         "back": "Retour",
         "next": "Suivant",
+        "finish": "Terminer",
         "help": "Aide",
         "user": {
+          "header": "Créer un utilisateur",
+          "intro": "Commençons par créer un compte utilisateur.",
           "required_field": "Requis",
           "create_account": "Créer un compte",
           "data": {
             "name": "Nom",
             "username": "Nom d'utilisateur",
-            "password": "Mot de passe"
+            "password": "Mot de passe",
+            "password_confirm": "Confirmer le mot de passe"
           },
           "error": {
+            "username_not_normalized": "Le nom d'utilisateur ne peut contenir que des lettres minuscules et ne peut pas contenir d'espaces.",
             "password_not_match": "Les mots de passe ne correspondent pas"
+          },
+          "helper": {
+            "password": "Choisissez un mot de passe fort et unique. Veillez à le sauvegarder afin de ne pas l'oublier."
           }
         },
         "core-config": {
+          "location_header": "Emplacement de la maison",
+          "intro_location": "Ces données sont stockées sur votre système Home Assistant, bien que certaines intégrations basées sur le cloud puissent utiliser ces données pour fonctionner.",
+          "location_address": "Propulsé par {openstreetmap} ({osm_privacy_policy}).",
           "osm_privacy_policy": "Politique de confidentialité",
+          "title_location_detect": "Souhaitez-vous que nous détections votre emplacement ?",
+          "intro_location_detect": "Nous pouvons détecter votre emplacement en envoyant une requête unique à un service externe.",
+          "country_intro": "Nous souhaiterions connaître le pays dans lequel se trouve votre domicile afin d'utiliser les unités appropriées.",
+          "location_name": "Nom de votre installation Home Assistant",
           "location_name_default": "Accueil",
+          "address_label": "Rechercher une adresse",
+          "button_detect": "Détecter",
           "finish": "Suivant"
         },
         "analytics": {
-          "finish": "Suivant"
+          "header": "Aidez-nous à vous aider",
+          "finish": "Suivant",
+          "waiting": "En attente du démarrage de Home Assistant…"
         },
         "restore": {
+          "header": "Restaurer une sauvegarde",
+          "upload_backup_subtitle": "Téléversez un fichier de sauvegarde depuis votre appareil",
+          "restore_no_home_assistant": "La sauvegarde ne contient pas de données Home Assistant. Pour restaurer Home Assistant, vous avez besoin d'une sauvegarde de Home Assistant Core.",
+          "in_progress": "Restauration en cours",
+          "in_progress_description": "Le processus de restauration s'exécute en arrière-plan. Home Assistant redémarrera automatiquement une fois la restauration terminée. Veuillez patienter : cela peut prendre un certain temps. Ne fermez pas cette page et ne la rafraîchissez pas.",
+          "failed": "Échec de la restauration",
+          "failed_status_description": "Impossible de restaurer la sauvegarde. Veuillez réessayer.",
+          "failed_description": "La dernière tentative de restauration a échoué. Veuillez réessayer.",
+          "failed_wrong_password_description": "La dernière tentative de restauration a échoué car la clé de chiffrement était incorrecte. Veuillez réessayer.",
+          "upload_supports": "Prend en charge les fichiers .TAR",
+          "show_log": "Afficher le journal complet",
+          "hide_log": "Masquer le journal complet",
+          "full_backup": "Sauvegarde complète",
+          "partial_backup": "Sauvegarde partielle",
+          "name": "Nom de la sauvegarde",
+          "select_type": "Sélectionnez ce qu'il faut restaurer",
           "folders": "Dossiers",
+          "apps": "Applications",
+          "password_protection": "Protection par mot de passe",
+          "password": "Clé de chiffrement de la sauvegarde",
+          "confirm_password": "Confirmer la clé de chiffrement",
+          "confirm_restore_partial_backup_title": "Restaurer la sauvegarde partielle",
+          "confirm_restore_partial_backup_text": "La sauvegarde sera restaurée. Selon la taille de la sauvegarde, cela peut prendre jusqu'à 45 min. Home Assistant doit s'arrêter et la progression de la restauration s'effectue en arrière-plan. Si l'opération réussit, Home Assistant redémarrera automatiquement et vous verrez l'écran de connexion. Si elle échoue, vous reviendrez à l'assistant de configuration.",
+          "confirm_restore_full_backup_title": "Restaurer la sauvegarde complète",
+          "confirm_restore_full_backup_text": "Selon la taille de la sauvegarde, cela peut prendre jusqu'à 45 minutes. Home Assistant redémarrera et vous verrez l'écran de connexion une fois la restauration terminée.",
           "restore": "Restaurer",
           "retry": "Réessayer",
           "details": {
+            "home_assistant_missing": "Cette sauvegarde ne contient pas la configuration de votre Home Assistant ; vous ne pouvez pas l'utiliser pour restaurer votre instance.",
+            "apps_unsupported": "Votre méthode d'installation ne prend pas en charge les applications. Si vous souhaitez restaurer celles-ci, vous devez installer Home Assistant OS",
             "summary": {
               "content": "Contenu"
+            },
+            "restore": {
+              "action": "Restaurer la sauvegarde",
+              "encryption": {
+                "label": "Chiffrement",
+                "description_cloud": "Home Assistant Cloud est le cloud axé sur la confidentialité. Nous ne stockons pas votre clé de chiffrement. Saisissez la clé de chiffrement que vous avez enregistrée ou utilisez le kit d'urgence que vous avez téléchargé."
+              }
             }
+          },
+          "restore_start_failed": "Impossible de démarrer la restauration. Erreur inconnue.",
+          "no_backup_found": "Aucune sauvegarde trouvée.",
+          "unnamed_backup": "Sauvegarde sans nom",
+          "cancel_restore": {
+            "title": "Annuler le processus de restauration ?",
+            "text": "Êtes-vous sûr de vouloir annuler le processus de restauration et revenir à l'assistant de configuration ?"
+          },
+          "ha-cloud": {
+            "description": "Restaurer à partir de votre sauvegarde Home Assistant Cloud.",
+            "no_cloud_backup": "Aucune sauvegarde disponible",
+            "no_cloud_backup_description": "Ce compte Home Assistant Cloud ne possède pas de sauvegarde stockée. Vous pouvez en savoir plus sur le fonctionnement des saugardes Cloud sur le site Web de Nabu Casa.",
+            "sign_out_progress": "Home Assistant déconnexion du cloud en cours...",
+            "sign_out_success": "Home Assistant déconnecté du cloud",
+            "sign_out_error": "Échec de la déconnexion du cloud Home Assistant",
+            "learn_more": "En savoir plus",
+            "sign_in_description": "Connectez-vous à votre compte Nabu Casa et restaurez votre sauvegarde Cloud Home Assistant."
+          },
+          "options": {
+            "title": "Comment restaurer ?",
+            "upload_description": "Téléversez et restaurez une sauvegarde Home Assistant sur ce système"
           }
+        },
+        "welcome": {
+          "header": "Bienvenue !",
+          "start": "Créer ma maison intelligente",
+          "or_restore": "Ou restaurer",
+          "vision": "Lire notre vision",
+          "community": "Rejoindre notre communauté",
+          "download_app": "Télécharger notre application",
+          "forums": "Forums Home Assistant",
+          "open_home_newsletter": "Newsletter Building the Open Home",
+          "discord": "Chat Discord",
+          "social_media": "Réseaux sociaux",
+          "playstore": "Disponible sur Google Play",
+          "appstore": "Télécharger sur l'App Store"
         }
       },
       "energy": {
+        "error_loading_preferences": "Une erreur est survenue lors du chargement des préférences énergétiques : {error}",
         "title": {
           "overview": "Résumé",
+          "electricity": "Électricité",
+          "gas": "Gaz",
+          "water": "Eau",
           "now": "Maintenant"
         },
         "setup": {
           "next": "Suivant",
-          "back": "Retour"
+          "back": "Retour",
+          "done": "Montrez-moi mon tableau de bord Énergie !",
+          "step": "Étape {step} sur {steps}",
+          "no_statistics_selected_title": "Aucune statistique sélectionnée",
+          "no_statistics_selected_description": "Vous devez sélectionner au moins une statistique pour terminer la configuration de votre tableau de bord Énergie."
+        },
+        "charts": {
+          "stat_house_energy_meter": "Consommation énergétique totale",
+          "solar": "Solaire",
+          "by_device": "Consommation par appareil"
+        },
+        "cards": {
+          "energy_usage_graph_title": "Électricité",
+          "energy_solar_graph_title": "Production solaire",
+          "energy_gas_graph_title": "Consommation de gaz",
+          "energy_water_graph_title": "Consommation d'eau",
+          "energy_distribution_title": "Répartition de l'énergie",
+          "energy_sources_table_title": "Totaux",
+          "energy_devices_graph_title": "Appareils individuels",
+          "energy_devices_detail_graph_title": "Détail des appareils individuels",
+          "energy_sankey_title": "Flux d'énergie",
+          "water_sankey_title": "Flux d'eau",
+          "energy_top_consumers_title": "Principaux consommateurs",
+          "power_sankey_title": "Flux de puissance actuel",
+          "water_flow_sankey_title": "Flux d'eau actuel",
+          "power_sources_graph_title": "Sources d'énergie",
+          "energy_grid_balance_title": "Bilan énergétique du réseau",
+          "energy_grid_neutrality_gauge_title": "Jauge de neutralité du réseau",
+          "energy_solar_consumed_gauge_title": "Jauge de solaire consommé",
+          "energy_self_sufficiency_gauge_title": "Jauge d'autonomie énergétique",
+          "energy_carbon_consumed_gauge_title": "Jauge de carbone consommé"
         }
       },
       "marketplace": {
+        "title": "Marketplace",
+        "not_loaded": "Le Marketplace n'est pas disponible. Il ne se charge pas en mode de récupération ou si son démarrage a échoué ; consultez les journaux Home Assistant pour plus d'informations.",
+        "load_failed": "Le Marketplace n'a pas pu charger ses données : {error}",
         "warning": {
+          "title": "Avant d'installer depuis le Marketplace",
+          "intro": "Les éléments du Marketplace sont créés par des contributeurs de la communauté et ne sont pas examinés par le projet Home Assistant. Considérez-les comme des modules complémentaires pour tout autre logiciel.",
+          "risks_title": "Tout ce que vous installez peut",
+          "mindful_title": "Alors soyez vigilant",
+          "understand": "Je comprends les risques et j'accepte",
           "go_back": "Revenir",
-          "continue": "Continuer"
+          "continue": "Continuer",
+          "risks": {
+            "internet": "Se connecter à Internet",
+            "data": "Partager vos données avec d'autres",
+            "stability": "Ralentir ou faire planter Home Assistant"
+          },
+          "mindful": {
+            "read": "Lisez la documentation et comprenez ce que l'élément modifie.",
+            "monitor": "Surveillez votre système après l'installation.",
+            "uninstall": "Si quelque chose ne va pas, désinstallez-le immédiatement."
+          }
         },
         "common": {
           "install": "Installer",
+          "learn_more": "En savoir plus",
           "reload": "Recharger",
           "repository": "Dépôt",
           "retry": "Réessayer",
           "show": "Afficher les détails",
+          "unknown_error": "Erreur inconnue, vérifiez les journaux Home Assistant",
+          "uninstall": "Désinstaller",
           "type": {
             "integration": "Intégration",
             "plugin": "Tableau de bord",
@@ -9646,40 +10436,127 @@
           }
         },
         "dashboard": {
+          "search": "Rechercher {number} {number,plural,one{référentiel} many{référentiels} other{référentiels}}",
+          "empty_header": "Rien pour l'instant dans le Marché",
+          "empty_text": "Le Marché tire sa liste du catalogue communautaire, qui n'a pas encore pu être atteint. La liste s'affichera ici une fois chargée.",
+          "no_data": "Aucun référentiel ne correspond aux critères de recherche et de filtrage",
           "repository_not_found": "Dépôt introuvable"
         },
+        "custom_repositories": {
+          "title": "Référentiels personnalisés",
+          "github": "Référentiel GitHub",
+          "no_repositories": "Vous n'avez pas encore ajouté de référentiel à partir d'un lien.",
+          "remove_title": "Supprimer {name} de la liste ?",
+          "remove_text": "Il n'apparaîtra plus dans le Marché. Vous pourrez le réajouter ultérieurement.",
+          "remove_installed": "Désinstallez-le d'abord"
+        },
         "github": {
-          "connect": "Se connecter à GitHub"
+          "connect": "Se connecter à GitHub",
+          "add_repository_needs_github": "Connectez GitHub pour ajouter le référentiel personnalisé {repository}, puis ouvrez à nouveau le lien.",
+          "rate_limited_title": "Limite GitHub atteinte",
+          "rate_limited": "GitHub limite la fréquence à laquelle le Marché peut y accéder sans connexion GitHub. Réessayez plus tard ou connectez GitHub pour obtenir une limite plus élevée."
         },
         "column": {
           "name": "Nom du dépôt",
+          "downloads": "Téléchargements",
+          "stars": "Étoiles",
+          "icon": "Icône",
           "installed_version": "Version installée",
+          "available_version": "Version disponible",
           "status": "Statut",
-          "last_updated": "Activité"
+          "type": "Type",
+          "source": "Source",
+          "last_updated": "Activité",
+          "actions": "Actions"
         },
         "filters": {
-          "status": "Statut"
+          "status": "Statut",
+          "type": "Type",
+          "source": "Source"
         },
         "dialog_install": {
-          "release": "Version."
+          "loading": "Chargement du référentiel",
+          "already_installing": "Ceci est déjà en cours d'installation ; veuillez patienter.",
+          "install_failed": "Échec de l'installation. Consultez les journaux Home Assistant pour plus de détails.",
+          "pre_release": "Préversion",
+          "install_intro": "Ceci installe {name} version {version} dans Home Assistant.",
+          "update_intro": "Ceci met à jour {name} de la version {installed} vers la version {version}.",
+          "reinstall_intro": "Ceci réinstalle la version {version} de {name}.",
+          "fetching_releases": "Chargement des versions…",
+          "no_releases": "Aucune autre version n'est disponible au choix.",
+          "release": "Version.",
+          "release_warning": "Pour revenir à une version antérieure, restaurer une sauvegarde est la méthode la plus sûre.",
+          "older_version_hint": "Une version antérieure peut encore fonctionner ; sélectionnez-en une ci-dessous.",
+          "restart": "Home Assistant doit redémarrer pour commencer à utiliser la nouvelle version.",
+          "lovelace_instruction": "Les ressources de votre tableau de bord sont gérées en YAML ; ajoutez donc cette ressource à votre configuration après l'installation :",
+          "releases_failed": "Impossible de charger les versions.",
+          "new_install_title": "Vous installez ceci à vos risques et périls",
+          "new_install_warning": "{repository} est réalisé par {authors}. Il n'est ni examiné ni pris en charge par le projet Home Assistant.",
+          "replaces_built_in_title": "Ceci remplace l'intégration intégrée {domain}",
+          "replaces_built_in_warning": "{repository} utilise le domaine {domain}, qui appartient à une intégration fournie avec Home Assistant. Après un redémarrage, Home Assistant chargera celle-ci à la place de l'intégration intégrée, pour tout ce que vous avez configuré avec elle. Les appareils et services que vous avez déjà configurés peuvent cesser de fonctionner. Les corrections et améliorations apportées à l'intégration intégrée ne vous parviendront plus via les mises à jour de Home Assistant, et le projet Home Assistant ne pourra pas vous aider en cas de problèmes causés par celle-ci. Pour revenir à l'intégration intégrée, désinstallez-la et redémarrez Home Assistant.",
+          "replaces_built_in_confirm": "Je comprends que ceci remplace l'intégration intégrée",
+          "installed_title": "{name} est installé",
+          "installed_without_set_up": "{name} n'est pas configuré depuis l'interface utilisateur. Sa documentation explique comment le configurer et l'utiliser. Home Assistant le charge après un redémarrage.",
+          "view_documentation": "Voir la documentation"
         },
         "discover": {
-          "popular": "Populaire"
+          "title": "Faites de Home Assistant le vôtre",
+          "intro": "Créés par des membres de la communauté et partagés avec tous. Voici quelques éléments pour commencer, ou parcourez tout.",
+          "popular": "Populaire",
+          "updated": "Mis à jour récemment",
+          "see_all": "Voir tout"
         },
         "tabs": {
           "discover": "Découvrir",
           "browse": "Parcourir",
-          "installed": "Installé"
+          "installed": "Installé",
+          "updates": "{count,plural,one{# mise à jour} many{# mises à jour} other{# mises à jour}}",
+          "add_from_link": "Ajouter depuis un lien"
         },
         "repository": {
           "status": {
-            "not_installed": "Non installé"
+            "not_installed": "Non installé",
+            "available": "La version {version} est disponible à l'installation.",
+            "update_available": "Mise à jour disponible",
+            "pending_restart": "Redémarrage requis"
           },
           "next_step": {
-            "set_up": "Configurer"
+            "restart": "Home Assistant doit être redémarré pour commencer à utiliser {name}.",
+            "restart_button": "Redémarrer Home Assistant",
+            "integration_set_up": "{name} est installé et configuré.",
+            "open_integration": "Ouvrir l'intégration",
+            "integration_to_set_up": "{name} est installé. Configurez-le pour commencer à l'utiliser.",
+            "set_up": "Configurer",
+            "integration_without_set_up": "{name} est installé. Il n'est pas configuré depuis l'interface utilisateur ; sa documentation explique comment le configurer et l'utiliser.",
+            "plugin": "{name} est installé et ajouté aux ressources de votre tableau de bord. Ajoutez-le à un tableau de bord depuis l'éditeur de tableau de bord.",
+            "theme": "{name} est installé. Sélectionnez-le dans votre profil pour l'utiliser.",
+            "open_profile": "Ouvrir le profil",
+            "template": "{name} est installé. Sa documentation explique comment l'utiliser dans vos modèles."
+          },
+          "version_installed": "Version {version} installée",
+          "version_update": "Version {installed} installée, {version} disponible",
+          "requires_homeassistant": "La version la plus récente nécessite Home Assistant {version} ou une version plus récente.",
+          "requires_newer_homeassistant": "La version la plus récente nécessite une version plus récente de Home Assistant.",
+          "earlier_version_hint": "Mettez à jour Home Assistant, ou sélectionnez une version antérieure avec « Installer une autre version » dans le menu.",
+          "community": {
+            "title": "Créé par la communauté",
+            "made_by": "Créé par {authors}, {count,plural,one{l'une des nombreuses personnes} many{quelques-unes des nombreuses personnes} other{quelques-unes des nombreuses personnes}} qui partagent leur travail avec la communauté Home Assistant. Il n'est ni testé ni examiné par le projet Home Assistant.",
+            "made_by_community": "Créé par l'une des nombreuses personnes qui partagent leur travail avec la communauté Home Assistant. Il n'est ni testé ni examiné par le projet Home Assistant.",
+            "last_change": "Dernière modification sur GitHub {time}",
+            "downloads": "{number,plural,one{Téléchargé {count} fois} many{Téléchargé {count} fois} other{Téléchargé {count} fois}}",
+            "stars": "{number,plural,one{{count} étoile sur GitHub} many{{count} étoiles sur GitHub} other{{count} étoiles sur GitHub}}",
+            "open_issues": "{number,plural,one{{count} problème ouvert sur GitHub} many{{count} problèmes ouverts sur GitHub} other{{count} problèmes ouverts sur GitHub}}",
+            "no_open_issues": "Aucun problème ouvert sur GitHub"
+          },
+          "details": {
+            "requires": "Nécessite Home Assistant {version} ou une version plus récente",
+            "source_code": "Voir le code source",
+            "issue_tracker": "Suivi des problèmes"
           }
         },
         "repository_status": {
+          "pending-restart": "Redémarrage requis",
+          "pending-upgrade": "Mise à jour disponible",
           "installed": "Installé",
           "new": "Nouveau",
           "default": "Disponible"
@@ -9687,7 +10564,76 @@
         "dialog": {
           "error": {
             "title": "Erreur"
+          },
+          "reload": {
+            "description": "Vous devez recharger votre navigateur pour que les ressources mises à jour soient utilisées.",
+            "confirm": "Souhaitez-vous le faire maintenant ?"
+          },
+          "uninstall": {
+            "title": "Désinstaller {name} ?",
+            "message": "Cela supprime les fichiers que le Marché a installés pour cet élément."
+          },
+          "disabled": {
+            "title": "Le Marché est désactivé",
+            "reason": {
+              "invalid_token": "La connexion à GitHub ne fonctionne plus. Reconfigurez l'intégration du Marché pour reconnecter GitHub.",
+              "rate_limit": "La limite de débit de l'API GitHub a été atteinte. Le Marché fonctionnera de nouveau une fois la limite réinitialisée.",
+              "removed": "L'intégration du Marché a été supprimée.",
+              "unknown": "Le Marché n'est pas disponible ; consultez les journaux Home Assistant pour plus d'informations."
+            }
+          },
+          "in_use": {
+            "title": "{name} est utilisé",
+            "message": "{name} est encore configuré, et cette configuration s'appuie sur les fichiers installés par le Marché. Sans eux, il ne pourrait pas se charger et laisserait ses appareils et entités en place. Supprimez-le d'abord, ou laissez le Marché le supprimer et désinstaller {name} pour vous.",
+            "ignored": "Ignoré",
+            "view_integration": "Voir l'intégration",
+            "delete_and_uninstall": "Supprimer et désinstaller",
+            "confirm_title": "Supprimer et désinstaller {name} ?",
+            "confirm_message": "Cela supprime {count,plural,one{sa entrée} many{ses # entrées} other{ses # entrées}} avec leurs appareils et entités, et désinstalle {name}. Cette action est irréversible."
           }
+        },
+        "entry": {
+          "disabled": "Le Marché est désactivé. Activez-le sur la page d'intégration pour l'utiliser.",
+          "open_integration": "Ouvrir la page d'intégration",
+          "failed": "Le Marché n'a pas pu être chargé ; consultez les journaux Home Assistant pour plus d'informations.",
+          "failed_reason": "Le Marché n'a pas pu être chargé : {reason}",
+          "retrying": "Le Marché ne peut pas encore démarrer ; nouvelle tentative dans un instant"
+        },
+        "my": {
+          "not_supported": "Cette redirection n'est pas prise en charge. Consultez {link} pour connaître les redirections prises en charge et la version à laquelle elles ont été introduites.",
+          "faq_link": "FAQ de mon Home Assistant",
+          "error": "Une erreur inconnue s'est produite",
+          "repository_not_found": "Référentiel {repository} introuvable",
+          "add_repository_title": "Ajouter un référentiel personnalisé",
+          "add_repository_description": "Ajouter le référentiel personnalisé {repository} au Marché ?"
+        },
+        "dialog_custom_repositories": {
+          "title": "Ajouter à partir d'un lien GitHub",
+          "intro": "Ajoutez quelque chose qui n'est pas encore dans le Marché, directement depuis sa page sur GitHub. Comme tout ce qui se trouve dans le Marché, cet élément est créé par la communauté et n'est ni testé ni examiné par le projet Home Assistant.",
+          "link": "Lien GitHub",
+          "link_helper": "L'adresse de sa page sur GitHub, comme https://github.com/owner/name",
+          "type": "Type",
+          "type_helper": "Ce qu'il ajoute à Home Assistant. Sa documentation indique généralement de quel type il s'agit.",
+          "type_unknown": "Impossible de déterminer ce que cela ajoute à Home Assistant. Choisissez de quel type il s'agit.",
+          "type_several": "Ceci contient plusieurs types d'éléments. Choisissez celui à ajouter.",
+          "no_repository": "Référentiel manquant",
+          "github_needed": "L'ajout d'un référentiel nécessite une connexion GitHub. Lorsque vous sélectionnez Ajouter, on vous demandera d'abord de connecter GitHub."
+        },
+        "repository_menu": {
+          "dismiss_new": "Ignorer la nouveauté",
+          "issue_tracker": "Suivi des problèmes",
+          "install_other_version": "Installer une autre version",
+          "reinstall": "Réinstaller",
+          "update_information": "Actualiser les informations"
+        },
+        "repository_source": {
+          "catalog": "Catalogue communautaire",
+          "custom": "Dépôts personnalisés"
+        },
+        "menu": {
+          "custom_repositories": "Dépôts personnalisés",
+          "dismiss": "Ignorer les nouveaux dépôts",
+          "documentation": "Documentation"
         }
       },
       "app": {
@@ -9763,14 +10709,33 @@
       },
       "todo": {
         "create_list": "Créer la liste",
-        "add_item": "Ajouter un élément"
+        "delete_list": "Supprimer la liste",
+        "add_item": "Ajouter un élément",
+        "information": "Plus d'infos",
+        "delete_confirm_title": "Supprimer {name} ?",
+        "delete_confirm_text": "Êtes-vous sûr de vouloir supprimer cette liste et toutes ses tâches ?",
+        "restart_confirm": "Redémarrez Home Assistant pour terminer la suppression de cette liste de tâches"
       },
       "page-authorize": {
         "initializing": "Initialisation",
+        "authorizing": "Connectez-vous à votre instance Home Assistant",
+        "authorizing_app": "Vous allez autoriser l'application Companion Home Assistant pour {app} à accéder à votre instance Home Assistant.",
+        "authorizing_client": "Vous allez autoriser {clientId} à accéder à votre instance Home Assistant.",
+        "pick_auth_provider": "Ou connectez-vous avec",
+        "abort_intro": "Connexion annulée",
+        "store_token": "Mémoriser ma connexion",
         "help": "Aide",
+        "welcome_home": "Bienvenue chez vous !",
+        "just_checking": "Juste un contrôle",
+        "who_is_logging_in": "Qui se connecte ?",
+        "other_options": "Autres options de connexion",
+        "forgot_password": "Mot de passe oublié ?",
         "form": {
+          "working": "Veuillez patienter",
           "unknown_error": "Une erreur est survenue",
+          "next": "Se connecter",
           "previous": "Précédent",
+          "start_over": "Recommencer",
           "error": "Erreur : {error}",
           "hide_password": "Masquer le mot de passe",
           "show_password": "Afficher le mot de passe",
@@ -9782,7 +10747,20 @@
                     "username": "Nom d'utilisateur",
                     "password": "Mot de passe"
                   }
+                },
+                "mfa": {
+                  "data": {
+                    "code": "Code d'authentification à deux facteurs"
+                  },
+                  "description": "Ouvrez {mfa_module_name} sur votre appareil pour voir votre code d'authentification à deux facteurs."
                 }
+              },
+              "error": {
+                "invalid_auth": "Nom d'utilisateur ou mot de passe incorrect",
+                "invalid_code": "Code d'authentification incorrect"
+              },
+              "abort": {
+                "login_expired": "Session expirée, veuillez vous reconnecter."
               }
             },
             "trusted_networks": {
@@ -9790,8 +10768,28 @@
                 "init": {
                   "data": {
                     "user": "Utilisateur"
-                  }
+                  },
+                  "description": "Veuillez sélectionner l'utilisateur avec lequel vous souhaitez vous connecter :"
                 }
+              },
+              "abort": {
+                "not_allowed": "Votre ordinateur n'est pas autorisé."
+              }
+            },
+            "legacy_api_password": {
+              "step": {
+                "init": {
+                  "data": {
+                    "password": "Mot de passe API"
+                  },
+                  "description": "Veuillez saisir le mot de passe API dans votre configuration HTTP :"
+                }
+              },
+              "error": {
+                "invalid_auth": "Mot de passe API incorrect"
+              },
+              "abort": {
+                "no_api_password_set": "Aucun mot de passe API n'est configuré."
               }
             }
           }
@@ -9800,19 +10798,63 @@
       "page-demo": {
         "cards": {
           "demo": {
-            "demo_by": "par {name}"
+            "demo_by": "par {name}",
+            "interactive_demo": "Démonstration interactive",
+            "next_demo": "Prochaine démo",
+            "introduction": "Bienvenue chez vous ! Vous êtes sur la démo Home Assistant, où nous présentons les meilleures interfaces utilisateur créées par notre communauté.",
+            "learn_more": "En savoir plus sur Home Assistant"
           }
         },
         "config": {
           "arsaboo": {
             "labels": {
+              "lights": "Éclairages",
               "information": "Informations",
-              "activity": "Activité"
+              "morning_commute": "Trajet du matin",
+              "commute_home": "Trajet vers la maison",
+              "entertainment": "Divertissement",
+              "activity": "Activité",
+              "hdmi_input": "Entrée HDMI",
+              "hdmi_switcher": "Commutateur HDMI",
+              "volume": "Volume",
+              "total_tv_time": "Temps total devant la télé",
+              "turn_tv_off": "Éteindre la télévision",
+              "air": "Air"
+            },
+            "names": {
+              "upstairs": "À l'étage",
+              "family_room": "Salle familiale",
+              "kitchen": "Cuisine",
+              "patio": "Terrasse",
+              "hallway": "Couloir",
+              "master_bedroom": "Chambre principale",
+              "left": "Gauche",
+              "right": "Droite",
+              "mirror": "Miroir",
+              "temperature_study": "Étude température"
+            },
+            "unit": {
+              "watching": "en train de regarder",
+              "minutes_abbr": "min"
             }
           },
           "sections": {
             "titles": {
+              "welcome": "Bienvenue",
+              "living_room": "Salon",
+              "study": "Étude",
+              "kitchen": "Cuisine",
+              "outdoor": "Extérieur",
+              "energy": "Énergie",
+              "climate": "Climat",
               "updates": "Mises à jour"
+            },
+            "entities": {
+              "media_player": {
+                "living_room_nest_mini": "Nest mini",
+                "kitchen_nest_audio": "Nest Audio",
+                "study_nest_hub": "Nest Hub"
+              }
             }
           }
         }
@@ -9827,6 +10869,47 @@
         "download_app": "Cliquez ici pour télécharger l'application",
         "faq_link": "FAQ My Home Assistant",
         "error": "Une erreur inconnue s'est produite"
+      },
+      "media-browser": {
+        "error": {
+          "player_not_exist": "Le lecteur multimédia {name} n'existe pas"
+        }
+      },
+      "map": {
+        "edit_zones": "Modifier les zones"
+      },
+      "notfound": {
+        "no_access_title": "Accès refusé",
+        "no_access_content": "Vous n'avez pas accès à cette page. Contactez un administrateur ou modifiez le tableau de bord par défaut dans les paramètres de votre profil.",
+        "no_access_go_to_profile": "Aller au profil"
+      },
+      "custom": {
+        "external_panel": {
+          "question_trust": "Faites-vous confiance au panneau externe {name} situé à {link} ?",
+          "complete_access": "Il aura accès à toutes les données de Home Assistant.",
+          "hide_message": "Consultez la documentation de l'intégration « Panneau personnalisé » pour masquer ce message"
+        }
+      },
+      "history": {
+        "sources": "Sources",
+        "sources_count": "Sources : {count}",
+        "change_sources": "Modifier les sources",
+        "no_targets": "Aucune cible sélectionnée",
+        "start_search_title": "Rien à afficher pour l'instant",
+        "start_search": "Sélectionnez des zones, des appareils, des entités ou des étiquettes pour voir leur historique",
+        "no_results_title": "Aucun résultat trouvé",
+        "no_results": "Aucun historique pour la sélection actuelle. Essayez de modifier les cibles, les filtres ou la plage horaire.",
+        "add_all": "Ajouter toutes les entités",
+        "download_data": "Télécharger les données",
+        "download_data_error": "Impossible de télécharger les données",
+        "add_card": "Ajouter la vue actuelle sous forme de carte",
+        "add_card_error": "Impossible d'ajouter la carte",
+        "error_no_data": "Vous devez d'abord sélectionner quelques sources de données."
+      },
+      "logbook": {
+        "no_targets": "Affichage de toute l'activité. Ajoutez des cibles pour affiner l'affichage.",
+        "no_results": "Aucune activité pour la sélection actuelle. Essayez de modifier les cibles, les filtres ou la plage horaire.",
+        "error_no_data": "Aucune activité pour la cible sélectionnée dans la plage horaire choisie."
       }
     },
     "dialogs": {
@@ -10864,17 +11947,39 @@
       "default": "par défaut",
       "reset_to_defaults": "Réinitialiser aux valeurs par défaut",
       "reset_confirmation": "Êtes-vous sûr de vouloir réinitialiser la barre latérale à sa configuration par défaut ? Cela restaurera l'ordre et la visibilité d'origine de tous les panneaux."
+    },
+    "tips": {
+      "keyboard_shortcut": "raccourci clavier",
+      "key_c_tip": "Appuyez sur {keyboard_shortcut} 'c' sur n'importe quelle page pour ouvrir la boîte de dialogue des commandes",
+      "key_e_tip": "Appuyez sur {keyboard_shortcut} 'e' sur n'importe quelle page pour ouvrir la boîte de dialogue de recherche d'entités",
+      "key_m_tip": "Appuyez sur {keyboard_shortcut} 'm' sur n'importe quelle page pour obtenir le lien My Home Assistant",
+      "key_a_tip": "Appuyez sur {keyboard_shortcut} 'a' sur n'importe quelle page pour ouvrir la boîte de dialogue Assist",
+      "key_shortcut_quick_search": "Appuyez sur {keyboard_shortcut} '‘{modifier}+k'' sur n'importe quelle page pour ouvrir la recherche rapide"
     }
   },
   "landing-page": {
+    "header": "Préparation de Home Assistant",
+    "subheader": "La dernière version de Home Assistant est en cours de téléchargement. Cela peut prendre 20 minutes ou plus.",
     "show_details": "Afficher les détails",
     "hide_details": "Masquer les détails",
     "network_issue": {
+      "title": "Problème réseau détecté",
+      "error_get_network_info": "Impossible d'obtenir les informations réseau",
+      "description": "Home Assistant OS a détecté un problème réseau dans votre configuration. Dans le cadre de la configuration initiale, Home Assistant OS télécharge la dernière version de Home Assistant Core. Ce problème réseau empêche ce téléchargement. Le problème réseau pourrait être lié au DNS. Le service DNS actuellement utilisé est : {dns}.",
+      "resolve_different": "Pour résoudre ce problème, vous pouvez essayer un autre serveur DNS. Sélectionnez l'une des options ci-dessous. Vous pouvez également modifier la configuration de votre routeur pour utiliser votre propre serveur DNS personnalisé.",
+      "use_cloudflare": "Utiliser le DNS Cloudflare",
+      "use_google": "Utiliser le DNS Google",
+      "no_primary_interface": "Home Assistant OS n'a pas pu détecter d'interface réseau principale ; vous ne pouvez donc pas définir de serveur DNS !",
       "failed": "Échec",
+      "set_dns_failed": "Une erreur s'est produite lors de la définition du serveur DNS. Veuillez consulter les journaux pour plus d'informations et réessayer.",
       "error": "Erreur"
     },
     "logs": {
+      "scroll_down_button": "Nouveaux journaux - Cliquez pour faire défiler",
+      "fetch_error": "Échec de la récupération des journaux",
       "retry": "Réessayer"
-    }
+    },
+    "error_title": "Erreur lors de l'installation de Home Assistant",
+    "error_description": "Une erreur s'est produite lors de l'installation de Home Assistant. Veuillez consulter les journaux pour plus d'informations."
   }
 }
