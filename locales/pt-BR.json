@@ -1682,75 +1682,330 @@
               "tooltip": "Nº de comandos do nó que foram descartados pelo host"
             },
             "timeout_response": {
-              "label": "Timeout de resposta"
+              "label": "Timeout de resposta",
+              "tooltip": "Nº de comandos do tipo Get em que a resposta do nó não chegou a tempo"
+            },
+            "lwr": "Última rota funcional",
+            "nlwr": "Penúltima rota funcional",
+            "rtt": {
+              "label": "RTT",
+              "tooltip": "Tempo médio de ida e volta, em ms, dos comandos enviados a este nó"
+            },
+            "rssi": {
+              "label": "RSSI",
+              "tooltip": "RSSI médio, em dBm, dos quadros recebidos por este nó"
             }
           },
           "rssi": {
+            "unit": "dBm",
             "rssi_error": {
-              "NotAvailable": "Não disponível"
+              "NotAvailable": "Não disponível",
+              "ReceiverSaturated": "Receptor saturado",
+              "NoSignalDetected": "Nenhum sinal detectado"
             }
           },
           "node_config": {
+            "header": "Z-Wave configuração do dispositivo",
+            "introduction": "Gerencie e ajuste os parâmetros de configuração específicos do dispositivo para o dispositivo selecionado",
+            "attribution": "Os parâmetros e as descrições da configuração do dispositivo são fornecidos pelo {device_database}",
+            "endpoint": "Ponto final {endpoint}",
+            "zwave_js_device_database": "Z-Wave banco de dados de dispositivos JS",
+            "battery_device_notice": "Dispositivos alimentados por bateria devem estar acordados para atualizar sua configuração. Consulte o manual do seu dispositivo para obter instruções sobre como acordar o dispositivo.",
+            "parameter_is_read_only": "Este parâmetro é somente leitura.",
+            "between_min_max": "Entre {min} e {max}",
+            "error_not_in_range": "O valor deve estar entre {min} e {max}",
+            "error_not_numeric": "O valor deve ser um número",
+            "error_required": "{entity} é obrigatório",
+            "error_device_not_found": "Dispositivo não encontrado",
+            "set_param_accepted": "O parâmetro foi atualizado.",
+            "set_param_queued": "A alteração do parâmetro foi enfileirada e será aplicada quando o dispositivo acordar.",
+            "set_param_error": "Ocorreu um erro.",
+            "parameter": "Parâmetro",
+            "bitmask": "Máscara de bits",
             "size": "Tamanho",
             "value": "Valor",
             "format": "Formato",
+            "custom_config": "Configuração personalizada",
+            "custom_config_description": "Você pode usar esta seção para obter/definir parâmetros de configuração personalizados para o seu dispositivo. Isso é útil ao trabalhar com dispositivos que não têm suporte completo.",
+            "get_value": "Obter valor",
+            "set_value": "Definir valor",
+            "signed": "Assinado",
+            "unsigned": "Não assinado",
+            "enumerated": "Enumerado",
+            "bitfield": "Campo de bits",
             "default": "Padrão",
             "reset_to_default": {
+              "button_label": "Redefinir para a configuração padrão",
               "dialog": {
+                "title": "Redefinir para o padrão",
+                "text": "Todos os parâmetros do dispositivo serão redefinidos aos valores padrão.",
+                "text_loading": "Redefinindo…",
+                "text_success": "A configuração do dispositivo foi redefinida aos valores padrão.",
+                "text_error": "Ocorreu um problema ao redefinir o dispositivo aos valores padrão. Verifique os registros!",
                 "reset": "Redefinir",
                 "cancel": "Cancelar"
               }
             }
           },
           "add_node": {
+            "title": "Adicionar um dispositivo Z-Wave",
+            "searching_devices": "Procurando dispositivos",
+            "follow_device_instructions": "Siga as instruções fornecidas com o seu dispositivo para colocá-lo no modo de emparelhamento (às vezes chamado de \"modo de inclusão\")",
+            "security_options": "Opções de segurança",
+            "choose_inclusion_strategy": "Como você quer adicionar o seu dispositivo?",
+            "add_device_failed": "Falha ao adicionar o dispositivo",
+            "inclusion_failed": "Não foi possível adicionar o dispositivo.",
+            "getting_device_information": "Obtendo informações do dispositivo",
+            "saving_device": "Salvando o dispositivo",
+            "check_logs": "Verifique os registros para obter mais informações.",
+            "timeout_error": "Nenhum dispositivo encontrado após {minutes} minutos. Verifique o dispositivo e tente novamente.",
             "qr": {
               "manual": {
+                "title": "Insira o código QR manualmente",
+                "text": "Você pode escanear o código QR com outro leitor de QR e colar o código aqui.",
                 "placeholder": "Código"
-              }
+              },
+              "scan_code": "Escanear código QR",
+              "other_add_options": "Outras opções de adição",
+              "invalid_code": "Código QR inválido ({code})",
+              "unsupported_code": "Este código QR não é suportado \"{code}\""
             },
             "configure_device": {
+              "title": "Adicionar dispositivo",
               "device_name": "Nome",
-              "device_area": "Área"
+              "device_area": "Área",
+              "choose_network_type": "Escolha o tipo de rede",
+              "long_range_description": "Conexão direta com Home Assistant para cobertura estendida, sem rede mesh.",
+              "mesh_label": "Rede mesh",
+              "mesh_description": "Os dispositivos retransmitem sinais uns aos outros, melhorando a cobertura e a confiabilidade.",
+              "add_device": "Adicionar dispositivo",
+              "save_device_failed": "Falha ao salvar as informações do novo dispositivo"
+            },
+            "select_method": {
+              "qr_code_webcam": "Escaneie o código QR usando a webcam",
+              "qr_code_webcam_description": "Encontre e escaneie o código no seu dispositivo.",
+              "qr_code_manual": "Insira o código QR manualmente",
+              "qr_code_manual_description": "Você pode escanear o código QR com outro leitor de QR e colar o código.",
+              "search_device": "Procurar dispositivo",
+              "search_device_description": "Use esta opção para incluir manualmente um dispositivo que não tenha um código QR SmartStart."
+            },
+            "specific_device": {
+              "title": "Procurando dispositivo",
+              "turn_on_device": "Ligue o dispositivo",
+              "turn_on_device_description": "Se o seu dispositivo já estiver ligado, talvez seja necessário desligá-lo e ligá-lo novamente. Consulte o manual do dispositivo se tiver dúvidas.",
+              "add_another_z_wave_device": "Adicionar outro dispositivo Z-Wave",
+              "close_description": "Sinta-se à vontade para fechar esta tela, pois este processo continuará em segundo plano."
+            },
+            "select_strategy": {
+              "title": "Escolha a estratégia de segurança",
+              "default_label": "Seguro, se possível",
+              "default_description": "Requer interação do usuário durante a inclusão. Rápido e seguro com S2 quando suportado. Permite selecionar manualmente quais chaves de segurança conceder. Volta para S0 legado ou sem criptografia, se necessário.",
+              "s0_label": "Seguro legado",
+              "s0_description": "Usa a segurança S0 mais antiga, que é segura, mas lenta devido à grande sobrecarga. Permite incluir com segurança dispositivos compatíveis com S2 que não conseguem ser incluídos com S2.",
+              "insecure_label": "Inseguro",
+              "insecure_description": "Não use criptografia.",
+              "inclusion_strategy": "Estratégia de inclusão: {strategy}"
+            },
+            "validate_dsk_pin": {
+              "title": "Verificar chave",
+              "text": "Encontre a chave no seu dispositivo ou no manual e insira o PIN de 5 dígitos.",
+              "placeholder": "PIN"
+            },
+            "added_insecure": {
+              "title": "Dispositivo adicionado de forma insegura",
+              "text": "O dispositivo {name} foi adicionado à sua rede Z-Wave.",
+              "added_insecurely_text": "{deviceName} foi adicionado sem inclusão segura. Você ainda pode usar o seu dispositivo.",
+              "try_again_text": "Você pode tentar novamente removendo o dispositivo e adicionando-o novamente.",
+              "view_device": "Visualizar dispositivo",
+              "low_security_reason": {
+                "0": "A inicialização da segurança foi cancelada pelo usuário.",
+                "1": "As chaves de segurança necessárias não foram configuradas no driver.",
+                "2": "Nenhum callback de usuário de segurança S2 (ou informações de provisionamento) foi fornecido para conceder classes de segurança e/ou validar o DSK.",
+                "3": "Uma mensagem esperada não foi recebida dentro do tempo limite correspondente.",
+                "4": "Não houve correspondência possível nos parâmetros de criptografia entre o controlador e o nó.",
+                "5": "A inicialização de segurança foi cancelada pelo nó incluído.",
+                "6": "O PIN estava incorreto, portanto o nó incluído não pôde decodificar os comandos de troca de chaves.",
+                "7": "Houve uma incompatibilidade nas chaves de segurança entre o controlador e o nó.",
+                "8": "Ocorreu um erro desconhecido."
+              }
+            },
+            "grant_security_classes": {
+              "title": "Classes de segurança",
+              "description": "O dispositivo solicitou as seguintes classes de segurança"
             }
           },
           "provisioned": {
+            "caption": "Dispositivos provisionados",
             "name": "Nome",
+            "dsk": "DSK",
+            "security_classes": "Classes de segurança",
+            "unprovision": "Desprovisionar",
             "included": "Incluso",
-            "active": "Ativo"
+            "not_included": "Não incluído",
+            "confirm_unprovision_title": "Remover dispositivo?",
+            "confirm_unprovision_text": "Este dispositivo será removido permanentemente da sua rede Z-Wave.",
+            "confirm_unprovision_text_included": "Este dispositivo será removido permanentemente de Home Assistant e da sua rede Z-Wave.",
+            "active": "Ativo",
+            "load_failed": "Ocorreu um erro desconhecido ao carregar os dispositivos provisionados."
           },
           "security_classes": {
             "None": {
               "title": "Nenhum"
+            },
+            "S2_Unauthenticated": {
+              "title": "S2 Não autenticado",
+              "description": "Como S2 Autenticado, mas sem verificação de que o dispositivo correto está incluído"
+            },
+            "S2_Authenticated": {
+              "title": "S2 Autenticado",
+              "description": "Exemplo: Iluminação, sensores e sistemas de segurança"
+            },
+            "S2_AccessControl": {
+              "title": "S2 Controle de Acesso",
+              "description": "Exemplo: Fechaduras de portas e portões de garagem"
+            },
+            "S0_Legacy": {
+              "title": "S0 Legado",
+              "description": "Exemplo: Fechaduras de portas legadas sem suporte a S2"
             }
           },
           "rebuild_network_routes": {
+            "title": "Reconstruir rotas para a sua rede Z-Wave",
+            "introduction": "Inicie a reconstrução das rotas na sua rede Z-Wave. A reconstrução das rotas fará com que todos os dispositivos recalculem suas rotas de volta para o controlador e é recomendada se você tiver movido dispositivos ou o seu controlador recentemente.",
+            "traffic_warning": "O processo de reconstrução gera uma grande quantidade de tráfego na rede Z-Wave. Isso pode fazer com que os dispositivos respondam lentamente (ou não respondam) enquanto a reconstrução estiver em andamento.",
+            "start_rebuilding_routes": "Iniciar reconstrução das rotas",
+            "in_progress": "A reconstrução das rotas da rede está em andamento. Isso levará algum tempo.",
+            "run_in_background": "Você pode fechar esta caixa de diálogo e a reconstrução das rotas da rede continuará em segundo plano.",
+            "stop_rebuilding_routes": "Parar reconstrução das rotas",
+            "rebuilding_routes_complete": "As rotas foram reconstruídas.",
+            "rebuilding_routes_failed": "A reconstrução das rotas falhou. Informações adicionais podem estar disponíveis nos logs.",
+            "rebuilding_routes_cancelled": "A reconstrução das rotas da rede foi cancelada.",
             "progress": {
+              "in_progress": "{count} em andamento",
               "completed": "{count} concluídas",
-              "failed": "{count} falhou"
+              "failed": "{count} falhou",
+              "skipped": "{count} ignorado"
+            },
+            "details": {
+              "pending": "{count} dispositivos pendentes",
+              "done": "{count} dispositivos concluídos",
+              "failed": "{count} dispositivos com falha",
+              "skipped": "{count} dispositivos ignorados",
+              "no_devices": "Nenhum dispositivo"
             }
           },
           "update_firmware": {
+            "title": "Atualizar firmware do dispositivo",
+            "warning": "AVISO: Atualizações de firmware podem tornar seu dispositivo inutilizável se você não seguir corretamente as orientações do fabricante. As equipes Home Assistant e Z-Wave JS não assumem qualquer responsabilidade por danos ao seu dispositivo resultantes da atualização de firmware e não poderão ajudá-lo se você tornar o dispositivo inutilizável. Ainda deseja continuar?",
+            "warning_controller": "AVISO: Atualizações de firmware podem tornar seu adaptador inutilizável se você não usar os arquivos de firmware corretos ou se tentar interromper a atualização de firmware antes de ela ser concluída. As equipes Home Assistant e Z-Wave JS não assumem qualquer responsabilidade por danos ao seu adaptador resultantes da atualização de firmware e não poderão ajudá-lo se você tornar o adaptador inutilizável. Ainda deseja continuar?",
+            "introduction": "Selecione o arquivo de firmware que deseja usar para atualizar {device}.",
+            "introduction_controller": "Selecione o arquivo de firmware que deseja usar para atualizar {device}. Observe que, depois de iniciar uma atualização de firmware, você DEVE aguardar a conclusão da atualização.",
+            "firmware_target_intro": "Selecione o destino do firmware (0 para o chip Z-Wave, ≥1 para outros chips, se existirem) para esta atualização.",
+            "firmware_target": "Destino do firmware (chip)",
+            "uploading": "Carregando {name}. Não feche esta caixa de diálogo.",
+            "device_asleep": "O dispositivo está em sono. Acorde o dispositivo para iniciar a atualização.",
+            "upload_firmware": "Carregar firmware",
+            "upload_failed": "Falha no carregamento",
+            "begin_update": "Iniciar atualização de firmware",
+            "queued": "A atualização de firmware está pronta para ser enviada a {device}, mas o dispositivo está em sono; acorde o dispositivo para iniciar a atualização.",
+            "close_queued": "Se você fechar esta caixa de diálogo, a atualização continuará na fila em segundo plano e começará automaticamente quando o dispositivo acordar.",
+            "awake": "A atualização de firmware deve começar a ser enviada a {device} em breve.",
+            "close": "Se você fechar esta caixa de diálogo, a atualização continuará em segundo plano.",
+            "in_progress": "A atualização de firmware em {device} está em andamento ({progress}%).",
+            "abort": "Cancelar atualização de firmware",
+            "abort_failed": "Cancelamento falhou",
+            "confirm_abort": "Tem certeza de que deseja cancelar a atualização de firmware em {device}?",
             "finished_status": {
+              "success": "Firmware atualizado com sucesso em {device}: {message}.",
+              "error": "Não foi possível atualizar o firmware em {device}: {message}.",
+              "try_again": "Para tentar a atualização de firmware novamente, selecione o novo arquivo de firmware que deseja usar.",
+              "done": "A atualização de firmware está concluída! Se quiser tentar outra atualização de firmware neste dispositivo, aguarde até que ele seja reinterrogado.",
+              "done_controller": "A atualização de firmware está concluída! O seu adaptador está sendo reiniciado e a sua rede ficará temporariamente indisponível.",
               "Error_Timeout": "Operação excedeu o tempo limite",
+              "Error_Checksum": "Erro de soma de verificação",
+              "Error_TransmissionFailed": "Transmissão falhou",
+              "Error_InvalidManufacturerID": "ID do fabricante inválido",
+              "Error_InvalidFirmwareID": "ID do firmware inválido",
+              "Error_InvalidFirmwareTarget": "Destino do firmware inválido",
+              "Error_InvalidHeaderInformation": "Informações do cabeçalho inválidas",
+              "Error_InvalidHeaderFormat": "Formato do cabeçalho inválido",
+              "Error_InsufficientMemory": "Memória insuficiente",
+              "Error_InvalidHardwareVersion": "Versão de hardware inválida",
+              "OK_WaitingForActivation": "Aguardando ativação",
+              "OK_NoRestart": "Sem reinicialização",
+              "OK_RestartPending": "Reinicialização pendente",
+              "Error_RetryLimitReached": "Limite de tentativas atingido",
+              "Error_Aborted": "Atualização abortada pelo bootloader",
+              "Error_NotSupported": "Atualizações de firmware não suportadas",
               "OK": "Sucesso"
             }
           },
           "visualization": {
+            "controller": "Controlador",
+            "node": "Nó",
+            "asleep_node": "Nó adormecido",
+            "dead_node": "Nó morto",
+            "toggle_live": "Alternar atualizações em tempo real",
             "node_id": "ID do nó",
+            "manufacturer": "Fabricante",
             "model": "Modelo",
+            "status": "Status",
             "version": "Versão",
-            "area": "Área"
+            "data_rate": "Taxa de dados",
+            "area": "Área",
+            "neighbor": "Dentro do alcance um do outro",
+            "toggle_neighbors": "Alternar conexões de vizinhança. Ao carregar os dados de vizinhança, o adaptador Z-Wave será desativado temporariamente.",
+            "neighbors_error": "Falha ao carregar as conexões de vizinhança"
           },
           "node_status": {
-            "0": "Desconhecido"
+            "0": "Desconhecido",
+            "1": "Adormecido",
+            "2": "Acordado",
+            "3": "Morto",
+            "4": "Vivo"
           },
           "credentials": {
+            "manage": "Gerenciar acesso",
+            "dialog_title": "Gerenciar acesso",
             "users": {
+              "title": "Usuários",
+              "add": "Adicionar usuário",
+              "edit": "Editar usuário",
+              "delete": "Excluir usuário",
+              "delete_all": "Excluir todos os usuários",
               "name": "Nome",
               "type": "Tipo",
+              "no_users": "Nenhum usuário configurado",
+              "unnamed_user": "Usuário {index}",
+              "credential_count": "{count,plural,one{# credencial} many{# credenciais} other{# credenciais}}",
               "user_types": {
                 "general": {
-                  "label": "Geral"
+                  "label": "Geral",
+                  "description": "Pode operar a fechadura"
+                },
+                "programming": {
+                  "label": "Programação",
+                  "description": "Pode programar o dispositivo, gerenciar usuários e operar a fechadura"
+                },
+                "non_access": {
+                  "label": "Sem acesso",
+                  "description": "É reconhecido, mas não pode abrir a fechadura (apenas envia eventos)"
+                },
+                "duress": {
+                  "label": "Coação",
+                  "description": "Pode abrir a fechadura, mas envia um alarme para o hub"
+                },
+                "disposable": {
+                  "label": "Descartável",
+                  "description": "Pode abrir a fechadura uma vez; é desativado após o primeiro uso"
+                },
+                "expiring": {
+                  "label": "Com expiração",
+                  "description": "Pode operar a fechadura. O acesso é desativado após um determinado período, quando usado pela primeira vez."
+                },
+                "remote_only": {
+                  "label": "Apenas remoto",
+                  "description": "Só pode operar a fechadura remotamente"
                 }
               }
             },
@@ -1759,8 +2014,26 @@
               "password": "Senha"
             },
             "credential_data": {
+              "type": "Tipo de credencial",
               "pin_code": "Código PIN",
-              "password": "Senha"
+              "password": "Senha",
+              "placeholder": "{min}-{max} caracteres",
+              "placeholder_pin": "{min}-{max} dígitos"
+            },
+            "confirm_delete_user": "Tem certeza de que deseja excluir o usuário {name}? Todas as credenciais deste usuário também serão excluídas.",
+            "confirm_delete_all_users": "Tem certeza de que deseja excluir todos os usuários? Todas as credenciais também serão excluídas. Esta ação não pode ser desfeita.",
+            "errors": {
+              "load_failed": "Falha ao carregar as informações da credencial",
+              "save_failed": "Falha ao salvar as alterações",
+              "empty_response": "O dispositivo não retornou resposta. Tente novamente.",
+              "no_user_management": "Este dispositivo não oferece suporte à gestão de usuários. Não é possível gerenciar usuários e credenciais aqui.",
+              "no_compatible_credential_types": "Este dispositivo não oferece suporte a nenhum tipo de credencial que possa ser gerenciado aqui.",
+              "no_compatible_user_types": "Este dispositivo não tem tipos de usuário que possam ser gerenciados aqui. Não é possível adicionar novos usuários.",
+              "name_required": "Informe um nome para este usuário.",
+              "credential_required": "Informe um valor de credencial.",
+              "credential_length": "A credencial deve ter {min}-{max} caracteres.",
+              "pin_digits_only": "O código PIN deve conter apenas números.",
+              "add_user_failed": "Não foi possível adicionar o usuário. {message}."
             }
           },
           "hard_reset_controller": {
@@ -1777,6 +2050,106 @@
               "title": "Redefinição do adaptador concluída",
               "body": "Seu adaptador foi redefinido para as configurações de fábrica e foi reiniciado! Agora você pode fechar esta caixa de diálogo."
             }
+          },
+          "route_statistics": {
+            "protocol": {
+              "label": "Protocolo",
+              "tooltip": "O protocolo desta rota",
+              "protocol_data_rate": {
+                "ZWave_9k6": "Z-Wave",
+                "ZWave_40k": "Z-Wave",
+                "ZWave_100k": "Z-Wave",
+                "LongRange_100k": "Z-Wave long range"
+              }
+            },
+            "data_rate": {
+              "label": "Taxa de dados",
+              "tooltip": "A taxa de dados utilizada para esta rota",
+              "protocol_data_rate": {
+                "ZWave_9k6": "9.6 kbps",
+                "ZWave_40k": "40 kbps",
+                "ZWave_100k": "100 kbps",
+                "LongRange_100k": "100 kbps"
+              }
+            },
+            "repeaters": {
+              "label": "Repetidores + RSSI",
+              "tooltip": "Quais nós são repetidores para esta rota e seus RSSI",
+              "repeaters": "Dispositivo repetidor",
+              "rssi": "RSSI",
+              "direct": "Nenhum, conexão direta"
+            },
+            "rssi": {
+              "label": "RSSI",
+              "tooltip": "O RSSI do quadro ACK recebido pelo adaptador"
+            },
+            "route_failed_between": {
+              "label": "Rota falhou entre",
+              "tooltip": "Os nós entre os quais a transmissão falhou mais recentemente",
+              "not_applicable": "N/A"
+            }
+          },
+          "network_status": {
+            "online": "Online",
+            "offline": "Offline",
+            "online_named": "{name} online",
+            "offline_named": "{name} offline"
+          },
+          "remove_node": {
+            "title": "Remover dispositivo",
+            "introduction": "Há duas maneiras de remover um dispositivo da sua rede Z-Wave, dependendo do estado do dispositivo. Se o dispositivo estiver funcionando, você pode removê-lo seguindo as instruções que vieram com ele para colocá-lo no modo de exclusão. Se o dispositivo não estiver disponível, você poderá forçar a remoção dele da rede.",
+            "exclusion_intro": "Útil quando um dispositivo está preso em outra rede e precisa ser excluído antes de poder ser incluído novamente.",
+            "failed_node_intro": "{name} não consegue se conectar à sua rede Z-Wave. Home Assistant pode forçar a remoção de um dispositivo para você. Após removê-lo, talvez seja necessário restaurar as configurações de fábrica do dispositivo.",
+            "menu_exclude_device": "Remover um dispositivo funcional",
+            "menu_remove_device": "Forçar a remoção de um dispositivo indisponível",
+            "start_exclusion": "Iniciar exclusão",
+            "cancel_exclusion": "Cancelar exclusão",
+            "ready_to_remove": "Pronto para remover o dispositivo.",
+            "follow_device_instructions": "Siga as orientações que vieram com o seu dispositivo.",
+            "trigger_device_exclusion": "Para acionar a exclusão no dispositivo:",
+            "removing_device": "Removendo o dispositivo",
+            "exclusion_failed": "Ocorreu um erro. Verifique os registros para obter mais informações.",
+            "exclusion_finished": "O dispositivo {id} foi removido da sua rede Z-Wave."
+          },
+          "reinterview_node": {
+            "title": "Reentrevistar um dispositivo Z-Wave",
+            "introduction": "Reentreviste um dispositivo na sua rede Z-Wave. Use este recurso se o seu dispositivo tiver funcionalidades ausentes ou incorretas.",
+            "battery_device_warning": "Você precisará acordar os dispositivos alimentados por bateria antes de iniciar a reentrevista. Consulte o manual do seu dispositivo para saber como acordá-lo.",
+            "run_in_background": "Você pode fechar esta caixa de diálogo; a entrevista continuará em segundo plano.",
+            "start_reinterview": "Iniciar reentrevista",
+            "in_progress": "O dispositivo está sendo entrevistado. Isso pode levar algum tempo.",
+            "interview_failed": "A entrevista do dispositivo falhou. Informações adicionais podem estar disponíveis nos registros.",
+            "interview_complete": "Entrevista do dispositivo concluída."
+          },
+          "rebuild_node_routes": {
+            "title": "Reconstruir rotas para um dispositivo Z-Wave",
+            "introduction": "Atribua novas rotas entre {device} e o adaptador. Isso pode ajudar com problemas de comunicação se você tiver movido o dispositivo ou o seu adaptador recentemente.",
+            "traffic_warning": "O processo de reconstrução das rotas gera uma grande quantidade de tráfego na rede Z-Wave. Isso pode fazer com que os dispositivos respondam lentamente (ou não respondam) enquanto a reconstrução estiver em andamento.",
+            "start_rebuilding_routes": "Reconstruir rotas para o dispositivo",
+            "rebuilding_routes_failed": "Não foi possível reconstruir as rotas de {device}.",
+            "rebuilding_routes_failed_check_logs": "Informações adicionais podem estar disponíveis nos logs.",
+            "rebuilding_routes_complete": "As rotas de {device} foram reconstruídas.",
+            "in_progress": "A reconstrução das rotas de {device} está em andamento.",
+            "routes_rebuild_in_progress": "Uma reconstrução das rotas de Z-Wave já está em andamento. Aguarde a conclusão antes de reconstruir as rotas de um dispositivo individual."
+          },
+          "logs": {
+            "caption": "Registros",
+            "title": "Registros de Z-Wave",
+            "log_level": "Nível de registro",
+            "subscribed_to_logs": "Inscrito nos mensagens de registro de Z-Wave…",
+            "log_level_changed": "Nível de registro alterado para: {level}",
+            "download_logs": "Baixar registros"
+          },
+          "protocol_data_rate": {
+            "0": "Não especificado",
+            "1": "Z-Wave 9,6 kbps",
+            "2": "Z-Wave 40 kbps",
+            "3": "Z-Wave 100 kbps",
+            "4": "Long Range 100 kbps"
+          },
+          "picker": {
+            "title": "Selecionar rede Z-Wave",
+            "no_entries": "Nenhuma rede Z-Wave configurada. Configure primeiro a integração Z-Wave."
           }
         },
         "logs": {
@@ -4011,8 +4384,43 @@
           }
         },
         "labs": {
+          "caption": "Laboratório",
+          "custom_integration": "Integração personalizada",
+          "empty": {
+            "title": "Nenhum recurso de pré-visualização disponível",
+            "description": "No momento, não há recursos de pré-visualização disponíveis para experimentar. Verifique novamente em versões futuras para ver novos recursos!"
+          },
+          "description": "Pré-visualize novos recursos",
+          "description_enabled": "Recursos de pré-visualização habilitados",
+          "intro_title": "Home Assistant Laboratório",
+          "intro_subtitle": "Pré-visualize recursos futuros",
+          "intro_description": "Home Assistant Laboratório permite que você pré-visualize novos recursos nos quais estamos trabalhando ativamente. Esses recursos são estáveis e totalmente funcionais, mas podem ainda não incluir o conjunto completo de recursos que imaginamos. Ainda estamos refinando o design e a abordagem com base no seu feedback.",
+          "intro_warning": "Os recursos de pré-visualização podem mudar ou ser substituídos por soluções diferentes em versões futuras.",
+          "learn_more": "Saiba mais",
+          "provide_feedback": "Fornecer feedback",
+          "report_issue": "Relatar problema",
           "enable": "Habilitar",
-          "disable": "Desabilitar"
+          "disable": "Desabilitar",
+          "enable_title": "Habilitar recurso de pré-visualização?",
+          "enable_confirmation": "Este recurso de pré-visualização é estável, mas pode evoluir com base no feedback. Habilitá-lo pode afetar a sua configuração, e as alterações podem persistir após a desativação.",
+          "disable_title": "Desabilitar recurso de pré-visualização?",
+          "disable_confirmation": "Isso desabilitará o recurso de pré-visualização, mas as alterações feitas enquanto ele estava ativo ainda podem afetar sua configuração.",
+          "enabled_success": "Recurso de pré-visualização habilitado",
+          "disabled_success": "Recurso de pré-visualização desabilitado",
+          "enable_failed": "Falha ao habilitar o recurso de pré-visualização: {error}",
+          "disable_failed": "Falha ao desabilitar o recurso de pré-visualização: {error}",
+          "progress": {
+            "creating_backup": "Criando backup",
+            "backing_up_before_enabling": "Home Assistant está sendo copiado antes de habilitar o recurso de pré-visualização do Labs Home Assistant",
+            "backing_up_before_disabling": "Home Assistant está sendo copiado antes de desabilitar o recurso de pré-visualização do Labs Home Assistant"
+          },
+          "create_backup": {
+            "automatic": "Backup automático antes de habilitar",
+            "automatic_description_last": "Último backup automático: {relative_time}.",
+            "automatic_description_none": "Ainda não há backup automático.",
+            "manual": "Criar backup manual antes de habilitar",
+            "manual_description": "Inclui as configurações e o histórico do Home Assistant."
+          }
         },
         "generic": {
           "headers": {
@@ -6898,30 +7306,85 @@
         },
         "matter": {
           "panel": {
+            "thread_panel": "Configurações do Thread",
+            "thread_panel_description": "Gerencie as configurações da rede Thread",
+            "add_device": "Adicionar dispositivo",
+            "status_online": "Online",
+            "status_offline": "Offline",
+            "devices_offline": "{count} offline",
+            "my_network_title": "Minha rede",
+            "devices": "{count,plural,one{# dispositivo} many{# dispositivos} other{# dispositivos}}",
+            "device_count": "{count,plural,one{# dispositivo} many{# dispositivos} other{# dispositivos}}",
+            "entity_count": "{count,plural,one{# entidade} many{# entidades} other{# entidades}}",
             "options_title": "Opções",
+            "options_description": "Adição de dispositivos e configurações de rede",
+            "mobile_app_commisioning": "Adicionar com o aplicativo Companion",
+            "mobile_app_commisioning_description": "Adicione um dispositivo escaneando seu código de configuração",
             "mobile_app_commisioning_action": "Iniciar",
+            "commission_device": "Adicionar manualmente",
+            "commission_device_description": "Adicione um dispositivo inserindo seu código de configuração",
             "commission_device_action": "Adicionar",
+            "add_shared_device": "Adicionar dispositivo compartilhado",
+            "add_shared_device_description": "Aceite um dispositivo compartilhado por outro controlador",
             "add_shared_device_action": "Adicionar",
+            "set_wifi_credentials": "Definir credenciais de Wi-Fi",
+            "set_wifi_credentials_description": "Defina as credenciais de Wi-Fi para os dispositivos Matter",
+            "set_wifi_credentials_action": "Definir",
+            "set_thread_credentials": "Definir credenciais do Thread",
+            "set_thread_credentials_description": "Defina o conjunto de dados de operação do Thread para os dispositivos Matter",
+            "set_thread_credentials_action": "Definir",
             "prompts": {
               "network_name": {
+                "title": "Nome da rede",
+                "input_label": "Nome da rede",
                 "confirm": "Continuar"
               },
               "passcode": {
-                "input_label": "Código"
+                "title": "Código de acesso",
+                "input_label": "Código",
+                "confirm": "Definir Wi-Fi"
               },
               "commission_device": {
+                "title": "Adicionar dispositivo",
                 "input_label": "Código",
                 "confirm": "Adicionar"
+              },
+              "add_shared_device": {
+                "title": "Adicionar dispositivo compartilhado",
+                "input_label": "PIN",
+                "confirm": "Aceitar dispositivo"
+              },
+              "set_thread": {
+                "title": "Definir operação do Thread",
+                "input_label": "Conjunto de dados",
+                "confirm": "Definir Thread"
               }
             }
           },
           "visualization": {
+            "header": "Visualização da rede",
+            "refresh_topology": "Atualizar topologia",
+            "border_router": "Roteador de borda",
+            "router": "Roteador",
+            "end_device": "Dispositivo final",
+            "wifi_ap": "Wi-Fi ponto de acesso",
+            "offline": "Offline",
+            "online": "Online",
+            "unknown_device": "Dispositivo desconhecido",
+            "unknown_devices": "Dispositivos desconhecidos",
+            "node": "Nó {node_id}",
             "node_id": "ID do nó",
             "network": "Rede",
             "role": "Função",
+            "status": "Status",
+            "manufacturer": "Fabricante",
             "model": "Modelo",
             "area": "Área",
             "last_seen": "Última ocorrência",
+            "via_route_table": "Aprendido na tabela de roteamento",
+            "empty": "Ainda não há dados da topologia de rede disponíveis.",
+            "not_supported": "O servidor Matter conectado não oferece suporte à topologia de rede. Atualize seu servidor Matter para usar este recurso.",
+            "error_loading": "Falha ao carregar a topologia de rede: {error}",
             "strength": {
               "strong": "Forte",
               "medium": "Médio",
@@ -6930,136 +7393,581 @@
               "unknown": "Desconhecido"
             },
             "roles": {
-              "unassigned": "Não atribuído"
+              "leader": "Líder",
+              "router": "Roteador",
+              "reed": "Dispositivo final elegível para roteador",
+              "end_device": "Dispositivo final",
+              "sleepy_end_device": "Dispositivo final adormecido",
+              "unassigned": "Não atribuído",
+              "station": "Estação",
+              "ap": "Ponto de acesso"
             }
           },
           "device_info": {
-            "node_id": "ID do nó"
+            "matter_info": "Informações de Matter",
+            "node_id": "ID do nó",
+            "network_type": "Tipo de rede",
+            "node_type": "Tipo de dispositivo",
+            "network_name": "Nome da rede",
+            "ip_adresses": "Endereço(s) IP",
+            "mac_address": "Endereço MAC",
+            "available": "Disponível?"
           },
           "network_type": {
+            "thread": "Thread",
+            "wifi": "Wi-Fi",
+            "ethernet": "Ethernet",
             "unknown": "Desconhecido"
           },
           "node_type": {
+            "end_device": "Dispositivo final",
+            "sleepy_end_device": "Dispositivo final adormecido",
+            "routing_end_device": "Dispositivo final de roteamento",
+            "bridge": "Ponte",
             "unknown": "Desconhecido"
           },
+          "device_actions": {
+            "reinterview_device": "Reentrevistar dispositivo",
+            "ping_device": "Fazer ping no dispositivo",
+            "open_commissioning_window": "Compartilhar dispositivo",
+            "manage_fabrics": "Gerenciar malhas",
+            "manage_lock": "Gerenciar acesso",
+            "view_thread_network": "Visualizar rede Thread"
+          },
           "open_commissioning_window": {
+            "title": "Compartilhar dispositivo",
+            "description": "Para continuar, selecione {startCommissioning}. Em seguida, o Home Assistant colocará seu dispositivo no modo de comissionamento, permitindo que ele seja emparelhado com outro controlador Matter.",
+            "prevent_misuse_description": "Observação: não pressione o botão físico de configuração no dispositivo, pois isso fará com que ele seja redefinido.",
+            "start_commissioning": "Compartilhar dispositivo",
+            "in_progress": "Estamos comunicando com o dispositivo. Isso pode levar algum tempo.",
+            "failed": "O comando falhou. Informações adicionais podem estar disponíveis nos logs.",
+            "success": "Seu dispositivo está pronto para ser adicionado a outra plataforma Matter.",
+            "scan_code": "Com o aplicativo deles, escaneie o código QR ou insira o código de compartilhamento abaixo para concluir a configuração.",
             "copy_code": "Copiar código"
           },
           "lock": {
+            "manage": "Gerenciar acesso",
+            "dialog_title": "Gerenciar acesso",
             "users": {
+              "title": "Usuários",
+              "add": "Adicionar usuário",
+              "edit": "Editar usuário",
+              "delete": "Excluir usuário",
               "name": "Nome",
+              "status": "Status",
               "type": "Tipo",
+              "credential_rule": "Regra de credencial",
               "credentials": "Credenciais",
+              "no_users": "Nenhum usuário configurado",
               "user_status": {
                 "available": "Disponível",
                 "occupied_enabled": "Habilitado",
                 "occupied_disabled": "Desabilitado"
+              },
+              "user_type": {
+                "unrestricted_user": "Ilimitado",
+                "year_day_schedule_user": "Agendamento por dia do ano",
+                "week_day_schedule_user": "Agendamento por dia da semana",
+                "programming_user": "Programação",
+                "non_access_user": "Sem acesso",
+                "forced_user": "Forçado",
+                "disposable_user": "Descartável",
+                "expiring_user": "Com expiração",
+                "schedule_restricted_user": "Restrito por agendamento",
+                "remote_only_user": "Apenas remoto"
+              },
+              "credential_rules": {
+                "single": "Credencial única",
+                "dual": "Credenciais duplas",
+                "tri": "Credenciais triplas"
+              },
+              "user_types": {
+                "unrestricted_user": {
+                  "label": "Acesso total",
+                  "description": "Pode trancar/destrancar a qualquer hora, 24/7"
+                },
+                "disposable_user": {
+                  "label": "Acesso único",
+                  "description": "O código funciona uma vez e depois é excluído"
+                }
               }
             },
             "credentials": {
+              "add": "Adicionar credencial",
+              "edit": "Editar credencial",
+              "delete": "Excluir credencial",
               "type": "Tipo",
               "data": "Código PIN",
+              "pin": "PIN",
               "types": {
-                "pin": "Código PIN"
+                "pin": "Código PIN",
+                "rfid": "RFID",
+                "fingerprint": "Impressão digital",
+                "finger_vein": "Vena digital",
+                "face": "Rosto",
+                "aliro_credential": "Credencial Aliro",
+                "aliro_evictable": "Aliro evictável",
+                "aliro_non_evictable": "Aliro não evictável"
               }
             },
             "events": {
+              "title": "Eventos recentes do cadeado",
               "sources": {
+                "manual": "Manual",
+                "pin": "PIN",
+                "remote": "Remoto",
                 "auto": "Automático"
+              },
+              "no_events": "Nenhum evento recente",
+              "types": {
+                "lock": "Trancado",
+                "unlock": "Destrancado",
+                "lock_jammed": "Cadeado emperrado",
+                "lock_failure": "Falha ao trancar",
+                "invalid_pin": "PIN inválido"
               }
+            },
+            "confirm_delete_user": "Tem certeza de que deseja excluir o usuário {name}? Todas as credenciais desse usuário também serão excluídas.",
+            "confirm_delete_credential": "Tem certeza de que deseja excluir esta credencial?",
+            "errors": {
+              "load_failed": "Falha ao carregar as informações do cadeado",
+              "save_failed": "Falha ao salvar as alterações",
+              "not_supported": "Este recurso não é suportado pelo seu cadeado",
+              "no_user_management": "Este cadeado não suporta gerenciamento de usuários. Usuários e credenciais não podem ser gerenciados aqui.",
+              "pin_not_supported": "Este cadeado não suporta códigos PIN. Você ainda pode visualizar e gerenciar os usuários existentes.",
+              "no_credential_types_supported": "Este cadeado não suporta nenhum tipo de credencial que possa ser gerenciado aqui. Você ainda pode visualizar os usuários existentes.",
+              "learn_more": "Saiba mais sobre o gerenciamento de cadeados",
+              "user_not_found": "Usuário não encontrado",
+              "name_required": "Informe um nome para este usuário.",
+              "pin_required": "Informe um código PIN.",
+              "pin_length": "O código PIN deve ter {min} a {max} dígitos.",
+              "pin_digits_only": "O código PIN deve conter apenas números.",
+              "pin_placeholder": "{min} a {max} dígitos"
             }
+          },
+          "manage_fabrics": {
+            "title": "Malhas conectadas",
+            "fabrics": "Gerencie as malhas que têm acesso a este dispositivo.",
+            "remove_fabric_confirm_header": "Remover a malha {fabric} do dispositivo?",
+            "remove_fabric_confirm_text": "Tem certeza de que deseja remover {fabric} do dispositivo? Após esta ação, você não poderá controlar/acessar o dispositivo a partir desse ecossistema/malha!",
+            "remove_fabric_failed_header": "Falha ao remover a malha {fabric}",
+            "remove_fabric_failed_text": "A ação não foi bem-sucedida; verifique os logs para obter mais informações."
+          },
+          "reinterview_node": {
+            "title": "Reentrevistar um dispositivo Matter",
+            "introduction": "Execute uma reentrevista completa de um dispositivo Matter. Use este recurso somente se o seu dispositivo tiver funcionalidades ausentes ou incorretas.",
+            "battery_device_warning": "Você precisará acordar os dispositivos alimentados por bateria antes de iniciar a reentrevista. Consulte o manual do seu dispositivo para saber como acordá-lo.",
+            "run_in_background": "Você pode fechar esta caixa de diálogo; a entrevista continuará em segundo plano.",
+            "start_reinterview": "Iniciar reentrevista",
+            "in_progress": "O dispositivo está sendo entrevistado. Isso pode levar algum tempo.",
+            "interview_failed": "A entrevista do dispositivo falhou. Informações adicionais podem estar disponíveis nos logs.",
+            "interview_complete": "Entrevista do dispositivo concluída."
+          },
+          "ping_node": {
+            "title": "Fazer ping em um dispositivo Matter",
+            "introduction": "Isso executa um ping (no lado do servidor) do seu dispositivo Matter em todos os seus endereços IP (conhecidos).",
+            "battery_device_warning": "Observe que, especialmente no caso de dispositivos alimentados por bateria, isso pode levar algum tempo. Pode ser necessário acordar os dispositivos alimentados por bateria antes de iniciar o ping para agilizar o processo. Consulte o manual do seu dispositivo para saber como acordá-lo.",
+            "start_ping": "Iniciar ping",
+            "in_progress": "O dispositivo está tendo ping realizado. Isso pode levar algum tempo.",
+            "ping_failed": "O ping do dispositivo falhou. Informações adicionais podem estar disponíveis nos logs.",
+            "ping_complete": "Ping do dispositivo concluído.",
+            "no_ip_found": "O ping do dispositivo falhou. Nenhum endereço IP encontrado para este dispositivo."
           }
         },
         "tips": {
-          "join_chat": "Conversar"
+          "tip": "Dica!",
+          "join": "Participe da comunidade em nosso {forums}, {social_media}, {discord}, {blog} ou {newsletter}",
+          "social_media": "Mídias sociais",
+          "join_forums": "Fóruns",
+          "join_chat": "Conversar",
+          "join_blog": "Blog",
+          "join_newsletter": "Newsletter",
+          "media_storage": "Você pode adicionar armazenamento adicional à sua instância de Home Assistant no painel {storage}."
         },
         "analytics": {
           "caption": "Análises",
+          "header": "Home Assistant",
+          "description": "Saiba como compartilhar dados para melhorar o Home Assistant",
           "preferences": {
             "base": {
-              "title": "Análises básicas"
+              "title": "Análises básicas",
+              "description": "Isso inclui informações sobre o seu sistema"
             },
             "usage": {
-              "title": "Uso"
+              "title": "Uso",
+              "description": "Detalhes do que você usa com o Home Assistant"
             },
             "snapshots": {
+              "title": "Dispositivos",
+              "description": "Informações genéricas sobre os seus dispositivos",
+              "header": "Banco de dados de dispositivos",
+              "info": "Compartilhe anonimamente dados sobre os seus dispositivos para ajudar a construir o banco de dados de dispositivos da Open Home Foundation. Este recurso gratuito e de código aberto ajuda os usuários a encontrar informações úteis sobre dispositivos de casa inteligente. Apenas detalhes específicos dos dispositivos (como modelo ou fabricante) são compartilhados — nunca informações de identificação pessoal (como os nomes que você atribui). Saiba mais sobre o banco de dados de dispositivos e como processamos os seus dados no nosso {data_use_statement}, que você aceita ao optar por participar.",
+              "data_use_statement": "Declaração de uso de dados",
               "alert": {
-                "title": "Importante"
+                "title": "Importante",
+                "content": "Habilite esta opção somente se entender que as informações do seu dispositivo serão compartilhadas."
               }
+            },
+            "statistics": {
+              "title": "Dados estatísticos",
+              "description": "Contagens que contêm o número total de pontos de dados"
+            },
+            "diagnostics": {
+              "title": "Diagnósticos",
+              "description": "Compartilhe relatórios de falha quando erros inesperados ocorrerem"
             }
-          }
+          },
+          "need_base_enabled": "Você precisa habilitar a análise básica para que esta opção fique disponível",
+          "learn_more": "Saiba como processamos os seus dados",
+          "intro": "Compartilhe informações anonimizadas da sua instalação para ajudar a tornar o Home Assistant melhor e ajudar-nos a convencer os fabricantes a adicionar controle local e recursos focados na privacidade.",
+          "download_device_info": "Pré-visualizar análises de dispositivos"
         },
         "entity_id_format": {
+          "caption": "Formato do ID da entidade",
+          "description": "Gerencie o formato dos IDs de entidade criados recentemente",
           "card": {
+            "header": "Formato do ID da entidade para novas entidades",
+            "description": "Os IDs de entidade são usados para fazer referência a entidades em automações, scripts e painéis. Este formato se aplica apenas quando uma nova entidade é criada. Usá-lo é opcional, e você ainda pode renomear cada ID de entidade depois, nas configurações dela. As partes sem valor são omitidas do ID da entidade.",
+            "learn_more": "Saiba mais",
             "preview": "Exemplos",
+            "preview_error": "Falha ao gerar a pré-visualização",
+            "unused_part": "{name} (não usado no formato)",
+            "reset": "Redefinir para o padrão",
             "examples": {
               "thermostat": {
+                "name": "Termostato",
+                "floor": "Térreo",
+                "area": "Sala de estar",
+                "device": "Termostato",
                 "entity": "Temperatura"
+              },
+              "power_strip": {
+                "name": "Benjamim de tomadas",
+                "floor": "Primeiro andar",
+                "area": "Escritório",
+                "parent_device": "Benjamim de tomadas",
+                "device": "Tomada 1",
+                "entity": "Energia"
               }
             },
             "editor": {
               "label": "Formato",
-              "add": "Adicionar"
+              "add": "Adicionar",
+              "search": "Pesquisar parte"
             }
           }
         },
         "network": {
           "caption": "Rede",
+          "discovery": {
+            "title": "Descoberta de rede",
+            "description": "Explore quais dados o Home Assistant pode ver na rede.",
+            "dhcp": "Navegador DHCP",
+            "dhcp_info": "Mostra dispositivos detectados por métodos como DHCP, pesquisas ARP+PTR e rastreadores de dispositivos baseados em roteador.",
+            "ssdp": "Navegador SSDP",
+            "ssdp_info": "Mostra dispositivos descobertos usando SSDP/UPnP.",
+            "zeroconf": "Navegador Zeroconf",
+            "zeroconf_info": "Mostra serviços descobertos usando mDNS. Não inclui serviços desconhecidos pelo Home Assistant."
+          },
+          "description": "Acesso externo: {state}",
+          "enabled": "habilitado",
+          "disabled": "desabilitado",
           "supervisor": {
+            "title": "Configurar interfaces de rede",
+            "connected_to": "Conectado a {ssid}",
+            "scan_ap": "Procurar redes",
+            "reset": "Redefinir configuração",
+            "signal_strength": "Intensidade do sinal",
             "open": "Aberto",
+            "wep": "WEP",
+            "wpa": "WPA-PSK",
+            "wifi": "Wi-Fi",
+            "wifi_password": "Senha do Wi-Fi",
+            "warning": "Se você alterar os endereços Wi-Fi, IP ou gateway, poderá perder a conexão!",
             "static": "Estático",
             "auto": "Automático",
             "disabled": "Desabilitado",
-            "custom_dns": "Personalizado"
+            "ip": "Endereço IP",
+            "netmask": "Máscara de rede",
+            "prefix": "Prefixo da sub-rede",
+            "add_address": "Adicionar endereço",
+            "gateway": "Endereço do gateway",
+            "dns_server": "Servidor DNS",
+            "add_dns_server": "Adicionar servidor DNS",
+            "custom_dns": "Personalizado",
+            "unsaved": "Você tem alterações não salvas; elas serão perdidas se mudar de aba. Deseja continuar?",
+            "failed_to_change": "Falha ao alterar as configurações de rede",
+            "hostname": {
+              "title": "Nome do host",
+              "description": "O nome que sua instância terá na rede",
+              "failed_to_set_hostname": "Falha ao definir o nome do host"
+            }
           },
           "http": {
+            "caption": "Servidor HTTP",
+            "description": "Configure como o Home Assistant serve sua interface web. Salvar reinicia o Home Assistant.",
             "save": "Salvar",
+            "save_no_changes": "Nada foi alterado — não é necessário reiniciar.",
+            "save_error": "Não foi possível salvar a configuração HTTP.",
+            "port_warning": "Clientes como os aplicativos móveis do Home Assistant perderão a conexão até que você atualize a URL nas configurações deles. Se o Home Assistant não for confirmado como acessível na nova porta, a alteração será revertida automaticamente após 5 minutos.",
+            "server_host_warning": "Deixe este campo vazio para escutar em todas as interfaces. Se você definir endereços específicos, o Home Assistant só será acessível por meio desses endereços — vinculá-lo apenas a um endereço que outros dispositivos não conseguem alcançar (por exemplo, localhost) fará com que ele fique inacessível a partir desses dispositivos.",
+            "invalid_host": "Informe um endereço IP ou nome de host válido.",
+            "invalid_network": "Informe um endereço IP ou rede válido.",
+            "invalid_port": "Informe um número de porta entre 1 e 65535.",
+            "invalid_login_attempts_threshold": "Informe um número entre 1 e 1000.",
+            "running_default": "Não foi possível aplicar sua configuração HTTP salva; portanto, o Home Assistant está em execução com a configuração padrão interna.",
+            "running_default_legacy_port": "Não foi possível aplicar sua configuração HTTP salva, e a porta padrão não estava disponível; portanto, o Home Assistant está em execução com a configuração padrão interna na porta padrão anterior.",
+            "reverted_not_confirmed": "A última alteração na configuração HTTP não foi confirmada a tempo e foi revertida. O Home Assistant está em execução com a configuração anterior.",
+            "reverted_failed": "A última alteração de configuração HTTP não pôde ser aplicada e foi revertida. Home Assistant está em execução com a configuração anterior. Motivo: {error}",
             "reverted_action": "Revise a alteração",
+            "ssl_profile_modern_v6": "Moderno v6",
+            "ssl_profile_modern_v6_description": "Apenas TLS 1.3. Recomendado para a maioria das configurações. Navegadores e aplicativos têm suporte desde por volta de 2018.",
+            "ssl_profile_intermediate_v6": "Intermediário v6",
+            "ssl_profile_intermediate_v6_description": "TLS 1.2 e versões mais recentes com cifras atuais. Escolha esta opção se dispositivos ou aplicativos mais antigos não conseguirem se conectar.",
+            "ssl_profile_modern_v4": "Moderno v4 (obsoleto)",
+            "ssl_profile_modern_v4_description": "TLS 1.2 e versões mais recentes com cifras antigas, seguindo as diretrizes da Mozilla de 2016. Mantido para configurações existentes.",
+            "ssl_profile_intermediate_v4": "Intermediário v4 (obsoleto)",
+            "ssl_profile_intermediate_v4_description": "TLS 1.2 e versões mais recentes com cifras legadas, seguindo as diretrizes da Mozilla de 2016. Mantido para configurações existentes.",
             "sections": {
+              "ssl": "SSL/TLS",
+              "reverse_proxy": "Proxy reverso",
+              "ip_banning": "Bloqueio de IP",
               "advanced": "Mais opções"
+            },
+            "save_confirm": {
+              "title": "Reinicialização necessária",
+              "text": "Ao salvar, Home Assistant será reiniciado para aplicar as novas configurações HTTP.",
+              "confirm": "Salvar e reiniciar"
+            },
+            "restart_address": {
+              "title": "Home Assistant está sendo reiniciado",
+              "text": "O endereço mudou. Depois que Home Assistant for reiniciado, você poderá acessá-lo em:",
+              "note": "Dependendo da sua configuração de rede, pode ser que este endereço não seja acessível a partir deste dispositivo."
+            },
+            "fields": {
+              "server_port": "Porta do servidor",
+              "server_host": "Endereços de escuta",
+              "ssl_certificate": "Caminho do certificado SSL",
+              "ssl_key": "Caminho da chave SSL",
+              "ssl_peer_certificate": "Caminho do certificado peer SSL",
+              "ssl_profile": "Perfil SSL",
+              "cors_allowed_origins": "Origens permitidas para CORS",
+              "use_x_forwarded_for": "Confiar em X-Forwarded-For",
+              "trusted_proxies": "Proxies confiáveis",
+              "use_x_frame_options": "Enviar X-Frame-Options",
+              "ip_ban_enabled": "Ativar bloqueio de IP",
+              "login_attempts_unlimited": "Tentativas de login ilimitadas",
+              "login_attempts_threshold": "Tentativas de login antes do bloqueio"
+            },
+            "helpers": {
+              "server_port": "A porta na qual Home Assistant escuta. O padrão é {port}.",
+              "server_host": "Endereços IP ou nomes de host aos quais vincular. Deixe em branco para escutar em todas as interfaces.",
+              "ssl_certificate": "Caminho absoluto para o seu certificado TLS (por exemplo, /ssl/fullchain.pem).",
+              "ssl_key": "Caminho absoluto para a sua chave privada TLS (por exemplo, /ssl/privkey.pem).",
+              "ssl_peer_certificate": "Caminho absoluto para um certificado de cliente que Home Assistant deve exigir para conexões seguras.",
+              "ssl_profile": "Perfil TLS do lado do servidor da Mozilla, nomeado conforme a versão da diretriz que segue.",
+              "cors_allowed_origins": "Origens que podem fazer solicitações entre origens. Inclua o esquema, por exemplo https://example.com.",
+              "use_x_forwarded_for": "Confiar no cabeçalho X-Forwarded-For quando estiver atrás de um proxy reverso. Requer a lista de proxies confiáveis abaixo.",
+              "trusted_proxies": "Endereços IP ou redes CIDR de proxy reverso autorizados a definir X-Forwarded-For. Use um endereço de rede, não um host.",
+              "use_x_frame_options": "Enviar o cabeçalho X-Frame-Options para ajudar a prevenir clickjacking.",
+              "ip_ban_enabled": "Bloquear automaticamente endereços IP após tentativas de login falhas repetidas. Os bloqueios de IP não expiram automaticamente. Para remover um bloqueio, exclua o endereço IP de ip_bans.yaml no seu diretório de configuração e depois reinicie Home Assistant.",
+              "login_attempts_unlimited": "Nunca bloquear um endereço IP, independentemente do número de tentativas de login falhas.",
+              "login_attempts_threshold": "Tentativas de login falhas antes de um endereço IP ser bloqueado."
             }
+          },
+          "network_adapter": "Adaptador de rede",
+          "network_adapter_info": "Configure quais adaptadores de rede serão usados pelas integrações. Uma reinicialização é necessária para que estas configurações sejam aplicadas.",
+          "ip_information": "Informações de IP",
+          "adapter": {
+            "auto_configure": "Configuração automática",
+            "auto_configure_manual_hint": "Desmarque para selecionar manualmente os adaptadores de rede",
+            "detected": "Detectado",
+            "adapter": "Adaptador"
           }
         },
         "storage": {
           "caption": "Armazenamento",
-          "used_space": "Armazenamento",
-          "segments": {
-            "system": "Sistema",
-            "share": "Compartilhar"
+          "datadisk": {
+            "title": "Mover disco de dados",
+            "description": "Atualmente, você está usando '‘{current_path}’' como disco de dados. Mover o disco de dados reiniciará seu dispositivo e deve levar aproximadamente {time} minutos. Sua instalação do Home Assistant não estará acessível durante esse período. Não desconecte a energia durante a movimentação!",
+            "extra_information": "Tamanho: {size}, S/N: {serial}",
+            "select_device": "Selecionar novo disco de dados",
+            "no_devices_title": "Nenhum armazenamento adequado encontrado",
+            "no_devices_text": "Nenhum dispositivo externo adequado foi encontrado. A capacidade de armazenamento do disco de dados externo deve ser maior que a capacidade de armazenamento do disco existente.",
+            "moving_desc": "Reiniciando e movendo o disco de dados. Aguarde.",
+            "moving": "Movendo disco de dados",
+            "loading_devices": "Carregando dispositivos",
+            "failed_to_move": "Falha ao mover o disco de dados",
+            "move": "Mover"
           },
+          "description": "{percent_used} usado - {free_space} livre",
+          "used_space": "Armazenamento",
+          "detailed_description": "{used} de {total} usado",
+          "loading_detailed": "Carregando informações detalhadas de armazenamento...",
+          "segments": {
+            "used": "Espaço usado",
+            "free": "Espaço livre",
+            "system": "Sistema",
+            "addons_data": "Dados dos complementos",
+            "addons_config": "Configuração do aplicativo",
+            "media": "Mídia",
+            "share": "Compartilhar",
+            "backup": "Backups",
+            "homeassistant": "Home Assistant",
+            "ssl": "SSL"
+          },
+          "lifetime": "Vida útil",
+          "lifetime_description": "{lifetime} usado",
+          "lifetime_used_description": "O nível de desgaste da unidade é exibido em porcentagem, com base nos indicadores de resistência informados pelo dispositivo por meio do NVMe SMART ou dos campos de estimativa de vida útil do eMMC.",
+          "disk_metrics": "Métricas do disco",
+          "change_chart_type": "Alterar tipo de gráfico",
           "network_mounts": {
+            "title": "Armazenamento adicional",
+            "add_title": "Adicionar armazenamento",
+            "update_title": "Atualizar armazenamento",
+            "no_mounts": "Nenhum armazenamento adicional configurado",
+            "no_disks": "Nenhum disco adequado foi encontrado. Conecte um disco com um sistema de arquivos compatível e reabra esta caixa de diálogo.",
             "documentation": "Documentação",
             "connect": "Conectar",
             "update": "Atualizar",
             "mount_usage": {
+              "backup": "Backup",
+              "media": "Mídia",
               "share": "Compartilhar"
             },
             "options": {
               "name": {
-                "title": "Nome"
+                "title": "Nome",
+                "description": "Este nome será exibido para você na interface do usuário e também será o nome da pasta criada no seu sistema"
               },
               "type": {
-                "title": "Tipo"
+                "title": "Tipo",
+                "description": "Isso determina o tipo de armazenamento que você deseja adicionar"
               },
               "usage": {
-                "title": "Uso"
+                "title": "Uso",
+                "description": "Isso determina como o compartilhamento deve ser utilizado"
               },
               "read_only": {
-                "title": "Somente leitura"
+                "title": "Somente leitura",
+                "description": "Home Assistant não poderá gravar neste armazenamento. O armazenamento de backup não pode ser somente leitura"
               },
               "username": {
-                "title": "Nome de usuário"
+                "title": "Nome de usuário",
+                "description": "Este é seu nome de usuário para o compartilhamento Samba"
               },
               "password": {
-                "title": "Senha"
+                "title": "Senha",
+                "description": "Este é sua senha para o compartilhamento Samba"
+              },
+              "share": {
+                "title": "Compartilhamento remoto",
+                "description": "Este é o nome do compartilhamento que você criou no seu servidor de armazenamento"
+              },
+              "server": {
+                "title": "Servidor",
+                "description": "Este é o nome de domínio (FQDN) ou o endereço IP do servidor de armazenamento ao qual você deseja se conectar"
+              },
+              "default_backup_mount": {
+                "title": "Local padrão de backup",
+                "description": "Este será o local padrão dos backups"
+              },
+              "path": {
+                "title": "Caminho do compartilhamento remoto",
+                "description": "Este é o caminho do compartilhamento remoto no seu servidor de armazenamento"
+              },
+              "device": {
+                "title": "Disco",
+                "description": "Este é o disco conectado ao seu sistema que você deseja usar"
+              },
+              "device_identity": {
+                "title": "Disco",
+                "description": "Este é o disco com o qual este armazenamento foi configurado; ele não pode ser alterado"
+              },
+              "version": {
+                "title": "Versão do Samba/Windows (CIFS)",
+                "description": "Isso seleciona a versão do protocolo a ser usada"
               }
+            },
+            "not_supported": {
+              "title": "O sistema operacional não oferece suporte a armazenamento adicional",
+              "supervised": "O armazenamento adicional não é compatível neste host",
+              "os": "Para usar armazenamento adicional, você precisa executar pelo menos o SO Home Assistant {version}",
+              "navigate_to_updates": "Ir para atualizações"
+            },
+            "mount_type": {
+              "nfs": "Network File System (NFS)",
+              "cifs": "Samba/Windows (CIFS)",
+              "disk": "Disco local"
+            },
+            "cifs_versions": {
+              "auto": "Automático (2.1+)",
+              "legacy": "Legado ({version})"
+            },
+            "errors": {
+              "reload": "Não foi possível recarregar o montagem {mount}",
+              "invalid_name": "Nome inválido; só pode conter caracteres alfanuméricos e sublinhados"
+            },
+            "warnings": {
+              "not_recomeded_cifs_version": "A versão CIFS selecionada não é recomendada; use-a somente se tiver problemas com o modo automático e se o seu servidor não suportar a versão 2.1 ou mais recente."
             }
           }
         },
         "lorawan": {
+          "devices": "Dispositivos",
+          "all_connections": "Todas as conexões",
+          "title": "LoRaWAN",
+          "rssi": "RSSI",
+          "snr": "SNR",
+          "add_device": "Adicionar dispositivo",
+          "caption": "LoRaWAN",
+          "description": "Dispositivos nas suas conexões LoRaWAN",
+          "topology": {
+            "title": "Rede LoRaWAN",
+            "connection": "Conexão",
+            "gateway": "Gateway",
+            "device": "Dispositivo",
+            "unobserved": "Nenhum gateway observado",
+            "no_connections": "Nenhuma conexão LoRaWAN disponível.",
+            "load_error": "Não foi possível carregar a rede LoRaWAN.",
+            "search": "Encontrar um dispositivo ou gateway"
+          },
+          "device": "Dispositivo",
+          "connection": "Conexão",
+          "dev_eui": "DevEUI",
           "application": "Aplicativo",
           "overview": {
-            "connections": "Conexões"
+            "network": "Minha rede",
+            "show_map": "Mostrar mapa",
+            "connections": "Conexões",
+            "total_connections": "{count} {count,plural,one{conexão} many{conexões} other{conexões}}",
+            "devices_count": "{count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+            "view_devices": "Ver dispositivos",
+            "no_connections": "Nenhuma conexão LoRaWAN disponível.",
+            "load_error": "Não foi possível carregar as conexões LoRaWAN."
+          },
+          "last_uplink": "Último uplink",
+          "last_join": "Última adesão",
+          "last_status": "Último relatório de status",
+          "battery": "Bateria",
+          "external_power": "Alimentação externa",
+          "downlink_margin": "Margem de downlink",
+          "gateways": "Gateways no último uplink",
+          "gateway": "Gateway",
+          "not_observed": "Não observado",
+          "no_devices": "Nenhum dispositivo LoRaWAN encontrado",
+          "search": "Pesquisar dispositivos ou conexões",
+          "device_info": "Informações LoRaWAN",
+          "add_device_dialog": {
+            "choose_connection": "Escolha uma conexão",
+            "instructions": "Para adicionar um dispositivo a esta conexão, acesse o console de gerenciamento.",
+            "no_console": "Esta conexão não fornece uma URL para o console de gerenciamento.",
+            "open_console": "Abrir console de gerenciamento"
+          },
+          "support": {
+            "missing_identity": "Não foi possível identificar o tipo do dispositivo.",
+            "integration_not_configured": "Configure a integração do dispositivo para adicionar este dispositivo ao Home Assistant.",
+            "unsupported_model": "Este modelo de dispositivo não é suportado por uma integração configurada."
           }
         },
         "domains": {
@@ -7071,152 +7979,622 @@
           "hostname": "Nome do host",
           "ip_address": "Endereço IP",
           "no_devices_found": "Nenhuma solicitação DHCP recente encontrada; nenhuma descoberta correspondente detectada"
+        },
+        "ai": {
+          "caption": "IA",
+          "description": "Configure sugestões de IA, preferências de tarefas e o servidor do Model Context Protocol"
+        },
+        "system_health": {
+          "caption": "Saúde do sistema",
+          "description": "Status, métricas e tempo de inicialização das integrações",
+          "cpu_usage": "Uso da CPU",
+          "ram_usage": "Uso da memória",
+          "core_stats": "Métricas principais",
+          "supervisor_stats": "Métricas do Supervisor",
+          "integration_start_time": "Tempo de inicialização da integração"
+        },
+        "system_dashboard": {
+          "restart_homeassistant": "Reiniciar Home Assistant"
         }
       },
       "lovelace": {
         "strategy": {
           "light": {
+            "lights": "Luzes",
+            "other_lights": "Outras luzes",
             "on": "Ativado",
             "off": "Desativado"
           },
           "security": {
+            "devices": "Dispositivos",
+            "other_devices": "Outros dispositivos",
+            "active_alerts": "Alertas ativos",
             "activity": "Atividade"
           },
           "areas": {
+            "sensors": "Sensores",
+            "sensors_description": "Para exibir sensores de temperatura e umidade na visão geral e na visualização da área, adicione um sensor a essa área e {edit_the_area} para configurar sensores relacionados.",
+            "edit_the_area": "editar a área",
             "groups": {
+              "lights": "Luzes",
+              "covers": "Coberturas",
+              "climate": "Climatização",
+              "media_players": "Reprodutores de mídia",
               "security": "Segurança",
-              "actions": "Ações"
-            }
+              "actions": "Ações",
+              "others": "Outros"
+            },
+            "other_areas": "Outras áreas",
+            "areas": "Áreas"
           },
           "home": {
             "summary_list": {
-              "alerts": "Alertas"
+              "alerts": "Alertas",
+              "media_players": "Reprodutores de mídia",
+              "other_devices": "Outros dispositivos",
+              "weather": "Previsão do tempo",
+              "maintenance": "Manutenção",
+              "energy": "Energia de hoje",
+              "persons": "Presença"
             },
-            "automations": "Automações"
+            "welcome_user": "Boas-vindas, {user}",
+            "summaries": "Resumos",
+            "areas": "Áreas",
+            "other_areas": "Outras áreas",
+            "devices": "Dispositivos",
+            "unnamed_device": "Dispositivo sem nome",
+            "others": "Outros",
+            "scenes": "Cenas",
+            "automations": "Automações",
+            "favorites": "Favoritos",
+            "welcome_title": "Ainda não há dispositivos aqui",
+            "welcome_content": "Adicione luzes, interruptores, sensores ou outros dispositivos de casa inteligente para começar.",
+            "welcome_add_device": "Adicionar novo dispositivo",
+            "welcome_edit_areas": "Editar áreas"
+          },
+          "original-states": {
+            "empty_state_title": "Boas-vindas em casa",
+            "empty_state_content": "Esta página permite controlar seus dispositivos, mas parece que você ainda não configurou nenhum dispositivo.",
+            "empty_state_action": "Ir para a página de integrações"
+          },
+          "common_controls": {
+            "not_loaded": "A integração de Previsão de Uso não está carregada.",
+            "no_data": "Este espaço em breve será preenchido com as entidades que você usa com mais frequência, com base na sua atividade."
+          },
+          "climate": {
+            "devices": "Dispositivos",
+            "other_devices": "Outros dispositivos"
+          },
+          "maintenance": {
+            "devices": "Dispositivos",
+            "other_devices": "Outros dispositivos"
+          },
+          "home_media_players": {
+            "media_players": "Reprodutores de mídia",
+            "other_media_players": "Outros reprodutores de mídia"
+          },
+          "home-other-devices": {
+            "helpers": "Auxiliares",
+            "entities": "Entidades",
+            "assign_area": "Atribuir área",
+            "all_organized_title": "Todos os dispositivos estão organizados",
+            "all_organized_content": "Não restam dispositivos não atribuídos. Todos os dispositivos estão organizados em áreas."
+          },
+          "home-area": {
+            "no_devices_title": "Esta é uma tela em branco",
+            "no_devices_content": "Adicione suas luzes inteligentes, interruptores ou sensores a esta área para começar.",
+            "no_devices_add_device": "Adicionar novo dispositivo",
+            "no_devices_assign_device": "Atribuir dispositivo existente"
           }
         },
         "cards": {
+          "confirm_delete": "Tem certeza de que deseja excluir este cartão?",
+          "show_more_info": "Mostrar mais informações",
           "todo-list": {
             "unchecked_items": "Ativo",
+            "no_unchecked_items": "Você não tem itens de tarefa!",
             "checked_items": "Concluído",
+            "no_status_items": "Sem status",
+            "clear_items": "Remover itens concluídos",
             "add_item": "Adicionar item",
-            "today": "Hoje"
+            "today": "Hoje",
+            "reorder_items": "Reordenar itens",
+            "exit_reorder_items": "Sair do modo de reordenação",
+            "drag_and_drop": "Arrastar e soltar",
+            "delete_item": "Excluir item",
+            "delete_confirm_title": "Remover itens concluídos?",
+            "delete_confirm_text": "{number} {number,plural,one{item} many{items} other{items}} será removido permanentemente da lista de tarefas."
           },
           "map": {
+            "reset_focus": "Redefinir foco",
+            "toggle_grouping": "Alternar agrupamento",
             "overview": {
+              "label": "Visão geral do mapa",
               "people": "Pessoas",
+              "devices": "Dispositivos",
               "zones": "Zonas",
+              "me": "Eu",
               "activity": "Atividade",
               "show_more": "Mostrar mais",
-              "no_activity": "Nenhuma atividade recente"
+              "no_activity": "Nenhuma atividade recente",
+              "activity_unavailable": "Não foi possível carregar a atividade",
+              "entered": "Entrou",
+              "left": "Saiu",
+              "people_in_zone": "{count,plural,=0{Ninguém aqui} one{{count} pessoa} many{{count} pessoas} other{{count} pessoas}}"
             }
           },
           "energy": {
             "loading": "Carregando…",
+            "no_data": "Não há dados para exibir. Pode levar até 2 horas para que novos dados cheguem após você configurar seu painel de energia.",
+            "no_data_period": "Não há dados para este período.",
             "energy_sources_table": {
+              "grid_total": "Total da rede elétrica",
+              "gas_total": "Total de gás",
+              "solar_total": "Total solar",
+              "water_total": "Total de água",
               "source": "Fonte",
-              "cost": "Custo"
+              "energy": "Energia",
+              "cost": "Custo",
+              "previous_energy": "Energia anterior",
+              "previous_cost": "Custo anterior",
+              "battery_total": "Total da bateria",
+              "total_costs": "Custos totais",
+              "named_battery_charged": "{name} carregados",
+              "named_battery_discharged": "{name} descarregados",
+              "named_grid_imported": "{name} importados",
+              "named_grid_exported": "{name} exportados"
             },
             "energy_devices_detail_graph": {
+              "untracked_consumption": "Consumo não rastreado",
+              "over_reported_consumption": "Consumo relatado em excesso",
+              "untracked": "não rastreado",
               "other": "Outro"
+            },
+            "power_total_title": "Uso de potência",
+            "energy_usage_graph": {
+              "total_consumed": "Total {num} kWh",
+              "total_usage": "{num} kWh",
+              "combined_from_grid": "Rede elétrica",
+              "consumed_solar": "Solar",
+              "consumed_battery": "Bateria",
+              "named_grid_consumed": "{name} consumidos"
+            },
+            "energy_solar_graph": {
+              "production": "Produção {name}",
+              "forecast": "Previsão {name}",
+              "total_produced": "Total produzido {num} kWh"
+            },
+            "energy_gas_graph": {
+              "total_consumed": "Total {num} {unit}"
+            },
+            "solar_consumed_gauge": {
+              "card_indicates_solar_energy_used": "Este cartão indica quanto da energia solar que você produziu foi usado na sua casa em vez de ser exportado para a rede elétrica.",
+              "card_indicates_solar_energy_used_charge_home_bat": "Se esse número costuma ser muito baixo, indicando produção solar excedente, talvez você queira considerar carregar uma bateria doméstica ou um carro elétrico com seus painéis solares nos períodos de alta produção solar.",
+              "self_consumed_solar_energy": "Energia solar autoconsumida",
+              "not_produced_solar_energy": "Você não produziu nenhuma energia solar",
+              "self_consumed_solar_could_not_calc": "Não foi possível calcular a energia solar autoconsumida"
+            },
+            "self_sufficiency_gauge": {
+              "card_indicates_self_sufficiency_quota": "Este cartão indica quanto da eletricidade consumida na sua casa veio de fontes no local (como painéis solares ou baterias).",
+              "self_sufficiency_quota": "Autossuficiência",
+              "self_sufficiency_could_not_calc": "Não foi possível calcular a autossuficiência"
+            },
+            "grid_neutrality_gauge": {
+              "energy_dependency": "Este cartão indica seu uso de energia da rede elétrica.",
+              "color_explain": "Se o ponteiro estiver na zona roxa, você exportou mais energia para a rede elétrica do que importou dela. Se estiver na zona azul, você importou mais energia da rede elétrica do que exportou.",
+              "net_returned_grid": "Líquido exportado para a rede elétrica",
+              "net_consumed_grid": "Líquido importado da rede elétrica",
+              "grid_neutrality_not_calculated": "Não foi possível calcular a neutralidade da rede elétrica"
+            },
+            "grid_balance": {
+              "title": "Balanço energético da rede elétrica",
+              "imported": "Energia total importada: {value} kWh",
+              "exported": "Energia total exportada: {value} kWh",
+              "net_import": "Energia líquida importada: {value} kWh",
+              "net_export": "Energia líquida exportada: {value} kWh"
+            },
+            "energy_distribution": {
+              "title_today": "Distribuição de energia hoje",
+              "grid": "Rede elétrica",
+              "gas": "Gás",
+              "water": "Água",
+              "solar": "Solar",
+              "low_carbon": "Baixo carbono",
+              "battery": "Bateria",
+              "go_to_energy_dashboard": "Acesse o painel de energia"
+            },
+            "energy_devices_graph": {
+              "energy_usage": "Energia",
+              "previous_energy_usage": "Energia anterior",
+              "total_energy_usage": "Total",
+              "change_chart_type": "Alterar tipo de gráfico",
+              "untracked_consumption": "Consumo não rastreado",
+              "untracked": "não rastreado"
+            },
+            "carbon_consumed_gauge": {
+              "card_indicates_energy_used": "Este cartão indica quanto da eletricidade consumida na sua casa foi gerada usando combustíveis não fósseis, como solar, eólica e nuclear. Quanto maior, melhor!",
+              "low_carbon_energy_consumed": "Eletricidade de baixo carbono consumida",
+              "low_carbon_energy_not_calculated": "Não foi possível calcular a eletricidade de baixo carbono consumida"
+            },
+            "power_graph": {
+              "grid": "Rede",
+              "solar": "Solar",
+              "battery": "Bateria",
+              "usage": "Consumo"
+            },
+            "energy_compare": {
+              "info": "Você está comparando o período {start} com o período {end}",
+              "compare_previous_year": "Comparar com o ano anterior",
+              "compare_previous_period": "Comparar com o período anterior",
+              "compare_preview": "Pré-visualização do cartão"
             }
           },
           "picture-elements": {
-            "url": "Open window to {url_path}"
+            "hold": "Segurar:",
+            "tap": "Toque:",
+            "navigate_to": "Navegar para {location}",
+            "url": "Open window to {url_path}",
+            "toggle": "Alternar {name}",
+            "perform_action": "Executar ação {name}",
+            "more_info": "Mostrar mais info: {name}"
+          },
+          "actions": {
+            "action_confirmation": "Tem certeza de que deseja executar a ação '‘{action}’'?",
+            "no_entity_more_info": "Nenhuma entidade fornecida para a caixa de diálogo de mais informações",
+            "no_entity_toggle": "Nenhuma entidade fornecida para alternar",
+            "no_navigation_path": "Nenhum caminho de navegação especificado",
+            "no_url": "Nenhum URL para abrir especificado",
+            "no_action": "Nenhuma ação para executar especificada"
+          },
+          "entities": {
+            "never_triggered": "Nunca acionado"
+          },
+          "iframe": {
+            "error_secure_context": "Não é possível carregar iframes que apontam para sites que usam {target_protocol} se Home Assistant for servido por {context_protocol}."
+          },
+          "recovery-mode": {
+            "header": "Modo de recuperação ativado",
+            "description": "Home Assistant encontrou um problema ao carregar sua configuração e agora está em modo de recuperação. Confira o registro de erros para ver o que deu errado."
+          },
+          "starting": {
+            "description": "Home Assistant está iniciando, aguarde…"
+          },
+          "distribution": {
+            "no_entities": "Nenhuma entidade especificada",
+            "domain_mismatch": "Todas as entidades devem ser do mesmo domínio. Encontradas: {domains}",
+            "device_class_mismatch": "Todas as entidades devem ter a mesma classe de dispositivo. Encontradas: {classes}",
+            "no_data": "Nenhum dado para exibir. Todas as entidades estão ocultas ou têm valores zero.",
+            "add_entities": "Adicione entidades para exibir no gráfico de distribuição"
+          },
+          "heading": {
+            "default_heading": "Cozinha"
           }
         },
         "unused_entities": {
-          "state_icon": "Estado"
+          "title": "Entidades não utilizadas",
+          "available_entities": "Estas são as entidades disponíveis para você, mas que ainda não estão no seu painel.",
+          "select_to_add": "Selecione as entidades que deseja adicionar a um cartão e depois pressione o botão Adicionar cartão.",
+          "state_icon": "Estado",
+          "entity": "Entidade",
+          "entity_id": "ID da entidade",
+          "domain": "Domínio",
+          "last_changed": "Última alteração",
+          "search": "Pesquisar entidades",
+          "no_data": "Nenhuma entidade não utilizada encontrada"
         },
         "menu": {
+          "configure_ui": "Editar painel",
           "help": "Ajuda",
+          "search_entities": "Pesquisar entidades",
+          "assist": "Assistente",
+          "assist_tooltip": "Assistente",
+          "search_home_assistant": "Pesquisar Home Assistant",
+          "reload_resources": "Recarregar recursos",
           "exit_edit_mode": "Concluído",
           "close": "Fechar",
-          "create_automation": "Criar automação"
+          "add": "Adicionar a Home Assistant",
+          "add_device": "Adicionar dispositivo",
+          "create_automation": "Criar automação",
+          "create_area": "Criar área",
+          "create_area_success": "Área criada",
+          "create_area_action": "Ver área",
+          "add_person_success": "Pessoa adicionada",
+          "add_person_action": "Ver pessoas",
+          "add_person": "Adicionar pessoa",
+          "edit_overview": "Editar visão geral",
+          "edit_area": "Editar área"
         },
         "editor": {
+          "select_dashboard": {
+            "error_title": "Erro ao buscar painéis",
+            "error_text": "Falha ao buscar painéis; tente novamente.",
+            "header": "Escolha um painel",
+            "cannot_move_to_strategy": "Não é possível mover a vista porque o painel selecionado é gerado automaticamente.",
+            "get_config_failed": "Falha ao carregar a configuração do painel selecionado.",
+            "move_failed": "Falha ao mover a visualização para o novo painel; tente novamente.",
+            "revert_failed": "Falha ao mover a visualização para o novo painel; seus painéis estão em um estado desconhecido. Recarregue a página e verifique se tudo está no lugar.",
+            "success": "Visualização movida com sucesso"
+          },
+          "header": "Editar interface",
+          "yaml_unsupported": "A edição da interface não está disponível no modo YAML.",
+          "undo_redo_failed_to_apply_changes": "Não foi possível aplicar as alterações: {error}",
           "common": {
             "edit": "Editar",
             "clear": "Limpar",
             "add": "Adicionar",
             "none": "Nenhum"
           },
+          "menu": {
+            "open": "Abrir menu do painel",
+            "raw_editor": "Editor de configuração bruta",
+            "manage_dashboards": "Gerenciar painéis",
+            "manage_resources": "Gerenciar recursos"
+          },
           "raw_editor": {
+            "header": "Editar configuração",
             "save": "Salvar",
             "unsaved_changes": "Alterações não salvas",
             "saved": "Salvo",
-            "reload": "Recarregar"
+            "reload": "Recarregar",
+            "confirm_reset_config_title": "Redefinir a configuração do painel?",
+            "confirm_reset_config_text": "Seu painel será redefinido para um estado vazio. Você poderá começar do zero e montar seu painel do zero.",
+            "confirm_unsaved_changes": "Você tem alterações não salvas. Tem certeza de que deseja sair?",
+            "confirm_unsaved_comments": "Sua configuração pode conter comentários; eles não serão salvos. Deseja continuar?",
+            "error_invalid_config": "Sua configuração não é válida: {error}",
+            "error_save_yaml": "Não foi possível salvar o YAML: {error}",
+            "resources_moved": "Recursos não devem mais ser adicionados à configuração do painel, mas podem ser adicionados no painel de configuração do painel."
           },
           "edit_lovelace": {
+            "header": "Título do seu painel",
+            "explanation": "Este título é exibido acima de todas as suas visualizações no painel.",
+            "edit_title": "Editar título",
             "title": "Título"
           },
           "edit_view": {
+            "header": "Configuração da visualização",
+            "header_name": "{name} configuração da visualização",
+            "add": "Adicionar visualização",
+            "edit": "Editar visualização",
+            "delete": "Excluir visualização",
+            "move_left": "Mover visualização para a esquerda",
+            "move_right": "Mover visualização para a direita",
             "tab_settings": "Configurações",
+            "tab_background": "Fundo",
             "tab_visibility": "Visibilidade",
+            "type": "Layout",
+            "convert_view": "Converter",
+            "convert_view_title": "Converter layout da visualização",
+            "convert_view_text": "Será criada uma nova visualização usando seções. Esta visualização atual permanecerá inalterada. Todos os seus cartões serão importados para que você possa reorganizá-los livremente.",
             "convert_view_action": "Criar",
             "background": {
+              "settings": "Configurações de fundo",
+              "image": "Imagem de fundo",
+              "opacity": "Opacidade do fundo",
               "attachment": {
+                "name": "Anexação do fundo",
                 "options": {
+                  "scroll": "Rolar",
                   "fixed": "Corrigido"
                 }
+              },
+              "size": {
+                "name": "Tamanho do fundo",
+                "options": {
+                  "auto": "Original",
+                  "cover": "Preencher visualização",
+                  "contain": "Ajustar à visualização"
+                }
+              },
+              "alignment": {
+                "name": "Alinhamento do fundo",
+                "options": {
+                  "top left": "Superior esquerdo",
+                  "top center": "Superior centralizado",
+                  "top right": "Superior direito",
+                  "center left": "Central esquerdo",
+                  "center": "Central",
+                  "center right": "Central direito",
+                  "bottom left": "Inferior esquerdo",
+                  "bottom center": "Inferior centralizado",
+                  "bottom right": "Inferior direito"
+                }
+              },
+              "repeat": {
+                "name": "Repetição do fundo",
+                "options": {
+                  "repeat": "Repetir (ladrilho)",
+                  "no-repeat": "Sem repetição"
+                }
               }
+            },
+            "card_to_section_convert": "Converter sua visualização em uma visualização por seções.",
+            "section_to_card_not_supported": "Não é possível alterar sua visualização por seções para outro tipo. Comece do zero com uma nova visualização se quiser usar outro tipo de visualização.",
+            "show_icon_and_title": "Mostrar ícone e título",
+            "subview": "Subvisualização",
+            "max_columns": "Número máximo de colunas de seções",
+            "section_specifics": "Configurações específicas da visualização por seções",
+            "dense_section_placement": "Posicionamento denso das seções",
+            "dense_section_placement_helper": "Tentará preencher lacunas com seções que se ajustem à lacuna. Isso pode tornar o posicionamento das seções menos previsível.",
+            "top_margin": "Adicionar espaço adicional acima",
+            "top_margin_helper": "Ajuda a revelar mais do fundo",
+            "show_icon_and_title_helper": "Mostrar ícone e título de texto.",
+            "subview_helper": "As subvisualizações não aparecem nas abas e têm um botão Voltar.",
+            "path_helper": "Este valor fará parte do caminho da URL para abrir esta visualização.",
+            "edit_ui": "Editar no editor visual",
+            "edit_yaml": "Editar em YAML",
+            "saving_failed": "Falha ao salvar",
+            "error_same_url": "Não é possível salvar uma visualização com a mesma URL de outra visualização existente.",
+            "error_invalid_path": "A URL contém caracteres inválidos/reservados. Insira apenas uma string simples para o caminho desta visualização.",
+            "error_number": "A URL não pode ser um número.",
+            "move_to_dashboard": "Mover para o painel",
+            "move_to_view": "Mover para a visualização",
+            "visibility": {
+              "select_users": "Selecione quais usuários devem ver esta visualização na navegação"
+            },
+            "types": {
+              "sections": "Seções (padrão)",
+              "masonry": "Alvenaria",
+              "sidebar": "Barra lateral",
+              "panel": "Painel (cartão único)"
             }
           },
           "edit_view_header": {
+            "add_title": "Adicionar título",
+            "header": "Configurações do cabeçalho",
+            "default_title": "# Olá {user}\nAdicione seu texto aqui; variáveis de modelo são compatíveis ✨",
             "settings": {
+              "layout": "Layout",
+              "badges_position": "Posição dos distintivos",
               "badges_position_options": {
-                "top": "Superior"
+                "top": "Superior",
+                "bottom": "Parte inferior"
+              },
+              "badges_wrap": "Comportamento dos distintivos",
+              "layout_options": {
+                "responsive": "Responsivo",
+                "responsive_description": "Empilhado no celular",
+                "start": "Alinhado à esquerda",
+                "start_description": "Sempre empilhado",
+                "start_rtl": "Alinhado à direita",
+                "center": "Centralizado",
+                "center_description": "Sempre empilhado"
+              },
+              "badges_wrap_options": {
+                "wrap": "Quebrar linha",
+                "scroll": "Rolar",
+                "scroll_description": "Amigável para telas sensíveis ao toque"
               }
             }
           },
           "edit_card": {
+            "header": "Configuração do cartão",
+            "typed_header": "{type} configuração do cartão",
+            "pick_card": "Adicionar ao painel",
+            "pick_card_title": "Qual cartão você gostaria de adicionar a {name}?",
+            "toggle_editor": "Alternar editor",
             "unsaved_changes": "Você tem alterações não salvas",
+            "confirm_cancel": "Tem certeza de que deseja cancelar?",
+            "show_visual_editor": "Mostrar editor visual",
+            "show_code_editor": "Mostrar editor de código",
+            "add": "Adicionar cartão",
             "edit": "Editar",
+            "edit_label": "Editar cartão",
             "clear": "Limpar",
             "delete": "Excluir",
             "copy": "Copiar",
+            "cut": "Cortar",
             "duplicate": "Duplicata",
+            "move": "Mover para a vista",
+            "move_before": "Mover cartão antes",
+            "move_after": "Mover cartão depois",
+            "change_position": "Alterar posição do cartão",
+            "decrease_position": "Diminuir posição do cartão",
+            "increase_position": "Aumentar posição do cartão",
             "options": "Mais opções",
+            "search_cards": "Buscar cartões",
             "tab_config": "Configuração",
-            "tab_visibility": "Visibilidade"
+            "tab_visibility": "Visibilidade",
+            "tab_layout": "Layout",
+            "paste_condition": "Condição de colagem",
+            "layout": {
+              "full_width": "Largura total",
+              "full_width_helper": "Ocupar toda a largura da seção, independentemente do tamanho dela",
+              "auto_height": "Altura automática",
+              "auto_height_helper": "Ajustar a altura do cartão com base no conteúdo",
+              "precise_mode": "Modo preciso",
+              "precise_mode_helper": "Alterar a largura do cartão com mais precisão",
+              "no_grid_support": "Este cartão ainda não oferece suporte completo ao redimensionamento e pode não ser exibido corretamente com tamanhos personalizados."
+            }
           },
           "select_view": {
+            "header": "Escolha uma vista",
             "dashboard_label": "Painel",
-            "views_label": "Visualizar"
+            "views_label": "Visualizar",
+            "no_config": "Nenhuma configuração encontrada.",
+            "no_views": "Nenhuma vista neste painel.",
+            "strategy_type": "estratégia"
           },
           "error_section": {
             "title": "Erro"
           },
           "edit_section": {
+            "header": "Editar seção",
             "tab_strategy": "Configuração",
+            "tab_appearance": "Aparência",
             "settings": {
+              "column_span": "Largura",
+              "column_span_helper": "Seções maiores serão reduzidas para caber na tela (por exemplo, em dispositivos móveis).",
+              "background": "Opções de fundo",
+              "background_enabled": "Fundo",
+              "background_enabled_helper": "Exibir um fundo colorido atrás da seção",
+              "background_color": "Cor",
               "background_color_default": "Padrão",
-              "theme": "Tema"
+              "background_opacity": "Opacidade",
+              "theme": "Tema",
+              "theme_helper": "Aplicar um tema específico a esta seção, substituindo o tema da visualização"
             }
           },
           "save_config": {
-            "close": "Fechar"
+            "header": "Assuma o controle do seu painel",
+            "para": "Este painel está sendo mantido atualmente por Home Assistant. Ele é atualizado automaticamente quando novas entidades ou componentes de painel ficam disponíveis. Se você assumir o controle, este painel não será mais atualizado automaticamente. Você sempre pode criar um novo painel nas configurações para experimentar.",
+            "para_sure": "Tem certeza de que deseja assumir o controle da sua interface do usuário?",
+            "yaml_mode": "Você está usando o modo YAML para este painel, o que significa que não pode alterar a configuração do seu painel pela interface do usuário. Se quiser gerenciar este painel pela interface do usuário, remova 'mode: yaml' da configuração do seu painel em 'configuration.yaml'.",
+            "yaml_control": "Para assumir o controle no modo YAML, crie um arquivo YAML com o nome especificado na sua configuração para este painel, ou use o padrão 'ui-lovelace.yaml'.",
+            "yaml_config": "Para ajudar você a começar, aqui está a configuração atual deste painel:",
+            "empty_config": "Começar com um painel vazio",
+            "close": "Fechar",
+            "save": "Assumir o controle"
           },
           "action-editor": {
+            "navigation_path": "Caminho de navegação",
+            "url_path": "Caminho da URL",
+            "start_listening": "Começar a escutar",
             "pipeline_id": "Assistente",
             "actions": {
               "default_action": "Padrão",
+              "perform-action": "Executar ação",
+              "more-info": "Mais informações",
+              "toggle": "Alternar",
               "navigate": "Navegar",
+              "assist": "Assistente",
               "url": "URL",
               "none": "Nada"
             }
           },
           "condition-editor": {
+            "add": "Adicionar condição",
             "condition": {
               "view_columns": {
-                "max": "Máximo"
+                "label": "Número de colunas",
+                "min": "Mínimo",
+                "max": "Máximo",
+                "unit": "colunas"
               },
               "time": {
-                "label": "Horário"
+                "label": "Horário",
+                "after": "Depois",
+                "before": "Antes",
+                "weekdays": "Dias da semana"
               },
               "location": {
                 "label": "Localização",
-                "target": "Zonas"
+                "migrated": "Esta condição usava nomes de zonas e agora é exibida com zonas em vez disso. Ela corresponde da mesma forma que antes. As zonas que não puderam ser encontradas são mantidas e marcadas como não encontradas. O novo formato é salvo quando você altera esta condição.",
+                "target": "Zonas",
+                "target_helper": "Esta condição será verdadeira se a entidade de pessoa do usuário que está visualizando este painel estiver em uma das zonas selecionadas ou em uma zona com os rótulos, áreas ou pisos selecionados. A correspondência define quais zonas contam.",
+                "match_mode": "Correspondência",
+                "passive_zones": "{zones} {count,plural,one{é uma zona passiva, portanto nunca corresponde} many{são zonas passivas, portanto nunca correspondem} other{são zonas passivas, portanto nunca correspondem}}. Zonas passivas nunca se tornam o estado de uma pessoa.",
+                "away": "Ausente",
+                "away_helper": "Esta condição também será verdadeira se a entidade de pessoa do usuário que está visualizando este painel estiver ausente. Zonas passivas não alteram isso; portanto, uma pessoa que está apenas em zonas passivas está ausente.",
+                "match_mode_options": {
+                  "any_zone": {
+                    "label": "Qualquer zona em que estejam",
+                    "description": "Verdadeiro quando a pessoa estiver em qualquer uma dessas zonas, mesmo que outra zona seja exibida como seu estado. Inclui zonas passivas."
+                  },
+                  "active_zone": {
+                    "label": "Zona exibida como seu estado",
+                    "description": "Verdadeiro somente quando uma dessas zonas for exibida como o estado da pessoa. Zonas passivas nunca correspondem."
+                  }
+                }
               },
               "user": {
                 "label": "Usuário"
@@ -7226,6 +8604,63 @@
               },
               "zone": {
                 "label": "Zona"
+              },
+              "numeric_state": {
+                "label": "Estado numérico da entidade",
+                "above": "Acima",
+                "below": "Abaixo"
+              },
+              "screen": {
+                "label": "Tela",
+                "breakpoints": "Tamanhos da tela",
+                "min": "mín: {size}px",
+                "breakpoints_list": {
+                  "mobile": "Móvel",
+                  "tablet": "Tablet",
+                  "desktop": "Desktop",
+                  "wide": "Amplo"
+                }
+              },
+              "state": {
+                "label": "Estado da entidade",
+                "attribute": "Atributo (opcional)",
+                "current_entity": "Entidade atual",
+                "state_equal": "O estado é igual a",
+                "state_not_equal": "O estado não é igual a"
+              },
+              "or": {
+                "label": "Ou"
+              },
+              "not": {
+                "label": "Não"
+              },
+              "and": {
+                "label": "E"
+              },
+              "sun": {
+                "label": "Sol"
+              },
+              "device": {
+                "label": "Dispositivo"
+              }
+            },
+            "visibility_status": {
+              "visible": {
+                "headline": "Visibilidade atual: Visível",
+                "supporting": "Todas as condições de visibilidade foram atendidas",
+                "supporting_empty": "Nenhuma condição de visibilidade foi definida"
+              },
+              "hidden": {
+                "headline": "Visibilidade atual: Oculto",
+                "supporting": "Nem todas as condições de visibilidade foram atendidas"
+              },
+              "unknown": {
+                "headline": "Visibilidade atual: Desconhecida",
+                "supporting": "Aguardando o resultado de uma ou mais condições"
+              },
+              "invalid": {
+                "headline": "Configuração inválida",
+                "supporting": "Uma ou mais condições têm uma configuração inválida"
               }
             }
           },
@@ -7241,10 +8676,26 @@
               }
             },
             "area": {
-              "name": "Área"
+              "name": "Área",
+              "alert_classes": "Classes de alerta",
+              "alert_classes_helper": "No estilo compacto, somente a primeira será exibida. Ordene os alertas por prioridade.",
+              "sensor_classes": "Classes de sensor",
+              "sum": "soma",
+              "median": "mediana",
+              "description": "Este cartão exibe automaticamente as entidades de uma área específica.",
+              "display_type": "Tipo de exibição",
+              "image_tap_action": "Comportamento ao tocar na imagem",
+              "display_type_options": {
+                "compact": "Compacto",
+                "icon": "Ícone da área",
+                "picture": "Imagem da área",
+                "camera": "Transmissão da câmera"
+              }
             },
             "calendar": {
               "name": "Calendário",
+              "description": "Este cartão exibe um calendário com visualizações diária, semanal e em lista.",
+              "initial_view": "Visualização inicial",
               "views": {
                 "dayGridWeek": "Semana",
                 "dayGridDay": "Dia"
@@ -7436,6 +8887,11 @@
             "weather-forecast": {
               "daily": "Diariamente",
               "hourly": "Horário"
+            },
+            "alarm-panel": {
+              "name": "Painel de alarme",
+              "available_states": "Estados disponíveis",
+              "description": "Este cartão permite armar e desarmar suas integrações de painel de controle de alarme."
             }
           },
           "elements": {
@@ -7530,6 +8986,77 @@
             "iframe": {
               "url": "URL"
             }
+          },
+          "edit_view_footer": {
+            "header": "Configurações do rodapé",
+            "add": "Adicionar rodapé",
+            "settings": {
+              "max_width": "Largura máxima"
+            }
+          },
+          "edit_badges": {
+            "view_no_badges": "Os distintivos não são suportados pelo tipo de vista atual."
+          },
+          "edit_badge": {
+            "header": "Configuração do distintivo",
+            "typed_header": "{type} configuração do distintivo",
+            "pick_badge": "Qual distintivo você gostaria de adicionar?",
+            "pick_badge_title": "Qual distintivo você gostaria de adicionar a \"{name}\"?",
+            "add": "Adicionar distintivo",
+            "edit_label": "Editar distintivo"
+          },
+          "move_section": {
+            "header": "Escolha uma vista para mover a seção",
+            "error_title": "Não foi possível mover a seção",
+            "error_text": "Mover uma seção para uma vista que não seja de seções não é suportado.",
+            "success": "Seção movida com sucesso",
+            "error": "Erro ao mover a seção"
+          },
+          "move_card": {
+            "header": "Escolha uma vista para mover o cartão",
+            "strategy_error_title": "Não foi possível mover o cartão",
+            "strategy_error_text_strategy": "Mover um cartão para uma vista gerada automaticamente não é suportado.",
+            "success": "Cartão movido com sucesso",
+            "error": "Erro ao mover o cartão"
+          },
+          "change_position": {
+            "title": "Alterar posição do cartão",
+            "text": "Para qual posição você quer mover seu cartão?"
+          },
+          "section": {
+            "automatic": "Seção automática",
+            "edit_automatic": "Editar seção automática",
+            "paste_above": "Colar acima",
+            "paste_below": "Colar abaixo",
+            "copied_to_clipboard": "Seção copiada para a área de transferência",
+            "cut_to_clipboard": "Seção cortada para a área de transferência",
+            "cut_error": "Erro ao cortar a seção",
+            "paste_error": "Erro ao colar a seção",
+            "add_badge": "Adicionar distintivo",
+            "drop_card_create_section": "Solte o cartão aqui para criar uma nova seção",
+            "create_section": "Criar seção",
+            "default_section_title": "Nova seção",
+            "imported_cards_title": "Cartões importados",
+            "imported_cards_description": "Esses cartões foram importados de outra visualização. Eles só serão exibidos no modo de edição. Mova-os para seções para exibi-los na sua visualização."
+          },
+          "delete_section": {
+            "title": "Excluir seção",
+            "text": "Esta seção e todo o seu conteúdo serão excluídos."
+          },
+          "suggest_card": {
+            "header": "Criamos uma sugestão para você",
+            "create_own": "Escolher outro cartão",
+            "add": "Adicionar ao painel"
+          },
+          "migrate": {
+            "header": "Configuração incompatível",
+            "para_no_id": "Este elemento não tem ID. Adicione um ID a este elemento em 'ui-lovelace.yaml'.",
+            "para_migrate": "Home Assistant pode adicionar IDs a todos os seus cartões e visualizações automaticamente para você ao pressionar o botão 'Migrar configuração'.",
+            "migrate": "Migrar configuração"
+          },
+          "strategy-editor": {
+            "header": "Editar painel",
+            "take_control": "Assumir o controle"
           }
         },
         "components": {
@@ -7538,6 +9065,25 @@
             "previous": "Anterior",
             "next": "Próximo"
           }
+        },
+        "add_entities": {
+          "yaml_unsupported": "Você não pode usar esta função quando estiver usando seu painel no modo YAML.",
+          "generated_unsupported": "Você só pode usar esta função quando tiver assumido o controle do seu painel.",
+          "saving_failed": "Falha ao salvar a configuração do painel."
+        },
+        "views": {
+          "unnamed_view": "Visualização sem nome",
+          "delete_title": "Excluir visualização",
+          "delete_named_view_only": "A visualização '‘{name}’' será excluída.",
+          "delete_unnamed_view_only": "Esta visualização será excluída.",
+          "delete_named_view_cards": "A visualização '‘{name}’' e todos os seus cartões serão excluídos.",
+          "delete_unnamed_view_cards": "Esta visualização e todos os seus cartões serão excluídos.",
+          "delete_named_view_sections": "A visualização '‘{name}’' e todas as suas seções serão excluídas.",
+          "delete_unnamed_view_sections": "Esta visualização e todas as suas seções serão excluídas."
+        },
+        "reload_resources": {
+          "refresh_header": "Deseja atualizar?",
+          "refresh_body": "Você precisa atualizar a página para concluir a recarga. Deseja atualizar agora?"
         }
       },
       "profile": {
