@@ -1,14 +1,22 @@
 {
   "panel": {
+    "demo": "عرض توضيحي",
+    "apps": "التطبيقات",
+    "energy": "الطاقة",
     "calendar": "التقويم",
     "config": "إعدادات",
     "states": "نظرة عامة",
     "map": "رسم الخريطة",
     "logbook": "النشاط",
     "history": "سجل العمليات",
+    "todo": "قوائم المهام",
+    "media_browser": "الوسائط",
     "profile": "الملف الشخصي",
+    "light": "الأضواء",
     "security": "الأمان",
+    "climate": "المناخ",
     "home": "نظرة عامة",
+    "maintenance": "الصيانة",
     "notfound": "الصفحة غير موجودة"
   },
   "state": {
@@ -19,99 +27,191 @@
   },
   "state_badge": {
     "default": {
-      "error": "خطأ"
+      "unknown": "غير معروف",
+      "unavailable": "غير متاح",
+      "error": "خطأ",
+      "entity_not_found": "لم يتم العثور على الكيان"
     },
     "person": {
-      "home": "الرئيسية"
+      "home": "الرئيسية",
+      "not_home": "بعيدًا"
+    },
+    "alarm_control_panel": {
+      "armed": "مُجهّز",
+      "disarmed": "إلغاء التجهيز",
+      "pending": "معلّق",
+      "arming": "جارٍ التجهيز",
+      "disarming": "إلغاء التجهيز",
+      "triggered": "تم التفعيل"
     }
   },
   "groups": {
-    "owner": "المالك"
+    "owner": "المالك",
+    "system-admin": "المسؤولون",
+    "system-users": "المستخدمون",
+    "system-read-only": "مستخدمون للقراءة فقط"
   },
   "config_entry": {
     "disabled_by": {
       "user": "مستخدم",
-      "integration": "التكامل"
+      "integration": "التكامل",
+      "config_entry": "إدخال التكوين",
+      "device": "الجهاز"
     },
     "hidden_by": {
       "user": "مستخدم",
-      "integration": "التكامل"
+      "integration": "التكامل",
+      "device": "الجهاز"
     }
   },
   "ui": {
     "init": {
       "loading": "جاري التحميل...",
+      "migration": "ترقية قاعدة البيانات جارية، ولن يبدأ Home Assistant حتى تكتمل الترقية.\n\nقد تستغرق الترقية وقتًا طويلًا، لذا يرجى التحلي بالصبر.",
+      "project_from": "مشروع من الـ",
       "error": {
-        "retry_now": "إعادة المحاولة الآن"
+        "title": "تعذر الاتصال بـ Home Assistant.",
+        "retrying": "إعادة المحاولة بعد {seconds,plural,zero{# ثانية} one{# ثانية} two{# ثانيتين} few{# ثوانٍ} many{# ثانية} other{# ثانية}}...",
+        "retry_now": "إعادة المحاولة الآن",
+        "nabu_casa": "من المحتمل أنك ترى هذا الشاشة لأن Home Assistant غير متصل حاليًا. يمكنك أن تطلب منه الاتصال عبر {account_link} الخاص بك.",
+        "nabu_casa_account": "صفحة حساب Nabu Casa"
       }
     },
     "card": {
       "common": {
         "turn_on": "تفعيل",
-        "turn_off": "إيقاف"
+        "turn_off": "إيقاف",
+        "toggle": "تبديل",
+        "entity_not_found": "لم يتم العثور على الكيان"
       },
       "alarm_control_panel": {
         "code": "الرمز",
         "clear_code": "مسح",
+        "disarm": "إلغاء التجهيز",
+        "arm": "تجهيز",
+        "arm_home": "تجهيز المنزل",
+        "arm_away": "تجهيز الغياب",
+        "arm_night": "تجهيز الليل",
+        "arm_vacation": "تجهيز الإجازة",
+        "arm_custom_bypass": "تجاوز مخصص",
+        "modes_label": "الوضعات",
         "modes": {
+          "armed_away": "بعيدًا",
           "armed_home": "الرئيسية",
           "armed_night": "ليلي",
-          "armed_custom_bypass": "مخصص"
+          "armed_vacation": "إجازة",
+          "armed_custom_bypass": "مخصص",
+          "disarmed": "غير مجهّز"
         }
       },
       "button": {
         "press": "الصحافة"
       },
       "climate": {
+        "currently": "حاليًا",
+        "on_off": "تشغيل / إيقاف",
+        "target_temperature_entity": "{name} درجة الحرارة المستهدفة",
+        "target_temperature_mode": "{name} درجة الحرارة المستهدفة {mode}",
+        "current_temperature": "{name} درجة الحرارة الحالية",
+        "heating": "{name} التدفئة",
+        "cooling": "{name} التبريد",
+        "drying": "{name} التجفيف",
+        "fan": "{name} المروحة فقط",
         "high": "عالية",
         "low": "منخفض",
         "mode": "وضع",
-        "target": "الهدف"
+        "preset": "الإعداد المسبق",
+        "target_label": "{action} إلى الهدف",
+        "target": "الهدف",
+        "humidity_target": "هدف الرطوبة"
       },
       "counter": {
         "actions": {
+          "increment": "زيادة",
+          "decrement": "نقصان",
           "reset": "إعادة ضبط"
         }
       },
       "fan": {
+        "preset_mode": "الوضع المسبق",
+        "oscillate": "التذبذب",
+        "direction": "الاتجاه",
+        "forward": "للأمام",
+        "reverse": "للخلف",
         "speed": {
           "low": "منخفضة",
           "medium": "متوسط",
-          "high": "مرتفع"
+          "high": "مرتفع",
+          "numbered": "سرعة {speed}"
         }
       },
       "humidifier": {
+        "humidity": "الرطوبة المستهدفة",
         "state": "الحالة",
-        "mode": "وضع"
+        "mode": "وضع",
+        "target_humidity_entity": "{name} الرطوبة المستهدفة",
+        "current_humidity_entity": "{name} الرطوبة الحالية",
+        "humidifying": "{name} الترطيب",
+        "drying": "{name} التجفيف",
+        "on_entity": "{name} تشغيل"
       },
       "lawn_mower": {
         "actions": {
-          "pause": "إيقاف مؤقت"
+          "resume_mowing": "استئناف الجز",
+          "start_mowing": "بدء الجز",
+          "pause": "إيقاف مؤقت",
+          "dock": "العودة إلى القاعدة"
         }
       },
       "lock": {
+        "lock": "قفل",
+        "unlock": "فك القفل",
         "open": "مفتوح",
+        "open_door": "افتح الباب",
+        "open_door_confirm": "هل تريد الفتح حقًا؟",
         "open_door_done": "مكتمل"
       },
       "repairs": {
         "title": "عمليات الإصلاح",
+        "count_issues": "{count} {count,plural,zero{مشاكل} one{مشكلة} two{مشاكل} few{مشاكل} many{مشاكل} other{مشاكل}}",
         "no_issues": "لا توجد مشكلات"
       },
       "updates": {
         "title": "تحديثات",
+        "count_updates": "{count} {count,plural,zero{تحديثات متاحة} one{تحديث متاح} two{تحديثات متاحة} few{تحديثات متاحة} many{تحديثات متاحة} other{تحديثات متاحة}}",
         "no_updates": "محدث"
       },
       "media_player": {
         "source": "المصدر",
+        "sound_mode": "وضع الصوت",
+        "browse_media": "تصفح الوسائط",
         "turn_on": "تفعيل",
         "turn_off": "إيقاف",
+        "power": "الطاقة",
         "media_play": "تشغيل",
+        "media_play_pause": "تشغيل/إيقاف مؤقت",
         "media_pause": "إيقاف مؤقت",
         "media_stop": "إيقاف",
+        "media_next_track": "المقطع التالي",
+        "media_previous_track": "المقطع السابق",
+        "volume_up": "رفع الصوت",
+        "volume_down": "خفض الصوت",
         "volume_mute": "كتم",
+        "shuffle": "خلط",
         "repeat": "التكرار",
+        "media_volume_up": "رفع الصوت",
+        "media_volume_down": "خفض الصوت",
+        "media_volume_mute": "كتم الصوت",
+        "media_volume_unmute": "إلغاء كتم الصوت",
+        "repeat_set": "وضع التكرار",
+        "shuffle_set": "خلط",
+        "text_to_speak": "نص للتحدث به",
+        "nothing_playing": "لا شيء قيد التشغيل",
+        "join": "انضمام",
+        "media_players": "مشغلات الوسائط",
         "select_all": "تحديد الكل",
-        "idle": "خامل"
+        "idle": "خامل",
+        "track_position": "موضع المقطع"
       },
       "persistent_notification": {
         "dismiss": "تجاهل"
@@ -121,8 +221,13 @@
       },
       "script": {
         "running_single": "قيد التشغيل…",
+        "running_queued": "{queued} في الطابور",
+        "running_parallel": "{active} جاري التشغيل…",
         "cancel": "إلغاء",
-        "idle": "خامل"
+        "cancel_multiple": "إلغاء {number}",
+        "cancel_all": "إلغاء الكل",
+        "idle": "خامل",
+        "run_script": "تشغيل السكريبت"
       },
       "service": {
         "run": "تشغيل"
@@ -131,29 +236,134 @@
         "actions": {
           "start": "بدء",
           "pause": "إيقاف مؤقت",
-          "cancel": "إلغاء"
-        }
+          "cancel": "إلغاء",
+          "finish": "إنهاء",
+          "restart": "إعادة تشغيل",
+          "set": "ضبط"
+        },
+        "presets": "الإعدادات المسبقة"
       },
       "vacuum": {
         "actions": {
+          "resume_cleaning": "استئناف التنظيف",
+          "return_to_base": "العودة إلى القاعدة",
+          "start_cleaning": "بدء التنظيف",
           "turn_on": "تفعيل",
           "turn_off": "إيقاف"
         }
       },
       "water_heater": {
+        "on_off": "تشغيل / إيقاف",
+        "target_temperature": "درجة الحرارة المستهدفة",
+        "away_mode": "وضع الغياب",
         "mode": "وضع"
       },
       "weather": {
         "attributes": {
+          "dew_point": "نقطة الندى",
+          "air_pressure": "ضغط الهواء",
+          "humidity": "الرطوبة",
           "temperature": "درجة الحرارة",
-          "visibility": "إمكانية الرؤية"
+          "visibility": "إمكانية الرؤية",
+          "wind_speed": "سرعة الرياح",
+          "wind_gust_speed": "سرعة هبات الرياح",
+          "precipitation": "التساقط"
         },
         "day": "اليوم",
         "night": "ليلي",
         "daily": "يوميًا",
         "hourly": "كل ساعة",
         "high": "مرتفع",
-        "low": "منخفضة"
+        "low": "منخفضة",
+        "cardinal_direction": {
+          "e": "شرق",
+          "ene": "شرق-شمال-شرق",
+          "ese": "شرق-جنوب-شرق",
+          "n": "شمال",
+          "ne": "شمال-شرق",
+          "nne": "شمال-شمال-شرق",
+          "nw": "شمال-غرب",
+          "nnw": "شمال-شمال-غرب",
+          "s": "جنوب"
+        }
+      },
+      "area": {
+        "area_not_found": "لم يتم العثور على المنطقة."
+      },
+      "automation": {
+        "last_triggered": "آخر تفعيل",
+        "trigger": "تشغيل الإجراءات"
+      },
+      "camera": {
+        "not_available": "الصورة غير متاحة"
+      },
+      "cover": {
+        "position": "الموضع",
+        "tilt_position": "موضع الإمالة",
+        "open_cover": "فتح الغطاء",
+        "close_cover": "إغلاق الغطاء",
+        "open_tilt_cover": "فتح إمالة الغطاء",
+        "close_tilt_cover": "إغلاق إمالة الغطاء",
+        "stop_cover": "إيقاف الغطاء"
+      },
+      "date": {
+        "set_date": "ضبط التاريخ"
+      },
+      "light": {
+        "brightness": "السطوع",
+        "color_temperature": "درجة حرارة اللون",
+        "hue": "الدرجة اللونية",
+        "saturation": "التشبع",
+        "white_value": "سطوع الأبيض",
+        "color_brightness": "سطوع اللون",
+        "cold_white_value": "سطوع الأبيض البارد",
+        "warm_white_value": "سطوع الأبيض الدافئ",
+        "effect": "تأثير"
+      },
+      "logbook": {
+        "device_not_found": "{count,plural,zero{# أجهزة يستخدمها هذا البطاقة لم تعد موجودة.} one{جهاز يستخدمه هذا البطاقة لم يعد موجودًا.} two{# أجهزة يستخدمها هذا البطاقة لم تعد موجودة.} few{# أجهزة يستخدمها هذا البطاقة لم تعد موجودة.} many{# أجهزة يستخدمها هذا البطاقة لم تعد موجودة.} other{# أجهزة يستخدمها هذا البطاقة لم تعد موجودة.}}"
+      },
+      "home-summary": {
+        "all_lights_off": "كلها مطفأة",
+        "count_active_alerts": "{count} {count,plural,zero{تنبيهات نشطة} one{تنبيه نشط} two{تنبيهات نشطة} few{تنبيهات نشطة} many{تنبيهات نشطة} other{تنبيهات نشطة}}",
+        "count_lights_on": "{count} {count,plural,zero{مشغّلة} one{مشغّلة} two{مشغّلة} few{مشغّلة} many{مشغّلة} other{مشغّلة}}",
+        "count_locks_unlocked": "{count} {count,plural,zero{غير مقفلة} one{غير مقفلة} two{غير مقفلة} few{غير مقفلة} many{غير مقفلة} other{غير مقفلة}}",
+        "count_alarms_disarmed": "{count} {count,plural,zero{غير مفعّلة} one{غير مفعّلة} two{غير مفعّلة} few{غير مفعّلة} many{غير مفعّلة} other{غير مفعّلة}}",
+        "count_warnings": "{count} {count,plural,zero{تحذيرات} one{تحذير} two{تحذيرات} few{تحذيرات} many{تحذيرات} other{تحذيرات}}",
+        "all_secure": "كل شيء آمن",
+        "no_media_playing": "لا وسائط قيد التشغيل",
+        "count_media_playing": "{count} {count,plural,zero{قيد التشغيل} one{قيد التشغيل} two{قيد التشغيل} few{قيد التشغيل} many{قيد التشغيل} other{قيد التشغيل}}",
+        "count_maintenance_low_battery_issues": "{count} {count,plural,zero{بطاريات منخفضة} one{بطارية منخفضة} two{بطاريات منخفضة} few{بطاريات منخفضة} many{بطاريات منخفضة} other{بطاريات منخفضة}}",
+        "count_maintenance_issues_unavailable_battery_entities": "{count} {count,plural,zero{أجهزة غير متاحة} one{جهاز غير متاح} two{أجهزة غير متاحة} few{أجهزة غير متاحة} many{أجهزة غير متاحة} other{أجهزة غير متاحة}}",
+        "all_maintenance_good": "كل شيء بخير",
+        "count_persons_home": "{count} {count,plural,zero{أشخاص} one{شخص} two{أشخاص} few{أشخاص} many{أشخاص} other{أشخاص}} في المنزل",
+        "nobody_home": "لا أحد في المنزل"
+      },
+      "toggle-group": {
+        "all_off": "كلها مطفأة",
+        "all_on": "كلها مشغّلة",
+        "some_on": "{on_count} من {total_count} {on_count,plural,zero{مشغّلة} one{مشغّلة} two{مشغّلة} few{مشغّلة} many{مشغّلة} other{مشغّلة}}"
+      },
+      "discovered-devices": {
+        "title": "أجهزة مكتشفة",
+        "count_devices": "{count} {count,plural,zero{أجهزة لإضافتها} one{جهاز لإضافته} two{أجهزة لإضافتها} few{أجهزة لإضافتها} many{أجهزة لإضافتها} other{أجهزة لإضافتها}}",
+        "no_devices": "لا توجد أجهزة لإضافتها"
+      },
+      "select": {
+        "option": "خيار"
+      },
+      "update": {
+        "installing": "جاري التثبيت",
+        "installing_with_progress": "جاري التثبيت ({progress}%)",
+        "up_to_date": "محدّث"
+      },
+      "text": {
+        "empty_value": "(قيمة فارغة)"
+      },
+      "valve": {
+        "open_valve": "فتح الصمام",
+        "close_valve": "إغلاق الصمام",
+        "stop_valve": "إيقاف الصمام"
       }
     },
     "common": {
@@ -283,6 +493,9 @@
               }
             }
           }
+        },
+        "image": {
+          "url": "Local path or web URL"
         }
       },
       "logbook": {
@@ -562,6 +775,120 @@
             "help": "مساعدة"
           }
         },
+        "zwave_js": {
+          "navigation": {
+            "statistics": "إحصائيات"
+          },
+          "common": {
+            "network": "شبكة",
+            "source": "المصدر",
+            "back": "العودة"
+          },
+          "dashboard": {
+            "options_title": "خيارات",
+            "analytics_title": "تحليلات",
+            "analytics_on": "مفعّل",
+            "analytics_off": "معطّل",
+            "server_url": "عنوان URL للخادم",
+            "remove_node_action": "إزالة",
+            "nvm_backup": {
+              "download_action": "تنزيل",
+              "restore_action": "استعادة"
+            }
+          },
+          "device_info": {
+            "node_ready": "جاهز",
+            "device_config": "تهيئة",
+            "update_firmware": "تحديث",
+            "unknown": "غير معروف",
+            "zwave_plus_version": "الإصدار {version}",
+            "node_statistics": "إحصائيات"
+          },
+          "route_statistics": {
+            "route_failed_between": {
+              "not_applicable": "غير متاح"
+            }
+          },
+          "rssi": {
+            "rssi_error": {
+              "NotAvailable": "غير متاح"
+            }
+          },
+          "node_config": {
+            "size": "الحجم",
+            "value": "قيمة",
+            "format": "الصيغة",
+            "default": "افتراضي",
+            "reset_to_default": {
+              "dialog": {
+                "reset": "إعادة ضبط",
+                "cancel": "إلغاء"
+              }
+            }
+          },
+          "add_node": {
+            "qr": {
+              "manual": {
+                "placeholder": "الرمز"
+              }
+            },
+            "configure_device": {
+              "device_name": "الاسم",
+              "device_area": "منطقة"
+            }
+          },
+          "provisioned": {
+            "name": "الاسم",
+            "included": "مدرج",
+            "active": "نشط"
+          },
+          "security_classes": {
+            "None": {
+              "title": "لا يوجد"
+            }
+          },
+          "rebuild_network_routes": {
+            "progress": {
+              "completed": "{count} مكتمل",
+              "failed": "{count} فشل"
+            }
+          },
+          "update_firmware": {
+            "finished_status": {
+              "Error_Timeout": "انتهى الوقت المخصص",
+              "OK": "نجاح"
+            }
+          },
+          "visualization": {
+            "node_id": "معرّف العقدة",
+            "model": "النموذج",
+            "status": "الحالة",
+            "version": "الإصدار",
+            "area": "منطقة"
+          },
+          "node_status": {
+            "0": "غير معروف"
+          },
+          "credentials": {
+            "users": {
+              "name": "الاسم",
+              "type": "نوع",
+              "user_types": {
+                "general": {
+                  "label": "عام"
+                }
+              }
+            },
+            "credential_types": {
+              "pin_code": "رمز PIN",
+              "password": "كلمة المرور"
+            },
+            "credential_data": {
+              "pin_code": "رمز PIN",
+              "password": "كلمة المرور"
+            }
+          }
+        },
         "logs": {
           "clear": "مسح",
           "refresh": "تحديث",
@@ -749,6 +1076,7 @@
             "triggers": {
               "header": "متى",
               "add": "إضافة مشغّل",
+              "id": "Trigger ID",
               "optional": "اختياري",
               "rename": "إعادة تسمية",
               "copy": "نسخ",
@@ -1247,6 +1575,9 @@
               "custom": "مخصص"
             }
           },
+          "emergency_kit_file": {
+            "url": "URL:"
+          },
           "encryption_key": {
             "download_emergency_kit_action": "تنزيل",
             "show_encryption_key_action": "عرض",
@@ -1422,7 +1753,8 @@
           "documentation": "وثائق",
           "configure": "تهيئة",
           "system_hardware": {
-            "name": "الاسم"
+            "name": "الاسم",
+            "id": "ID"
           }
         },
         "blueprint": {
@@ -1439,6 +1771,7 @@
             }
           },
           "add": {
+            "url": "Blueprint address",
             "import_btn": "معاينة"
           }
         },
@@ -1541,8 +1874,37 @@
           "is_owner": "المالك",
           "picker": {
             "headers": {
-              "username": "اسم المستخدم"
+              "username": "اسم المستخدم",
+              "group": "المجموعة",
+              "system": "النظام",
+              "is_active": "نشط"
             }
+          },
+          "editor": {
+            "username": "اسم المستخدم",
+            "password": "كلمة المرور",
+            "change_password": "تغيير كلمة المرور",
+            "update_user": "تحديث",
+            "id": "ID",
+            "owner": "المالك",
+            "group": "المجموعة",
+            "active": "نشط",
+            "confirm_user_deletion_title": "حذف {name}؟"
+          },
+          "add_user": {
+            "password": "كلمة المرور",
+            "password_not_match": "كلمتا المرور لا تتطابقان",
+            "local_only": "محلي فقط",
+            "create": "إنشاء"
+          },
+          "change_password": {
+            "caption": "تغيير كلمة المرور",
+            "new_password": "كلمة المرور الجديدة",
+            "change": "تغيير",
+            "password_no_match": "كلمتا المرور لا تتطابقان"
+          },
+          "change_username": {
+            "change": "تغيير"
           }
         },
         "infrared": {
@@ -1552,6 +1914,7 @@
           "last_used": "آخر استخدام"
         },
         "zeroconf": {
+          "name": "الاسم",
           "type": "نوع"
         },
         "zha": {
@@ -1560,47 +1923,857 @@
           },
           "configuration_page": {
             "download_backup_action": "تنزيل",
-            "options_title": "خيارات"
+            "options_title": "خيارات",
+            "custom_seconds": "مخصص",
+            "timeout_custom": "مخصص"
+          },
+          "device_page": {
+            "tabs": {
+              "signature": "توقيع"
+            }
+          },
+          "clusters": {
+            "tabs": {
+              "commands": "الأوامر"
+            }
+          },
+          "device_pairing_card": {
+            "CONFIGURED_status_text": "جاري التهيئة"
+          },
+          "groups": {
+            "endpoint": "نقطة النهاية"
+          },
+          "visualization": {
+            "area": "منطقة",
+            "coordinator": "منسق"
+          },
+          "neighbors": {
+            "name": "الاسم",
+            "depth": "العمق"
+          }
+        },
+        "application_credentials": {
+          "editor": {
+            "add": "إضافة",
+            "domain": "التكامل",
+            "name": "الاسم",
+            "client_id": "معرّف عميل OAuth"
+          },
+          "picker": {
+            "headers": {
+              "name": "الاسم",
+              "client_id": "معرّف عميل OAuth",
+              "application": "التكامل"
+            }
+          }
+        },
+        "mqtt": {
+          "publish": "نشر"
+        },
+        "bluetooth": {
+          "status_warning": "تحذيري",
+          "scanning_mode_none": "لا يوجد",
+          "address": "العنوان",
+          "name": "الاسم",
+          "source": "المصدر",
+          "updated": "تم التحديث",
+          "area": "منطقة",
+          "scanners": "أجهزة المسح",
+          "navigation": {
+            "connections": "الاتصالات"
+          }
+        },
+        "radio_frequency": {
+          "name": "الاسم",
+          "type": "نوع",
+          "last_used": "آخر استخدام"
+        },
+        "serial": {
+          "connected": "متصل",
+          "available": "متاحة",
+          "disconnected": "غير متصل",
+          "fields": {
+            "description": "وصف"
+          }
+        },
+        "modbus": {
+          "connections": "الاتصالات",
+          "state_connected": "متصل",
+          "state_not_connected": "غير متصل",
+          "state_open": "مفتوح",
+          "state_closed": "مغلقة"
+        },
+        "thread": {
+          "more_info": "مزيد من المعلومات"
+        },
+        "ssdp": {
+          "name": "الاسم"
+        },
+        "matter": {
+          "panel": {
+            "options_title": "خيارات",
+            "mobile_app_commisioning_action": "بدء",
+            "commission_device_action": "إضافة",
+            "add_shared_device_action": "إضافة",
+            "prompts": {
+              "network_name": {
+                "confirm": "متابعة"
+              },
+              "passcode": {
+                "input_label": "الرمز"
+              },
+              "commission_device": {
+                "input_label": "الرمز",
+                "confirm": "إضافة"
+              }
+            }
+          },
+          "visualization": {
+            "node_id": "معرّف العقدة",
+            "network": "شبكة",
+            "role": "الدور",
+            "status": "الحالة",
+            "model": "النموذج",
+            "area": "منطقة",
+            "last_seen": "آخر ظهور",
+            "strength": {
+              "strong": "قوية",
+              "medium": "متوسط",
+              "weak": "ضعيفة",
+              "none": "لا يوجد",
+              "unknown": "غير معروف"
+            },
+            "roles": {
+              "unassigned": "غير مخصصة"
+            }
+          },
+          "device_info": {
+            "node_id": "معرّف العقدة"
+          },
+          "network_type": {
+            "unknown": "غير معروف"
+          },
+          "node_type": {
+            "unknown": "غير معروف"
+          },
+          "open_commissioning_window": {
+            "copy_code": "نسخ الكود"
+          },
+          "lock": {
+            "users": {
+              "name": "الاسم",
+              "status": "الحالة",
+              "type": "نوع",
+              "credentials": "بيانات الاعتماد",
+              "user_status": {
+                "available": "متاحة",
+                "occupied_enabled": "مفعّل",
+                "occupied_disabled": "معطل"
+              }
+            },
+            "credentials": {
+              "type": "نوع",
+              "data": "رمز PIN",
+              "types": {
+                "pin": "رمز PIN"
+              }
+            },
+            "events": {
+              "sources": {
+                "manual": "يدوي",
+                "auto": "تلقائي"
+              }
+            }
+          }
+        },
+        "tips": {
+          "join_chat": "دردشة",
+          "join_blog": "مدونة"
+        },
+        "analytics": {
+          "caption": "تحليلات",
+          "preferences": {
+            "base": {
+              "title": "تحليلات أساسية"
+            },
+            "usage": {
+              "title": "الاستخدام"
+            },
+            "snapshots": {
+              "alert": {
+                "title": "مهمة"
+              }
+            }
+          }
+        },
+        "entity_id_format": {
+          "card": {
+            "preview": "أمثلة",
+            "examples": {
+              "thermostat": {
+                "entity": "درجة الحرارة"
+              }
+            },
+            "editor": {
+              "label": "الصيغة",
+              "add": "إضافة"
+            }
+          }
+        },
+        "labs": {
+          "enable": "تمكين",
+          "disable": "تعطيل"
+        },
+        "network": {
+          "caption": "شبكة",
+          "supervisor": {
+            "open": "مفتوح",
+            "static": "ثابت",
+            "auto": "تلقائي",
+            "disabled": "معطل",
+            "custom_dns": "مخصص"
+          },
+          "http": {
+            "save": "حفظ",
+            "sections": {
+              "advanced": "خيارات إضافية"
+            }
+          }
+        },
+        "storage": {
+          "caption": "سعة التخزين",
+          "used_space": "سعة التخزين",
+          "segments": {
+            "system": "النظام",
+            "share": "مشاركة"
+          },
+          "network_mounts": {
+            "documentation": "وثائق",
+            "connect": "الاتصال",
+            "update": "تحديث",
+            "mount_usage": {
+              "share": "مشاركة"
+            },
+            "options": {
+              "name": {
+                "title": "الاسم"
+              },
+              "type": {
+                "title": "نوع"
+              },
+              "usage": {
+                "title": "الاستخدام"
+              },
+              "read_only": {
+                "title": "للقراءة فقط"
+              },
+              "username": {
+                "title": "اسم المستخدم"
+              },
+              "password": {
+                "title": "كلمة المرور"
+              }
+            }
+          }
+        },
+        "lorawan": {
+          "application": "التطبيق",
+          "overview": {
+            "connections": "الاتصالات"
           }
         }
       },
       "lovelace": {
         "strategy": {
           "light": {
+            "on": "مفعّل",
             "off": "معطّل"
           },
           "security": {
             "activity": "النشاط"
+          },
+          "areas": {
+            "groups": {
+              "security": "الأمان",
+              "actions": "إجراءات"
+            }
+          },
+          "home": {
+            "summary_list": {
+              "alerts": "تنبيهات"
+            },
+            "automations": "عمليات الأتمتة"
+          }
+        },
+        "cards": {
+          "todo-list": {
+            "unchecked_items": "نشط",
+            "checked_items": "مكتمل",
+            "add_item": "إضافة بند",
+            "today": "اليوم"
+          },
+          "picture-elements": {
+            "url": "Open window to {url_path}"
+          },
+          "map": {
+            "overview": {
+              "people": "الأشخاص",
+              "zones": "مناطق",
+              "activity": "النشاط",
+              "show_more": "عرض المزيد",
+              "no_activity": "لا يوجد نشاط حديث"
+            }
+          },
+          "energy": {
+            "loading": "جاري التحميل…",
+            "energy_sources_table": {
+              "source": "المصدر",
+              "cost": "التكلفة"
+            },
+            "energy_devices_graph": {
+              "total_energy_usage": "المجموع"
+            },
+            "energy_devices_detail_graph": {
+              "other": "أخرى"
+            }
+          }
+        },
+        "unused_entities": {
+          "state_icon": "الحالة"
+        },
+        "menu": {
+          "help": "مساعدة",
+          "exit_edit_mode": "مكتمل",
+          "close": "إغلاق",
+          "create_automation": "إنشاء أتمتة"
+        },
+        "editor": {
+          "common": {
+            "edit": "تحرير",
+            "clear": "مسح",
+            "add": "إضافة",
+            "none": "لا يوجد"
+          },
+          "raw_editor": {
+            "save": "حفظ",
+            "unsaved_changes": "تغييرات غير محفوظة",
+            "saved": "تم الحفظ",
+            "reload": "إعادة تحميل"
+          },
+          "edit_lovelace": {
+            "title": "عنوان"
+          },
+          "edit_view": {
+            "tab_settings": "إعدادات",
+            "tab_visibility": "إمكانية الرؤية",
+            "type": "تخطيط",
+            "convert_view_action": "إنشاء",
+            "background": {
+              "size": {
+                "options": {
+                  "auto": "النسخة الأصلية"
+                }
+              },
+              "attachment": {
+                "options": {
+                  "fixed": "تم إصلاحه"
+                }
+              }
+            }
+          },
+          "edit_view_header": {
+            "settings": {
+              "layout": "تخطيط",
+              "badges_position_options": {
+                "top": "الأعلى"
+              }
+            }
+          },
+          "edit_card": {
+            "unsaved_changes": "لديك تغييرات غير محفوظة",
+            "edit": "تحرير",
+            "clear": "مسح",
+            "delete": "حذف",
+            "copy": "نسخ",
+            "duplicate": "تكرار",
+            "options": "خيارات إضافية",
+            "tab_config": "إعدادات",
+            "tab_visibility": "إمكانية الرؤية",
+            "tab_layout": "تخطيط"
+          },
+          "select_view": {
+            "dashboard_label": "لوحة التحكم",
+            "views_label": "عرض"
+          },
+          "error_section": {
+            "title": "خطأ"
+          },
+          "edit_section": {
+            "tab_strategy": "إعدادات",
+            "settings": {
+              "background_color_default": "افتراضي",
+              "theme": "اللون"
+            }
+          },
+          "save_config": {
+            "close": "إغلاق"
+          },
+          "action-editor": {
+            "pipeline_id": "مساعد",
+            "actions": {
+              "default_action": "افتراضي",
+              "navigate": "التنقل",
+              "url": "عنوان URL",
+              "none": "لا شيء"
+            }
+          },
+          "condition-editor": {
+            "condition": {
+              "view_columns": {
+                "max": "أقصى"
+              },
+              "screen": {
+                "breakpoints_list": {
+                  "mobile": "هاتف محمول",
+                  "tablet": "جهاز لوحي",
+                  "desktop": "حاسوب مكتبي"
+                }
+              },
+              "time": {
+                "label": "الوقت"
+              },
+              "location": {
+                "label": "الموقع",
+                "target": "مناطق"
+              },
+              "user": {
+                "label": "مستخدم"
+              },
+              "template": {
+                "label": "القالب"
+              },
+              "zone": {
+                "label": "منطقة"
+              }
+            }
+          },
+          "card": {
+            "entities": {
+              "secondary_info_values": {
+                "last-updated": "آخر تحديث",
+                "state": "الحالة",
+                "area": "منطقة"
+              },
+              "entity_row": {
+                "button": "زر"
+              }
+            },
+            "area": {
+              "name": "منطقة"
+            },
+            "calendar": {
+              "name": "التقويم",
+              "views": {
+                "dayGridWeek": "الأسبوع",
+                "dayGridDay": "اليوم"
+              },
+              "add_event": {
+                "size": {
+                  "s": "صغير",
+                  "m": "متوسط",
+                  "l": "كبير"
+                }
+              }
+            },
+            "conditional": {
+              "card": "بطاقة"
+            },
+            "config": {
+              "optional": "اختياري"
+            },
+            "empty_state": {
+              "style": "نمط",
+              "content": "المحتوى",
+              "style_options": {
+                "card": "بطاقة"
+              }
+            },
+            "button": {
+              "name": "زر"
+            },
+            "glance": {
+              "columns": "الأعمدة"
+            },
+            "grid": {
+              "title": "عنوان",
+              "columns": "الأعمدة"
+            },
+            "logbook": {
+              "name": "النشاط",
+              "name_detail_options": {
+                "auto": "تلقائي",
+                "none": "لا يوجد"
+              }
+            },
+            "energy-date-selection": {
+              "vertical_opening_directions": {
+                "auto": "تلقائي",
+                "up": "مفعّل",
+                "down": "متوقف"
+              },
+              "opening_directions": {
+                "auto": "تلقائي"
+              }
+            },
+            "energy-sankey": {
+              "layout_directions": {
+                "auto": "تلقائي"
+              }
+            },
+            "statistics-graph": {
+              "period": "الفترة",
+              "unit": "وحدة",
+              "stat_type_labels": {
+                "state": "الحالة",
+                "change": "تغيير"
+              },
+              "chart_type_labels": {
+                "line": "السطر"
+              },
+              "periods": {
+                "auto": "تلقائي",
+                "hour": "الساعة",
+                "day": "اليوم",
+                "week": "الأسبوع"
+              }
+            },
+            "statistic": {
+              "period": "الفترة",
+              "stat_type_labels": {
+                "change": "تغيير"
+              },
+              "periods": {
+                "today": "اليوم",
+                "yesterday": "أمس",
+                "this_week": "هذا الأسبوع",
+                "last_month": "الشهر الماضي",
+                "last_year": "العام الماضي"
+              }
+            },
+            "light": {
+              "name": "فاتح"
+            },
+            "generic": {
+              "maximum": "أقصى",
+              "manual": "يدوي",
+              "name": "الاسم",
+              "title": "عنوان",
+              "theme": "اللون",
+              "unit": "وحدة",
+              "url": "عنوان URL",
+              "state": "الحالة",
+              "search": "بحث",
+              "features": "الميزات",
+              "actions": "إجراءات",
+              "content": "المحتوى",
+              "camera_view_options": {
+                "auto": "تلقائي",
+                "live": "مباشر"
+              }
+            },
+            "heading": {
+              "heading_style_options": {
+                "title": "عنوان",
+                "subtitle": "عنوان فرعي"
+              },
+              "entity_config": {
+                "visibility": "إمكانية الرؤية"
+              },
+              "button_config": {
+                "text": "نص",
+                "visibility": "إمكانية الرؤية"
+              }
+            },
+            "shortcut": {
+              "label": "التصنيف",
+              "card_description": "وصف",
+              "text": "نص"
+            },
+            "map": {
+              "name": "رسم الخريطة",
+              "show_all": "عرض الكل",
+              "source": "المصدر",
+              "theme_modes": {
+                "auto": "تلقائي",
+                "light": "فاتح",
+                "dark": "داكن"
+              },
+              "map_styles": {
+                "default": "افتراضي"
+              },
+              "label_modes": {
+                "name": "الاسم",
+                "state": "الحالة"
+              }
+            },
+            "markdown": {
+              "content": "المحتوى",
+              "style": "نمط",
+              "style_options": {
+                "card": "بطاقة"
+              }
+            },
+            "clock": {
+              "name": "الساعة",
+              "clock_sizes": {
+                "small": "صغير",
+                "medium": "متوسط",
+                "large": "كبير"
+              },
+              "date": {
+                "label": "التاريخ",
+                "sections": {
+                  "weekday": "يوم الأسبوع",
+                  "day": "اليوم"
+                }
+              },
+              "ticks": {
+                "none": {
+                  "label": "لا يوجد"
+                },
+                "hour": {
+                  "label": "الساعة"
+                }
+              },
+              "face_style": {
+                "numbers_upright": {
+                  "label": "الأرقام"
+                }
+              }
+            },
+            "sensor": {
+              "graph_options": {
+                "none": "لا يوجد",
+                "line": "السطر"
+              }
+            },
+            "todo-list": {
+              "sort_modes": {
+                "none": "افتراضي",
+                "manual": "يدوي"
+              }
+            },
+            "weather-forecast": {
+              "daily": "يوميًا",
+              "hourly": "كل ساعة"
+            }
+          },
+          "elements": {
+            "style": "نمط",
+            "filter": "تصفية"
+          },
+          "badge": {
+            "entity": {
+              "displayed_elements_options": {
+                "name": "الاسم",
+                "state": "الحالة"
+              }
+            },
+            "generic": {
+              "manual": "يدوي"
+            }
+          },
+          "features": {
+            "name": "الميزات",
+            "types": {
+              "button": {
+                "label": "زر"
+              },
+              "media-player-source": {
+                "sources": "المصادر"
+              },
+              "vacuum-commands": {
+                "commands": "الأوامر"
+              },
+              "climate-preset-modes": {
+                "style": "نمط"
+              },
+              "counter-actions": {
+                "actions": "إجراءات",
+                "actions_list": {
+                  "reset": "إعادة ضبط"
+                }
+              },
+              "select-options": {
+                "options": "خيارات"
+              },
+              "numeric-input": {
+                "style": "نمط"
+              },
+              "lawn-mower-commands": {
+                "commands": "الأوامر"
+              },
+              "update-actions": {
+                "backup_options": {
+                  "ask": "اسأل"
+                }
+              },
+              "area-controls": {
+                "controls_options": {
+                  "cover-gate": "بوابات الجودة"
+                }
+              },
+              "temperature-forecast": {
+                "forecast_type_options": {
+                  "daily": "يوميًا",
+                  "hourly": "كل ساعة"
+                }
+              },
+              "precipitation-forecast": {
+                "precipitation_type_options": {
+                  "amount": "المبلغ"
+                }
+              }
+            }
+          },
+          "heading-badges": {
+            "types": {
+              "button": {
+                "label": "زر"
+              }
+            }
+          },
+          "strategy": {
+            "iframe": {
+              "url": "عنوان URL"
+            }
+          },
+          "cardpicker": {
+            "no_description": "لا يوجد وصف متاح.",
+            "suggestions_title": "اقتراحات",
+            "community_title": "مجتمع",
+            "suggestions": {
+              "periods": {
+                "last_7d": "آخر 7 أيام",
+                "last_30d": "آخر 30 يومًا",
+                "last_year": "العام الماضي"
+              }
+            }
+          },
+          "badge_picker": {
+            "no_description": "لا يوجد وصف متاح.",
+            "custom_badge": "مجتمع"
+          }
+        },
+        "components": {
+          "energy_period_selector": {
+            "now": "الآن",
+            "previous": "السابق",
+            "next": "التالي"
           }
         }
       },
       "profile": {
+        "localization_header": "توطين",
+        "browser_settings": "هذا المتصفح",
         "customize_sidebar": {
           "button": "تحرير"
         },
         "language": {
-          "header": "لغة البرمجة"
+          "header": "لغة البرمجة",
+          "dropdown_label": "لغة البرمجة"
         },
         "themes": {
+          "header": "اللون",
           "dropdown_label": "اللون",
           "dark_mode": {
-            "auto": "تلقائي"
+            "auto": "تلقائي",
+            "light": "فاتح",
+            "dark": "داكن"
           }
         },
         "mfa": {
+          "disable": "تعطيل",
           "enable": "تمكين"
         },
         "mfa_setup": {
           "close": "إغلاق"
+        },
+        "tabs": {
+          "security": "الأمان"
+        },
+        "edit_profile": {
+          "name": "الاسم"
+        },
+        "number_format": {
+          "formats": {
+            "none": "لا يوجد"
+          }
+        },
+        "time_format": {
+          "formats": {
+            "24": "24 ساعة"
+          }
+        },
+        "time_zone": {
+          "header": "منطقة الزمنية",
+          "dropdown_label": "منطقة الزمنية"
+        },
+        "dashboard": {
+          "header": "لوحة التحكم",
+          "dropdown_label": "لوحة التحكم",
+          "lovelace": "نظرة عامة",
+          "home": "الرئيسية"
+        },
+        "change_password": {
+          "header": "تغيير كلمة المرور",
+          "current_password": "كلمة المرور الحالية",
+          "new_password": "كلمة المرور الجديدة",
+          "confirm_new_password": "تأكيد كلمة المرور الجديدة",
+          "error_required": "مطلوب"
+        },
+        "refresh_tokens": {
+          "created_at": "تم إنشاؤه بواسطة {date}",
+          "expires_in": "تنتهي صلاحيته في {date}"
+        },
+        "long_lived_access_tokens": {
+          "created": "تم إنشاؤه بواسطة {date}",
+          "create": "إنشاء رمز",
+          "name": "الاسم"
         }
       },
       "page-onboarding": {
+        "back": "العودة",
         "next": "التالي",
         "help": "مساعدة",
         "user": {
           "required_field": "مطلوب",
           "data": {
-            "name": "الاسم"
+            "name": "الاسم",
+            "username": "اسم المستخدم",
+            "password": "كلمة المرور"
+          },
+          "create_account": "إنشاء حساب",
+          "error": {
+            "password_not_match": "كلمتا المرور لا تتطابقان"
+          }
+        },
+        "core-config": {
+          "osm_privacy_policy": "سياسة الخصوصية",
+          "location_name_default": "الرئيسية",
+          "finish": "التالي"
+        },
+        "analytics": {
+          "finish": "التالي"
+        },
+        "restore": {
+          "folders": "المجلدات",
+          "restore": "استعادة",
+          "retry": "إعادة المحاولة",
+          "details": {
+            "summary": {
+              "content": "المحتوى"
+            }
           }
         }
       },
@@ -1608,6 +2781,10 @@
         "setup": {
           "next": "التالي",
           "back": "العودة"
+        },
+        "title": {
+          "overview": "ملخص",
+          "now": "الآن"
         }
       },
       "history": {
@@ -1615,9 +2792,12 @@
       },
       "marketplace": {
         "warning": {
-          "go_back": "العودة"
+          "go_back": "العودة",
+          "continue": "متابعة"
         },
         "filters": {
+          "status": "الحالة",
+          "type": "نوع",
           "source": "المصدر"
         },
         "dialog_custom_repositories": {
@@ -1625,6 +2805,63 @@
         },
         "dialog_install": {
           "release": "الإصدار"
+        },
+        "common": {
+          "install": "التثبيت",
+          "reload": "إعادة تحميل",
+          "repository": "مستودع",
+          "retry": "إعادة المحاولة",
+          "show": "عرض التفاصيل",
+          "type": {
+            "integration": "التكامل",
+            "plugin": "لوحة التحكم",
+            "theme": "اللون",
+            "template": "القالب"
+          }
+        },
+        "dashboard": {
+          "repository_not_found": "لم يتم العثور على المستودع"
+        },
+        "github": {
+          "connect": "الاتصال بـ GitHub"
+        },
+        "column": {
+          "name": "اسم المستودع",
+          "installed_version": "الإصدار المثبت",
+          "status": "الحالة",
+          "type": "نوع",
+          "source": "المصدر",
+          "last_updated": "النشاط",
+          "actions": "إجراءات"
+        },
+        "discover": {
+          "popular": "شائع"
+        },
+        "tabs": {
+          "discover": "اكتشاف",
+          "browse": "تصفح",
+          "installed": "مثبت"
+        },
+        "repository": {
+          "status": {
+            "not_installed": "غير مثبت"
+          },
+          "next_step": {
+            "set_up": "إعداد"
+          }
+        },
+        "repository_status": {
+          "installed": "مثبت",
+          "new": "جديد",
+          "default": "متاحة"
+        },
+        "menu": {
+          "documentation": "وثائق"
+        },
+        "dialog": {
+          "error": {
+            "title": "خطأ"
+          }
         }
       },
       "app": {
@@ -1642,6 +2879,63 @@
           "severity": {
             "label": "درجة الخطورة",
             "warning": "تحذيري"
+          }
+        }
+      },
+      "todo": {
+        "create_list": "أنشئ القائمة",
+        "add_item": "إضافة بند"
+      },
+      "page-authorize": {
+        "initializing": "جاري التهيئة",
+        "help": "مساعدة",
+        "form": {
+          "unknown_error": "حدث خطأ ما",
+          "previous": "السابق",
+          "error": "خطأ: {error}",
+          "hide_password": "إخفاء كلمة المرور",
+          "show_password": "عرض كلمة المرور",
+          "providers": {
+            "homeassistant": {
+              "step": {
+                "init": {
+                  "data": {
+                    "username": "اسم المستخدم",
+                    "password": "كلمة المرور"
+                  }
+                }
+              }
+            },
+            "trusted_networks": {
+              "step": {
+                "init": {
+                  "data": {
+                    "user": "مستخدم"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "page-demo": {
+        "cards": {
+          "demo": {
+            "demo_by": "بواسطة {name}"
+          }
+        },
+        "config": {
+          "arsaboo": {
+            "labels": {
+              "information": "معلومات",
+              "activity": "النشاط",
+              "volume": "الصوت"
+            }
+          },
+          "sections": {
+            "titles": {
+              "updates": "تحديثات"
+            }
           }
         }
       }
@@ -1861,6 +3155,20 @@
     },
     "notification_toast": {
       "dismiss": "تجاهل"
+    },
+    "backup": {
+      "upload_backup": "رفع النسخة الاحتياطية"
+    }
+  },
+  "landing-page": {
+    "show_details": "عرض التفاصيل",
+    "hide_details": "إخفاء التفاصيل",
+    "network_issue": {
+      "failed": "فشل",
+      "error": "خطأ"
+    },
+    "logs": {
+      "retry": "إعادة المحاولة"
     }
   }
 }

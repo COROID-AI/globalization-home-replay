@@ -1,14 +1,22 @@
 {
   "panel": {
+    "demo": "Demo",
+    "apps": "Apps",
+    "energy": "Energie",
     "calendar": "Kalender",
     "config": "Einstellungen",
     "states": "Übersicht",
     "map": "Karte",
     "logbook": "Aktivität",
     "history": "Verlauf",
+    "todo": "To-do-Listen",
+    "media_browser": "Medien",
     "profile": "Profil",
+    "light": "Lichter",
     "security": "Sicherheit",
+    "climate": "Klima",
     "home": "Übersicht",
+    "maintenance": "Wartung",
     "notfound": "Seite nicht gefunden"
   },
   "state": {
@@ -19,96 +27,191 @@
   },
   "state_badge": {
     "default": {
-      "error": "Fehler"
+      "unknown": "Unk",
+      "unavailable": "Unavai",
+      "error": "Fehler",
+      "entity_not_found": "Entität nicht gefunden"
     },
     "person": {
-      "home": "Startseite"
+      "home": "Startseite",
+      "not_home": "Abwesend"
+    },
+    "alarm_control_panel": {
+      "armed": "Aktiviert",
+      "disarmed": "Deaktivieren",
+      "pending": "Ausstehend",
+      "arming": "Aktiviere",
+      "disarming": "Deaktivieren",
+      "triggered": "Ausgelöst"
     }
   },
   "groups": {
-    "owner": "Besitzer"
+    "owner": "Besitzer",
+    "system-admin": "Administratoren",
+    "system-users": "Benutzer",
+    "system-read-only": "Lesebenutzer"
   },
   "config_entry": {
     "disabled_by": {
-      "user": "Benutzer"
+      "user": "Benutzer",
+      "integration": "Integration",
+      "config_entry": "Konfigurationseintrag",
+      "device": "Gerät"
     },
     "hidden_by": {
-      "user": "Benutzer"
+      "user": "Benutzer",
+      "integration": "Integration",
+      "device": "Gerät"
     }
   },
   "ui": {
     "init": {
       "loading": "Lädt...",
+      "migration": "Datenbank-Upgrade läuft; Home Assistant startet erst, wenn das Upgrade abgeschlossen ist.\n\nDas Upgrade kann lange dauern – bitte haben Sie Geduld.",
+      "project_from": "Ein Projekt aus dem",
       "error": {
-        "retry_now": "Jetzt erneut ausführen"
+        "title": "Verbindung zu Home Assistant nicht möglich.",
+        "retrying": "Wird in {seconds, plural, one {# Sekunde} other {# Sekunden}} erneut versucht...",
+        "retry_now": "Jetzt erneut ausführen",
+        "nabu_casa": "Möglicherweise sehen Sie diesen Bildschirm, weil Ihre Home Assistant derzeit nicht verbunden ist. Sie können sie über Ihr {account_link} online schalten lassen.",
+        "nabu_casa_account": "Nabu-Casa-Kontoseite"
       }
     },
     "card": {
       "common": {
         "turn_on": "Aktivieren",
-        "turn_off": "Deaktivieren"
+        "turn_off": "Deaktivieren",
+        "toggle": "Umschalten",
+        "entity_not_found": "Entität nicht gefunden"
       },
       "alarm_control_panel": {
         "code": "Quellcode",
         "clear_code": "Löschen",
+        "disarm": "Deaktivieren",
+        "arm": "Aktivieren",
+        "arm_home": "Zuhause aktivieren",
+        "arm_away": "Abwesend aktivieren",
+        "arm_night": "Nachts aktivieren",
+        "arm_vacation": "Urlaub aktivieren",
+        "arm_custom_bypass": "Benutzerdefinierte Umgehung",
+        "modes_label": "Modi",
         "modes": {
+          "armed_away": "Abwesend",
           "armed_home": "Startseite",
           "armed_night": "Nacht",
-          "armed_custom_bypass": "Benutzerdefiniert"
+          "armed_vacation": "Urlaub",
+          "armed_custom_bypass": "Benutzerdefiniert",
+          "disarmed": "Deaktiviert"
         }
       },
       "button": {
         "press": "Presse"
       },
       "climate": {
+        "currently": "Derzeit",
+        "on_off": "Ein / Aus",
+        "target_temperature_entity": "{name} Solltemperatur",
+        "target_temperature_mode": "{name} Solltemperatur {mode}",
+        "current_temperature": "{name} aktuelle Temperatur",
+        "heating": "{name} Heizen",
+        "cooling": "{name} Kühlen",
+        "drying": "{name} Trocknen",
+        "fan": "{name} Nur Lüfter",
         "high": "hoch",
         "low": "niedrig",
         "mode": "Modus",
-        "target": "Ziel"
+        "preset": "Voreinstellung",
+        "target_label": "{action} auf Zielwert",
+        "target": "Ziel",
+        "humidity_target": "Luftfeuchtigkeitsziel"
       },
       "counter": {
         "actions": {
+          "increment": "Erhöhen",
+          "decrement": "Verringern",
           "reset": "Zurücksetzen"
         }
       },
       "fan": {
+        "preset_mode": "Voreinstellungsmodus",
+        "oscillate": "Schwingen",
+        "direction": "Richtung",
+        "forward": "Vorwärts",
+        "reverse": "Rückwärts",
         "speed": {
           "low": "Niedrig",
           "medium": "Mittel",
-          "high": "Hoch"
+          "high": "Hoch",
+          "numbered": "Stufe {speed}"
         }
       },
       "humidifier": {
+        "humidity": "Zielluftfeuchtigkeit",
         "state": "Status",
-        "mode": "Modus"
+        "mode": "Modus",
+        "target_humidity_entity": "{name} Zielluftfeuchtigkeit",
+        "current_humidity_entity": "{name} aktuelle Luftfeuchtigkeit",
+        "humidifying": "{name} Befeuchten",
+        "drying": "{name} Trocknen",
+        "on_entity": "{name} Ein"
       },
       "lawn_mower": {
         "actions": {
-          "pause": "Pausieren"
+          "resume_mowing": "Mähen fortsetzen",
+          "start_mowing": "Mähen starten",
+          "pause": "Pausieren",
+          "dock": "Zur Basisstation zurückkehren"
         }
       },
       "lock": {
+        "lock": "Verriegeln",
+        "unlock": "Entriegeln",
         "open": "Offen",
+        "open_door": "Tür öffnen",
+        "open_door_confirm": "Wirklich öffnen?",
         "open_door_done": "Erledigt"
       },
       "repairs": {
         "title": "Reparaturen",
+        "count_issues": "{count} {count, plural,\n one {Problem}\n other {Probleme}\n}",
         "no_issues": "Keine Probleme"
       },
       "updates": {
+        "title": "Updates",
+        "count_updates": "{count} {count, plural,\n one {Update verfügbar}\n other {Updates verfügbar}\n}",
         "no_updates": "Aktuell"
       },
       "media_player": {
         "source": "Quelle",
+        "sound_mode": "Tonmodus",
+        "browse_media": "Medien durchsuchen",
         "turn_on": "Aktivieren",
         "turn_off": "Deaktivieren",
+        "power": "Strom",
         "media_play": "Wiedergeben",
+        "media_play_pause": "Wiedergabe/Pause",
         "media_pause": "Pausieren",
         "media_stop": "Stoppen",
+        "media_next_track": "Nächster Titel",
+        "media_previous_track": "Vorheriger Titel",
+        "volume_up": "Lautstärke erhöhen",
+        "volume_down": "Lautstärke verringern",
         "volume_mute": "Stummschalten",
+        "shuffle": "Zufallsreihenfolge",
         "repeat": "Wiederholung",
+        "media_volume_up": "Lautstärke erhöhen",
+        "media_volume_down": "Lautstärke verringern",
+        "media_volume_mute": "Stumm schalten",
+        "media_volume_unmute": "Stummschaltung aufheben",
+        "repeat_set": "Wiederholungsmodus",
+        "shuffle_set": "Zufallsreihenfolge",
+        "text_to_speak": "Text vorlesen",
+        "nothing_playing": "Nichts wird wiedergegeben",
+        "join": "Beitreten",
+        "media_players": "Medienplayer",
         "select_all": "Alle auswählen",
-        "idle": "Inaktiv"
+        "idle": "Inaktiv",
+        "track_position": "Titelposition"
       },
       "persistent_notification": {
         "dismiss": "Schließen"
@@ -118,8 +221,13 @@
       },
       "script": {
         "running_single": "Läuft…",
+        "running_queued": "{queued} in Warteschlange",
+        "running_parallel": "{active} läuft…",
         "cancel": "Abbrechen",
-        "idle": "Inaktiv"
+        "cancel_multiple": "{number} abbrechen",
+        "cancel_all": "Alle abbrechen",
+        "idle": "Inaktiv",
+        "run_script": "Skript ausführen"
       },
       "service": {
         "run": "Ausführen"
@@ -128,29 +236,131 @@
         "actions": {
           "start": "Starten",
           "pause": "Pausieren",
-          "cancel": "Abbrechen"
-        }
+          "cancel": "Abbrechen",
+          "finish": "Beenden",
+          "restart": "Neustarten",
+          "set": "Einstellen"
+        },
+        "presets": "Voreinstellungen"
       },
       "vacuum": {
         "actions": {
+          "resume_cleaning": "Reinigung fortsetzen",
+          "return_to_base": "Zur Basisstation zurückkehren",
+          "start_cleaning": "Reinigung starten",
           "turn_on": "Aktivieren",
           "turn_off": "Deaktivieren"
         }
       },
       "water_heater": {
+        "on_off": "Ein / Aus",
+        "target_temperature": "Zieltemperatur",
+        "away_mode": "Abwesenheitsmodus",
         "mode": "Modus"
       },
       "weather": {
         "attributes": {
+          "dew_point": "Taupunkt",
+          "air_pressure": "Luftdruck",
+          "humidity": "Luftfeuchtigkeit",
           "temperature": "Temperatur",
-          "visibility": "Sichtbarkeit"
+          "visibility": "Sichtbarkeit",
+          "wind_speed": "Windgeschwindigkeit",
+          "wind_gust_speed": "Böengeschwindigkeit",
+          "precipitation": "Niederschlag"
         },
         "day": "Tag",
         "night": "Nacht",
         "daily": "Täglich",
         "hourly": "Stündlich",
         "high": "Hoch",
-        "low": "Niedrig"
+        "low": "Niedrig",
+        "cardinal_direction": {
+          "e": "O",
+          "ene": "ONO",
+          "ese": "OSO",
+          "n": "N",
+          "ne": "NO",
+          "nne": "NNO"
+        }
+      },
+      "area": {
+        "area_not_found": "Bereich nicht gefunden."
+      },
+      "automation": {
+        "last_triggered": "Zuletzt ausgelöst",
+        "trigger": "Aktionen ausführen"
+      },
+      "camera": {
+        "not_available": "Bild nicht verfügbar"
+      },
+      "cover": {
+        "position": "Position",
+        "tilt_position": "Neigungsposition",
+        "open_cover": "Abdeckung öffnen",
+        "close_cover": "Abdeckung schließen",
+        "open_tilt_cover": "Abdeckung neigen öffnen",
+        "close_tilt_cover": "Abdeckung neigen schließen",
+        "stop_cover": "Abdeckung stoppen"
+      },
+      "date": {
+        "set_date": "Datum festlegen"
+      },
+      "light": {
+        "brightness": "Helligkeit",
+        "color_temperature": "Farbtemperatur",
+        "hue": "Farbton",
+        "saturation": "Sättigung",
+        "white_value": "Weißhelligkeit",
+        "color_brightness": "Farbhelligkeit",
+        "cold_white_value": "Kaltweiß-Helligkeit",
+        "warm_white_value": "Warmweiß-Helligkeit",
+        "effect": "Effekt"
+      },
+      "logbook": {
+        "device_not_found": "{count, plural,\n one {Ein von dieser Karte verwendetes Gerät existiert nicht mehr.}\n other {# Geräte, die von dieser Karte verwendet werden, existieren nicht mehr.}\n}"
+      },
+      "home-summary": {
+        "all_lights_off": "Alle aus",
+        "count_active_alerts": "{count} {count, plural,\n one {aktive Warnung}\n other {aktive Warnungen}\n}",
+        "count_lights_on": "{count} {count, plural,\n one {an}\n other {an}\n}",
+        "count_locks_unlocked": "{count} {count, plural,\n one {entriegelt}\n other {entriegelt}\n}",
+        "count_alarms_disarmed": "{count} {count, plural,\n one {deaktiviert}\n other {deaktiviert}\n}",
+        "count_warnings": "{count} {count, plural,\n one {Warnung}\n other {Warnungen}\n}",
+        "all_secure": "Alles gesichert",
+        "no_media_playing": "Keine Medienwiedergabe",
+        "count_media_playing": "{count} {count, plural,\n one {wird wiedergegeben}\n other {werden wiedergegeben}\n}",
+        "count_maintenance_low_battery_issues": "{count} {count, plural,\n one {niedriger Akkustand}\n other {niedrige Akkustände}\n}",
+        "count_maintenance_issues_unavailable_battery_entities": "{count} {count, plural,\n one {nicht verfügbares Gerät}\n other {nicht verfügbare Geräte}\n}",
+        "all_maintenance_good": "Alles in Ordnung",
+        "count_persons_home": "{count} {count, plural,\n one {Person}\n other {Personen}\n} zu Hause",
+        "nobody_home": "Niemand zu Hause"
+      },
+      "toggle-group": {
+        "all_off": "Alle aus",
+        "all_on": "Alle an",
+        "some_on": "{on_count} von {total_count} {on_count, plural, one {an} other {an}}"
+      },
+      "discovered-devices": {
+        "title": "Entdeckte Geräte",
+        "count_devices": "{count} {count, plural,\n one {Gerät zum Hinzufügen}\n other {Geräte zum Hinzufügen}\n}",
+        "no_devices": "Keine Geräte zum Hinzufügen"
+      },
+      "select": {
+        "option": "Option"
+      },
+      "update": {
+        "installing": "Wird installiert",
+        "installing_with_progress": "Wird installiert ({progress}%)",
+        "up_to_date": "Aktuell"
+      },
+      "text": {
+        "empty_value": "(leerer Wert)"
+      },
+      "valve": {
+        "open_valve": "Ventil öffnen",
+        "close_valve": "Ventil schließen",
+        "stop_valve": "Ventil stoppen"
       }
     },
     "common": {
@@ -277,6 +487,9 @@
               }
             }
           }
+        },
+        "image": {
+          "url": "Local path or web URL"
         }
       },
       "logbook": {
@@ -460,7 +673,8 @@
           "deselect_all": "Alle deselektieren"
         },
         "class": {
-          "directory": "Bibliothek"
+          "directory": "Bibliothek",
+          "url": "URL"
         }
       },
       "todo": {
@@ -540,6 +754,109 @@
             "help": "Hilfe"
           }
         },
+        "zwave_js": {
+          "navigation": {
+            "statistics": "Statistiken"
+          },
+          "common": {
+            "network": "Netzwerk",
+            "source": "Quelle",
+            "back": "Zurück"
+          },
+          "dashboard": {
+            "options_title": "Optionen",
+            "analytics_title": "Analysen",
+            "analytics_on": "Aktiv",
+            "analytics_off": "Deaktiviert",
+            "server_url": "Server-URL",
+            "remove_node_action": "Entfernen",
+            "nvm_backup": {
+              "download_action": "Herunterladen",
+              "restore_action": "Wiederherstellen"
+            }
+          },
+          "device_info": {
+            "node_ready": "Bereit",
+            "device_config": "Konfigurieren",
+            "update_firmware": "Aktualisieren",
+            "unknown": "Unbekannt",
+            "node_statistics": "Statistiken"
+          },
+          "rssi": {
+            "rssi_error": {
+              "NotAvailable": "Nicht verfügbar"
+            }
+          },
+          "node_config": {
+            "size": "Größe",
+            "value": "Wert",
+            "default": "Standard",
+            "reset_to_default": {
+              "dialog": {
+                "reset": "Zurücksetzen",
+                "cancel": "Abbrechen"
+              }
+            }
+          },
+          "add_node": {
+            "qr": {
+              "manual": {
+                "placeholder": "Quellcode"
+              }
+            },
+            "configure_device": {
+              "device_area": "Region"
+            }
+          },
+          "provisioned": {
+            "included": "Enthalten",
+            "active": "Aktiv"
+          },
+          "security_classes": {
+            "None": {
+              "title": "Keines"
+            }
+          },
+          "rebuild_network_routes": {
+            "progress": {
+              "completed": "{count} abgeschlossen",
+              "failed": "{count} ist fehlgeschlagen"
+            }
+          },
+          "update_firmware": {
+            "finished_status": {
+              "Error_Timeout": "Zeitüberschreitung",
+              "OK": "Erfolg"
+            }
+          },
+          "visualization": {
+            "node_id": "Knoten-ID",
+            "model": "Modell",
+            "version": "Version.",
+            "area": "Region"
+          },
+          "node_status": {
+            "0": "Unbekannt"
+          },
+          "credentials": {
+            "users": {
+              "type": "Typ",
+              "user_types": {
+                "general": {
+                  "label": "Allgemein"
+                }
+              }
+            },
+            "credential_types": {
+              "pin_code": "PIN-Code",
+              "password": "Passwort"
+            },
+            "credential_data": {
+              "pin_code": "PIN-Code",
+              "password": "Passwort"
+            }
+          }
+        },
         "logs": {
           "clear": "Löschen",
           "refresh": "Aktualisieren",
@@ -566,6 +883,7 @@
             },
             "detail": {
               "title": "Titel",
+              "url": "URL",
               "delete": "Löschen",
               "update": "Aktualisieren",
               "create": "Erstellen"
@@ -575,11 +893,13 @@
             "caption": "Ressourcen",
             "picker": {
               "headers": {
+                "url": "URL",
                 "type": "Typ",
                 "delete": "Löschen"
               }
             },
             "detail": {
+              "url": "URL",
               "delete": "Löschen",
               "update": "Aktualisieren",
               "create": "Erstellen"
@@ -734,6 +1054,7 @@
             "triggers": {
               "header": "Wann",
               "add": "Trigger hinzufügen",
+              "id": "Trigger ID",
               "rename": "Umbenennen",
               "copy": "Kopieren",
               "trigger": "Auslöser",
@@ -992,7 +1313,8 @@
           }
         },
         "labs": {
-          "enable": "Aktivieren"
+          "enable": "Aktivieren",
+          "disable": "Deaktivieren"
         },
         "generic": {
           "headers": {
@@ -1058,6 +1380,7 @@
             "repositories": "Repository"
           },
           "repositories": {
+            "url": "URL",
             "add_title": "Repository hinzufügen",
             "add": "Hinzufügen",
             "remove": "Entfernen"
@@ -1195,6 +1518,9 @@
             "retention_presets": {
               "custom": "Benutzerdefiniert"
             }
+          },
+          "emergency_kit_file": {
+            "url": "URL:"
           },
           "encryption_key": {
             "download_emergency_kit_action": "Herunterladen",
@@ -1350,7 +1676,10 @@
         "hardware": {
           "overview": "Übersicht",
           "documentation": "Dokumentation",
-          "configure": "Konfigurieren"
+          "configure": "Konfigurieren",
+          "system_hardware": {
+            "id": "ID"
+          }
         },
         "blueprint": {
           "overview": {
@@ -1365,6 +1694,7 @@
             }
           },
           "add": {
+            "url": "Blueprint address",
             "import_btn": "Vorschau"
           }
         },
@@ -1442,8 +1772,37 @@
           "is_owner": "Besitzer",
           "picker": {
             "headers": {
-              "username": "Benutzername"
+              "username": "Benutzername",
+              "group": "Gruppe",
+              "system": "Systemseitig",
+              "is_active": "Aktiv"
             }
+          },
+          "editor": {
+            "username": "Benutzername",
+            "password": "Passwort",
+            "change_password": "Passwort ändern",
+            "update_user": "Aktualisieren",
+            "id": "ID",
+            "owner": "Besitzer",
+            "group": "Gruppe",
+            "active": "Aktiv",
+            "confirm_user_deletion_title": "Sollen {name} gelöscht werden?"
+          },
+          "add_user": {
+            "password": "Passwort",
+            "password_not_match": "Die Passwörter stimmen nicht überein",
+            "local_only": "Nur lokal",
+            "create": "Erstellen"
+          },
+          "change_password": {
+            "caption": "Passwort ändern",
+            "new_password": "Neues Passwort",
+            "change": "Ändern",
+            "password_no_match": "Die Passwörter stimmen nicht überein"
+          },
+          "change_username": {
+            "change": "Ändern"
           }
         },
         "infrared": {
@@ -1460,38 +1819,766 @@
           },
           "configuration_page": {
             "download_backup_action": "Herunterladen",
-            "options_title": "Optionen"
+            "options_title": "Optionen",
+            "custom_seconds": "Benutzerdefiniert",
+            "timeout_custom": "Benutzerdefiniert"
+          },
+          "device_page": {
+            "tabs": {
+              "signature": "Signatur"
+            }
+          },
+          "clusters": {
+            "tabs": {
+              "commands": "Befehle"
+            }
+          },
+          "device_pairing_card": {
+            "CONFIGURED_status_text": "Initialisieren"
+          },
+          "groups": {
+            "endpoint": "Endpunkt"
+          },
+          "visualization": {
+            "area": "Region",
+            "coordinator": "Koordinator"
+          },
+          "neighbors": {
+            "depth": "Tiefe"
+          }
+        },
+        "application_credentials": {
+          "editor": {
+            "add": "Hinzufügen",
+            "client_id": "OAuth-Client-ID"
+          },
+          "picker": {
+            "headers": {
+              "client_id": "OAuth-Client-ID"
+            }
+          }
+        },
+        "mqtt": {
+          "publish": "Veröffentlichen"
+        },
+        "bluetooth": {
+          "status_warning": "Warnung",
+          "scanning_mode_none": "keine",
+          "address": "Adresse",
+          "source": "Quelle",
+          "updated": "Zuletzt aktualisiert",
+          "area": "Region",
+          "scanners": "Scanner",
+          "navigation": {
+            "connections": "Verbindungen"
+          }
+        },
+        "radio_frequency": {
+          "type": "Typ",
+          "last_used": "Zuletzt verwendet"
+        },
+        "serial": {
+          "connected": "Verbunden",
+          "available": "Verfügbar",
+          "disconnected": "Nicht verbunden",
+          "fields": {
+            "description": "Beschreibung"
+          }
+        },
+        "modbus": {
+          "connections": "Verbindungen",
+          "state_connected": "Verbunden",
+          "state_not_connected": "Nicht verbunden",
+          "state_open": "Offen",
+          "state_closed": "Abgeschlossen"
+        },
+        "thread": {
+          "more_info": "Weitere Informationen"
+        },
+        "matter": {
+          "panel": {
+            "options_title": "Optionen",
+            "mobile_app_commisioning_action": "Starten",
+            "commission_device_action": "Hinzufügen",
+            "add_shared_device_action": "Hinzufügen",
+            "prompts": {
+              "network_name": {
+                "confirm": "Fortfahren"
+              },
+              "passcode": {
+                "input_label": "Quellcode"
+              },
+              "commission_device": {
+                "input_label": "Quellcode",
+                "confirm": "Hinzufügen"
+              }
+            }
+          },
+          "visualization": {
+            "node_id": "Knoten-ID",
+            "network": "Netzwerk",
+            "role": "Rolle",
+            "model": "Modell",
+            "area": "Region",
+            "last_seen": "Zuletzt festgestellt",
+            "strength": {
+              "strong": "Stark",
+              "medium": "Mittel",
+              "weak": "Schwach",
+              "none": "Keines",
+              "unknown": "Unbekannt"
+            },
+            "roles": {
+              "unassigned": "Nicht zugewiesen"
+            }
+          },
+          "device_info": {
+            "node_id": "Knoten-ID"
+          },
+          "network_type": {
+            "unknown": "Unbekannt"
+          },
+          "node_type": {
+            "unknown": "Unbekannt"
+          },
+          "open_commissioning_window": {
+            "copy_code": "Code kopieren"
+          },
+          "lock": {
+            "users": {
+              "type": "Typ",
+              "credentials": "Zugangsdaten",
+              "user_status": {
+                "available": "Verfügbar",
+                "occupied_enabled": "Aktiviert",
+                "occupied_disabled": "Deaktiviert"
+              }
+            },
+            "credentials": {
+              "type": "Typ",
+              "data": "PIN-Code",
+              "types": {
+                "pin": "PIN-Code"
+              }
+            },
+            "events": {
+              "sources": {
+                "manual": "Manuell",
+                "auto": "Automatisch"
+              }
+            }
+          }
+        },
+        "tips": {
+          "join_chat": "Chatten"
+        },
+        "analytics": {
+          "caption": "Analysen",
+          "preferences": {
+            "base": {
+              "title": "Grundlegende Analysen"
+            },
+            "usage": {
+              "title": "Nutzung"
+            },
+            "snapshots": {
+              "alert": {
+                "title": "Wichtig"
+              }
+            }
+          }
+        },
+        "entity_id_format": {
+          "card": {
+            "preview": "Beispiele",
+            "examples": {
+              "thermostat": {
+                "entity": "Temperatur"
+              }
+            },
+            "editor": {
+              "add": "Hinzufügen"
+            }
+          }
+        },
+        "network": {
+          "caption": "Netzwerk",
+          "supervisor": {
+            "open": "Offen",
+            "static": "Statisch",
+            "auto": "Automatisch",
+            "disabled": "Deaktiviert",
+            "custom_dns": "Benutzerdefiniert"
+          },
+          "http": {
+            "save": "Speichern",
+            "reverted_action": "Überprüfen Sie die Änderung",
+            "sections": {
+              "advanced": "Weitere Optionen"
+            }
+          }
+        },
+        "storage": {
+          "caption": "Speicherplatz",
+          "used_space": "Speicherplatz",
+          "segments": {
+            "system": "Systemseitig",
+            "share": "Teilen"
+          },
+          "network_mounts": {
+            "documentation": "Dokumentation",
+            "connect": "Verbinden",
+            "update": "Aktualisieren",
+            "mount_usage": {
+              "share": "Teilen"
+            },
+            "options": {
+              "type": {
+                "title": "Typ"
+              },
+              "usage": {
+                "title": "Nutzung"
+              },
+              "read_only": {
+                "title": "Nur Lesen"
+              },
+              "username": {
+                "title": "Benutzername"
+              },
+              "password": {
+                "title": "Passwort"
+              }
+            }
+          }
+        },
+        "lorawan": {
+          "application": "Anwendung",
+          "overview": {
+            "connections": "Verbindungen"
           }
         }
       },
       "lovelace": {
         "strategy": {
           "light": {
+            "on": "Aktiv",
             "off": "Deaktiviert"
           },
           "security": {
             "activity": "Aktivität"
+          },
+          "areas": {
+            "groups": {
+              "security": "Sicherheit",
+              "actions": "Aktionen"
+            }
+          },
+          "home": {
+            "summary_list": {
+              "alerts": "Benachrichtigungen"
+            },
+            "automations": "Automatisierungen"
+          }
+        },
+        "cards": {
+          "todo-list": {
+            "unchecked_items": "Aktiv",
+            "checked_items": "Abgeschlossen",
+            "add_item": "Punkt hinzufügen",
+            "today": "Heute"
+          },
+          "picture-elements": {
+            "url": "Open window to {url_path}"
+          },
+          "map": {
+            "overview": {
+              "people": "Personen",
+              "zones": "Zonen",
+              "activity": "Aktivität",
+              "show_more": "Mehr anzeigen",
+              "no_activity": "Keine kürzliche Aktivität"
+            }
+          },
+          "energy": {
+            "loading": "Lädt…",
+            "energy_sources_table": {
+              "source": "Quelle",
+              "cost": "Kosten"
+            },
+            "energy_devices_graph": {
+              "total_energy_usage": "Gesamt"
+            },
+            "energy_devices_detail_graph": {
+              "other": "Sonstige"
+            }
+          }
+        },
+        "unused_entities": {
+          "state_icon": "Status"
+        },
+        "menu": {
+          "help": "Hilfe",
+          "exit_edit_mode": "Erledigt",
+          "close": "Schließen",
+          "create_automation": "Automatisierung erstellen"
+        },
+        "editor": {
+          "common": {
+            "edit": "Bearbeiten",
+            "clear": "Löschen",
+            "add": "Hinzufügen",
+            "none": "Keines"
+          },
+          "raw_editor": {
+            "save": "Speichern",
+            "unsaved_changes": "Ungespeicherte Änderungen",
+            "saved": "Gespeichert",
+            "reload": "Neu laden"
+          },
+          "edit_lovelace": {
+            "title": "Titel"
+          },
+          "edit_view": {
+            "tab_settings": "Einstellungen",
+            "tab_visibility": "Sichtbarkeit",
+            "convert_view_action": "Erstellen",
+            "background": {
+              "attachment": {
+                "options": {
+                  "fixed": "Behoben"
+                }
+              }
+            }
+          },
+          "edit_view_header": {
+            "settings": {
+              "badges_position_options": {
+                "top": "Von oben"
+              }
+            }
+          },
+          "edit_card": {
+            "unsaved_changes": "Sie haben ungespeicherte Änderungen.",
+            "edit": "Bearbeiten",
+            "clear": "Löschen",
+            "delete": "Löschen",
+            "copy": "Kopieren",
+            "duplicate": "Duplikat",
+            "options": "Weitere Optionen",
+            "tab_config": "Konfiguration",
+            "tab_visibility": "Sichtbarkeit"
+          },
+          "select_view": {
+            "views_label": "Anzeigen"
+          },
+          "error_section": {
+            "title": "Fehler"
+          },
+          "edit_section": {
+            "tab_strategy": "Konfiguration",
+            "settings": {
+              "background_color_default": "Standard",
+              "theme": "Design"
+            }
+          },
+          "save_config": {
+            "close": "Schließen"
+          },
+          "action-editor": {
+            "pipeline_id": "Assistent",
+            "actions": {
+              "default_action": "Standard",
+              "navigate": "Navigieren",
+              "url": "URL",
+              "none": "Nichts"
+            }
+          },
+          "condition-editor": {
+            "condition": {
+              "view_columns": {
+                "max": "Maximal"
+              },
+              "time": {
+                "label": "Zeit"
+              },
+              "location": {
+                "label": "Ort",
+                "target": "Zonen"
+              },
+              "user": {
+                "label": "Benutzer"
+              },
+              "template": {
+                "label": "Vorlage"
+              }
+            }
+          },
+          "card": {
+            "entities": {
+              "secondary_info_values": {
+                "last-updated": "Zuletzt aktualisiert",
+                "state": "Status",
+                "area": "Region"
+              },
+              "entity_row": {
+                "button": "Schaltfläche"
+              }
+            },
+            "area": {
+              "name": "Region"
+            },
+            "calendar": {
+              "name": "Kalender",
+              "views": {
+                "dayGridWeek": "Woche",
+                "dayGridDay": "Tag"
+              },
+              "add_event": {
+                "size": {
+                  "s": "Klein",
+                  "m": "Mittel",
+                  "l": "Groß"
+                }
+              }
+            },
+            "conditional": {
+              "card": "Karte"
+            },
+            "empty_state": {
+              "style": "Stil",
+              "content": "Inhalt",
+              "style_options": {
+                "card": "Karte"
+              }
+            },
+            "button": {
+              "name": "Schaltfläche"
+            },
+            "glance": {
+              "columns": "Spalten"
+            },
+            "grid": {
+              "title": "Titel",
+              "columns": "Spalten"
+            },
+            "logbook": {
+              "name": "Aktivität",
+              "name_detail_options": {
+                "auto": "Automatisch",
+                "none": "Keines"
+              }
+            },
+            "energy-date-selection": {
+              "vertical_opening_directions": {
+                "auto": "Automatisch",
+                "up": "Aktiv",
+                "down": "Inaktiv"
+              },
+              "opening_directions": {
+                "auto": "Automatisch"
+              }
+            },
+            "energy-sankey": {
+              "layout_directions": {
+                "auto": "Automatisch"
+              }
+            },
+            "statistics-graph": {
+              "period": "Zeitraum",
+              "unit": "Einheitlich",
+              "stat_type_labels": {
+                "state": "Status",
+                "change": "Ändern"
+              },
+              "chart_type_labels": {
+                "line": "Zeile"
+              },
+              "periods": {
+                "auto": "Automatisch",
+                "hour": "Stunde",
+                "day": "Tag",
+                "week": "Woche"
+              }
+            },
+            "statistic": {
+              "period": "Zeitraum",
+              "stat_type_labels": {
+                "change": "Ändern"
+              },
+              "periods": {
+                "today": "Heute",
+                "yesterday": "Gestern",
+                "this_week": "Diese Woche",
+                "last_month": "Letzter Monat",
+                "last_year": "Letztes Jahr"
+              }
+            },
+            "light": {
+              "name": "Hell"
+            },
+            "generic": {
+              "maximum": "Maximal",
+              "manual": "Manuell",
+              "title": "Titel",
+              "theme": "Design",
+              "unit": "Einheitlich",
+              "url": "URL",
+              "state": "Status",
+              "search": "Suche",
+              "features": "Funktionen",
+              "actions": "Aktionen",
+              "content": "Inhalt",
+              "camera_view_options": {
+                "auto": "Automatisch",
+                "live": "Aktiv"
+              }
+            },
+            "heading": {
+              "heading_style_options": {
+                "title": "Titel",
+                "subtitle": "Untertitel"
+              },
+              "entity_config": {
+                "visibility": "Sichtbarkeit"
+              },
+              "button_config": {
+                "visibility": "Sichtbarkeit"
+              }
+            },
+            "shortcut": {
+              "card_description": "Beschreibung"
+            },
+            "map": {
+              "name": "Karte",
+              "show_all": "Alle anzeigen",
+              "source": "Quelle",
+              "theme_modes": {
+                "auto": "Automatisch",
+                "light": "Hell",
+                "dark": "Dunkel"
+              },
+              "map_styles": {
+                "default": "Standard"
+              },
+              "label_modes": {
+                "state": "Status"
+              }
+            },
+            "markdown": {
+              "content": "Inhalt",
+              "style": "Stil",
+              "style_options": {
+                "card": "Karte"
+              }
+            },
+            "clock": {
+              "name": "Uhr",
+              "clock_sizes": {
+                "small": "Klein",
+                "medium": "Mittel",
+                "large": "Groß"
+              },
+              "date": {
+                "label": "Datum",
+                "sections": {
+                  "weekday": "Wochentag",
+                  "day": "Tag"
+                }
+              },
+              "ticks": {
+                "none": {
+                  "label": "Keines"
+                },
+                "hour": {
+                  "label": "Stunde"
+                }
+              },
+              "face_style": {
+                "numbers_upright": {
+                  "label": "Zahlen"
+                }
+              }
+            },
+            "sensor": {
+              "graph_options": {
+                "none": "Keines",
+                "line": "Zeile"
+              }
+            },
+            "todo-list": {
+              "sort_modes": {
+                "none": "Standard",
+                "manual": "Manuell"
+              }
+            },
+            "weather-forecast": {
+              "daily": "Täglich",
+              "hourly": "Stündlich"
+            }
+          },
+          "elements": {
+            "style": "Stil",
+            "filter": "Filtern"
+          },
+          "badge": {
+            "entity": {
+              "displayed_elements_options": {
+                "state": "Status"
+              }
+            },
+            "generic": {
+              "manual": "Manuell"
+            }
+          },
+          "features": {
+            "name": "Funktionen",
+            "types": {
+              "button": {
+                "label": "Schaltfläche"
+              },
+              "media-player-source": {
+                "sources": "Quellen"
+              },
+              "vacuum-commands": {
+                "commands": "Befehle"
+              },
+              "climate-preset-modes": {
+                "style": "Stil"
+              },
+              "counter-actions": {
+                "actions": "Aktionen",
+                "actions_list": {
+                  "reset": "Zurücksetzen"
+                }
+              },
+              "select-options": {
+                "options": "Optionen"
+              },
+              "numeric-input": {
+                "style": "Stil"
+              },
+              "lawn-mower-commands": {
+                "commands": "Befehle"
+              },
+              "update-actions": {
+                "backup_options": {
+                  "ask": "Fragen"
+                }
+              },
+              "area-controls": {
+                "controls_options": {
+                  "cover-gate": "Schranken"
+                }
+              },
+              "temperature-forecast": {
+                "forecast_type_options": {
+                  "daily": "Täglich",
+                  "hourly": "Stündlich"
+                }
+              },
+              "precipitation-forecast": {
+                "precipitation_type_options": {
+                  "amount": "Betrag"
+                }
+              }
+            }
+          },
+          "heading-badges": {
+            "types": {
+              "button": {
+                "label": "Schaltfläche"
+              }
+            }
+          },
+          "strategy": {
+            "iframe": {
+              "url": "URL"
+            }
+          },
+          "cardpicker": {
+            "no_description": "Keine Beschreibung verfügbar.",
+            "suggestions_title": "Vorschläge",
+            "suggestions": {
+              "periods": {
+                "last_7d": "Letzte 7 Tage",
+                "last_30d": "Letzte 30 Tage",
+                "last_year": "Letztes Jahr"
+              }
+            }
+          },
+          "badge_picker": {
+            "no_description": "Keine Beschreibung verfügbar."
+          }
+        },
+        "components": {
+          "energy_period_selector": {
+            "now": "Jetzt",
+            "previous": "Zurück",
+            "next": "Weiter"
           }
         }
       },
       "profile": {
+        "localization_header": "Lokalisierung",
+        "browser_settings": "Dieser Browser",
         "customize_sidebar": {
           "button": "Bearbeiten"
         },
         "language": {
-          "header": "Sprache"
+          "header": "Sprache",
+          "dropdown_label": "Sprache"
         },
         "themes": {
+          "header": "Design",
           "dropdown_label": "Design",
           "dark_mode": {
-            "auto": "Automatisch"
+            "auto": "Automatisch",
+            "light": "Hell",
+            "dark": "Dunkel"
           }
         },
         "mfa": {
+          "disable": "Deaktivieren",
           "enable": "Aktivieren"
         },
         "mfa_setup": {
           "close": "Schließen"
+        },
+        "tabs": {
+          "security": "Sicherheit"
+        },
+        "number_format": {
+          "formats": {
+            "none": "Keines"
+          }
+        },
+        "time_format": {
+          "formats": {
+            "24": "24 Stunden"
+          }
+        },
+        "time_zone": {
+          "header": "Zeitzone",
+          "dropdown_label": "Zeitzone"
+        },
+        "dashboard": {
+          "lovelace": "Übersicht",
+          "home": "Startseite"
+        },
+        "change_password": {
+          "header": "Passwort ändern",
+          "current_password": "Aktuelles Passwort",
+          "new_password": "Neues Passwort",
+          "confirm_new_password": "Neues Passwort bestätigen",
+          "error_required": "Erforderlich"
+        },
+        "refresh_tokens": {
+          "created_at": "Erstellt {date}",
+          "expires_in": "Läuft am {date} ab"
+        },
+        "long_lived_access_tokens": {
+          "created": "Erstellt {date}",
+          "create": "Token erstellen"
         }
       },
       "page-onboarding": {
@@ -1499,13 +2586,43 @@
         "next": "Weiter",
         "help": "Hilfe",
         "user": {
-          "required_field": "Erforderlich"
+          "required_field": "Erforderlich",
+          "create_account": "Konto erstellen",
+          "data": {
+            "username": "Benutzername",
+            "password": "Passwort"
+          },
+          "error": {
+            "password_not_match": "Die Passwörter stimmen nicht überein"
+          }
+        },
+        "core-config": {
+          "osm_privacy_policy": "Datenschutzrichtlinie",
+          "location_name_default": "Startseite",
+          "finish": "Weiter"
+        },
+        "analytics": {
+          "finish": "Weiter"
+        },
+        "restore": {
+          "folders": "Ordner",
+          "restore": "Wiederherstellen",
+          "retry": "Wiederholen",
+          "details": {
+            "summary": {
+              "content": "Inhalt"
+            }
+          }
         }
       },
       "energy": {
         "setup": {
           "next": "Weiter",
           "back": "Zurück"
+        },
+        "title": {
+          "overview": "Zusammenfassung",
+          "now": "Jetzt"
         }
       },
       "history": {
@@ -1513,13 +2630,72 @@
       },
       "marketplace": {
         "warning": {
-          "go_back": "Zurückgehen"
+          "go_back": "Zurückgehen",
+          "continue": "Fortfahren"
         },
         "filters": {
+          "type": "Typ",
           "source": "Quelle"
         },
         "dialog_custom_repositories": {
           "type": "Typ"
+        },
+        "common": {
+          "install": "Installieren",
+          "reload": "Neu laden",
+          "repository": "Repository.",
+          "retry": "Wiederholen",
+          "show": "Details anzeigen",
+          "type": {
+            "theme": "Design",
+            "template": "Vorlage"
+          }
+        },
+        "dashboard": {
+          "repository_not_found": "Repository nicht gefunden"
+        },
+        "github": {
+          "connect": "GitHub verbinden"
+        },
+        "column": {
+          "name": "Repository-Name",
+          "installed_version": "Installierte Version",
+          "type": "Typ",
+          "source": "Quelle",
+          "last_updated": "Aktivität",
+          "actions": "Aktionen"
+        },
+        "dialog_install": {
+          "release": "Version."
+        },
+        "discover": {
+          "popular": "Beliebt"
+        },
+        "tabs": {
+          "discover": "Entdecken",
+          "browse": "Durchsuchen",
+          "installed": "Installiert"
+        },
+        "repository": {
+          "status": {
+            "not_installed": "Nicht installiert"
+          },
+          "next_step": {
+            "set_up": "Einrichten"
+          }
+        },
+        "repository_status": {
+          "installed": "Installiert",
+          "new": "Neu",
+          "default": "Verfügbar"
+        },
+        "menu": {
+          "documentation": "Dokumentation"
+        },
+        "dialog": {
+          "error": {
+            "title": "Fehler"
+          }
         }
       },
       "app": {
@@ -1530,6 +2706,57 @@
           "severity": {
             "label": "Schweregrad",
             "warning": "Warnung"
+          }
+        }
+      },
+      "todo": {
+        "create_list": "Liste erstellen",
+        "add_item": "Punkt hinzufügen"
+      },
+      "page-authorize": {
+        "initializing": "Initialisieren",
+        "help": "Hilfe",
+        "form": {
+          "unknown_error": "Etwas ist schiefgelaufen.",
+          "previous": "Zurück",
+          "error": "Fehler: {error}",
+          "hide_password": "Passwort ausblenden",
+          "show_password": "Passwort anzeigen",
+          "providers": {
+            "homeassistant": {
+              "step": {
+                "init": {
+                  "data": {
+                    "username": "Benutzername",
+                    "password": "Passwort"
+                  }
+                }
+              }
+            },
+            "trusted_networks": {
+              "step": {
+                "init": {
+                  "data": {
+                    "user": "Benutzer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "page-demo": {
+        "cards": {
+          "demo": {
+            "demo_by": "von {name}"
+          }
+        },
+        "config": {
+          "arsaboo": {
+            "labels": {
+              "activity": "Aktivität",
+              "volume": "Lautstärke"
+            }
           }
         }
       }
@@ -1741,6 +2968,20 @@
     },
     "notification_toast": {
       "dismiss": "Schließen"
+    },
+    "backup": {
+      "upload_backup": "Sicherung hochladen"
+    }
+  },
+  "landing-page": {
+    "show_details": "Details anzeigen",
+    "hide_details": "Details ausblenden",
+    "network_issue": {
+      "failed": "Fehlgeschlagen",
+      "error": "Fehler"
+    },
+    "logs": {
+      "retry": "Wiederholen"
     }
   }
 }

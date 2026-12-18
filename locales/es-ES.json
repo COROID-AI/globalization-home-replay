@@ -1,14 +1,22 @@
 {
   "panel": {
+    "demo": "Demostración",
+    "apps": "Aplicaciones",
+    "energy": "Energía",
     "calendar": "Calendario",
     "config": "Configuración",
     "states": "Resumen",
     "map": "Mapa",
     "logbook": "Actividad",
     "history": "Historial",
+    "todo": "Listas de tareas",
+    "media_browser": "Multimedia",
     "profile": "Perfil",
+    "light": "Luces",
     "security": "Seguridad",
+    "climate": "Climatización",
     "home": "Resumen",
+    "maintenance": "Mantenimiento",
     "notfound": "Página no encontrada"
   },
   "state": {
@@ -19,96 +27,191 @@
   },
   "state_badge": {
     "person": {
-      "home": "Inicio"
+      "home": "Inicio",
+      "not_home": "Ausente"
+    },
+    "default": {
+      "unknown": "Desc",
+      "unavailable": "No disp",
+      "error": "Error",
+      "entity_not_found": "Entidad no encontrada"
+    },
+    "alarm_control_panel": {
+      "armed": "Armado",
+      "disarmed": "Desarmar",
+      "pending": "Pend",
+      "arming": "Armando",
+      "disarming": "Desarmar",
+      "triggered": "Activ"
     }
   },
   "groups": {
-    "owner": "Propietario"
+    "owner": "Propietario",
+    "system-admin": "Administradores",
+    "system-users": "Usuarios",
+    "system-read-only": "Usuarios de solo lectura"
   },
   "config_entry": {
     "disabled_by": {
       "user": "Usuario",
-      "integration": "Integración"
+      "integration": "Integración",
+      "config_entry": "Entrada de configuración",
+      "device": "Dispositivo"
     },
     "hidden_by": {
       "user": "Usuario",
-      "integration": "Integración"
+      "integration": "Integración",
+      "device": "Dispositivo"
     }
   },
   "ui": {
     "init": {
       "loading": "Cargando...",
+      "migration": "La actualización de la base de datos está en curso; Home Assistant no se iniciará hasta que finalice la actualización.\n\nPuede que la actualización tarde mucho en completarse; por favor, tenga paciencia.",
+      "project_from": "Un proyecto del",
       "error": {
-        "retry_now": "Reintentar ahora"
+        "title": "No se puede conectar con Home Assistant.",
+        "retrying": "Reintentando en {seconds,plural,one{# segundo} many{# segundos} other{# segundos}}...",
+        "retry_now": "Reintentar ahora",
+        "nabu_casa": "Es posible que vea esta pantalla porque su Home Assistant no está conectado en este momento. Puede pedirle que se conecte desde su {account_link}.",
+        "nabu_casa_account": "Página de la cuenta de Nabu Casa"
       }
     },
     "card": {
       "common": {
         "turn_on": "Activar",
-        "turn_off": "Desactivar"
+        "turn_off": "Desactivar",
+        "toggle": "Alternar",
+        "entity_not_found": "Entidad no encontrada"
       },
       "alarm_control_panel": {
         "code": "Código",
         "clear_code": "Borrar",
+        "disarm": "Desarmar",
+        "arm": "Armar",
+        "arm_home": "Armar en casa",
+        "arm_away": "Armar fuera",
+        "arm_night": "Armar nocturno",
+        "arm_vacation": "Armar vacaciones",
+        "arm_custom_bypass": "Exclusión personalizada",
+        "modes_label": "Modos",
         "modes": {
+          "armed_away": "Fuera",
           "armed_home": "Inicio",
           "armed_night": "Noche",
-          "armed_custom_bypass": "Personalizado"
+          "armed_vacation": "Vacaciones",
+          "armed_custom_bypass": "Personalizado",
+          "disarmed": "Desarmado"
         }
       },
       "button": {
         "press": "Prensa"
       },
       "climate": {
+        "currently": "Actualmente",
+        "on_off": "Encendido / apagado",
+        "target_temperature_entity": "{name} temperatura objetivo",
+        "target_temperature_mode": "{mode} temperatura objetivo de {name}",
+        "current_temperature": "{name} temperatura actual",
+        "heating": "{name} calefacción",
+        "cooling": "{name} refrigeración",
+        "drying": "{name} deshumidificación",
+        "fan": "{name} solo ventilador",
         "high": "alto",
         "low": "baja",
         "mode": "Modo",
-        "target": "Objetivo"
+        "preset": "Preajuste",
+        "target_label": "{action} hacia el objetivo",
+        "target": "Objetivo",
+        "humidity_target": "Humedad objetivo"
       },
       "counter": {
         "actions": {
+          "increment": "Incrementar",
+          "decrement": "Decrementar",
           "reset": "Restablecer"
         }
       },
       "fan": {
+        "preset_mode": "Modo preajustado",
+        "oscillate": "Oscilación",
+        "direction": "Dirección",
+        "forward": "Adelante",
+        "reverse": "Atrás",
         "speed": {
           "low": "Bajo",
           "medium": "Medio",
-          "high": "Alto"
+          "high": "Alto",
+          "numbered": "Velocidad {speed}"
         }
       },
       "humidifier": {
+        "humidity": "Humedad objetivo",
         "state": "Estado",
-        "mode": "Modo"
+        "mode": "Modo",
+        "target_humidity_entity": "{name} humedad objetivo",
+        "current_humidity_entity": "{name} humedad actual",
+        "humidifying": "{name} humidificando",
+        "drying": "{name} deshumidificando",
+        "on_entity": "{name} encendido"
       },
       "lawn_mower": {
         "actions": {
-          "pause": "Pausar"
+          "resume_mowing": "Reanudar corte",
+          "start_mowing": "Iniciar corte",
+          "pause": "Pausar",
+          "dock": "Volver a la base"
         }
       },
       "lock": {
+        "lock": "Cerrar",
+        "unlock": "Abrir",
         "open": "Abierto",
+        "open_door": "Abrir puerta",
+        "open_door_confirm": "¿Abrir de verdad?",
         "open_door_done": "Finalizado"
       },
       "repairs": {
         "title": "Reparaciones",
+        "count_issues": "{count} {count,plural,one{incidencia} many{incidencias} other{incidencias}}",
         "no_issues": "Sin incidencias"
       },
       "updates": {
         "title": "Actualizaciones",
+        "count_updates": "{count} {count,plural,one{actualización disponible} many{actualizaciones disponibles} other{actualizaciones disponibles}}",
         "no_updates": "Actualizado"
       },
       "media_player": {
         "source": "Fuente",
+        "sound_mode": "Modo de sonido",
+        "browse_media": "Explorar contenido multimedia",
         "turn_on": "Activar",
         "turn_off": "Desactivar",
+        "power": "Alimentación",
         "media_play": "Reproducir",
+        "media_play_pause": "Reproducir/pausar",
         "media_pause": "Pausar",
         "media_stop": "Detener",
+        "media_next_track": "Siguiente pista",
+        "media_previous_track": "Pista anterior",
+        "volume_up": "Subir volumen",
+        "volume_down": "Bajar volumen",
         "volume_mute": "Silenciar",
+        "shuffle": "Aleatorizar",
         "repeat": "Repetir",
+        "media_volume_up": "Subir volumen",
+        "media_volume_down": "Bajar volumen",
+        "media_volume_mute": "Silenciar volumen",
+        "media_volume_unmute": "Activar volumen",
+        "repeat_set": "Modo de repetición",
+        "shuffle_set": "Aleatorizar",
+        "text_to_speak": "Texto para hablar",
+        "nothing_playing": "Nada en reproducción",
+        "join": "Unir",
+        "media_players": "Reproductores multimedia",
         "select_all": "Seleccionar todo",
-        "idle": "Inactivo"
+        "idle": "Inactivo",
+        "track_position": "Posición de la pista"
       },
       "persistent_notification": {
         "dismiss": "Descartar"
@@ -118,8 +221,13 @@
       },
       "script": {
         "running_single": "En ejecución…",
+        "running_queued": "{queued} en cola",
+        "running_parallel": "{active} en ejecución…",
         "cancel": "Cancelar",
-        "idle": "Inactivo"
+        "cancel_multiple": "Cancelar {number}",
+        "cancel_all": "Cancelar todo",
+        "idle": "Inactivo",
+        "run_script": "Ejecutar script"
       },
       "service": {
         "run": "Ejecutar"
@@ -128,29 +236,146 @@
         "actions": {
           "start": "Iniciar",
           "pause": "Pausar",
-          "cancel": "Cancelar"
-        }
+          "cancel": "Cancelar",
+          "finish": "Finalizar",
+          "restart": "Reiniciar",
+          "set": "Establecer"
+        },
+        "presets": "Preajustes"
       },
       "vacuum": {
         "actions": {
+          "resume_cleaning": "Reanudar limpieza",
+          "return_to_base": "Volver a la base",
+          "start_cleaning": "Iniciar limpieza",
           "turn_on": "Activar",
           "turn_off": "Desactivar"
         }
       },
       "water_heater": {
+        "on_off": "Encendido / apagado",
+        "target_temperature": "Temperatura objetivo",
+        "away_mode": "Modo ausencia",
         "mode": "Modo"
       },
       "weather": {
         "attributes": {
+          "dew_point": "Punto de rocío",
+          "air_pressure": "Presión atmosférica",
+          "humidity": "Humedad",
           "temperature": "Temperatura",
-          "visibility": "Visibilidad"
+          "visibility": "Visibilidad",
+          "wind_speed": "Velocidad del viento",
+          "wind_gust_speed": "Velocidad de las ráfagas",
+          "precipitation": "Precipitación"
         },
         "day": "Día",
         "night": "Noche",
+        "forecast": "Pronóstico",
+        "forecast_daily": "Pronóstico diario",
+        "forecast_hourly": "Pronóstico por horas",
+        "forecast_twice_daily": "Pronóstico dos veces al día",
         "daily": "Diariamente",
         "hourly": "Cada hora",
+        "twice_daily": "Dos veces al día",
         "high": "Alto",
-        "low": "Bajo"
+        "low": "Bajo",
+        "cardinal_direction": {
+          "e": "E",
+          "ene": "ENE",
+          "ese": "ESE",
+          "n": "N",
+          "ne": "NE",
+          "nne": "NNE",
+          "nw": "NO",
+          "nnw": "NNW",
+          "s": "S",
+          "se": "SE",
+          "sse": "SSE",
+          "ssw": "SSW",
+          "sw": "SW",
+          "w": "W",
+          "wnw": "WNW",
+          "wsw": "WSW"
+        }
+      },
+      "area": {
+        "area_not_found": "Área no encontrada."
+      },
+      "automation": {
+        "last_triggered": "Última activación",
+        "trigger": "Ejecutar acciones"
+      },
+      "camera": {
+        "not_available": "Imagen no disponible"
+      },
+      "cover": {
+        "position": "Posición",
+        "tilt_position": "Posición de inclinación",
+        "open_cover": "Abrir cubierta",
+        "close_cover": "Cerrar cubierta",
+        "open_tilt_cover": "Abrir inclinación de cubierta",
+        "close_tilt_cover": "Cerrar inclinación de cubierta",
+        "stop_cover": "Detener cubierta"
+      },
+      "date": {
+        "set_date": "Establecer fecha"
+      },
+      "light": {
+        "brightness": "Brillo",
+        "color_temperature": "Temperatura de color",
+        "hue": "Tono",
+        "saturation": "Saturación",
+        "white_value": "Brillo blanco",
+        "color_brightness": "Brillo del color",
+        "cold_white_value": "Brillo del blanco frío",
+        "warm_white_value": "Brillo de blanco cálido",
+        "effect": "Efecto"
+      },
+      "logbook": {
+        "device_not_found": "{count,plural,one{Este tarjeta ya no tiene un dispositivo asociado.} many{# tarjetas ya no tienen dispositivos asociados.} other{# tarjetas ya no tienen dispositivos asociados.}}"
+      },
+      "home-summary": {
+        "all_lights_off": "Todos apagados",
+        "count_active_alerts": "{count} {count,plural,one{alerta activa} many{alertas activas} other{alertas activas}}",
+        "count_lights_on": "{count} {count,plural,one{encendida} many{encendidas} other{encendidas}}",
+        "count_locks_unlocked": "{count} {count,plural,one{desbloqueada} many{desbloqueadas} other{desbloqueadas}}",
+        "count_alarms_disarmed": "{count} {count,plural,one{desactivada} many{desactivadas} other{desactivadas}}",
+        "count_warnings": "{count} {count,plural,one{advertencia} many{advertencias} other{advertencias}}",
+        "all_secure": "Todo seguro",
+        "no_media_playing": "No hay contenido multimedia en reproducción",
+        "count_media_playing": "{count} {count,plural,one{reproduciéndose} many{reproduciéndose} other{reproduciéndose}}",
+        "count_maintenance_low_battery_issues": "{count} {count,plural,one{batería baja} many{baterías bajas} other{baterías bajas}}",
+        "count_maintenance_issues_unavailable_battery_entities": "{count} {count,plural,one{dispositivo no disponible} many{dispositivos no disponibles} other{dispositivos no disponibles}}",
+        "all_maintenance_good": "Todo bien",
+        "count_persons_home": "{count} {count,plural,one{persona} many{personas} other{personas}} en casa",
+        "nobody_home": "Nadie en casa"
+      },
+      "toggle-group": {
+        "all_off": "Todos apagados",
+        "all_on": "Todos encendidos",
+        "some_on": "{on_count} de {total_count} {on_count,plural,one{encendida} many{encendidas} other{encendidas}}"
+      },
+      "discovered-devices": {
+        "title": "Dispositivos descubiertos",
+        "count_devices": "{count} {count,plural,one{dispositivo por añadir} many{dispositivos por añadir} other{dispositivos por añadir}}",
+        "no_devices": "No hay dispositivos que añadir"
+      },
+      "select": {
+        "option": "Opción"
+      },
+      "update": {
+        "installing": "Instalando",
+        "installing_with_progress": "Instalando ({progress}%)",
+        "up_to_date": "Actualizado"
+      },
+      "text": {
+        "empty_value": "(valor vacío)"
+      },
+      "valve": {
+        "open_valve": "Abrir válvula",
+        "close_valve": "Cerrar válvula",
+        "stop_valve": "Detener válvula"
       }
     },
     "common": {
@@ -160,7 +385,11 @@
       "loading": "Cargando",
       "refresh": "Actualizar",
       "cancel": "Cancelar",
+      "upload_file_too_large": "El archivo subido {name} es demasiado grande",
+      "upload_image_too_large": "La imagen subida {name} es demasiado grande",
+      "unknown_error": "Error desconocido",
       "delete": "Eliminar",
+      "delete_all": "Eliminar todo",
       "download": "Descargar",
       "duplicate": "Duplicado",
       "remove": "Eliminar",
@@ -169,46 +398,66 @@
       "update": "Actualizar",
       "hide": "Ocultar",
       "close": "Cerrar",
+      "dismiss_alert": "Descartar alerta",
       "clear": "Borrar",
+      "leave": "Salir",
+      "stay": "Quedarse",
       "next": "Siguiente",
       "back": "Atrás",
       "undo": "Deshacer",
       "redo": "Rehacer",
+      "move": "Mover",
       "save": "Guardar",
       "apply": "Aplicar",
       "add": "Añadir",
       "auto": "Automático",
       "create": "Crear",
       "edit": "Editar",
+      "edit_item": "Editar {name}",
+      "submit": "Enviar",
       "rename": "Cambiar nombre",
       "reset": "Restablecer",
       "ok": "Aceptar",
       "yes": "Sí",
+      "no": "No",
       "not_now": "Ahora no",
       "skip": "Omitir",
       "menu": "Menú",
+      "overflow_menu": "Menú de desbordamiento",
       "help": "Ayuda",
+      "successfully_saved": "Guardado correctamente",
+      "successfully_deleted": "Eliminado correctamente",
+      "deleting_failed": "Error al eliminar",
       "error_required": "Requerido",
       "copied": "Copiado",
       "copied_clipboard": "Copiado al portapapeles",
       "name": "Nombre",
       "optional": "opcional",
       "default": "Predeterminado",
+      "dont_save": "No guardar",
       "copy": "Copiar",
       "show": "Mostrar",
       "replace": "Reemplazar",
+      "append": "Añadir al final",
+      "supports_markdown": "Admite {markdown_help_link}",
+      "markdown": "Markdown",
       "none": "Ninguno",
       "first": "Primera",
       "last": "Última"
     },
     "components": {
       "safe_area_tool": {
+        "title": "Área segura",
         "top": "Superior",
         "presets": {
           "none": "Ninguno",
           "portrait": "Vertical",
           "landscape": "Horizontal"
-        }
+        },
+        "bottom": "Inferior",
+        "left": "Izquierda",
+        "right": "Derecha",
+        "highlight": "Resaltar"
       },
       "input": {
         "clear": "Borrar",
@@ -217,7 +466,11 @@
       },
       "selectors": {
         "serial_port": {
+          "enter_manually": "Introducir manualmente",
+          "device_in_area": "{device}, {area}",
+          "used_by": "Utilizado por {integrations}",
           "type": {
+            "recommended": "Recomendado para {integration}",
             "unnamed": "Otro"
           }
         },
@@ -279,6 +532,9 @@
               }
             }
           }
+        },
+        "image": {
+          "url": "Local path or web URL"
         }
       },
       "logbook": {
@@ -475,6 +731,7 @@
         "class": {
           "app": "Aplicación",
           "directory": "Biblioteca",
+          "url": "URL",
           "video": "Vídeo"
         }
       },
@@ -539,6 +796,9 @@
       "suggest_with_ai": {
         "label": "Sugerir",
         "suggesting_2": "Sugiriendo…"
+      },
+      "form": {
+        "validation_failed": "Error en la validación del formulario."
       }
     },
     "panel": {
@@ -548,7 +808,8 @@
           "documentation": "Documentación",
           "configure": "Configurar",
           "system_hardware": {
-            "name": "Nombre"
+            "name": "Nombre",
+            "id": "ID"
           }
         },
         "info": {
@@ -562,6 +823,110 @@
             "change_log": "Registro de cambios",
             "feature": "Solicitudes de funcionalidades",
             "help": "Ayuda"
+          }
+        },
+        "zwave_js": {
+          "navigation": {
+            "statistics": "Estadísticas"
+          },
+          "common": {
+            "network": "Red",
+            "source": "Fuente",
+            "back": "Atrás"
+          },
+          "dashboard": {
+            "options_title": "Opciones",
+            "analytics_title": "Análisis",
+            "analytics_on": "Activado",
+            "analytics_off": "Desactivada",
+            "server_url": "URL del servidor",
+            "remove_node_action": "Eliminar",
+            "nvm_backup": {
+              "download_action": "Descargar",
+              "restore_action": "Restaurar"
+            }
+          },
+          "device_info": {
+            "node_ready": "Listo",
+            "device_config": "Configurar",
+            "update_firmware": "Actualizar",
+            "unknown": "Desconocido",
+            "zwave_plus_version": "Versión {version}",
+            "node_statistics": "Estadísticas"
+          },
+          "rssi": {
+            "rssi_error": {
+              "NotAvailable": "No disponible"
+            }
+          },
+          "node_config": {
+            "size": "Tamaño",
+            "value": "Valor",
+            "format": "Formato",
+            "default": "Predeterminado",
+            "reset_to_default": {
+              "dialog": {
+                "reset": "Restablecer",
+                "cancel": "Cancelar"
+              }
+            }
+          },
+          "add_node": {
+            "qr": {
+              "manual": {
+                "placeholder": "Código"
+              }
+            },
+            "configure_device": {
+              "device_name": "Nombre",
+              "device_area": "Área"
+            }
+          },
+          "provisioned": {
+            "name": "Nombre",
+            "included": "Incluido",
+            "active": "Activo"
+          },
+          "security_classes": {
+            "None": {
+              "title": "Ninguno"
+            }
+          },
+          "rebuild_network_routes": {
+            "progress": {
+              "completed": "{count} completadas",
+              "failed": "{count} ha fallado"
+            }
+          },
+          "update_firmware": {
+            "finished_status": {
+              "Error_Timeout": "Se agotó el tiempo de espera",
+              "OK": "Éxito"
+            }
+          },
+          "visualization": {
+            "node_id": "ID del nodo",
+            "model": "Modelo",
+            "status": "Estado",
+            "version": "Versión",
+            "area": "Área"
+          },
+          "node_status": {
+            "0": "Desconocido"
+          },
+          "credentials": {
+            "users": {
+              "name": "Nombre",
+              "type": "Tipo"
+            },
+            "credential_types": {
+              "pin_code": "Código PIN",
+              "password": "Contraseña"
+            },
+            "credential_data": {
+              "pin_code": "Código PIN",
+              "password": "Contraseña"
+            }
           }
         },
         "logs": {
@@ -593,6 +958,7 @@
             },
             "detail": {
               "title": "Título",
+              "url": "URL",
               "delete": "Eliminar",
               "update": "Actualizar",
               "create": "Crear"
@@ -602,11 +968,13 @@
             "caption": "Recursos",
             "picker": {
               "headers": {
+                "url": "URL",
                 "type": "Tipo",
                 "delete": "Eliminar"
               }
             },
             "detail": {
+              "url": "URL",
               "delete": "Eliminar",
               "update": "Actualizar",
               "create": "Crear"
@@ -745,6 +1113,7 @@
             "triggers": {
               "header": "Cuándo",
               "add": "Añadir desencadenador",
+              "id": "Trigger ID",
               "optional": "Opcional",
               "rename": "Cambiar nombre",
               "copy": "Copiar",
@@ -1035,7 +1404,8 @@
           }
         },
         "labs": {
-          "enable": "Habilitar"
+          "enable": "Habilitar",
+          "disable": "Deshabilitar"
         },
         "generic": {
           "headers": {
@@ -1108,6 +1478,7 @@
             "repositories": "Repositorios"
           },
           "repositories": {
+            "url": "URL",
             "add_title": "Añadir repositorio",
             "add": "Añadir",
             "remove": "Eliminar"
@@ -1251,6 +1622,9 @@
             "retention_presets": {
               "custom": "Personalizado"
             }
+          },
+          "emergency_kit_file": {
+            "url": "URL:"
           },
           "encryption_key": {
             "download_emergency_kit_action": "Descargar",
@@ -1434,6 +1808,7 @@
             }
           },
           "add": {
+            "url": "Blueprint address",
             "import_btn": "Vista previa"
           }
         },
@@ -1515,8 +1890,37 @@
           "is_owner": "Propietario",
           "picker": {
             "headers": {
-              "username": "Nombre de usuario"
+              "username": "Nombre de usuario",
+              "group": "Grupo",
+              "system": "Sistema",
+              "is_active": "Activo"
             }
+          },
+          "editor": {
+            "username": "Nombre de usuario",
+            "password": "Contraseña",
+            "change_password": "Cambiar contraseña",
+            "update_user": "Actualizar",
+            "id": "ID",
+            "owner": "Propietario",
+            "group": "Grupo",
+            "active": "Activo",
+            "confirm_user_deletion_title": "¿Eliminar {name}?"
+          },
+          "add_user": {
+            "password": "Contraseña",
+            "password_not_match": "Las contraseñas no coinciden",
+            "local_only": "Solo local",
+            "create": "Crear"
+          },
+          "change_password": {
+            "caption": "Cambiar contraseña",
+            "new_password": "Nueva contraseña",
+            "change": "Cambiar",
+            "password_no_match": "Las contraseñas no coinciden"
+          },
+          "change_username": {
+            "change": "Cambiar"
           }
         },
         "infrared": {
@@ -1535,38 +1939,799 @@
           },
           "configuration_page": {
             "download_backup_action": "Descargar",
-            "options_title": "Opciones"
+            "options_title": "Opciones",
+            "custom_seconds": "Personalizado",
+            "timeout_custom": "Personalizado"
+          },
+          "device_page": {
+            "tabs": {
+              "signature": "Firma"
+            }
+          },
+          "clusters": {
+            "tabs": {
+              "commands": "Comandos"
+            }
+          },
+          "device_pairing_card": {
+            "CONFIGURED_status_text": "Inicializando"
+          },
+          "groups": {
+            "endpoint": "Punto de conexión"
+          },
+          "visualization": {
+            "area": "Área",
+            "coordinator": "Coordinador"
+          },
+          "neighbors": {
+            "name": "Nombre",
+            "depth": "Profundidad"
+          }
+        },
+        "application_credentials": {
+          "editor": {
+            "add": "Añadir",
+            "domain": "Integración",
+            "name": "Nombre",
+            "client_id": "ID de cliente de OAuth"
+          },
+          "picker": {
+            "headers": {
+              "name": "Nombre",
+              "client_id": "ID de cliente de OAuth",
+              "application": "Integración"
+            }
+          }
+        },
+        "mqtt": {
+          "publish": "Publicar"
+        },
+        "bluetooth": {
+          "status_warning": "Advertencia",
+          "scanning_mode_none": "ninguno",
+          "address": "Dirección",
+          "name": "Nombre",
+          "source": "Fuente",
+          "updated": "Actualizado",
+          "area": "Área",
+          "scanners": "Escáneres",
+          "navigation": {
+            "connections": "Conexiones"
+          }
+        },
+        "radio_frequency": {
+          "name": "Nombre",
+          "type": "Tipo",
+          "last_used": "Último uso"
+        },
+        "serial": {
+          "connected": "Conectado",
+          "available": "Disponible",
+          "disconnected": "Desconectado",
+          "fields": {
+            "description": "Descripción"
+          }
+        },
+        "modbus": {
+          "connections": "Conexiones",
+          "state_connected": "Conectado",
+          "state_not_connected": "No conectado",
+          "state_open": "Abierto",
+          "state_closed": "Cerrado"
+        },
+        "thread": {
+          "more_info": "Más información"
+        },
+        "ssdp": {
+          "name": "Nombre"
+        },
+        "matter": {
+          "panel": {
+            "options_title": "Opciones",
+            "mobile_app_commisioning_action": "Iniciar",
+            "commission_device_action": "Añadir",
+            "add_shared_device_action": "Añadir",
+            "prompts": {
+              "network_name": {
+                "confirm": "Continuar"
+              },
+              "passcode": {
+                "input_label": "Código"
+              },
+              "commission_device": {
+                "input_label": "Código",
+                "confirm": "Añadir"
+              }
+            }
+          },
+          "visualization": {
+            "node_id": "ID del nodo",
+            "network": "Red",
+            "role": "Rol",
+            "status": "Estado",
+            "model": "Modelo",
+            "area": "Área",
+            "last_seen": "Última aparición",
+            "strength": {
+              "strong": "Fuerte",
+              "medium": "Medio",
+              "weak": "Débil",
+              "none": "Ninguno",
+              "unknown": "Desconocido"
+            },
+            "roles": {
+              "unassigned": "Sin asignar"
+            }
+          },
+          "device_info": {
+            "node_id": "ID del nodo"
+          },
+          "network_type": {
+            "unknown": "Desconocido"
+          },
+          "node_type": {
+            "unknown": "Desconocido"
+          },
+          "open_commissioning_window": {
+            "copy_code": "Copiar código"
+          },
+          "lock": {
+            "users": {
+              "name": "Nombre",
+              "status": "Estado",
+              "type": "Tipo",
+              "credentials": "Credenciales",
+              "user_status": {
+                "available": "Disponible",
+                "occupied_enabled": "Habilitado",
+                "occupied_disabled": "Deshabilitado"
+              }
+            },
+            "credentials": {
+              "type": "Tipo",
+              "data": "Código PIN",
+              "types": {
+                "pin": "Código PIN"
+              }
+            },
+            "events": {
+              "sources": {
+                "auto": "Automático"
+              }
+            }
+          }
+        },
+        "analytics": {
+          "caption": "Análisis",
+          "preferences": {
+            "base": {
+              "title": "Análisis básico"
+            },
+            "usage": {
+              "title": "Uso"
+            },
+            "snapshots": {
+              "alert": {
+                "title": "Importantes"
+              }
+            }
+          }
+        },
+        "entity_id_format": {
+          "card": {
+            "preview": "Ejemplos",
+            "examples": {
+              "thermostat": {
+                "entity": "Temperatura"
+              }
+            },
+            "editor": {
+              "label": "Formato",
+              "add": "Añadir"
+            }
+          }
+        },
+        "network": {
+          "caption": "Red",
+          "supervisor": {
+            "open": "Abierto",
+            "static": "Estático",
+            "auto": "Automático",
+            "disabled": "Deshabilitado",
+            "custom_dns": "Personalizado"
+          },
+          "http": {
+            "save": "Guardar",
+            "reverted_action": "Revise el cambio",
+            "sections": {
+              "advanced": "Más opciones"
+            }
+          }
+        },
+        "storage": {
+          "caption": "Almacenamiento",
+          "used_space": "Almacenamiento",
+          "segments": {
+            "system": "Sistema",
+            "share": "Compartir"
+          },
+          "network_mounts": {
+            "documentation": "Documentación",
+            "connect": "Conectar",
+            "update": "Actualizar",
+            "mount_usage": {
+              "share": "Compartir"
+            },
+            "options": {
+              "name": {
+                "title": "Nombre"
+              },
+              "type": {
+                "title": "Tipo"
+              },
+              "usage": {
+                "title": "Uso"
+              },
+              "read_only": {
+                "title": "Solo lectura"
+              },
+              "username": {
+                "title": "Nombre de usuario"
+              },
+              "password": {
+                "title": "Contraseña"
+              }
+            }
+          }
+        },
+        "lorawan": {
+          "application": "Aplicación",
+          "overview": {
+            "connections": "Conexiones"
           }
         }
       },
       "lovelace": {
         "strategy": {
           "light": {
+            "on": "Activado",
             "off": "Desactivada"
           },
           "security": {
             "activity": "Actividad"
+          },
+          "areas": {
+            "groups": {
+              "security": "Seguridad",
+              "actions": "Acciones"
+            }
+          },
+          "home": {
+            "summary_list": {
+              "alerts": "Alertas"
+            },
+            "automations": "Automatizaciones"
+          }
+        },
+        "cards": {
+          "todo-list": {
+            "unchecked_items": "Activo",
+            "checked_items": "Completado",
+            "add_item": "Agregar ítem",
+            "today": "Hoy"
+          },
+          "picture-elements": {
+            "url": "Open window to {url_path}"
+          },
+          "map": {
+            "overview": {
+              "people": "Personas",
+              "zones": "Zonas",
+              "activity": "Actividad",
+              "show_more": "Mostrar más",
+              "no_activity": "Sin actividad reciente"
+            }
+          },
+          "energy": {
+            "loading": "Cargando…",
+            "energy_sources_table": {
+              "source": "Fuente",
+              "cost": "Coste"
+            },
+            "energy_devices_detail_graph": {
+              "other": "Otro"
+            }
+          }
+        },
+        "unused_entities": {
+          "state_icon": "Estado"
+        },
+        "menu": {
+          "help": "Ayuda",
+          "exit_edit_mode": "Finalizado",
+          "close": "Cerrar",
+          "create_automation": "Crear automatización"
+        },
+        "editor": {
+          "common": {
+            "edit": "Editar",
+            "clear": "Borrar",
+            "add": "Añadir",
+            "none": "Ninguno"
+          },
+          "raw_editor": {
+            "save": "Guardar",
+            "unsaved_changes": "Cambios sin guardar",
+            "saved": "Guardado",
+            "reload": "Recargar"
+          },
+          "edit_lovelace": {
+            "title": "Título"
+          },
+          "edit_view": {
+            "tab_settings": "Configuración",
+            "tab_visibility": "Visibilidad",
+            "type": "Diseño",
+            "convert_view_action": "Crear",
+            "background": {
+              "attachment": {
+                "options": {
+                  "fixed": "Corregido"
+                }
+              }
+            }
+          },
+          "edit_view_header": {
+            "settings": {
+              "layout": "Diseño",
+              "badges_position_options": {
+                "top": "Superior"
+              }
+            }
+          },
+          "edit_card": {
+            "unsaved_changes": "Tienes cambios sin guardar",
+            "edit": "Editar",
+            "clear": "Borrar",
+            "delete": "Eliminar",
+            "copy": "Copiar",
+            "duplicate": "Duplicado",
+            "options": "Más opciones",
+            "tab_config": "Configuración",
+            "tab_visibility": "Visibilidad",
+            "tab_layout": "Diseño"
+          },
+          "select_view": {
+            "dashboard_label": "Panel de control",
+            "views_label": "Ver"
+          },
+          "edit_section": {
+            "tab_strategy": "Configuración",
+            "settings": {
+              "background_color_default": "Predeterminado",
+              "theme": "Tema"
+            }
+          },
+          "save_config": {
+            "close": "Cerrar"
+          },
+          "action-editor": {
+            "pipeline_id": "Asistente",
+            "actions": {
+              "default_action": "Predeterminado",
+              "navigate": "Navegar",
+              "url": "URL",
+              "none": "Nada"
+            }
+          },
+          "condition-editor": {
+            "condition": {
+              "view_columns": {
+                "max": "Máximo"
+              },
+              "screen": {
+                "breakpoints_list": {
+                  "mobile": "Móvil",
+                  "tablet": "Tableta",
+                  "desktop": "Escritorio"
+                }
+              },
+              "time": {
+                "label": "Hora"
+              },
+              "location": {
+                "label": "Ubicación",
+                "target": "Zonas"
+              },
+              "user": {
+                "label": "Usuario"
+              },
+              "template": {
+                "label": "Plantilla"
+              },
+              "zone": {
+                "label": "Zona"
+              }
+            }
+          },
+          "card": {
+            "entities": {
+              "secondary_info_values": {
+                "last-updated": "Última actualización",
+                "state": "Estado",
+                "area": "Área"
+              },
+              "entity_row": {
+                "button": "Botón"
+              }
+            },
+            "area": {
+              "name": "Área"
+            },
+            "calendar": {
+              "name": "Calendario",
+              "views": {
+                "dayGridWeek": "Semana",
+                "dayGridDay": "Día"
+              },
+              "add_event": {
+                "size": {
+                  "s": "Pequeño",
+                  "m": "Medio",
+                  "l": "Grande"
+                }
+              }
+            },
+            "conditional": {
+              "card": "Tarjeta"
+            },
+            "config": {
+              "optional": "opcional"
+            },
+            "empty_state": {
+              "style": "Estilo",
+              "content": "Contenido",
+              "style_options": {
+                "card": "Tarjeta"
+              }
+            },
+            "button": {
+              "name": "Botón"
+            },
+            "glance": {
+              "columns": "Columnas"
+            },
+            "grid": {
+              "title": "Título",
+              "columns": "Columnas"
+            },
+            "logbook": {
+              "name": "Actividad",
+              "name_detail_options": {
+                "auto": "Automático",
+                "none": "Ninguno"
+              }
+            },
+            "energy-date-selection": {
+              "vertical_opening_directions": {
+                "auto": "Automático",
+                "up": "En funcionamiento",
+                "down": "Inactivo"
+              },
+              "opening_directions": {
+                "auto": "Automático"
+              }
+            },
+            "energy-sankey": {
+              "layout_directions": {
+                "auto": "Automático"
+              }
+            },
+            "statistics-graph": {
+              "period": "Período",
+              "unit": "Unidad",
+              "stat_type_labels": {
+                "state": "Estado",
+                "change": "Cambiar"
+              },
+              "chart_type_labels": {
+                "line": "Línea"
+              },
+              "periods": {
+                "auto": "Automático",
+                "hour": "Hora",
+                "day": "Día",
+                "week": "Semana"
+              }
+            },
+            "statistic": {
+              "period": "Período",
+              "stat_type_labels": {
+                "change": "Cambiar"
+              },
+              "periods": {
+                "today": "Hoy",
+                "yesterday": "Ayer",
+                "this_week": "Esta semana",
+                "last_month": "El mes pasado",
+                "last_year": "El año pasado"
+              }
+            },
+            "light": {
+              "name": "Claro"
+            },
+            "generic": {
+              "maximum": "Máximo",
+              "name": "Nombre",
+              "title": "Título",
+              "theme": "Tema",
+              "unit": "Unidad",
+              "url": "URL",
+              "state": "Estado",
+              "search": "Búsqueda",
+              "features": "Características",
+              "actions": "Acciones",
+              "content": "Contenido",
+              "camera_view_options": {
+                "auto": "Automático",
+                "live": "En vivo"
+              }
+            },
+            "heading": {
+              "heading_style_options": {
+                "title": "Título",
+                "subtitle": "Subtítulo"
+              },
+              "entity_config": {
+                "visibility": "Visibilidad"
+              },
+              "button_config": {
+                "text": "Texto",
+                "visibility": "Visibilidad"
+              }
+            },
+            "shortcut": {
+              "label": "Etiqueta",
+              "card_description": "Descripción",
+              "text": "Texto"
+            },
+            "map": {
+              "name": "Mapa",
+              "show_all": "Mostrar todo",
+              "source": "Fuente",
+              "theme_modes": {
+                "auto": "Automático",
+                "light": "Claro",
+                "dark": "Oscuro"
+              },
+              "map_styles": {
+                "default": "Predeterminado"
+              },
+              "label_modes": {
+                "name": "Nombre",
+                "state": "Estado"
+              }
+            },
+            "markdown": {
+              "content": "Contenido",
+              "style": "Estilo",
+              "style_options": {
+                "card": "Tarjeta"
+              }
+            },
+            "clock": {
+              "name": "Reloj",
+              "clock_sizes": {
+                "small": "Pequeño",
+                "medium": "Medio",
+                "large": "Grande"
+              },
+              "date": {
+                "label": "Fecha",
+                "sections": {
+                  "weekday": "Día de la semana",
+                  "day": "Día"
+                }
+              },
+              "ticks": {
+                "none": {
+                  "label": "Ninguno"
+                },
+                "hour": {
+                  "label": "Hora"
+                }
+              },
+              "face_style": {
+                "numbers_upright": {
+                  "label": "Números"
+                }
+              }
+            },
+            "sensor": {
+              "graph_options": {
+                "none": "Ninguno",
+                "line": "Línea"
+              }
+            },
+            "todo-list": {
+              "sort_modes": {
+                "none": "Predeterminado"
+              }
+            },
+            "weather-forecast": {
+              "daily": "Diariamente",
+              "hourly": "Cada hora"
+            }
+          },
+          "elements": {
+            "style": "Estilo",
+            "filter": "Filtrar"
+          },
+          "badge": {
+            "entity": {
+              "displayed_elements_options": {
+                "name": "Nombre",
+                "state": "Estado"
+              }
+            }
+          },
+          "features": {
+            "name": "Características",
+            "types": {
+              "button": {
+                "label": "Botón"
+              },
+              "media-player-source": {
+                "sources": "Fuentes"
+              },
+              "vacuum-commands": {
+                "commands": "Comandos"
+              },
+              "climate-preset-modes": {
+                "style": "Estilo"
+              },
+              "counter-actions": {
+                "actions": "Acciones",
+                "actions_list": {
+                  "reset": "Restablecer"
+                }
+              },
+              "select-options": {
+                "options": "Opciones"
+              },
+              "numeric-input": {
+                "style": "Estilo"
+              },
+              "lawn-mower-commands": {
+                "commands": "Comandos"
+              },
+              "update-actions": {
+                "backup_options": {
+                  "ask": "Preguntar"
+                }
+              },
+              "area-controls": {
+                "controls_options": {
+                  "cover-gate": "Puentes de calidad"
+                }
+              },
+              "temperature-forecast": {
+                "forecast_type_options": {
+                  "daily": "Diariamente",
+                  "hourly": "Cada hora"
+                }
+              },
+              "precipitation-forecast": {
+                "precipitation_type_options": {
+                  "amount": "Importe"
+                }
+              }
+            }
+          },
+          "heading-badges": {
+            "types": {
+              "button": {
+                "label": "Botón"
+              }
+            }
+          },
+          "strategy": {
+            "iframe": {
+              "url": "URL"
+            }
+          },
+          "cardpicker": {
+            "no_description": "No hay descripción disponible.",
+            "suggestions_title": "Sugerencias",
+            "community_title": "Comunidad",
+            "suggestions": {
+              "periods": {
+                "last_7d": "Últimos 7 días",
+                "last_30d": "Últimos 30 días",
+                "last_year": "El año pasado"
+              }
+            }
+          },
+          "badge_picker": {
+            "no_description": "No hay descripción disponible.",
+            "custom_badge": "Comunidad"
+          }
+        },
+        "components": {
+          "energy_period_selector": {
+            "now": "Ahora",
+            "previous": "Anterior",
+            "next": "Siguiente"
           }
         }
       },
       "profile": {
+        "localization_header": "Localización",
+        "browser_settings": "Este navegador",
         "customize_sidebar": {
           "button": "Editar"
         },
         "language": {
-          "header": "Idioma"
+          "header": "Idioma",
+          "dropdown_label": "Idioma"
         },
         "themes": {
+          "header": "Tema",
           "dropdown_label": "Tema",
           "dark_mode": {
-            "auto": "Automático"
+            "auto": "Automático",
+            "light": "Claro",
+            "dark": "Oscuro"
           }
         },
         "mfa": {
+          "disable": "Deshabilitar",
           "enable": "Habilitar"
         },
         "mfa_setup": {
           "close": "Cerrar"
+        },
+        "tabs": {
+          "security": "Seguridad"
+        },
+        "edit_profile": {
+          "name": "Nombre"
+        },
+        "number_format": {
+          "formats": {
+            "none": "Ninguno"
+          }
+        },
+        "time_format": {
+          "formats": {
+            "24": "24 horas"
+          }
+        },
+        "time_zone": {
+          "header": "Zona horaria",
+          "dropdown_label": "Zona horaria"
+        },
+        "dashboard": {
+          "header": "Panel de control",
+          "dropdown_label": "Panel de control",
+          "lovelace": "Resumen",
+          "home": "Inicio"
+        },
+        "change_password": {
+          "header": "Cambiar contraseña",
+          "current_password": "Contraseña actual",
+          "new_password": "Nueva contraseña",
+          "confirm_new_password": "Confirmar nueva contraseña",
+          "error_required": "Requerido"
+        },
+        "refresh_tokens": {
+          "created_at": "Creado {date}",
+          "expires_in": "Caduca el {date}"
+        },
+        "long_lived_access_tokens": {
+          "created": "Creado {date}",
+          "create": "Crear token",
+          "name": "Nombre"
         }
       },
       "page-onboarding": {
@@ -1576,12 +2741,37 @@
         "user": {
           "required_field": "Requerido",
           "data": {
-            "name": "Nombre"
+            "name": "Nombre",
+            "username": "Nombre de usuario",
+            "password": "Contraseña"
+          },
+          "create_account": "Crear cuenta",
+          "error": {
+            "password_not_match": "Las contraseñas no coinciden"
+          }
+        },
+        "core-config": {
+          "osm_privacy_policy": "Política de privacidad",
+          "location_name_default": "Inicio",
+          "finish": "Siguiente"
+        },
+        "analytics": {
+          "finish": "Siguiente"
+        },
+        "restore": {
+          "folders": "Carpetas",
+          "restore": "Restaurar",
+          "retry": "Reintentar",
+          "details": {
+            "summary": {
+              "content": "Contenido"
+            }
           }
         }
       },
       "energy": {
         "title": {
+          "overview": "Resumen",
           "now": "Ahora"
         },
         "setup": {
@@ -1594,13 +2784,71 @@
       },
       "marketplace": {
         "warning": {
-          "go_back": "Volver"
+          "go_back": "Volver",
+          "continue": "Continuar"
         },
         "filters": {
+          "status": "Estado",
+          "type": "Tipo",
           "source": "Fuente"
         },
         "dialog_custom_repositories": {
           "type": "Tipo"
+        },
+        "common": {
+          "install": "Instalar",
+          "reload": "Recargar",
+          "repository": "Repositorio",
+          "retry": "Reintentar",
+          "show": "Mostrar detalles",
+          "type": {
+            "integration": "Integración",
+            "plugin": "Panel de control",
+            "theme": "Tema",
+            "template": "Plantilla"
+          }
+        },
+        "dashboard": {
+          "repository_not_found": "Repositorio no encontrado"
+        },
+        "github": {
+          "connect": "Conectar GitHub"
+        },
+        "column": {
+          "name": "Nombre del repositorio",
+          "installed_version": "Versión instalada",
+          "status": "Estado",
+          "type": "Tipo",
+          "source": "Fuente",
+          "last_updated": "Actividad",
+          "actions": "Acciones"
+        },
+        "dialog_install": {
+          "release": "Versión"
+        },
+        "discover": {
+          "popular": "Populares"
+        },
+        "tabs": {
+          "discover": "Descubrir",
+          "browse": "Examinar",
+          "installed": "Instalado"
+        },
+        "repository": {
+          "status": {
+            "not_installed": "No instalado"
+          },
+          "next_step": {
+            "set_up": "Configurar"
+          }
+        },
+        "repository_status": {
+          "installed": "Instalado",
+          "new": "Nuevo",
+          "default": "Disponible"
+        },
+        "menu": {
+          "documentation": "Documentación"
         }
       },
       "app": {
@@ -1618,6 +2866,62 @@
           "severity": {
             "label": "Gravedad",
             "warning": "Advertencia"
+          }
+        }
+      },
+      "todo": {
+        "create_list": "Crear lista",
+        "add_item": "Agregar ítem"
+      },
+      "page-authorize": {
+        "initializing": "Inicializando",
+        "help": "Ayuda",
+        "form": {
+          "unknown_error": "Ocurrió un error",
+          "previous": "Anterior",
+          "hide_password": "Ocultar contraseña",
+          "show_password": "Mostrar contraseña",
+          "providers": {
+            "homeassistant": {
+              "step": {
+                "init": {
+                  "data": {
+                    "username": "Nombre de usuario",
+                    "password": "Contraseña"
+                  }
+                }
+              }
+            },
+            "trusted_networks": {
+              "step": {
+                "init": {
+                  "data": {
+                    "user": "Usuario"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "page-demo": {
+        "cards": {
+          "demo": {
+            "demo_by": "por {name}"
+          }
+        },
+        "config": {
+          "arsaboo": {
+            "labels": {
+              "information": "Información",
+              "activity": "Actividad",
+              "volume": "Volumen"
+            }
+          },
+          "sections": {
+            "titles": {
+              "updates": "Actualizaciones"
+            }
           }
         }
       }
@@ -1839,6 +3143,75 @@
     },
     "notification_toast": {
       "dismiss": "Descartar"
+    },
+    "backup": {
+      "upload_backup": "Subir copia de seguridad"
+    },
+    "card_features": {
+      "area_controls": {
+        "light": {
+          "on": "Encender las luces de la zona",
+          "off": "Apagar las luces de la zona"
+        },
+        "fan": {
+          "on": "Encender los ventiladores de la zona",
+          "off": "Apagar los ventiladores de la zona"
+        },
+        "switch": {
+          "on": "Encender los interruptores de la zona",
+          "off": "Apagar los interruptores de la zona"
+        },
+        "cover-awning": {
+          "on": "Abrir los toldos de la zona",
+          "off": "Cerrar los toldos de la zona"
+        },
+        "cover-blind": {
+          "on": "Abrir las persianas de la zona",
+          "off": "Cerrar las persianas de la zona"
+        },
+        "cover-curtain": {
+          "on": "Abrir las cortinas de la zona",
+          "off": "Cerrar las cortinas de la zona"
+        },
+        "cover-damper": {
+          "on": "Abrir los amortiguadores de la zona",
+          "off": "Cerrar los amortiguadores de la zona"
+        },
+        "cover-door": {
+          "on": "Abrir las puertas de la zona",
+          "off": "Cerrar las puertas de la zona"
+        },
+        "cover-garage": {
+          "on": "Abrir la puerta del garaje",
+          "off": "Cerrar la puerta del garaje"
+        },
+        "cover-gate": {
+          "on": "Abrir las puertas de acceso de la zona",
+          "off": "Cerrar las puertas de acceso de la zona"
+        },
+        "cover-shade": {
+          "on": "Abrir las sombras de la zona",
+          "off": "Cerrar las sombras de la zona"
+        },
+        "cover-shutter": {
+          "on": "Abrir las contraventanas de la zona",
+          "off": "Cerrar las contraventanas de la zona"
+        },
+        "cover-window": {
+          "on": "Abrir las ventanas de la zona",
+          "off": "Cerrar las ventanas de la zona"
+        }
+      }
+    }
+  },
+  "landing-page": {
+    "show_details": "Mostrar detalles",
+    "hide_details": "Ocultar detalles",
+    "network_issue": {
+      "failed": "Fallido"
+    },
+    "logs": {
+      "retry": "Reintentar"
     }
   }
 }
