@@ -1768,54 +1768,257 @@
             "choose_inclusion_strategy": "כיצד ברצונך להוסיף את ההתקן?",
             "add_device_failed": "כשל בהוספת התקן",
             "inclusion_failed": "לא ניתן היה להוסיף את ההתקן.",
+            "getting_device_information": "איסוף מידע על המכשיר",
+            "saving_device": "שמירת המכשיר",
+            "check_logs": "אנא בדוק את הלוגים למידע נוסף.",
+            "timeout_error": "לא נמצא מכשיר לאחר {minutes} דקות. אנא בדוק את המכשיר ונסה שוב.",
             "qr": {
               "manual": {
+                "title": "הזן קוד QR ידנית",
+                "text": "ניתן לסרוק את קוד ה-QR עם סורק QR אחר ולהדביק את הקוד כאן.",
                 "placeholder": "קוד"
-              }
+              },
+              "scan_code": "סרוק קוד QR",
+              "other_add_options": "אפשרויות הוספה אחרות",
+              "invalid_code": "קוד QR לא תקף ({code})",
+              "unsupported_code": "קוד QR זה אינו נתמך \"{code}\""
             },
             "configure_device": {
+              "title": "הוסף מכשיר",
               "device_name": "שם",
-              "device_area": "אזור"
+              "device_area": "אזור",
+              "choose_network_type": "בחר סוג רשת",
+              "long_range_description": "חיבור ישיר ל-Home Assistant לכיסוי מורחב, ללא רשת רשת-רשת.",
+              "mesh_label": "רשת רשת-רשת",
+              "mesh_description": "מכשירים משדרים אותות זה לזה, מה שמשפר את הכיסוי והאמינות.",
+              "add_device": "הוסף מכשיר",
+              "save_device_failed": "כשל בשמירת מידע המכשיר החדש"
+            },
+            "select_method": {
+              "qr_code_webcam": "סרוק קוד QR באמצעות מצלמת האינטרנט",
+              "qr_code_webcam_description": "מצא וסרוק את הקוד על המכשיר שלך.",
+              "qr_code_manual": "הזן קוד QR ידנית",
+              "qr_code_manual_description": "ניתן לסרוק את קוד ה-QR עם סורק QR אחר ולהדביק את הקוד.",
+              "search_device": "חפש מכשיר",
+              "search_device_description": "השתמש באפשרות זו כדי לכלול ידנית מכשיר שאין לו קוד QR של SmartStart."
+            },
+            "specific_device": {
+              "title": "חיפוש מכשיר",
+              "turn_on_device": "הפעל את המכשיר",
+              "turn_on_device_description": "אם המכשיר שלך כבר מופעל, ייתכן שתצטרך לכבות אותו ולהפעיל אותו שוב. אם אינך בטוח, עיין במדריך למכשיר שלך.",
+              "add_another_z_wave_device": "הוסף מכשיר Z-Wave נוסף",
+              "close_description": "אתה מוזמן לסגור את המסך הזה, מכיוון שהתהליך הזה ימשיך ברקע."
+            },
+            "select_strategy": {
+              "title": "בחר אסטרטגיית אבטחה",
+              "default_label": "מאובטח אם אפשר",
+              "default_description": "דורש אינטראקציה של המשתמש במהלך ההכללה. מהיר ומאובטח עם S2 כאשר נתמך. מאפשר לבחור ידנית אילו מפתחות אבטחה להעניק. חזרה ל-S0 הישן או ללא הצפנה בעת הצורך.",
+              "s0_label": "מאובטח ישן",
+              "s0_description": "משתמש באבטחת S0 הישנה, שהיא מאובטחת אך איטית בגלל עומס רב. מאפשר להכליל באופן מאובטח מכשירים התומכים ב-S2 שלא הצליחו להיכלל עם S2.",
+              "insecure_label": "לא מאובטח",
+              "insecure_description": "אל תשתמש בהצפנה.",
+              "inclusion_strategy": "אסטרטגיית הכללה: {strategy}"
+            },
+            "validate_dsk_pin": {
+              "title": "אמת את המפתח",
+              "text": "מצא את המפתח על המכשיר או במדריך והזן את קוד ה-PIN בן 5 הספרות.",
+              "placeholder": "PIN"
+            },
+            "added_insecure": {
+              "title": "המכשיר נוסף באופן לא מאובטח",
+              "text": "המכשיר {name} נוסף לרשת Z-Wave שלך.",
+              "added_insecurely_text": "{deviceName} נוסף ללא הכללה מאובטחת. עדיין ניתן להשתמש במכשיר שלך.",
+              "try_again_text": "ניתן לנסות שוב על ידי הסרת המכשיר והוספתו שוב.",
+              "view_device": "הצג מכשיר",
+              "low_security_reason": {
+                "0": "אתחול האבטחה בוטל על ידי המשתמש.",
+                "1": "מפתחות האבטחה הנדרשים לא הוגדרו בדרייבר.",
+                "2": "לא סופקו קריאים חוזרים של משתמש אבטחת S2 (או מידע אספקה) כדי להעניק מחלקות אבטחה ו/או לאמת את ה-DSK.",
+                "3": "הודעה צפויה לא התקבלה בתוך זמן ההמתנה המתאים.",
+                "4": "לא היה התאמה אפשרית בפרמטרי ההצפנה בין הבקר לצומת.",
+                "5": "אתחול האבטחה בוטל על ידי הצומת שהוכלל.",
+                "6": "קוד ה-PIN היה שגוי, ולכן הצומת שהוכלל לא הצליח לפענח את פקודות חילופי המפתחות.",
+                "7": "הייתה אי-התאמה במפתחות האבטחה בין הבקר לצומת.",
+                "8": "אירעה שגיאה לא ידועה."
+              }
+            },
+            "grant_security_classes": {
+              "title": "מחלקות אבטחה",
+              "description": "המכשיר ביקש את מחלקות האבטחה הבאות"
             }
           },
           "provisioned": {
+            "caption": "מכשירים מאופשרים",
             "name": "שם",
+            "dsk": "DSK",
+            "security_classes": "מחלקות אבטחה",
+            "unprovision": "ביטול אפשרות",
             "included": "כלול",
-            "active": "פעיל"
+            "not_included": "לא נכלל",
+            "confirm_unprovision_title": "להסיר מכשיר?",
+            "confirm_unprovision_text": "מכשיר זה יוסר לצמיתות מרשת Z-Wave שלך.",
+            "confirm_unprovision_text_included": "מכשיר זה יוסר לצמיתות מ-Home Assistant ומרשת Z-Wave שלך.",
+            "active": "פעיל",
+            "load_failed": "אירעה שגיאה לא ידועה בעת טעינת המכשירים המאופשרים."
           },
           "security_classes": {
             "None": {
               "title": "אין"
+            },
+            "S2_Unauthenticated": {
+              "title": "S2 לא מאומת",
+              "description": "כמו S2 מאומת, אך ללא אימות שהמכשיר הנכון נכלל"
+            },
+            "S2_Authenticated": {
+              "title": "S2 מאומת",
+              "description": "דוגמה: תאורה, חיישנים ומערכות אבטחה"
+            },
+            "S2_AccessControl": {
+              "title": "S2 בקרת גישה",
+              "description": "דוגמה: מנעולי דלתות ודלתות מוסך"
+            },
+            "S0_Legacy": {
+              "title": "S0 מורשת",
+              "description": "דוגמה: מנעולי דלתות מורשת ללא תמיכה ב-S2"
             }
           },
           "rebuild_network_routes": {
+            "title": "בנייה מחדש של מסלולים עבור רשת Z-Wave שלך",
+            "introduction": "התחל בנייה מחדש של מסלולים ברשת Z-Wave שלך. בנייה מחדש של מסלולים תגרום לכל המכשירים לחשב מחדש את המסלולים חזרה לבקר. מומלץ לבצע זאת אם הזזת לאחרונה מכשירים או את הבקר שלך.",
+            "traffic_warning": "תהליך הבנייה מחדש יוצר כמות גדולה של תעבורה ברשת Z-Wave שלך. ייתכן שמכשירים יגיבו באיטיות (או שלא יגיבו כלל) בזמן שהבנייה מחדש מתבצעת.",
+            "start_rebuilding_routes": "התחלת בנייה מחדש של מסלולים",
+            "in_progress": "בנייה מחדש של מסלולי הרשת בתהליך. זה ייקח זמן מה.",
+            "run_in_background": "ניתן לסגור את החלון הזה והבנייה מחדש של מסלולי הרשת תימשך ברקע.",
+            "stop_rebuilding_routes": "עצירת בנייה מחדש של מסלולים",
+            "rebuilding_routes_complete": "המסלולים נבנו מחדש.",
+            "rebuilding_routes_failed": "כשל בבניית מחדש של הנתיבים. מידע נוסף עשוי להיות זמין ביומנים.",
+            "rebuilding_routes_cancelled": "בניית מחדש של נתיבי הרשת בוטלה.",
             "progress": {
-              "failed": "{count} נכשל"
+              "in_progress": "{count} בתהליך",
+              "completed": "{count} הושלם",
+              "failed": "{count} נכשל",
+              "skipped": "{count} דולג"
+            },
+            "details": {
+              "pending": "{count} התקנים ממתינים",
+              "done": "{count} התקנים הושלמו",
+              "failed": "{count} התקנים כשלו",
+              "skipped": "{count} התקנים דולגו",
+              "no_devices": "אין התקנים"
             }
           },
           "update_firmware": {
+            "title": "עדכון קושחת ההתקן",
+            "warning": "אזהרה: עדכוני קושחה עלולים להפוך את ההתקן שלך לבלתי שמיש אם לא תפעל לפי הנחיות היצרן כראוי. צוותי ה-Home Assistant ו-Z-Wave JS אינם נושאים באחריות כלשהי לנזקים להתקן שלך כתוצאה מעדכון הקושחה, ולא יוכלו לסייע לך אם ההתקן שלך יהפוך לבלתי שמיש. האם עדיין רוצה להמשיך?",
+            "warning_controller": "אזהרה: עדכוני קושחה עלולים להפוך את המתאם שלך לבלתי שמיש אם לא תשתמש בקבצי הקושחה הנכונים, או אם תנסה לעצור את עדכון הקושחה לפני שהוא יסתיים. צוותי ה-Home Assistant ו-Z-Wave JS אינם נושאים באחריות כלשהי לנזקים למתאם שלך כתוצאה מעדכון הקושחה, ולא יוכלו לסייע לך אם המתאם שלך יהפוך לבלתי שמיש. האם עדיין רוצה להמשיך?",
+            "introduction": "בחר את קובץ הקושחה שברצונך להשתמש בו כדי לעדכן את {device}.",
+            "introduction_controller": "בחר את קובץ הקושחה שברצונך להשתמש בו כדי לעדכן את {device}. שים לב שמשעה שתתחיל עדכון קושחה, עליך להמתין עד שהעדכון יסתיים.",
+            "firmware_target_intro": "בחר את יעד הקושחה (0 עבור השבב Z-Wave, ≥1 עבור שבבים אחרים אם קיימים) עבור עדכון זה.",
+            "firmware_target": "יעד הקושחה (שבב)",
+            "uploading": "מעלה את {name}. אנא אל תסגור חלון זה.",
+            "device_asleep": "ההתקן ישן. העיר את ההתקן כדי להתחיל את העדכון.",
+            "upload_firmware": "העלה קושחה",
+            "upload_failed": "העלאה כשלה",
+            "begin_update": "התחל עדכון קושחה",
+            "queued": "עדכון הקושחה מוכן להישלח ל-{device}, אך ההתקן ישן; העיר את ההתקן כדי להתחיל את העדכון.",
+            "close_queued": "אם תסגור חלון זה, העדכון ימשיך להיות בתור ברקע ויתחיל אוטומטית משעה שההתקן יתעורר.",
+            "awake": "עדכון הקושחה אמור להתחיל להישלח ל-{device} בקרוב.",
+            "close": "אם תסגור חלון זה, העדכון ימשיך ברקע.",
+            "in_progress": "עדכון הקושחה ב-{device} בתהליך ({progress}%).",
+            "abort": "בטל עדכון קושחה",
+            "abort_failed": "ביטול כשל",
+            "confirm_abort": "האם אתה בטוח שברצונך לבטל את עדכון הקושחה ב-{device}?",
             "finished_status": {
+              "success": "עדכון הקושחה ב-{device} הצליח: {message}.",
+              "error": "לא ניתן לעדכן את הקושחה ב-{device}: {message}.",
+              "try_again": "כדי לנסות שוב את עדכון הקושחה, בחר את קובץ הקושחה החדש שברצונך להשתמש בו.",
+              "done": "עדכון הקושחה הושלם! אם ברצונך לנסות עדכון קושחה נוסף על ההתקן הזה, אנא המתן עד שההתקן יעבור ראיון מחדש.",
+              "done_controller": "עדכון הקושחה הושלם! האדפטר שלך יופעל מחדש והרשת שלך לא תהיה זמינה לזמן קצר.",
               "Error_Timeout": "פקיעת זמן ביצוע",
+              "Error_Checksum": "שגיאת סכום בדיקה",
+              "Error_TransmissionFailed": "העברה כשלה",
+              "Error_InvalidManufacturerID": "מזהה יצרן לא תקין",
+              "Error_InvalidFirmwareID": "מזהה קושחה לא תקין",
+              "Error_InvalidFirmwareTarget": "יעד הקושחה לא תקין",
+              "Error_InvalidHeaderInformation": "מידע כותרת לא תקין",
+              "Error_InvalidHeaderFormat": "פורמט כותרת לא תקין",
+              "Error_InsufficientMemory": "זיכרון לא מספיק",
+              "Error_InvalidHardwareVersion": "גרסת חומרה לא תקינה",
+              "OK_WaitingForActivation": "ממתין להפעלה",
+              "OK_NoRestart": "ללא הפעלה מחדש",
+              "OK_RestartPending": "הפעלה מחדש ממתינה",
+              "Error_RetryLimitReached": "הגיעה למגבלת הניסיונות החוזרים",
+              "Error_Aborted": "העדכון בוטל על ידי טוען האתחול",
+              "Error_NotSupported": "עדכוני קושחה אינם נתמכים",
               "OK": "הצלחה"
             }
           },
           "visualization": {
+            "controller": "בקר",
+            "node": "צומת",
+            "asleep_node": "צומת ישן",
+            "dead_node": "צומת מת",
+            "toggle_live": "הפעלה/כיבוי עדכונים בזמן אמת",
             "node_id": "מזהה צומת",
+            "manufacturer": "יצרן",
             "model": "דגם",
             "status": "סטטוס",
             "version": "גרסה",
-            "area": "אזור"
+            "data_rate": "קצב נתונים",
+            "area": "אזור",
+            "neighbor": "בטווח זה מזה",
+            "toggle_neighbors": "הפעלה/כיבוי חיבורי שכנים. טעינת נתוני שכנים תכבה זמנית את אדפטר Z-Wave.",
+            "neighbors_error": "לא הצליח לטעון חיבורי שכנים"
           },
           "node_status": {
-            "0": "לא ידוע"
+            "0": "לא ידוע",
+            "1": "ישן",
+            "2": "ער",
+            "3": "מת",
+            "4": "חי"
           },
           "credentials": {
+            "manage": "ניהול גישה",
+            "dialog_title": "ניהול גישה",
             "users": {
+              "title": "משתמשים",
+              "add": "הוספת משתמש",
+              "edit": "עריכת משתמש",
+              "delete": "מחיקת משתמש",
+              "delete_all": "מחיקת כל המשתמשים",
               "name": "שם",
               "type": "סוג",
+              "no_users": "אין משתמשים מוגדרים",
+              "unnamed_user": "משתמש {index}",
+              "credential_count": "{count,plural,one{# אישור} two{# אישורים} other{# אישורים}}",
               "user_types": {
                 "general": {
-                  "label": "כללי"
+                  "label": "כללי",
+                  "description": "יכול להפעיל את המנעול"
+                },
+                "programming": {
+                  "label": "תכנות",
+                  "description": "יכול לתכנת את ההתקן, לנהל משתמשים ולהפעיל את המנעול"
+                },
+                "non_access": {
+                  "label": "ללא גישה",
+                  "description": "מזוהה, אך אינו יכול לפתוח את המנעול (שולח רק אירועים)"
+                },
+                "duress": {
+                  "label": "כפייה",
+                  "description": "יכול לפתוח את המנעול, אך שולח אזעקה למרכז"
+                },
+                "disposable": {
+                  "label": "חד-פעמי",
+                  "description": "יכול לפתוח את המנעול פעם אחת; יושבת לאחר השימוש הראשון"
+                },
+                "expiring": {
+                  "label": "פג תוקף",
+                  "description": "יכול להפעיל את המנעול. הגישה תושבת לאחר פרק זמן מסוים בעת השימוש הראשון."
+                },
+                "remote_only": {
+                  "label": "רק מרחוק",
+                  "description": "יכול להפעיל את המנעול רק מרחוק"
                 }
               }
             },
@@ -1824,8 +2027,26 @@
               "password": "סיסמה"
             },
             "credential_data": {
+              "type": "סוג אישור",
               "pin_code": "קוד PIN",
-              "password": "סיסמה"
+              "password": "סיסמה",
+              "placeholder": "{min}–{max} תווים",
+              "placeholder_pin": "{min}-{max} ספרות"
+            },
+            "confirm_delete_user": "האם אתה בטוח שברצונך למחוק את המשתמש {name}? כל האישורים של משתמש זה יימחקו גם כן.",
+            "confirm_delete_all_users": "האם אתה בטוח שברצונך למחוק את כל המשתמשים? כל האישורים יימחקו גם כן. פעולה זו אינה הפיכה.",
+            "errors": {
+              "load_failed": "לא הצלחנו לטעון את מידע האישורים",
+              "save_failed": "לא הצלחנו לשמור את השינויים",
+              "empty_response": "המכשיר לא החזיר תגובה. נסה שוב.",
+              "no_user_management": "מכשיר זה אינו תומך בניהול משתמשים. לא ניתן לנהל כאן משתמשים ואישורים.",
+              "no_compatible_credential_types": "מכשיר זה אינו תומך באף סוג אישורים שניתן לנהל כאן.",
+              "no_compatible_user_types": "למכשיר זה אין סוגי משתמשים שניתן לנהל כאן. לא ניתן להוסיף משתמשים חדשים.",
+              "name_required": "אנא הזן שם למשתמש זה.",
+              "credential_required": "אנא הזן ערך אישור.",
+              "credential_length": "אורך האישור חייב להיות {min}-{max} תווים.",
+              "pin_digits_only": "קוד PIN חייב להכיל ספרות בלבד.",
+              "add_user_failed": "לא ניתן היה להוסיף משתמש. {message}."
             }
           },
           "hard_reset_controller": {
@@ -1848,6 +2069,62 @@
             "offline": "לא מחובר",
             "online_named": "{name} מחובר",
             "offline_named": "{name} לא מחובר"
+          },
+          "remove_node": {
+            "title": "הסרת מכשיר",
+            "introduction": "ישנן שתי דרכים להסיר מכשיר מרשת Z-Wave שלך, בהתאם למצב המכשיר. אם המכשיר פועל, ניתן להסיר אותו על ידי ביצוע ההוראות שהתקבלו עם המכשיר כדי להכניס אותו למצב הדרה. אם המכשיר אינו זמין, ניתן להסיר אותו בכוח מרשת.",
+            "exclusion_intro": "שימושי כאשר מכשיר תקוע ברשת אחרת ויש להדר אותו לפני שניתן יהיה לכלול אותו שוב.",
+            "failed_node_intro": "{name} אינו יכול להתחבר לרשת Z-Wave שלך. Home Assistant יכול להסיר מכשיר בכוח עבורך. לאחר ההסרה, ייתכן שתצטרך לאפס את המכשיר להגדרות היצרן.",
+            "menu_exclude_device": "הסרת מכשיר פועל",
+            "menu_remove_device": "הסרה בכוח של מכשיר לא זמין",
+            "start_exclusion": "התחלת הדרה",
+            "cancel_exclusion": "ביטול הדרה",
+            "ready_to_remove": "מוכן להסיר מכשיר.",
+            "follow_device_instructions": "פעל לפי ההוראות שהתקבלו עם המכשיר שלך.",
+            "trigger_device_exclusion": "כדי ליזום הדרה במכשיר:",
+            "removing_device": "הסרת מכשיר",
+            "exclusion_failed": "אירעה שגיאה. אנא בדוק את היומנים לקבלת מידע נוסף.",
+            "exclusion_finished": "המכשיר {id} הוסר מרשת Z-Wave שלך."
+          },
+          "reinterview_node": {
+            "title": "ראיון מחדש של מכשיר Z-Wave",
+            "introduction": "בצע ראיון מחדש של מכשיר ברשת Z-Wave שלך. השתמש בתכונה זו אם חסרות פונקציות במכשיר שלך או שהן שגויות.",
+            "battery_device_warning": "תצטרך להעיר מכשירים המופעלים בסוללה לפני תחילת הראיון מחדש. עיין במדריך של המכשיר לקבלת הוראות כיצד להעיר את המכשיר.",
+            "run_in_background": "ניתן לסגור את החלון הזה והראיון יימשך ברקע.",
+            "start_reinterview": "התחלת ראיון מחדש",
+            "in_progress": "המכשיר נמצא בתהליך ראיון. ייתכן שזה ייקח זמן מה.",
+            "interview_failed": "הראיון של המכשיר נכשל. מידע נוסף עשוי להיות זמין ביומנים.",
+            "interview_complete": "הראיון של המכשיר הושלם."
+          },
+          "rebuild_node_routes": {
+            "title": "בנייה מחדש של נתיבים עבור התקן Z-Wave",
+            "introduction": "הקצה נתיבים חדשים בין {device} לבין המתאם. פעולה זו יכולה לסייע בבעיות תקשורת אם הזזת לאחרונה את ההתקן או את המתאם שלך.",
+            "traffic_warning": "תהליך בניית מחדש של הנתיבים יוצר כמות גדולה של תעבורה ברשת Z-Wave. הדבר עשוי לגרום לכך שההתקנים יגיבו באיטיות (או שלא יגיבו כלל) בזמן שהבנייה מחדש מתבצעת.",
+            "start_rebuilding_routes": "בנייה מחדש של נתיבים עבור ההתקן",
+            "rebuilding_routes_failed": "לא ניתן היה לבנות מחדש את נתיבי {device}.",
+            "rebuilding_routes_failed_check_logs": "מידע נוסף עשוי להיות זמין ביומנים.",
+            "rebuilding_routes_complete": "נתיבי {device} נבנו מחדש.",
+            "in_progress": "בניית מחדש של נתיבי {device} בתהליך.",
+            "routes_rebuild_in_progress": "בנייה מחדש של נתיבי Z-Wave כבר בתהליך. אנא המתן עד שתסתיים לפני שתבנה מחדש נתיבים עבור התקן בודד."
+          },
+          "logs": {
+            "caption": "יומנים",
+            "title": "יומני Z-Wave",
+            "log_level": "רמת יומן",
+            "subscribed_to_logs": "נרשם להודעות יומן Z-Wave…",
+            "log_level_changed": "רמת היומן שונתה ל: {level}",
+            "download_logs": "הורדת יומנים"
+          },
+          "protocol_data_rate": {
+            "0": "לא צוין",
+            "1": "Z-Wave 9.6 kbps",
+            "2": "Z-Wave 40 kbps",
+            "3": "Z-Wave 100 kbps",
+            "4": "טווח ארוך 100 kbps"
+          },
+          "picker": {
+            "title": "בחירת רשת Z-Wave",
+            "no_entries": "אין רשתות Z-Wave מוגדרות. הגדר תחילה את האינטגרציה Z-Wave."
           }
         },
         "logs": {
@@ -6990,31 +7267,85 @@
         },
         "matter": {
           "panel": {
+            "thread_panel": "הגדרות Thread",
+            "thread_panel_description": "ניהול הגדרות רשת Thread",
+            "add_device": "הוספת מכשיר",
+            "status_online": "מקוון",
+            "status_offline": "לא מקוון",
+            "devices_offline": "{count} לא מקוונים",
+            "my_network_title": "הרשת שלי",
+            "devices": "{count,plural,one{# מכשיר} two{# מכשירים} other{# מכשירים}}",
+            "device_count": "{count,plural,one{# מכשיר} two{# מכשירים} other{# מכשירים}}",
+            "entity_count": "{count,plural,one{# ישות} two{# ישויות} other{# ישויות}}",
             "options_title": "אפשרויות",
+            "options_description": "הוספת מכשירים והגדרות רשת",
+            "mobile_app_commisioning": "הוספה באמצעות אפליקציית Companion",
+            "mobile_app_commisioning_description": "הוסף מכשיר על ידי סריקת קוד ההגדרה שלו",
             "mobile_app_commisioning_action": "התחל",
+            "commission_device": "הוספה ידנית",
+            "commission_device_description": "הוסף מכשיר על ידי הזנת קוד ההגדרה שלו",
             "commission_device_action": "הוסף",
+            "add_shared_device": "הוספת מכשיר משותף",
+            "add_shared_device_description": "קבל מכשיר ששותף מבקר אחר",
             "add_shared_device_action": "הוסף",
+            "set_wifi_credentials": "הגדרת אישורי Wi-Fi",
+            "set_wifi_credentials_description": "הגדרת אישורי Wi-Fi עבור מכשירי Matter",
+            "set_wifi_credentials_action": "הגדרה",
+            "set_thread_credentials": "הגדרת אישורי Thread",
+            "set_thread_credentials_description": "הגדרת מערך הנתונים לפעולה של Thread עבור מכשירי Matter",
+            "set_thread_credentials_action": "הגדרה",
             "prompts": {
               "network_name": {
+                "title": "שם הרשת",
+                "input_label": "שם הרשת",
                 "confirm": "המשך"
               },
               "passcode": {
-                "input_label": "קוד"
+                "title": "קוד סיסמה",
+                "input_label": "קוד",
+                "confirm": "הגדרת Wi-Fi"
               },
               "commission_device": {
+                "title": "הוספת מכשיר",
                 "input_label": "קוד",
                 "confirm": "הוסף"
+              },
+              "add_shared_device": {
+                "title": "הוספת מכשיר משותף",
+                "input_label": "PIN",
+                "confirm": "קבלת המכשיר"
+              },
+              "set_thread": {
+                "title": "הגדרת פעולת Thread",
+                "input_label": "מערך נתונים",
+                "confirm": "הגדרת Thread"
               }
             }
           },
           "visualization": {
+            "header": "המחשה של הרשת",
+            "refresh_topology": "רענון טופולוגיה",
+            "border_router": "נתב גבול",
+            "router": "נתב",
+            "end_device": "מכשיר קצה",
+            "wifi_ap": "Wi-Fi נקודת גישה",
+            "offline": "לא מקוון",
+            "online": "מקוון",
+            "unknown_device": "מכשיר לא ידוע",
+            "unknown_devices": "מכשירים לא ידועים",
+            "node": "צומת {node_id}",
             "node_id": "מזהה צומת",
             "network": "רשת",
             "role": "תפקיד",
             "status": "סטטוס",
+            "manufacturer": "יצרן",
             "model": "דגם",
             "area": "אזור",
             "last_seen": "נצפה לאחרונה",
+            "via_route_table": "נלמד מטבלת ניתוב",
+            "empty": "עדיין אין נתוני טופולוגיית רשת זמינים.",
+            "not_supported": "שרת Matter המחובר אינו תומך בטופולוגיית רשת. עדכן את שרת Matter שלך כדי להשתמש בתכונה זו.",
+            "error_loading": "לא הצלחנו לטעון את טופולוגיית הרשת: {error}",
             "strength": {
               "strong": "חזק",
               "medium": "בינוני",
@@ -7023,142 +7354,620 @@
               "unknown": "לא ידוע"
             },
             "roles": {
-              "unassigned": "לא שויך"
+              "leader": "מנהיג",
+              "router": "נתב",
+              "reed": "מכשיר קצה זכאי לנתב",
+              "end_device": "מכשיר קצה",
+              "sleepy_end_device": "מכשיר קצה ישן",
+              "unassigned": "לא שויך",
+              "station": "תחנה",
+              "ap": "נקודת גישה"
             }
           },
           "device_info": {
-            "node_id": "מזהה צומת"
+            "matter_info": "Matter מידע",
+            "node_id": "מזהה צומת",
+            "network_type": "סוג רשת",
+            "node_type": "סוג מכשיר",
+            "network_name": "שם רשת",
+            "ip_adresses": "כתובת IP/כתובות IP",
+            "mac_address": "כתובת MAC",
+            "available": "זמין?"
           },
           "network_type": {
+            "thread": "Thread",
+            "wifi": "Wi-Fi",
+            "ethernet": "Ethernet",
             "unknown": "לא ידוע"
           },
           "node_type": {
+            "end_device": "מכשיר קצה",
+            "sleepy_end_device": "מכשיר קצה ישן",
+            "routing_end_device": "מכשיר קצה ניתובי",
+            "bridge": "גשר",
             "unknown": "לא ידוע"
           },
+          "device_actions": {
+            "reinterview_device": "ראיון מחדש של המכשיר",
+            "ping_device": "פינג למכשיר",
+            "open_commissioning_window": "שיתוף מכשיר",
+            "manage_fabrics": "ניהול פבריקים",
+            "manage_lock": "ניהול גישה",
+            "view_thread_network": "הצגת רשת Thread"
+          },
           "open_commissioning_window": {
+            "title": "שיתוף מכשיר",
+            "description": "כדי להמשיך, בחר {startCommissioning}. לאחר מכן Home Assistant יכניס את המכשיר שלך למצב הקמה, מה שיאפשר לו להתחבר לבקר Matter אחר.",
+            "prevent_misuse_description": "שים לב: אל תלחץ על כפתור ההגדרה הפיזי שעל המכשיר, מכיוון שפעולה זו תאפס אותו.",
+            "start_commissioning": "שיתוף מכשיר",
+            "in_progress": "אנו מתקשרים עם המכשיר. זה עשוי לקחת זמן מה.",
+            "failed": "הפקודה נכשלה. ייתכן שמידע נוסף זמין בלוגים.",
+            "success": "המכשיר שלך מוכן להוספה לפלטפורמת Matter אחרת.",
+            "scan_code": "באמצעות האפליקציה שלהם, סרוק את קוד ה-QR או הזן את קוד השיתוף שלהלן כדי לסיים את ההגדרה.",
             "copy_code": "העתיקו קוד"
           },
           "lock": {
+            "manage": "ניהול גישה",
+            "dialog_title": "ניהול גישה",
             "users": {
+              "title": "משתמשים",
+              "add": "הוסף משתמש",
+              "edit": "ערוך משתמש",
+              "delete": "מחק משתמש",
               "name": "שם",
               "status": "סטטוס",
               "type": "סוג",
+              "credential_rule": "כלל אישורים",
               "credentials": "פרטי גישה",
+              "no_users": "לא הוגדרו משתמשים",
               "user_status": {
                 "available": "זמין",
                 "occupied_enabled": "מופעל",
                 "occupied_disabled": "מושבת"
+              },
+              "user_type": {
+                "unrestricted_user": "ללא הגבלה",
+                "year_day_schedule_user": "לוח זמנים לפי יום בשנה",
+                "week_day_schedule_user": "לוח זמנים לפי יום בשבוע",
+                "programming_user": "תכנות",
+                "non_access_user": "ללא גישה",
+                "forced_user": "מאולץ",
+                "disposable_user": "חד-פעמי",
+                "expiring_user": "פג תוקף",
+                "schedule_restricted_user": "מוגבל לפי לוח זמנים",
+                "remote_only_user": "רק מרחוק"
+              },
+              "credential_rules": {
+                "single": "אישור זיהוי יחיד",
+                "dual": "שני אישורי זיהוי",
+                "tri": "שלושה אישורי זיהוי"
+              },
+              "user_types": {
+                "unrestricted_user": {
+                  "label": "גישה מלאה",
+                  "description": "יכול לנעול/לפתוח בכל זמן, 24/7"
+                },
+                "disposable_user": {
+                  "label": "גישה חד-פעמית",
+                  "description": "הקוד פועל פעם אחת בלבד, ולאחר מכן נמחק"
+                }
               }
             },
             "credentials": {
+              "add": "הוסף אישור זיהוי",
+              "edit": "ערוך אישור זיהוי",
+              "delete": "מחק אישור זיהוי",
               "type": "סוג",
               "data": "קוד PIN",
+              "pin": "PIN",
               "types": {
-                "pin": "קוד PIN"
+                "pin": "קוד PIN",
+                "rfid": "RFID",
+                "fingerprint": "טביעת אצבע",
+                "finger_vein": "ורידי אצבע",
+                "face": "פנים",
+                "aliro_credential": "אישור זיהוי Aliro",
+                "aliro_evictable": "Aliro ניתן להסרה",
+                "aliro_non_evictable": "Aliro לא ניתן להסרה"
               }
             },
             "events": {
+              "title": "אירועי נעילה אחרונים",
               "sources": {
                 "manual": "ידני",
+                "pin": "PIN",
+                "remote": "מרחוק",
                 "auto": "אוטומטי"
+              },
+              "no_events": "אין אירועים אחרונים",
+              "types": {
+                "lock": "נעול",
+                "unlock": "נפתח",
+                "lock_jammed": "הנעילה נתקעה",
+                "lock_failure": "כישלון נעילה",
+                "invalid_pin": "PIN לא תקין"
               }
+            },
+            "confirm_delete_user": "האם אתה בטוח שברצונך למחוק את המשתמש {name}? כל אישורי הזיהוי של המשתמש הזה יימחקו גם כן.",
+            "confirm_delete_credential": "האם אתה בטוח שברצונך למחוק את אישור הזיהוי הזה?",
+            "errors": {
+              "load_failed": "לא הצליח לטעון את מידע הנעילה",
+              "save_failed": "לא הצליח לשמור את השינויים",
+              "not_supported": "התכונה הזו אינה נתמכת על ידי המנעול שלך",
+              "no_user_management": "המנעול הזה אינו תומך בניהול משתמשים. לא ניתן לנהל כאן משתמשים ואישורי זיהוי.",
+              "pin_not_supported": "המנעול הזה אינו תומך בקודי PIN. עדיין ניתן להציג ולנהל משתמשים קיימים.",
+              "no_credential_types_supported": "המנעול הזה אינו תומך באף סוג של אישורי זיהוי שניתן לנהל כאן. עדיין ניתן להציג משתמשים קיימים.",
+              "learn_more": "מידע נוסף על ניהול נעילה",
+              "user_not_found": "המשתמש לא נמצא",
+              "name_required": "יש להזין שם למשתמש הזה.",
+              "pin_required": "יש להזין קוד PIN.",
+              "pin_length": "קוד PIN חייב להכיל {min} עד {max} ספרות.",
+              "pin_digits_only": "קוד PIN חייב להכיל ספרות בלבד.",
+              "pin_placeholder": "{min} עד {max} ספרות"
             }
+          },
+          "manage_fabrics": {
+            "title": "פבריקים מחוברים",
+            "fabrics": "ניהול הפבריקים שיש להם גישה למכשיר הזה.",
+            "remove_fabric_confirm_header": "להסיר את הפבריק {fabric} מהמכשיר?",
+            "remove_fabric_confirm_text": "האם אתה בטוח שברצונך להסיר את {fabric} מהמכשיר? לאחר פעולה זו, לא תוכל לשלוט במכשיר או לגשת אליו מאותו אקוסיסטם/פבריק!",
+            "remove_fabric_failed_header": "כשל בהסרת הפבריק {fabric}",
+            "remove_fabric_failed_text": "הפעולה לא הצליחה; בדוק את הלוגים לקבלת מידע נוסף."
+          },
+          "reinterview_node": {
+            "title": "ראיון מחדש של מכשיר Matter",
+            "introduction": "בצע ראיון מחדש מלא של מכשיר Matter. השתמש בתכונה זו רק אם למכשיר שלך חסרות פונקציונליות או שהן שגויות.",
+            "battery_device_warning": "תצטרך להעיר מכשירים המופעלים באמצעות סוללה לפני תחילת הראיון מחדש. עיין במדריך של המכשיר לקבלת הוראות כיצד להעיר את המכשיר.",
+            "run_in_background": "תוכל לסגור את החלון הזה והראיון יימשך ברקע.",
+            "start_reinterview": "התחל ראיון מחדש",
+            "in_progress": "מבצעים ראיון של המכשיר. זה עשוי לקחת זמן מה.",
+            "interview_failed": "הראיון של המכשיר נכשל. ייתכן שמידע נוסף זמין בלוגים.",
+            "interview_complete": "הראיון של המכשיר הושלם."
+          },
+          "ping_node": {
+            "title": "פינג למכשיר Matter",
+            "introduction": "פעולה זו מבצעת פינג (בצד השרת) של המכשיר Matter שלך על כל כתובות ה-IP (הידועות) שלו.",
+            "battery_device_warning": "שים לב שבמיוחד במכשירים המופעלים באמצעות סוללה, פעולה זו עשויה להימשך זמן מה. ייתכן שתצטרך להעיר מכשירים המופעלים באמצעות סוללה לפני תחילת הפינג כדי לזרז את התהליך. עיין במדריך של המכשיר לקבלת הוראות כיצד להעיר את המכשיר.",
+            "start_ping": "התחל פינג",
+            "in_progress": "מבצעים פינג למכשיר. זה עשוי לקחת זמן מה.",
+            "ping_failed": "הפינג של המכשיר נכשל. ייתכן שמידע נוסף זמין בלוגים.",
+            "ping_complete": "הפינג של המכשיר הושלם.",
+            "no_ip_found": "הפינג של המכשיר נכשל. לא נמצאו כתובות IP עבור המכשיר הזה."
           }
         },
         "tips": {
+          "tip": "טיפ!",
+          "join": "הצטרף לקהילה ב-{forums} שלנו, {social_media}, {discord}, {blog} או {newsletter}",
+          "social_media": "מדיה חברתית",
+          "join_forums": "פורומים",
           "join_chat": "שיחה",
-          "join_blog": "בלוג"
+          "join_blog": "בלוג",
+          "join_newsletter": "ניוזלטר",
+          "media_storage": "ניתן להוסיף אחסון נוסף למופע Home Assistant שלך בלוח {storage}."
         },
         "analytics": {
           "caption": "נתונים אנליטיים",
+          "header": "Home Assistant",
+          "description": "למד כיצד לשתף נתונים כדי לשפר את Home Assistant",
           "preferences": {
             "base": {
-              "title": "ניתוחים בסיסיים"
+              "title": "ניתוחים בסיסיים",
+              "description": "זה כולל מידע על המערכת שלך"
             },
             "usage": {
-              "title": "שימוש"
+              "title": "שימוש",
+              "description": "פרטים על מה שאתה משתמש בו עם Home Assistant"
             },
             "snapshots": {
+              "title": "התקנים",
+              "description": "מידע כללי על ההתקנים שלך",
+              "header": "מסד נתונים של התקנים",
+              "info": "שתף באופן אנונימי נתונים על המכשירים שלך כדי לסייע בבניית מסד הנתונים של מכשירי Open Home Foundation. משאב חינמי ובקוד פתוח זה עוזר למשתמשים למצוא מידע שימושי על מכשירי בית חכם. משותפים רק פרטים ספציפיים למכשיר (כגון דגם או יצרן) — לעולם לא מידע מזהה אישית (כגון השמות שאתה מקצה). מידע נוסף על מסד הנתונים של המכשירים ועל האופן שבו אנו מעבדים את הנתונים שלך נמצא ב-{data_use_statement} שלנו, אותו אתה מקבל באמצעות הסכמה להשתתפות.",
+              "data_use_statement": "הצהרת שימוש בנתונים",
               "alert": {
-                "title": "חשוב"
+                "title": "חשוב",
+                "content": "הפעל אפשרות זו רק אם אתה מבין שמידע המכשיר שלך ישותף."
               }
+            },
+            "statistics": {
+              "title": "נתונים סטטיסטיים",
+              "description": "ספירות המכילות את מספר נקודות הנתונים הכולל"
+            },
+            "diagnostics": {
+              "title": "אבחון",
+              "description": "שתף דוחות קריסה כאשר מתרחשות שגיאות בלתי צפויות"
             }
-          }
+          },
+          "need_base_enabled": "יש להפעיל אנליטיקות בסיסיות כדי שאפשרות זו תהיה זמינה.",
+          "learn_more": "למד כיצד אנו מעבדים את הנתונים שלך",
+          "intro": "שתף מידע אנונימי מההתקנה שלך כדי לסייע בהשבחת Home Assistant וכדי לעזור לנו לשכנע יצרנים להוסיף שליטה מקומית ותכונות המתמקדות בפרטיות.",
+          "download_device_info": "תצוגה מקדימה של אנליטיקות המכשיר"
         },
         "entity_id_format": {
+          "caption": "פורמט מזהה ישות",
+          "description": "נהל את פורמט מזהי הישויות החדשים שנוצרים",
           "card": {
+            "header": "פורמט מזהה ישות לישויות חדשות",
+            "description": "מזהי ישויות משמשים לציון ישויות באוטומציות, בתסריטים ובלוחות מחוונים. פורמט זה חל רק בעת יצירת ישות חדשה. השימוש בו אופציונלי, וניתן עדיין לחדש את שם כל מזהה ישות לאחר מכן בהגדרותיו. חלקים ללא ערך מושמטים ממזהה הישות.",
+            "learn_more": "למד עוד",
             "preview": "דוגמאות",
+            "preview_error": "כשל ביצירת התצוגה המקדימה",
+            "unused_part": "{name} (לא בשימוש בפורמט)",
+            "reset": "איפוס לברירת מחדל",
             "examples": {
               "thermostat": {
+                "name": "תרמוסטט",
+                "floor": "קומת קרקע",
+                "area": "סלון",
+                "device": "תרמוסטט",
                 "entity": "טמפרטורה"
+              },
+              "power_strip": {
+                "name": "רצועת חשמל",
+                "floor": "קומה ראשונה",
+                "area": "משרד",
+                "parent_device": "רצועת חשמל",
+                "device": "שקע 1",
+                "entity": "חשמל"
               }
             },
             "editor": {
               "label": "פורמט",
-              "add": "הוסף"
+              "add": "הוסף",
+              "search": "חיפוש חלק"
             }
           }
         },
         "labs": {
+          "caption": "מעבדות",
+          "custom_integration": "אינטגרציה מותאמת אישית",
+          "empty": {
+            "title": "אין תכונות תצוגה מקדימה זמינות",
+            "description": "נכון לעכשיו אין תכונות תצוגה מקדימה זמינות לניסיון. בדוק שוב בגרסאות עתידיות לגבי תכונות חדשות!"
+          },
+          "description": "תצוגה מקדימה של תכונות חדשות",
+          "description_enabled": "תכונות התצוגה המקדימה מופעלות",
+          "intro_title": "Home Assistant מעבדות",
+          "intro_subtitle": "תצוגה מקדימה של תכונות עתידיות",
+          "intro_description": "Home Assistant מעבדות מאפשרות לך לצפות בתכונות חדשות שאנו עובדים עליהן באופן פעיל. תכונות אלו יציבות ופועלות במלואן, אך ייתכן שעדיין אינן כוללות את מכלול התכונות שאנו מתכננים. אנו עדיין מעדנים את העיצוב ואת הגישה בהתבסס על המשוב שלך.",
+          "intro_warning": "תכונות התצוגה המקדימה עשויות להשתנות או להיות מוחלפות בפתרונות אחרים בגרסאות עתידיות.",
+          "learn_more": "למד עוד",
+          "provide_feedback": "מסור משוב",
+          "report_issue": "דווח על בעיה",
           "enable": "הפעל",
-          "disable": "נטרל"
+          "disable": "נטרל",
+          "enable_title": "להפעיל תכונת תצוגה מקדימה?",
+          "enable_confirmation": "תכונת התצוגה המקדימה הזו יציבה, אך עשויה להתפתח בהתבסס על משוב. הפעלתה עשויה להשפיע על ההגדרה שלך, וייתכן שהשינויים יישארו גם לאחר כיבוי התכונה.",
+          "disable_title": "לכבות תכונת תצוגה מקדימה?",
+          "disable_confirmation": "פעולה זו תכבה את תכונת התצוגה המקדימה, אך שינויים שבוצעו בזמן שהיא הייתה פעילה עשויים עדיין להשפיע על ההגדרה שלך.",
+          "enabled_success": "תכונת התצוגה המקדימה הופעלה",
+          "disabled_success": "תכונת התצוגה המקדימה כובתה",
+          "enable_failed": "כשל בהפעלת תכונת התצוגה המקדימה: {error}",
+          "disable_failed": "כשל בכיבוי תכונת התצוגה המקדימה: {error}",
+          "progress": {
+            "creating_backup": "יצירת גיבוי",
+            "backing_up_before_enabling": "Home Assistant מגובה לפני הפעלת תכונת התצוגה המקדימה של Home Assistant מעבדות",
+            "backing_up_before_disabling": "Home Assistant מגובה לפני כיבוי תכונת התצוגה המקדימה של Home Assistant מעבדות"
+          },
+          "create_backup": {
+            "automatic": "גיבוי אוטומטי לפני הפעלה",
+            "automatic_description_last": "הגיבוי האוטומטי האחרון: {relative_time}.",
+            "automatic_description_none": "עדיין אין גיבוי אוטומטי.",
+            "manual": "צור גיבוי ידני לפני הפעלה",
+            "manual_description": "כולל הגדרות Home Assistant והיסטוריה."
+          }
         },
         "network": {
           "caption": "רשת",
+          "discovery": {
+            "title": "גילוי רשת",
+            "description": "חקרו אילו נתונים Home Assistant יכול לראות ברשת.",
+            "dhcp": "דפדפן DHCP",
+            "dhcp_info": "הצגת התקנים שזוהו באמצעות שיטות כגון DHCP, חיפושי ARP+PTR ומעקבי התקנים מבוססי נתב.",
+            "ssdp": "דפדפן SSDP",
+            "ssdp_info": "הצגת התקנים שנמצאו באמצעות SSDP/UPnP.",
+            "zeroconf": "דפדפן Zeroconf",
+            "zeroconf_info": "הצגת שירותים שנמצאו באמצעות mDNS. אינו כולל שירותים שאינם ידועים ל־Home Assistant."
+          },
+          "description": "גישה חיצונית {state}",
+          "enabled": "מופעל",
+          "disabled": "מושבת",
           "supervisor": {
+            "title": "הגדרת ממשקי רשת",
+            "connected_to": "מחובר ל־{ssid}",
+            "scan_ap": "חיפוש רשתות",
+            "reset": "איפוס תצורה",
+            "signal_strength": "עוצמת אות",
             "open": "פתוח",
+            "wep": "WEP",
+            "wpa": "WPA-PSK",
+            "wifi": "Wi-Fi",
+            "wifi_password": "סיסמת Wi-Fi",
+            "warning": "אם אתם משנים את Wi-Fi, כתובות IP או שער, ייתכן שתאבדו את החיבור!",
             "static": "סטטי",
             "auto": "אוטומטי",
             "disabled": "מושבת",
-            "custom_dns": "מותאם אישית"
+            "ip": "כתובת IP",
+            "netmask": "מסכת רשת",
+            "prefix": "קידומת תת-רשת",
+            "add_address": "הוספת כתובת",
+            "gateway": "כתובת שער",
+            "dns_server": "שרת DNS",
+            "add_dns_server": "הוספת שרת DNS",
+            "custom_dns": "מותאם אישית",
+            "unsaved": "יש לך שינויים לא שמורים; הם יאבדו אם תחליפו לשוניות. האם ברצונך להמשיך?",
+            "failed_to_change": "לא הצליח לשנות את הגדרות הרשת",
+            "hostname": {
+              "title": "שם מארח",
+              "description": "השם שהמופע שלך יקבל ברשת שלך",
+              "failed_to_set_hostname": "כשל בהגדרת שם המארח"
+            }
           },
           "http": {
+            "caption": "שרת HTTP",
+            "description": "הגדר כיצד Home Assistant מספק את ממשק האינטרנט שלו. שמירה תגרום להפעלה מחדש של Home Assistant.",
             "save": "שמור",
+            "save_no_changes": "לא השתנה דבר — אין צורך בהפעלה מחדש.",
+            "save_error": "לא ניתן היה לשמור את תצורת HTTP.",
+            "port_warning": "לקוחות כגון אפליקציות המובייל של Home Assistant יאבדו את החיבור עד שתעדכן את הכתובת בהגדרות שלהם. אם Home Assistant לא יאושר כנגיש בפורט החדש, השינוי יוחזר אוטומטית לאחר 5 דקות.",
+            "server_host_warning": "השאר זה ריק כדי להאזין בכל הממשקים. אם תגדיר כתובות ספציפיות, Home Assistant יהיה נגיש רק דרךן — קישור אליו רק לכתובת שאינה נגישה להתקנים אחרים (למשל localhost) יגרום לכך שלא ניתן יהיה להגיע אליו מהתקנים האלה.",
+            "invalid_host": "הזן כתובת IP או שם מארח תקף.",
+            "invalid_network": "הזן כתובת IP או רשת תקפה.",
+            "invalid_port": "הזן מספר פורט בין 1 ל־65535.",
+            "invalid_login_attempts_threshold": "הזן מספר בין 1 ל־1000.",
+            "running_default": "לא ניתן היה ליישם את תצורת HTTP השמורה שלך, לכן Home Assistant פועל על תצורת ברירת המחדל המובנית.",
+            "running_default_legacy_port": "לא ניתן היה ליישם את תצורת HTTP השמורה שלך, ופורט ברירת המחדל לא היה זמין; לכן Home Assistant פועל על תצורת ברירת המחדל המובנית בפורט ברירת המחדל הקודם.",
+            "reverted_not_confirmed": "שינוי תצורת HTTP האחרון לא אושר בזמן והוחזר. Home Assistant פועל על התצורה הקודמת.",
+            "reverted_failed": "לא ניתן היה ליישם את שינוי תצורת HTTP האחרון, והוא הוחזר. Home Assistant פועל על התצורה הקודמת. סיבה: {error}",
+            "reverted_action": "בדוק את השינוי",
+            "ssl_profile_modern_v6": "מודרני v6",
+            "ssl_profile_modern_v6_description": "TLS 1.3 בלבד. מומלץ לרוב ההגדרות. דפדפנים ואפליקציות תומכים בכך מאז סביב 2018.",
+            "ssl_profile_intermediate_v6": "ביניים v6",
+            "ssl_profile_intermediate_v6_description": "TLS 1.2 ואילך עם צופני SSL נוכחיים. בחרו באפשרות זו אם התקנים או אפליקציות ישנים יותר אינם יכולים להתחבר.",
+            "ssl_profile_modern_v4": "מודרני v4 (מיושן)",
+            "ssl_profile_modern_v4_description": "TLS 1.2 ואילך עם צופני SSL ישנים יותר, בהתאם להנחיות Mozilla משנת 2016. נשמר עבור תצורות קיימות.",
+            "ssl_profile_intermediate_v4": "ביניים v4 (מיושן)",
+            "ssl_profile_intermediate_v4_description": "TLS 1.2 ואילך עם צופני SSL מיושנים, בהתאם להנחיות Mozilla משנת 2016. נשמר עבור תצורות קיימות.",
             "sections": {
+              "ssl": "SSL/TLS",
+              "reverse_proxy": "פרוקסי הפוך",
+              "ip_banning": "חסימת כתובות IP",
               "advanced": "אפשרויות נוספות"
+            },
+            "save_confirm": {
+              "title": "נדרשת הפעלה מחדש",
+              "text": "שמירה תגרום להפעלה מחדש של Home Assistant כדי ליישם את הגדרות HTTP החדשות.",
+              "confirm": "שמור והפעל מחדש"
+            },
+            "restart_address": {
+              "title": "Home Assistant מתחיל מחדש",
+              "text": "הכתובת השתנתה. לאחר ש־Home Assistant יתחיל מחדש, תוכל להגיע אליו בכתובת:",
+              "note": "בהתאם להגדרת הרשת שלך, ייתכן שהכתובת הזו לא תהיה נגישה מההתקן הזה."
+            },
+            "fields": {
+              "server_port": "יציאת שרת",
+              "server_host": "כתובות האזנה",
+              "ssl_certificate": "נתיב תעודת SSL",
+              "ssl_key": "נתיב מפתח SSL",
+              "ssl_peer_certificate": "נתיב תעודת ה-Peer של SSL",
+              "ssl_profile": "פרופיל SSL",
+              "cors_allowed_origins": "מקורות מורשים ל-CORS",
+              "use_x_forwarded_for": "לאמון ב-X-Forwarded-For",
+              "trusted_proxies": "פרוקסים מהימנים",
+              "use_x_frame_options": "שליחת X-Frame-Options",
+              "ip_ban_enabled": "הפעלת חסימת כתובות IP",
+              "login_attempts_unlimited": "ניסיונות התחברות ללא הגבלה",
+              "login_attempts_threshold": "ניסיונות התחברות לפני חסימה"
+            },
+            "helpers": {
+              "server_port": "היציאה שעליה Home Assistant מאזין. ברירת המחדל היא {port}.",
+              "server_host": "כתובות IP או שמות מארחים לקישור אליהם. השאירו ריק כדי להאזין לכל הממשקים.",
+              "ssl_certificate": "נתיב מוחלט לתעודת TLS שלכם (לדוגמה, /ssl/fullchain.pem).",
+              "ssl_key": "נתיב מוחלט למפתח הפרטי של TLS שלכם (לדוגמה, /ssl/privkey.pem).",
+              "ssl_peer_certificate": "נתיב מוחלט לתעודת לקוח ש־Home Assistant צריך לדרוש עבור חיבורים מאובטחים.",
+              "ssl_profile": "פרופיל TLS של שרת Mozilla, הנקרא על שם גרסת ההנחיות שאותן הוא מקפיד עליהן.",
+              "cors_allowed_origins": "מקורות שרשאים לשלוח בקשות חוצות-מקור. כללו את הפרוטוקול, לדוגמה https://example.com.",
+              "use_x_forwarded_for": "לאמון בהכותרת X-Forwarded-For מאחורי פרוקסי הפוך. דורש את רשימת הפרוקסים המהימנים שלהלן.",
+              "trusted_proxies": "כתובות IP או רשתות CIDR של פרוקסי הפוך המורשים להגדיר את X-Forwarded-For. השתמשו בכתובת רשת, לא במארח.",
+              "use_x_frame_options": "שליחת הכותרת X-Frame-Options כדי לסייע במניעת clickjacking.",
+              "ip_ban_enabled": "חסימת כתובות IP באופן אוטומטי לאחר ניסיונות התחברות כושלים חוזרים. חסימות IP אינן פגות אוטומטית. כדי להסיר חסימה, מחקו את כתובת ה-IP מ־ip_bans.yaml בתיקיית התצורה שלכם, ולאחר מכן הפעילו מחדש את Home Assistant.",
+              "login_attempts_unlimited": "לעולם לא לחסום כתובת IP, ללא קשר למספר ניסיונות ההתחברות הכושלים.",
+              "login_attempts_threshold": "ניסיונות התחברות כושלים לפני חסימת כתובת IP."
             }
+          },
+          "network_adapter": "מתאם רשת",
+          "network_adapter_info": "הגדירו באילו מתאמי רשת אינטגרציות ישתמשו. יש צורך באתחול מחדש כדי שהגדרות אלה ייכנסו לתוקף.",
+          "ip_information": "מידע IP",
+          "adapter": {
+            "auto_configure": "תצורה אוטומטית",
+            "auto_configure_manual_hint": "בטלו את הסימון כדי לבחור מתאמי רשת באופן ידני",
+            "detected": "זוהה",
+            "adapter": "מתאם"
           }
         },
         "storage": {
           "caption": "אחסון",
-          "used_space": "אחסון",
-          "segments": {
-            "system": "מערכת",
-            "share": "שתף"
+          "datadisk": {
+            "title": "העברת כונן נתונים",
+            "description": "כרגע אתם משתמשים ב־'‘{current_path}’' ככונן נתונים. העברת כונן הנתונים תגרום לאתחול מחדש של ההתקן, והיא צפויה להימשך {time} דקות. ההתקנה של Home Assistant שלכם לא תהיה זמינה במהלך תקופה זו. אל תנתקו את החשמל במהלך ההעברה!",
+            "extra_information": "גודל: {size}, מס' סידורי: {serial}",
+            "select_device": "בחר דיסק נתונים חדש",
+            "no_devices_title": "לא נמצא אחסון מתאים",
+            "no_devices_text": "לא נמצא התקן חיצוני מתאים. קיבולת האחסון של דיסק הנתונים החיצוני חייבת להיות גדולה מקיבולת האחסון של הדיסק הקיים.",
+            "moving_desc": "אתחול מחדש והעברת דיסק הנתונים. אנא היו סבלניים.",
+            "moving": "העברת דיסק הנתונים",
+            "loading_devices": "טעינת התקנים",
+            "failed_to_move": "כשל בהעברת דיסק הנתונים",
+            "move": "העברה"
           },
+          "description": "נעשה שימוש ב־{percent_used} - חופשי: {free_space}",
+          "used_space": "אחסון",
+          "detailed_description": "{used} מתוך {total} בשימוש",
+          "loading_detailed": "טוען מידע אחסון מפורט...",
+          "segments": {
+            "used": "מקום בשימוש",
+            "free": "מקום פנוי",
+            "system": "מערכת",
+            "addons_data": "נתוני תוספים",
+            "addons_config": "תצורת תוספים",
+            "media": "מדיה",
+            "share": "שתף",
+            "backup": "גיבויים",
+            "homeassistant": "Home Assistant",
+            "ssl": "SSL"
+          },
+          "lifetime": "אורך חיים",
+          "lifetime_description": "נעשה שימוש ב־{lifetime}",
+          "lifetime_used_description": "רמת הבלאי של הכונן מוצגת כאחוז, בהתבסס על מדדי עמידות שמדווחים על ידי ההתקן דרך NVMe SMART או שדות הערכת אורך החיים של eMMC.",
+          "disk_metrics": "מדדי כונן",
+          "change_chart_type": "שינוי סוג התרשים",
           "network_mounts": {
+            "title": "אחסון נוסף",
+            "add_title": "הוספת אחסון",
+            "update_title": "עדכון אחסון",
+            "no_mounts": "לא הוגדר אחסון נוסף",
+            "no_disks": "לא נמצאו דיסקים מתאימים. חבר דיסק עם מערכת קבצים נתמכת, ולאחר מכן פתח מחדש את החלון הזה.",
             "documentation": "תיעוד",
             "connect": "חבר",
             "update": "עדכן",
             "mount_usage": {
+              "backup": "גיבוי",
+              "media": "מדיה",
               "share": "שתף"
             },
             "options": {
               "name": {
-                "title": "שם"
+                "title": "שם",
+                "description": "שם זה יוצג בפניך בממשק המשתמש, ויהיה גם שם התיקייה שתיווצר במערכת שלך"
               },
               "type": {
-                "title": "סוג"
+                "title": "סוג",
+                "description": "זה קובע את סוג האחסון שברצונך להוסיף"
               },
               "usage": {
-                "title": "שימוש"
+                "title": "שימוש",
+                "description": "זה קובע כיצד השיתוף מיועד לשימוש"
               },
               "read_only": {
-                "title": "קריאה בלבד"
+                "title": "קריאה בלבד",
+                "description": "Home Assistant לא יוכל לכתוב לאחסון זה. אחסון גיבוי לא יכול להיות רק לקריאה"
               },
               "username": {
-                "title": "שם משתמש"
+                "title": "שם משתמש",
+                "description": "זהו שם המשתמש שלך עבור שיתוף Samba"
               },
               "password": {
-                "title": "סיסמה"
+                "title": "סיסמה",
+                "description": "זהו הסיסמה שלך עבור שיתוף Samba"
+              },
+              "share": {
+                "title": "שיתוף מרוחק",
+                "description": "זהו שם השיתוף שיצרת בשרת האחסון שלך"
+              },
+              "server": {
+                "title": "שרת",
+                "description": "זהו שם הדומיין (FQDN) או כתובת ה-IP של שרת האחסון שאליו ברצונך להתחבר"
+              },
+              "default_backup_mount": {
+                "title": "מיקום גיבוי ברירת מחדל",
+                "description": "זה יהיה מיקום הגיבוי ברירת המחדל"
+              },
+              "path": {
+                "title": "נתיב השיתוף המרוחק",
+                "description": "זהו נתיב השיתוף המרוחק בשרת האחסון שלך"
+              },
+              "device": {
+                "title": "דיסק",
+                "description": "זהו הדיסק המחובר למערכת שלך שברצונך להשתמש בו"
+              },
+              "device_identity": {
+                "title": "דיסק",
+                "description": "זהו הדיסק שעמו הוגדר אחסון זה, ואין לשנותו"
+              },
+              "version": {
+                "title": "גרסת Samba/Windows (CIFS)",
+                "description": "זה בוחר את גרסת הפרוטוקול שבה ייעשה שימוש"
               }
+            },
+            "not_supported": {
+              "title": "מערכת ההפעלה אינה תומכת באחסון נוסף",
+              "supervised": "אחסון נוסף אינו נתמך במארח זה",
+              "os": "כדי להשתמש באחסון נוסף, עליך להפעיל לפחות את Home Assistant OS {version}",
+              "navigate_to_updates": "עבור לעדכונים"
+            },
+            "mount_type": {
+              "nfs": "מערכת קבצים רשתית (NFS)",
+              "cifs": "Samba/Windows (CIFS)",
+              "disk": "דיסק מקומי"
+            },
+            "cifs_versions": {
+              "auto": "אוטומטי (2.1+)",
+              "legacy": "מורשת ({version})"
+            },
+            "errors": {
+              "reload": "לא ניתן היה לטעון מחדש את העמסת {mount}",
+              "invalid_name": "שם לא תקין; יכול להכיל רק תווים אלפאנומריים וקווים תחתונים"
+            },
+            "warnings": {
+              "not_recomeded_cifs_version": "גרסת CIFS שנבחרה אינה מומלצת לשימוש; יש להשתמש בה רק אם יש לך בעיות עם האופציה האוטומטית ושרתך אינו תומך בגרסה 2.1 או חדשה יותר"
             }
           }
         },
         "lorawan": {
+          "devices": "התקנים",
+          "all_connections": "כל החיבורים",
+          "title": "LoRaWAN",
+          "rssi": "RSSI",
+          "snr": "SNR",
+          "add_device": "הוסף מכשיר",
+          "caption": "LoRaWAN",
+          "description": "מכשירים בחיבורי LoRaWAN שלך",
+          "topology": {
+            "title": "רשת LoRaWAN",
+            "connection": "חיבור",
+            "gateway": "שער",
+            "device": "מכשיר",
+            "unobserved": "לא נצפה שער",
+            "no_connections": "אין חיבורי LoRaWAN זמינים.",
+            "load_error": "לא ניתן היה לטעון את רשת LoRaWAN.",
+            "search": "מצא מכשיר או שער"
+          },
+          "device": "מכשיר",
+          "connection": "חיבור",
+          "dev_eui": "DevEUI",
           "application": "יישום",
           "overview": {
-            "connections": "חיבורים"
+            "network": "הרשת שלי",
+            "show_map": "הצג מפה",
+            "connections": "חיבורים",
+            "total_connections": "{count} {count,plural,one{חיבור} two{חיבורים} other{חיבורים}}",
+            "devices_count": "{count} {count,plural,one{מכשיר} two{מכשירים} other{מכשירים}}",
+            "view_devices": "הצג מכשירים",
+            "no_connections": "אין חיבורי LoRaWAN זמינים.",
+            "load_error": "לא ניתן היה לטעון את חיבורי LoRaWAN."
+          },
+          "last_uplink": "העלאה אחרונה",
+          "last_join": "הצטרפות אחרונה",
+          "last_status": "דוח סטטוס אחרון",
+          "battery": "סוללה",
+          "external_power": "הזנה חיצונית",
+          "downlink_margin": "מרווח ירידה",
+          "gateways": "שערים בהעלאה האחרונה",
+          "gateway": "שער",
+          "not_observed": "לא נצפה",
+          "no_devices": "לא נמצאו מכשירי LoRaWAN",
+          "search": "חפש מכשירים או חיבורים",
+          "device_info": "מידע LoRaWAN",
+          "add_device_dialog": {
+            "choose_connection": "בחר חיבור",
+            "instructions": "כדי להוסיף מכשיר לחיבור הזה, אנא עבור לקונסולת הניהול.",
+            "no_console": "לחיבור הזה אין כתובת URL של קונסולת ניהול.",
+            "open_console": "פתח קונסולת ניהול"
+          },
+          "support": {
+            "missing_identity": "לא ניתן היה לזהות את סוג המכשיר.",
+            "integration_not_configured": "הגדר את אינטגרציית המכשיר כדי להוסיף את המכשיר הזה לHome Assistant.",
+            "unsupported_model": "דגם המכשיר הזה אינו נתמך על ידי אינטגרציה מוגדרת."
           }
         },
         "domains": {
@@ -7170,170 +7979,633 @@
           "hostname": "שם מארח",
           "ip_address": "כתובת IP",
           "no_devices_found": "לא נמצאו בקשות DHCP עדכניות; לא זוהו גילויים תואמים"
+        },
+        "ai": {
+          "caption": "בינה מלאכותית",
+          "description": "הגדר הצעות בינה מלאכותית, העדפות משימות ושרת Model Context Protocol"
+        },
+        "system_health": {
+          "caption": "מצב מערכת",
+          "description": "מצב, מדדים וזמן אתחול האינטגרציה",
+          "cpu_usage": "שימוש במעבד",
+          "ram_usage": "שימוש בזיכרון",
+          "core_stats": "מדדים ליבה",
+          "supervisor_stats": "מדדי Supervisor",
+          "integration_start_time": "זמן אתחול האינטגרציה"
+        },
+        "system_dashboard": {
+          "restart_homeassistant": "אתחול מחדש של Home Assistant"
         }
       },
       "lovelace": {
         "strategy": {
           "light": {
+            "lights": "אורות",
+            "other_lights": "אורות אחרים",
             "on": "מופעל",
             "off": "מושבת"
           },
           "security": {
+            "devices": "מכשירים",
+            "other_devices": "מכשירים אחרים",
+            "active_alerts": "התראות פעילות",
             "activity": "פעילות חיובית"
           },
           "areas": {
+            "sensors": "חיישנים",
+            "sensors_description": "כדי להציג חיישני טמפרטורה ולחות בתצוגה הכללית ובתצוגת האזור, הוסף חיישן לאזור הזה ו{edit_the_area} כדי להגדיר חיישנים קשורים.",
+            "edit_the_area": "ערוך את האזור",
             "groups": {
+              "lights": "אורות",
+              "covers": "כיסויים",
+              "climate": "אקלים",
+              "media_players": "נגני מדיה",
               "security": "אבטחה",
-              "actions": "פעולות"
-            }
+              "actions": "פעולות",
+              "others": "אחרים"
+            },
+            "other_areas": "אזורים אחרים",
+            "areas": "אזורים"
           },
           "home": {
             "summary_list": {
-              "alerts": "התרעות"
+              "alerts": "התרעות",
+              "media_players": "נגני מדיה",
+              "other_devices": "מכשירים אחרים",
+              "weather": "מזג אוויר",
+              "maintenance": "תחזוקה",
+              "energy": "אנרגיה היום",
+              "persons": "נוכחות"
             },
-            "automations": "אוטומציות"
+            "welcome_user": "ברוך הבא {user}",
+            "summaries": "סיכומים",
+            "areas": "אזורים",
+            "other_areas": "אזורים אחרים",
+            "devices": "מכשירים",
+            "unnamed_device": "מכשיר ללא שם",
+            "others": "אחרים",
+            "scenes": "תרחישים",
+            "automations": "אוטומציות",
+            "favorites": "מועדפים",
+            "welcome_title": "אין מכשירים כאן עדיין",
+            "welcome_content": "הוסף אורות, מתגים, חיישנים או מכשירי בית חכם אחרים כדי להתחיל.",
+            "welcome_add_device": "הוסף מכשיר חדש",
+            "welcome_edit_areas": "ערוך אזורים"
+          },
+          "original-states": {
+            "empty_state_title": "ברוכים הבאים הביתה",
+            "empty_state_content": "העמוד הזה מאפשר לך לשלוט במכשירים שלך, אך נראה שעדיין לא הגדרת מכשירים.",
+            "empty_state_action": "עבור לעמוד האינטגרציות"
+          },
+          "common_controls": {
+            "not_loaded": "אינטגרציית תחזית השימוש לא טעונה.",
+            "no_data": "המקום הזה יתמלא בקרוב בישויות שבהן אתה משתמש הכי הרבה, בהתבסס על הפעילות שלך."
+          },
+          "climate": {
+            "devices": "מכשירים",
+            "other_devices": "מכשירים אחרים"
+          },
+          "maintenance": {
+            "devices": "מכשירים",
+            "other_devices": "מכשירים אחרים"
+          },
+          "home_media_players": {
+            "media_players": "נגני מדיה",
+            "other_media_players": "נגני מדיה אחרים"
+          },
+          "home-other-devices": {
+            "helpers": "עוזרים",
+            "entities": "ישויות",
+            "assign_area": "הקצה אזור",
+            "all_organized_title": "כל המכשירים מאורגנים",
+            "all_organized_content": "לא נותרו מכשירים לא מוקצים. כל המכשירים מאורגנים באזורים."
+          },
+          "home-area": {
+            "no_devices_title": "זהו קנבס ריק",
+            "no_devices_content": "הוסף את האורות החכמים, המתגים או החיישנים שלך לאזור הזה כדי להתחיל.",
+            "no_devices_add_device": "הוסף מכשיר חדש",
+            "no_devices_assign_device": "הקצה מכשיר קיים"
           }
         },
         "cards": {
+          "confirm_delete": "האם אתה בטוח שברצונך למחוק את הכרטיס הזה?",
+          "show_more_info": "הצג מידע נוסף",
           "todo-list": {
             "unchecked_items": "פעיל",
+            "no_unchecked_items": "אין לך פריטי מטלות!",
             "checked_items": "הושלם",
+            "no_status_items": "אין סטטוס",
+            "clear_items": "הסר פריטים שהושלמו",
             "add_item": "הוסף פריט",
-            "today": "היום"
+            "today": "היום",
+            "reorder_items": "סדר מחדש פריטים",
+            "exit_reorder_items": "צא ממצב סידור מחדש",
+            "drag_and_drop": "גרור ושחרר",
+            "delete_item": "מחק פריט",
+            "delete_confirm_title": "האם להסיר פריטים שהושלמו?",
+            "delete_confirm_text": "{number} {number,plural,one{פריט} two{פריטים} other{פריטים}} יוסר לצמיתות מרשימת המטלות."
           },
           "picture-elements": {
-            "url": "Open window to {url_path}"
+            "hold": "החזק:",
+            "tap": "לחץ:",
+            "navigate_to": "עבור אל {location}",
+            "url": "Open window to {url_path}",
+            "toggle": "הפעל/כבה את {name}",
+            "perform_action": "בצע את הפעולה {name}",
+            "more_info": "הצג מידע נוסף: {name}"
           },
           "map": {
+            "reset_focus": "אפס מיקוד",
+            "toggle_grouping": "הפעל/כבה קיבוץ",
             "overview": {
+              "label": "מבט כללי על המפה",
               "people": "אנשים",
+              "devices": "מכשירים",
               "zones": "אזורים",
+              "me": "אני",
               "activity": "פעילות חיובית",
               "show_more": "הצג עוד",
-              "no_activity": "אין פעילות לאחרונה"
+              "no_activity": "אין פעילות לאחרונה",
+              "activity_unavailable": "לא ניתן היה לטעון פעילות",
+              "entered": "נכנס",
+              "left": "יצא",
+              "people_in_zone": "{count,plural,=0{אין אף אחד כאן} one{{count} אדם} two{{count} אנשים} other{{count} אנשים}}"
             }
           },
           "energy": {
             "loading": "טוען…",
+            "no_data": "אין נתונים להצגה. ייתכן שיחלפו עד 2 שעות עד שיגיעו נתונים חדשים לאחר שתגדיר את לוח המחוונים לאנרגיה שלך.",
+            "no_data_period": "אין נתונים לתקופה זו.",
             "energy_sources_table": {
+              "grid_total": "סך הרשת",
+              "gas_total": "סך הגז",
+              "solar_total": "סך הסולארי",
+              "water_total": "סך המים",
               "source": "מקור",
-              "cost": "עלות"
+              "energy": "אנרגיה",
+              "cost": "עלות",
+              "previous_energy": "אנרגיה קודמת",
+              "previous_cost": "עלות קודמת",
+              "battery_total": "סך הסוללה",
+              "total_costs": "סך העלויות",
+              "named_battery_charged": "{name} נטען",
+              "named_battery_discharged": "{name} פרוק",
+              "named_grid_imported": "{name} יובא",
+              "named_grid_exported": "{name} יוצא"
             },
             "energy_devices_graph": {
-              "total_energy_usage": "סך הכול"
+              "energy_usage": "אנרגיה",
+              "previous_energy_usage": "אנרגיה קודמת",
+              "total_energy_usage": "סך הכול",
+              "change_chart_type": "שנה את סוג התרשים",
+              "untracked_consumption": "צריכה לא מעוקבת",
+              "untracked": "לא מעוקב"
             },
             "energy_devices_detail_graph": {
+              "untracked_consumption": "צריכה לא מעוקבת",
+              "over_reported_consumption": "צריכה מדווחת ביתר",
+              "untracked": "לא מעוקב",
               "other": "אחר"
+            },
+            "power_total_title": "שימוש בחשמל",
+            "energy_usage_graph": {
+              "total_consumed": "סך {num} קוט",
+              "total_usage": "{num} קוט",
+              "combined_from_grid": "רשת",
+              "consumed_solar": "סולארי",
+              "consumed_battery": "סוללה",
+              "named_grid_consumed": "{name} צריכה"
+            },
+            "energy_solar_graph": {
+              "production": "ייצור {name}",
+              "forecast": "תחזית {name}",
+              "total_produced": "סך הייצור {num} kWh"
+            },
+            "energy_gas_graph": {
+              "total_consumed": "סך ה־{num} {unit}"
+            },
+            "solar_consumed_gauge": {
+              "card_indicates_solar_energy_used": "כרטיס זה מציין כמה מהאנרגיה הסולארית שהפקתם שימשה את הבית שלכם במקום להיות מוזנת לרשת.",
+              "card_indicates_solar_energy_used_charge_home_bat": "אם המספר הזה בדרך כלל נמוך מאוד, מה שמעיד על ייצור סולארי עודף, אולי תרצו לשקול לטעון סוללה ביתית או רכב חשמלי מפאנלים סולאריים בזמנים של ייצור סולארי גבוה.",
+              "self_consumed_solar_energy": "אנרגיה סולארית שנצרכה באופן עצמי",
+              "not_produced_solar_energy": "לא הפקתם אנרגיה סולארית כלל",
+              "self_consumed_solar_could_not_calc": "לא ניתן היה לחשב את האנרגיה הסולארית שנצרכה באופן עצמי"
+            },
+            "self_sufficiency_gauge": {
+              "card_indicates_self_sufficiency_quota": "כרטיס זה מציין כמה מהחשמל שנצרך בביתכם הגיע ממקורות באתר (כגון פאנלים סולאריים או סוללות).",
+              "self_sufficiency_quota": "אוטונומיה אנרגטית",
+              "self_sufficiency_could_not_calc": "לא ניתן היה לחשב את האוטונומיה האנרגטית"
+            },
+            "grid_neutrality_gauge": {
+              "energy_dependency": "כרטיס זה מציין את השימוש שלכם באנרגיה מהרשת.",
+              "color_explain": "אם המחוג נמצא באזור הסגול, ייצאתם לרשת יותר אנרגיה מאשר ייבאתם ממנה. אם הוא נמצא באזור הכחול, ייבאתם מהרשת יותר אנרגיה מאשר ייצאתם.",
+              "net_returned_grid": "נטו יצוא לרשת",
+              "net_consumed_grid": "נטו ייבוא מהרשת",
+              "grid_neutrality_not_calculated": "לא ניתן היה לחשב את הניטרליות מול הרשת"
+            },
+            "grid_balance": {
+              "title": "מאזן אנרגיית הרשת",
+              "imported": "סך האנרגיה המיובאת: {value} kWh",
+              "exported": "סך האנרגיה המיוצאת: {value} kWh",
+              "net_import": "נטו ייבוא אנרגיה: {value} kWh",
+              "net_export": "נטו יצוא אנרגיה: {value} kWh"
+            },
+            "energy_distribution": {
+              "title_today": "חלוקת אנרגיה היום",
+              "grid": "רשת",
+              "gas": "גז",
+              "water": "מים",
+              "solar": "סולארי",
+              "low_carbon": "דל-פחמן",
+              "battery": "סוללה",
+              "go_to_energy_dashboard": "עברו ללוח הבקרה לאנרגיה"
+            },
+            "carbon_consumed_gauge": {
+              "card_indicates_energy_used": "כרטיס זה מציין כמה מהחשמל שנצרך בביתכם הופק באמצעות דלקים לא מאובניים כגון אנרגיה סולארית, אנרגיית רוח ואנרגיה גרעינית. ככל שהערך גבוה יותר, כך טוב יותר!",
+              "low_carbon_energy_consumed": "חשמל דל-פחמן שנצרך",
+              "low_carbon_energy_not_calculated": "לא ניתן היה לחשב את החשמל דל-הפחמן שנצרך"
+            },
+            "power_graph": {
+              "grid": "רשת",
+              "solar": "סולארי",
+              "battery": "סוללה",
+              "usage": "צריכה"
+            },
+            "energy_compare": {
+              "info": "אתם משווים את התקופה {start} לתקופה {end}",
+              "compare_previous_year": "השווה לשנה הקודמת",
+              "compare_previous_period": "השווה לתקופה הקודמת",
+              "compare_preview": "תצוגה מקדימה של הכרטיס"
             }
+          },
+          "actions": {
+            "action_confirmation": "האם אתה בטוח שברצונך להפעיל את הפעולה '‘{action}’'?",
+            "no_entity_more_info": "לא סופקה ישות לחלון המידע הנוסף",
+            "no_entity_toggle": "לא סופקה ישות לביצוע הפעלה/כיבוי",
+            "no_navigation_path": "לא צוין מסלול ניווט",
+            "no_url": "לא צוין URL לפתיחה",
+            "no_action": "לא צוינה פעולה להפעלה"
+          },
+          "entities": {
+            "never_triggered": "מעולם לא הופעל"
+          },
+          "iframe": {
+            "error_secure_context": "לא ניתן לטעון iframe שמפנה לאתרים המשתמשים ב-{target_protocol} אם Home Assistant מוגש דרך {context_protocol}."
+          },
+          "recovery-mode": {
+            "header": "מצב שחזור הופעל",
+            "description": "Home Assistant נתקל בבעיה בעת טעינת התצורה שלך וכעת פועל במצב שחזור. עיין ביומן השגיאות כדי לראות מה השתבש."
+          },
+          "starting": {
+            "description": "Home Assistant מתחיל, אנא המתן…"
+          },
+          "distribution": {
+            "no_entities": "לא צוינו ישויות",
+            "domain_mismatch": "כל הישויות חייבות להיות מאותו תחום. נמצא: {domains}",
+            "device_class_mismatch": "כל הישויות חייבות להיות בעלות אותה מחלקת התקן. נמצא: {classes}",
+            "no_data": "אין נתונים להצגה. כל הישויות מוסתרות או שערכיהן אפס.",
+            "add_entities": "הוסף ישויות להצגה בתרשים ההתפלגות"
+          },
+          "heading": {
+            "default_heading": "מטבח"
           }
         },
         "unused_entities": {
-          "state_icon": "מצב"
+          "title": "ישויות לא בשימוש",
+          "available_entities": "אלה הן הישויות הזמינות לך, אך עדיין אינן בלוח הבקרה שלך.",
+          "select_to_add": "בחר את הישויות שברצונך להוסיף לכרטיס, ולאחר מכן לחץ על כפתור הוספת כרטיס.",
+          "state_icon": "מצב",
+          "entity": "ישות",
+          "entity_id": "מזהה ישות",
+          "domain": "תחום",
+          "last_changed": "שונה לאחרונה",
+          "search": "חפש ישויות",
+          "no_data": "לא נמצאו ישויות לא בשימוש"
         },
         "menu": {
+          "configure_ui": "ערוך לוח בקרה",
           "help": "עזרה",
+          "search_entities": "חפש ישויות",
+          "assist": "סיוע",
+          "assist_tooltip": "סיוע",
+          "search_home_assistant": "חפש Home Assistant",
+          "reload_resources": "טען מחדש משאבים",
           "exit_edit_mode": "הושלם",
           "close": "סגור",
-          "create_automation": "צור אוטומציה"
+          "add": "הוסף ל־Home Assistant",
+          "add_device": "הוסף התקן",
+          "create_automation": "צור אוטומציה",
+          "create_area": "צור אזור",
+          "create_area_success": "האזור נוצר",
+          "create_area_action": "הצג אזור",
+          "add_person_success": "האדם נוסף",
+          "add_person_action": "הצג אנשים",
+          "add_person": "הוסף אדם",
+          "edit_overview": "ערוך סקירה",
+          "edit_area": "ערוך אזור"
         },
         "editor": {
+          "select_dashboard": {
+            "error_title": "שגיאה באחזור לוחות הבקרה",
+            "error_text": "לא הצלחנו לאחזר את לוחות הבקרה; נסה שוב.",
+            "header": "בחר לוח בקרה",
+            "cannot_move_to_strategy": "לא ניתן להעביר את התצוגה מכיוון שלוח הבקרה שנבחר הוא שנוצר אוטומטית.",
+            "get_config_failed": "לא הצלחנו לטעון את תצורת לוח הבקרה שנבחר.",
+            "move_failed": "לא הצלחנו להעביר את התצוגה ללוח הבקרה החדש; נסה שוב.",
+            "revert_failed": "לא הצלחנו להעביר את התצוגה ללוח הבקרה החדש; לוחות הבקרה שלך נמצאים במצב לא ידוע. טען מחדש את העמוד ובדוק שהכול במקומו.",
+            "success": "התצוגה הועברה בהצלחה"
+          },
+          "header": "ערוך ממשק משתמש",
+          "yaml_unsupported": "עריכת ממשק המשתמש אינה זמינה במצב YAML.",
+          "undo_redo_failed_to_apply_changes": "לא ניתן ליישם שינויים: {error}",
           "common": {
             "edit": "ערוך",
             "clear": "נקה",
             "add": "הוסף",
             "none": "אין"
           },
+          "menu": {
+            "open": "פתח תפריט לוח בקרה",
+            "raw_editor": "עורך תצורה גולמי",
+            "manage_dashboards": "נהל לוחות בקרה",
+            "manage_resources": "נהל משאבים"
+          },
           "raw_editor": {
+            "header": "ערוך תצורה",
             "save": "שמור",
             "unsaved_changes": "שינויים לא נשמרו",
             "saved": "נשמר",
-            "reload": "טען מחדש"
+            "reload": "טען מחדש",
+            "confirm_reset_config_title": "לאפס את תצורת לוח הבקרה?",
+            "confirm_reset_config_text": "לוח הבקרה שלך יאופס למצב ריק. תוכל להתחיל מאפס ולבנות את לוח הבקרה שלך מההתחלה.",
+            "confirm_unsaved_changes": "יש לך שינויים לא שמורים; האם באמת רוצה לצאת?",
+            "confirm_unsaved_comments": "ייתכן שבתצורה שלך יש הערות; ההערות לא יישמרו. האם ברצונך להמשיך?",
+            "error_invalid_config": "התצורה שלך אינה תקפה: {error}",
+            "error_save_yaml": "לא ניתן לשמור YAML: {error}",
+            "resources_moved": "אין עוד להוסיף משאבים לתצורת לוח הבקרה; ניתן להוסיפם בלוח התצורה של לוח הבקרה."
           },
           "edit_lovelace": {
+            "header": "כותרת לוח הבקרה שלך",
+            "explanation": "כותרת זו מוצגת מעל כל התצוגות בלוח הבקרה שלך.",
+            "edit_title": "ערוך כותרת",
             "title": "כותרת"
           },
           "edit_view": {
+            "header": "תצורת תצוגה",
+            "header_name": "תצורת התצוגה {name}",
+            "add": "הוסף תצוגה",
+            "edit": "עריכת תצוגה",
+            "delete": "מחיקת תצוגה",
+            "move_left": "הזזת תצוגה שמאלה",
+            "move_right": "הזזת תצוגה ימינה",
             "tab_settings": "הגדרות",
+            "tab_background": "רקע",
             "tab_visibility": "נראות",
             "type": "פיסוק",
+            "convert_view": "המרה",
+            "convert_view_title": "המרת פריסת התצוגה",
+            "convert_view_text": "ייווצרו תצוגה חדשה באמצעות מקטעים. התצוגה הנוכחית תישאר ללא שינוי. כל הכרטיסים שלך ייובאו כך שתוכל לסדר אותם מחדש בחופשיות.",
             "convert_view_action": "צור",
             "background": {
+              "settings": "הגדרות רקע",
+              "image": "תמונת רקע",
               "size": {
+                "name": "גודל רקע",
                 "options": {
-                  "auto": "המקורית"
+                  "auto": "המקורית",
+                  "cover": "מילא את התצוגה",
+                  "contain": "התאם לתצוגה"
                 }
               },
+              "opacity": "אטימות הרקע",
               "attachment": {
+                "name": "צירוף רקע",
                 "options": {
+                  "scroll": "גלילה",
                   "fixed": "תוקן"
                 }
+              },
+              "alignment": {
+                "name": "יישור רקע",
+                "options": {
+                  "top left": "למעלה משמאל",
+                  "top center": "למעלה במרכז",
+                  "top right": "למעלה מימין",
+                  "center left": "מרכז שמאל",
+                  "center": "מרכז",
+                  "center right": "מרכז ימין",
+                  "bottom left": "למטה שמאל",
+                  "bottom center": "למטה במרכז",
+                  "bottom right": "למטה מימין"
+                }
+              },
+              "repeat": {
+                "name": "חזרת רקע",
+                "options": {
+                  "repeat": "חזרה (אריחים)",
+                  "no-repeat": "ללא חזרה"
+                }
               }
+            },
+            "card_to_section_convert": "המר את התצוגה שלך לתצוגת מקטעים.",
+            "section_to_card_not_supported": "אין אפשרות לשנות את תצוגת המקטעים שלך לסוג אחר. התחל מאפס עם תצוגה חדשה אם ברצונך להשתמש בסוג תצוגה אחר.",
+            "show_icon_and_title": "הצג אייקון וכותרת",
+            "subview": "תת-תצוגה",
+            "max_columns": "מספר מקסימלי של מקטעים ברוחב",
+            "section_specifics": "הגדרות ספציפיות לתצוגת מקטעים",
+            "dense_section_placement": "מיקום מקטעים צפוף",
+            "dense_section_placement_helper": "יינסה למלא פערים במקטעים שמתאימים לפער. הדבר עשוי להפוך את מיקום המקטעים לפחות צפוי.",
+            "top_margin": "הוסף מרווח נוסף מלמעלה",
+            "top_margin_helper": "עוזר לחשוף יותר מהרקע",
+            "show_icon_and_title_helper": "הצג גם אייקון וגם כותרת טקסט.",
+            "subview_helper": "תת-תצוגות לא מופיעות בכרטיסיות ויש להן כפתור חזרה.",
+            "path_helper": "הערך הזה יהיה חלק מנתיב ה-URL לפתיחת התצוגה הזו.",
+            "edit_ui": "עריכה בעורך חזותי",
+            "edit_yaml": "עריכה ב-YAML",
+            "saving_failed": "כשל בשמירה",
+            "error_same_url": "אין אפשרות לשמור תצוגה עם אותו כתובת URL כמו תצוגה קיימת אחרת.",
+            "error_invalid_path": "ה-URL מכיל תווים לא תקפים/שמורים. אנא הזן מחרוזת פשוטה בלבד עבור נתיב התצוגה הזו.",
+            "error_number": "ה-URL לא יכול להיות מספר.",
+            "move_to_dashboard": "הזזה ללוח הבקרה",
+            "move_to_view": "הזזה לתצוגה",
+            "visibility": {
+              "select_users": "בחר אילו משתמשים יראו את התצוגה הזו בניווט"
+            },
+            "types": {
+              "sections": "מקטעים (ברירת מחדל)",
+              "masonry": "מלטש",
+              "sidebar": "סרגל צד",
+              "panel": "לוח (כרטיס בודד)"
             }
           },
           "edit_view_header": {
+            "add_title": "הוספת כותרת",
+            "header": "הגדרות כותרת",
+            "default_title": "# שלום {user}\nהוסף את הטקסט שלך כאן; משתני תבנית נתמכים ✨",
             "settings": {
               "layout": "פיסוק",
+              "badges_position": "מיקום תגים",
               "badges_position_options": {
-                "top": "מעל"
+                "top": "מעל",
+                "bottom": "למטה"
+              },
+              "badges_wrap": "התנהגות תגים",
+              "layout_options": {
+                "responsive": "תגובתי",
+                "responsive_description": "מסודר בערימה בנייד",
+                "start": "ממושקף שמאלה",
+                "start_description": "תמיד מסודר בערימה",
+                "start_rtl": "ממושקף ימינה",
+                "center": "ממורכז",
+                "center_description": "תמיד מסודר בערימה"
+              },
+              "badges_wrap_options": {
+                "wrap": "עטיפה",
+                "scroll": "גלילה",
+                "scroll_description": "ידידותי למסכי מגע"
               }
             }
           },
           "edit_card": {
+            "header": "תצורת כרטיס",
+            "typed_header": "{type} תצורת כרטיס",
+            "pick_card": "הוסף ללוח הבקרה",
+            "pick_card_title": "איזה כרטיס ברצונך להוסיף ל־{name}?",
+            "toggle_editor": "הפוך עורך",
             "unsaved_changes": "יש לך שינויים לא שמורים",
+            "confirm_cancel": "האם אתה בטוח שברצונך לבטל?",
+            "show_visual_editor": "הצג עורך חזותי",
+            "show_code_editor": "הצג עורך קוד",
+            "add": "הוסף כרטיס",
             "edit": "ערוך",
+            "edit_label": "ערוך כרטיס",
             "clear": "נקה",
             "delete": "מחק",
             "copy": "העתק",
+            "cut": "גזור",
             "duplicate": "כפילות",
+            "move": "העבר לתצוגה",
+            "move_before": "העבר כרטיס לפני",
+            "move_after": "העבר כרטיס אחרי",
+            "change_position": "שנה מיקום הכרטיס",
+            "decrease_position": "הורד מיקום הכרטיס",
+            "increase_position": "העלה מיקום הכרטיס",
             "options": "אפשרויות נוספות",
+            "search_cards": "חפש כרטיסים",
             "tab_config": "תצורה",
             "tab_visibility": "נראות",
-            "tab_layout": "פיסוק"
+            "tab_layout": "פיסוק",
+            "paste_condition": "הדבק תנאי",
+            "layout": {
+              "full_width": "רוחב מלא",
+              "full_width_helper": "תופס את כל רוחב המקטע ללא קשר לגודלו",
+              "auto_height": "גובה אוטומטי",
+              "auto_height_helper": "התאם את גובה הכרטיס לפי התוכן שלו",
+              "precise_mode": "מצב מדויק",
+              "precise_mode_helper": "שנה את רוחב הכרטיס בדיוק רב יותר",
+              "no_grid_support": "כרטיס זה עדיין אינו תומך באופן מלא בשינוי גודל וייתכן שלא יוצג כראוי עם גדלים מותאמים."
+            }
           },
           "select_view": {
+            "header": "בחר תצוגה",
             "dashboard_label": "לוח בקרה",
-            "views_label": "צפייה"
+            "views_label": "צפייה",
+            "no_config": "לא נמצאה תצורה.",
+            "no_views": "אין תצוגות בלוח הבקרה הזה.",
+            "strategy_type": "אסטרטגיה"
           },
           "error_section": {
             "title": "שגיאה"
           },
           "edit_section": {
+            "header": "עריכת פרק",
             "tab_strategy": "תצורה",
+            "tab_appearance": "מראה",
             "settings": {
+              "column_span": "רוחב",
+              "column_span_helper": "פרקים גדולים יוקטנו כדי להתאים למסך. (לדוגמה, במכשירים ניידים)",
+              "background": "אפשרויות רקע",
+              "background_enabled": "רקע",
+              "background_enabled_helper": "הצג רקע צבעוני מאחורי הפרק",
+              "background_color": "צבע",
               "background_color_default": "ברירת מחדל",
-              "theme": "עיצוב"
+              "background_opacity": "אטימות",
+              "theme": "עיצוב",
+              "theme_helper": "החל תבנית ספציפית על הפרק הזה, ובכך החלף את תבנית המסך"
             }
           },
           "save_config": {
-            "close": "סגור"
+            "header": "קח שליטה על לוח הבקרה שלך",
+            "para": "לוח הבקרה הזה מנוהל כרגע על ידי Home Assistant. הוא מתעדכן אוטומטית כאשר יש ישויות או רכיבי לוח בקרה חדשים. אם תיקח שליטה, לוח הבקרה הזה לא יתעדכן עוד אוטומטית. תמיד תוכל ליצור לוח בקרה חדש בהגדרות כדי לשחק איתו.",
+            "para_sure": "האם אתה בטוח שברצונך לקחת שליטה על ממשק המשתמש שלך?",
+            "yaml_mode": "אתה משתמש במצב YAML עבור לוח הבקרה הזה, מה שאומר שאינך יכול לשנות את תצורת לוח הבקרה שלך מהממשק. אם ברצונך לנהל את לוח הבקרה הזה מהממשק, הסר 'mode: yaml' מתצורת לוח הבקרה שלך ב-'configuration.yaml'.",
+            "yaml_control": "כדי לקחת שליטה במצב YAML, צור קובץ YAML בשם שציינת בתצורה עבור לוח הבקרה הזה, או בשם ברירת המחדל 'ui-lovelace.yaml'.",
+            "yaml_config": "כדי לעזור לך להתחיל, הנה תצורת לוח הבקרה הנוכחית:",
+            "empty_config": "התחל עם לוח בקרה ריק",
+            "close": "סגור",
+            "save": "קח שליטה"
           },
           "action-editor": {
+            "navigation_path": "נתיב ניווט",
+            "url_path": "נתיב URL",
+            "start_listening": "התחל האזנה",
             "pipeline_id": "עוזר",
             "actions": {
               "default_action": "ברירת מחדל",
+              "perform-action": "בצע פעולה",
+              "more-info": "מידע נוסף",
+              "toggle": "הפוך",
               "navigate": "ניווט",
+              "assist": "סיוע",
               "url": "כתובת URL",
               "none": "שום דבר"
             }
           },
           "condition-editor": {
+            "add": "הוסף תנאי",
             "condition": {
               "view_columns": {
-                "max": "מקסימלי"
+                "label": "מספר עמודות",
+                "min": "מינימום",
+                "max": "מקסימלי",
+                "unit": "עמודות"
               },
               "screen": {
+                "label": "מסך",
+                "breakpoints": "גדלי מסך",
                 "breakpoints_list": {
                   "mobile": "נייד",
                   "tablet": "טאבלט",
-                  "desktop": "שולחן עבודה"
-                }
+                  "desktop": "שולחן עבודה",
+                  "wide": "רחב"
+                },
+                "min": "מינימום: {size}px"
               },
               "time": {
-                "label": "זמן"
+                "label": "זמן",
+                "after": "אחרי",
+                "before": "לפני",
+                "weekdays": "ימי חול"
               },
               "location": {
                 "label": "מיקום",
-                "target": "אזורים"
+                "migrated": "תנאי זה השתמש בשמות אזורים, וכעת הוא מוצג עם אזורים במקום זאת. הוא מתאים באותו אופן כמו קודם. אזורים שלא נמצאו נשמרים ומסומנים כלא נמצאו. הפורמט החדש נשמר כאשר אתה משנה תנאי זה.",
+                "target": "אזורים",
+                "target_helper": "תנאי זה יהיה נכון אם ישות האדם של המשתמש המציג לוח בקרה זה נמצאת באחד מהאזורים הנבחרים, או באזור עם התוויות, האזורים או הקומות הנבחרים. התאמה קובעת אילו אזורים נספרים.",
+                "match_mode": "התאמה",
+                "passive_zones": "{zones} {count,plural,one{הוא אזור פסיבי, ולכן לעולם לא מתאים} two{הם אזורים פסיביים, ולכן לעולם לא מתאימים} other{הם אזורים פסיביים, ולכן לעולם לא מתאימים}}. אזורים פסיביים לעולם לא הופכים למצבו של אדם.",
+                "away": "נעדר",
+                "away_helper": "תנאי זה יהיה נכון גם אם ישות האדם של המשתמש המציג לוח בקרה זה נמצאת מחוץ לבית. אזורים פסיביים לא משנים זאת, לכן אדם שנמצא רק באזורים פסיביים נחשב נעדר.",
+                "match_mode_options": {
+                  "any_zone": {
+                    "label": "כל אזור שבו הם נמצאים",
+                    "description": "נכון כאשר האדם נמצא בכל אחד מהאזורים האלה, גם אם אזור אחר מוצג כמצבו. כולל אזורים פסיביים."
+                  },
+                  "active_zone": {
+                    "label": "האזור המוצג כמצבו",
+                    "description": "נכון רק כאשר אחד מהאזורים האלה מוצג כמצבו של האדם. אזורים פסיביים לעולם לא מתאימים."
+                  }
+                }
               },
               "user": {
                 "label": "משתמש"
@@ -7343,83 +8615,221 @@
               },
               "zone": {
                 "label": "אזור"
+              },
+              "numeric_state": {
+                "label": "מצב מספרי של ישות",
+                "above": "מעל",
+                "below": "מתחת"
+              },
+              "state": {
+                "label": "מצב ישות",
+                "attribute": "מאפיין (אופציונלי)",
+                "current_entity": "ישות נוכחית",
+                "state_equal": "המצב שווה ל־",
+                "state_not_equal": "המצב אינו שווה ל־"
+              },
+              "or": {
+                "label": "או"
+              },
+              "not": {
+                "label": "לא"
+              },
+              "and": {
+                "label": "וגם"
+              },
+              "sun": {
+                "label": "שמש"
+              },
+              "device": {
+                "label": "התקן"
+              }
+            },
+            "visibility_status": {
+              "visible": {
+                "headline": "נראות נוכחית: גלוי",
+                "supporting": "כל תנאי הנראות מתקיימים",
+                "supporting_empty": "לא הוגדרו תנאי נראות"
+              },
+              "hidden": {
+                "headline": "נראות נוכחית: מוסתר",
+                "supporting": "לא כל תנאי הנראות מתקיימים"
+              },
+              "unknown": {
+                "headline": "נראות נוכחית: לא ידועה",
+                "supporting": "ממתין לתוצאה של תנאי אחד או יותר"
+              },
+              "invalid": {
+                "headline": "תצורה לא תקפה",
+                "supporting": "תנאי אחד או יותר בעלי תצורה לא תקפה"
               }
             }
           },
           "card": {
             "entities": {
+              "name": "ישויות",
+              "show_header_toggle": "הצג מתג כותרת",
+              "toggle": "הפעל/בטל ישויות.",
+              "description": "כרטיס זה הוא סוג הכרטיס הנפוץ ביותר. הוא מאגד פריטים ברשימות.",
+              "special_row": "שורה מיוחדת",
+              "edit_special_row": "הצג את פרטי השורה הזו על ידי לחיצה על כפתור העריכה",
+              "entity_row_editor": "עורך שורת ישות",
               "secondary_info_values": {
+                "none": "אין מידע משני",
+                "entity-id": "מזהה ישות",
+                "last-changed": "שונה לאחרונה",
+                "last-triggered": "הופעל לאחרונה",
+                "position": "מיקום",
+                "tilt-position": "מיקום הטייה",
+                "brightness": "בהירות",
                 "last-updated": "עודכן לאחרונה",
                 "state": "מצב",
                 "area": "אזור"
               },
               "entity_row": {
+                "divider": "מפריד",
+                "call-service": "בצע פעולה",
+                "perform-action": "בצע פעולה",
+                "section": "מקטע",
+                "weblink": "קישור אינטרנט",
+                "attribute": "תכונה",
+                "buttons": "כפתורים",
+                "conditional": "תנאי",
+                "cast": "שידור",
                 "button": "כפתור"
               }
             },
             "area": {
-              "name": "אזור"
+              "name": "אזור",
+              "alert_classes": "מחלקות התראה",
+              "alert_classes_helper": "בסגנון דחוס, רק הראשונה תוצג. סדר התראות לפי עדיפות.",
+              "sensor_classes": "מחלקות חיישנים",
+              "sum": "סכום",
+              "median": "חציון",
+              "description": "כרטיס זה מציג אוטומטית ישויות של אזור מסוים.",
+              "display_type": "סוג תצוגה",
+              "image_tap_action": "התנהגות לחיצה על התמונה",
+              "display_type_options": {
+                "compact": "דחוס",
+                "icon": "סמל אזור",
+                "picture": "תמונת אזור",
+                "camera": "שידור מצלמה"
+              }
             },
             "calendar": {
               "name": "לוח שנה",
+              "description": "כרטיס זה מציג לוח שנה הכולל תצוגות יום, שבוע ורשימה.",
+              "initial_view": "תצוגה ראשונית",
+              "calendar_entities": "ישויות לוח שנה",
               "views": {
+                "dayGridMonth": "חודש",
                 "dayGridWeek": "שבוע",
-                "dayGridDay": "יום"
+                "dayGridDay": "יום",
+                "listWeek": "רשימה (7 ימים)"
               },
+              "show_add_event": "הצג כפתור הוספת אירוע",
+              "add_event_style": "סגנון כפתור הוספת אירוע",
+              "add_event_size": "גודל כפתור הוספת אירוע",
               "add_event": {
                 "size": {
                   "s": "קטן",
                   "m": "בינוני",
                   "l": "גדול"
+                },
+                "style": {
+                  "header": "כותרת",
+                  "below": "מתחת",
+                  "on_top": "מעל"
                 }
               }
             },
             "conditional": {
-              "card": "כרטיס"
+              "name": "תנאי",
+              "description": "כרטיס זה מציג כרטיס אחר בהתבסס על מצבי ישויות.",
+              "conditions": "תנאים",
+              "card": "כרטיס",
+              "change_type": "סוג שינוי"
             },
             "config": {
+              "required": "נדרש",
               "optional": "אופציונלי"
             },
             "empty_state": {
+              "name": "מצב ריק",
+              "description": "כרטיס זה מציג הודעה במרכז עם סמל אופציונלי וכפתורי פעולה.",
               "style": "סגנון",
               "content": "תוכן",
               "style_options": {
-                "card": "כרטיס"
-              }
+                "card": "כרטיס",
+                "content-only": "תוכן בלבד"
+              },
+              "buttons": "כפתורים"
             },
             "button": {
-              "name": "כפתור"
+              "name": "כפתור",
+              "description": "כרטיס זה מאפשר לך להוסיף כפתורים לביצוע משימות.",
+              "default_action_help": "ברירת המחדל תלויה ביכולות של הישות; היא תהיה או הפעלה/כיבוי או הצגת חלון המידע הנוסף."
             },
             "glance": {
-              "columns": "עמודות"
+              "name": "מבט כללי",
+              "columns": "עמודות",
+              "description": "כרטיס זה שימושי לקיבוץ מספר חיישנים בסקירה קומפקטית."
             },
             "grid": {
+              "name": "רשת",
+              "description": "כרטיס זה מאפשר לך להציג מספר כרטיסים ברשת.",
               "title": "כותרת",
-              "columns": "עמודות"
+              "columns": "עמודות",
+              "square": "הצג כרטיסים כריבועים"
             },
             "logbook": {
               "name": "פעילות חיובית",
+              "description": "כרטיס זה מציג רשימת אירועים עבור ישויות.",
+              "state_filter": "מסנן מצב",
+              "name_detail": "פרטי שם",
               "name_detail_options": {
                 "auto": "אוטומטי",
-                "none": "אין"
+                "none": "אין",
+                "entity": "ישות",
+                "device": "התקן ▸ ישות",
+                "area": "אזור ▸ התקן ▸ ישות"
               }
             },
             "energy-date-selection": {
+              "name": "בוחר תאריכי אנרגיה",
+              "description": "כרטיס זה מאפשר לך לבחור אילו נתונים להציג בגרפי הסטטיסטיקה המקושרים ובכרטיסי אנרגיה אחרים.",
+              "disable_compare": "השבת השוואת נתונים",
+              "vertical_opening_direction": "כיוון פתיחה אנכי",
               "vertical_opening_directions": {
                 "auto": "אוטומטי",
                 "up": "פעיל",
                 "down": "לא פעיל"
               },
+              "opening_direction": "כיוון פתיחה אופקי",
               "opening_directions": {
-                "auto": "אוטומטי"
+                "auto": "אוטומטי",
+                "right": "ימין",
+                "left": "שמאל",
+                "center": "מרכז"
               }
             },
             "energy-sankey": {
+              "name": "גרף סנקי של אנרגיה חשמלית",
+              "description": "כרטיס זה מציג את חלוקת האנרגיה בביתך באמצעות גרף סנקי.",
+              "group_by_floor": "קבץ לפי קומה",
+              "group_by_area": "קבץ לפי אזור",
+              "max_devices": "מספר ההתקנים המרבי לכל הורה",
+              "max_devices_description": "התקנים החורגים ממגבלה זו מקובצים בצומת \"אחר\", מהקטן ביותר ועד הגדול ביותר. המגבלה חלה על כל התקן עליון, לא על כל קומה או אזור. ברירת המחדל היא 20.",
+              "show_values": "הצג ערכים",
+              "layout": "כיוון הגרף",
               "layout_directions": {
-                "auto": "אוטומטי"
+                "auto": "אוטומטי",
+                "vertical": "אנכי",
+                "horizontal": "אופקי"
               }
             },
             "statistics-graph": {
+              "name": "גרף סטטיסטיקות",
+              "description": "כרטיס זה מאפשר להציג גרף של הסטטיסטיקות עבור כל אחד מהישויות המפורטות.",
               "period": "תקופה",
               "unit": "יחידה",
               "stat_type_labels": {
@@ -7555,6 +8965,133 @@
             "weather-forecast": {
               "daily": "יומי",
               "hourly": "שעתי"
+            },
+            "alarm-panel": {
+              "name": "לוח פאנל אזעקה",
+              "available_states": "מצבים זמינים",
+              "description": "כרטיס זה מאפשר לך להפעיל ולבטל את אינטגרציות לוח הפאנל של מערכת האזעקה שלך."
+            },
+            "entity": {
+              "name": "ישות",
+              "description": "כרטיס זה מספק לך סקירה מהירה של מצב הישות שלך."
+            },
+            "entity-filter": {
+              "name": "מסנן ישויות",
+              "description": "כרטיס זה מאפשר לך להגדיר רשימת ישויות שברצונך לעקוב אחריהן רק כאשר הן נמצאות במצב מסוים."
+            },
+            "entity-row": {
+              "secondary_info": "מידע משני"
+            },
+            "gauge": {
+              "name": "מד",
+              "needle_gauge": "הצג כמד מחט",
+              "description": "כרטיס זה הוא כרטיס בסיסי שמאפשר לראות באופן ויזואלי נתוני חיישן.",
+              "severity": {
+                "define": "הגדר חומרה",
+                "green": "ירוק",
+                "red": "אדום",
+                "yellow": "צהוב"
+              }
+            },
+            "history-graph": {
+              "name": "גרף היסטוריה",
+              "description": "כרטיס זה מאפשר לך להציג גרף עבור כל אחת מהישויות המפורטות.",
+              "show_names": "הצג שמות ישויות",
+              "logarithmic_scale": "סולם לוגריתמי",
+              "expand_legend": "הרחב את לגנדת הגרף",
+              "min_y_axis": "מינימום ציר Y",
+              "max_y_axis": "מקסימום ציר Y",
+              "fit_y_data": "הרחב את גבולות ציר Y כדי להתאים לנתונים"
+            },
+            "energy-distribution": {
+              "name": "חלוקת אנרגיה",
+              "description": "כרטיס זה מציג כיצד האנרגיה זרמה בין מקורות אנרגיה לבין הבית.",
+              "link_dashboard": "קישור ללוח המחוונים לאנרגיה"
+            },
+            "energy-usage-graph": {
+              "name": "גרף צריכת אנרגיה",
+              "description": "כרטיס זה מציג את כמות האנרגיה שביתך צרך, ואת מקור האנרגיה שממנו הגיעה."
+            },
+            "energy-solar-graph": {
+              "name": "גרף ייצור סולארי",
+              "description": "כרטיס זה מציג את כמות האנרגיה שהפאנלים הסולאריים שלך ייצרו."
+            },
+            "energy-gas-graph": {
+              "name": "גרף צריכת גז",
+              "description": "כרטיס זה מציג את כמות הגז שנצרכה לפי מקור."
+            },
+            "energy-water-graph": {
+              "name": "גרף צריכת מים",
+              "description": "כרטיס זה מציג את כמות המים שנצרכה לפי מקור."
+            },
+            "power-sources-graph": {
+              "name": "גרף מקורות חשמל",
+              "description": "כרטיס זה מציג נתוני חשמל היסטוריים.",
+              "show_legend": "הצג מפתח"
+            },
+            "energy-devices-graph": {
+              "name": "גרף אנרגיה לפי התקן",
+              "description": "כרטיס זה מציג את צריכת האנרגיה לפי התקן; הנתונים מסודרים לפי צריכה.",
+              "max_devices": "מספר ההתקנים המרבי המותר",
+              "hide_compound_stats": "הסתר התקנים עליונים",
+              "modes": "סוגי תרשימים",
+              "mode_options": {
+                "bar": "עמודה",
+                "pie": "עיגול"
+              }
+            },
+            "energy-sources-table": {
+              "name": "טבלת מקורות אנרגיה",
+              "description": "כרטיס זה מציג את כל מקורות האנרגיה שלך ואת כמות האנרגיה המתאימה לכל אחד מהם.",
+              "show_only_totals": "הצג רק סכומים כוללים",
+              "types": "סוגים",
+              "type_options": {
+                "grid": "רשת",
+                "solar": "סולארי",
+                "battery": "סוללה",
+                "gas": "גז",
+                "water": "מים"
+              }
+            },
+            "energy-compare": {
+              "name": "התראת השוואת אנרגיה",
+              "description": "כרטיס זה מציג אילו טווחי תאריכים מושווים. הוא מוסתר אם ההשוואה מושבתה."
+            },
+            "energy-devices-detail-graph": {
+              "name": "גרף פירוט אנרגיה לפי התקן",
+              "description": "כרטיס זה מציג את צריכת האנרגיה לפי התקן לאורך זמן."
+            },
+            "power-sankey": {
+              "name": "גרף סנקי של הספק",
+              "description": "כרטיס זה מציג את זרימת ההספק בזמן אמת בביתך."
+            },
+            "water-sankey": {
+              "name": "גרף סנקי של מים",
+              "description": "כרטיס זה מציג את חלוקת צריכת המים בביתך באמצעות גרף סנקי."
+            },
+            "water-flow-sankey": {
+              "name": "גרף סנקי של זרימת מים",
+              "description": "כרטיס זה מציג את זרימת המים בזמן אמת בביתך."
+            },
+            "energy-solar-consumed-gauge": {
+              "name": "מד אנלוגי של אנרגיה סולארית שנצרכה",
+              "description": "כרטיס זה מציג כמה מהאנרגיה הסולארית שימשה את הבית שלך ולא יוצאה לרשת."
+            },
+            "energy-self-sufficiency-gauge": {
+              "name": "מד אנלוגי של עצמאות אנרגטית",
+              "description": "כרטיס זה מציג עד כמה הבית שלך עצמאי מבחינת אנרגיה מהרשת."
+            },
+            "energy-grid-balance": {
+              "name": "מאזן אנרגיית הרשת",
+              "description": "כרטיס זה מציג את האיזון בין אנרגיית הרשת המיובאת לבין זו המיוצאת."
+            },
+            "energy-grid-neutrality-gauge": {
+              "name": "מד אנלוגי של ניטרליות רשת",
+              "description": "כרטיס זה מציג את התלות שלך באנרגיה מהרשת."
+            },
+            "energy-carbon-consumed-gauge": {
+              "name": "מד אנלוגי של פליטת פחמן שנצרכה",
+              "description": "כרטיס זה מציג כמה מהאנרגיה שצרך הבית שלך יוצרה באמצעות דלקים לא מאובנים."
             }
           },
           "elements": {
@@ -7652,6 +9189,77 @@
           "badge_picker": {
             "no_description": "אין תיאור זמין.",
             "custom_badge": "קהילה"
+          },
+          "edit_view_footer": {
+            "header": "הגדרות כותרת תחתונה",
+            "add": "הוספת כותרת תחתונה",
+            "settings": {
+              "max_width": "רוחב מקסימלי"
+            }
+          },
+          "edit_badges": {
+            "view_no_badges": "התגים אינם נתמכים על ידי סוג התצוגה הנוכחי."
+          },
+          "edit_badge": {
+            "header": "תצורת תג",
+            "typed_header": "{type} תצורת תג",
+            "pick_badge": "איזה תג ברצונך להוסיף?",
+            "pick_badge_title": "איזה תג ברצונך להוסיף ל־\"{name}\"?",
+            "add": "הוסף תג",
+            "edit_label": "ערוך תג"
+          },
+          "move_section": {
+            "header": "בחר תצוגה להעברת המקטע אליה",
+            "error_title": "לא ניתן להעביר את המקטע",
+            "error_text": "העברת מקטע לתצוגה שאינה מקטעים אינה נתמכת.",
+            "success": "המקטע הועבר בהצלחה",
+            "error": "שגיאה בעת העברת המקטע"
+          },
+          "move_card": {
+            "header": "בחר תצוגה להעברת הכרטיס אליה",
+            "strategy_error_title": "לא ניתן להעביר את הכרטיס",
+            "strategy_error_text_strategy": "העברת כרטיס לתצוגה שנוצרה אוטומטית אינה נתמכת.",
+            "success": "הכרטיס הועבר בהצלחה",
+            "error": "שגיאה בעת העברת הכרטיס"
+          },
+          "change_position": {
+            "title": "שנה מיקום הכרטיס",
+            "text": "לאיזה מיקום ברצונך להעביר את הכרטיס?"
+          },
+          "section": {
+            "automatic": "מקטע אוטומטי",
+            "edit_automatic": "ערוך מקטע אוטומטי",
+            "paste_above": "הדבק למעלה",
+            "paste_below": "הדבק למטה",
+            "copied_to_clipboard": "המקטע הועתק ללוח החיתוך",
+            "cut_to_clipboard": "המקטע נגזר ללוח החיתוך",
+            "cut_error": "שגיאה בעת גזירת המקטע",
+            "paste_error": "שגיאה בעת הדבקת המקטע",
+            "add_badge": "הוסף תג",
+            "drop_card_create_section": "הפל כרטיס כאן כדי ליצור מקטע חדש",
+            "create_section": "צור מקטע",
+            "default_section_title": "מקטע חדש",
+            "imported_cards_title": "כרטיסים מיובאים",
+            "imported_cards_description": "כרטיסים אלה מיובאים ממסך אחר. הם יוצגו רק במצב עריכה. העבר אותם לפרקים כדי שיוצגו במסך שלך."
+          },
+          "delete_section": {
+            "title": "מחיקת פרק",
+            "text": "הפרק הזה וכל תוכנו יימחקו."
+          },
+          "suggest_card": {
+            "header": "יצרנו עבורך הצעה",
+            "create_own": "בחר כרטיס אחר",
+            "add": "הוסף ללוח הבקרה"
+          },
+          "migrate": {
+            "header": "תצורה לא תואמת",
+            "para_no_id": "לאלמנט הזה אין מזהה. הוסף מזהה לאלמנט הזה ב-'ui-lovelace.yaml'.",
+            "para_migrate": "Home Assistant יכול להוסיף מזהים באופן אוטומטי לכל הכרטיסים והמסכים שלך בלחיצה על הכפתור 'הגרר תצורה'.",
+            "migrate": "הגרר תצורה"
+          },
+          "strategy-editor": {
+            "header": "עריכת לוח בקרה",
+            "take_control": "לקיחת שליטה"
           }
         },
         "components": {
@@ -7660,6 +9268,25 @@
             "previous": "קודם",
             "next": "הבא"
           }
+        },
+        "add_entities": {
+          "yaml_unsupported": "אינך יכול להשתמש בפונקציה זו כאשר לוח הבקרה שלך פועל במצב YAML.",
+          "generated_unsupported": "ניתן להשתמש בפונקציה זו רק כאשר לקחת שליטה על לוח הבקרה שלך.",
+          "saving_failed": "כשל בשמירת תצורת לוח הבקרה."
+        },
+        "views": {
+          "unnamed_view": "תצוגה ללא שם",
+          "delete_title": "מחיקת תצוגה",
+          "delete_named_view_only": "התצוגה '‘{name}’' תימחק.",
+          "delete_unnamed_view_only": "תצוגה זו תימחק.",
+          "delete_named_view_cards": "התצוגה '‘{name}’' וכל הכרטיסים שלה יימחקו.",
+          "delete_unnamed_view_cards": "תצוגה זו וכל הכרטיסים שלה יימחקו.",
+          "delete_named_view_sections": "התצוגה '‘{name}’' וכל המקטעים שלה יימחקו.",
+          "delete_unnamed_view_sections": "תצוגה זו וכל המקטעים שלה יימחקו."
+        },
+        "reload_resources": {
+          "refresh_header": "האם ברצונך לרענן?",
+          "refresh_body": "יש לרענן את הדף כדי להשלים את הטעינה מחדש. האם ברצונך לרענן עכשיו?"
         }
       },
       "profile": {

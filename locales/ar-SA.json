@@ -1640,11 +1640,40 @@
           },
           "route_statistics": {
             "route_failed_between": {
+              "label": "فشل المسار بين",
+              "tooltip": "العقد التي فشل الإرسال بينها في آخر مرة",
               "not_applicable": "غير متاح"
             },
             "protocol": {
               "label": "البروتوكول",
-              "tooltip": "بروتوكول هذا المسار"
+              "tooltip": "بروتوكول هذا المسار",
+              "protocol_data_rate": {
+                "ZWave_9k6": "Z-Wave",
+                "ZWave_40k": "Z-Wave",
+                "ZWave_100k": "Z-Wave",
+                "LongRange_100k": "Z-Wave المدى الطويل"
+              }
+            },
+            "data_rate": {
+              "label": "معدل البيانات",
+              "tooltip": "معدل البيانات المستخدم لهذا المسار",
+              "protocol_data_rate": {
+                "ZWave_9k6": "9.6 كيلوبت/ثانية",
+                "ZWave_40k": "40 كيلوبت/ثانية",
+                "ZWave_100k": "100 كيلوبت/ثانية",
+                "LongRange_100k": "100 كيلوبت/ثانية"
+              }
+            },
+            "repeaters": {
+              "label": "المكررات + RSSI",
+              "tooltip": "العقد التي تعمل كمكررات لهذا المسار وقيم RSSI الخاصة بها",
+              "repeaters": "جهاز المكرر",
+              "rssi": "RSSI",
+              "direct": "لا يوجد، اتصال مباشر"
+            },
+            "rssi": {
+              "label": "RSSI",
+              "tooltip": "RSSI لإطار ACK الذي يتلقاه المحول"
             }
           },
           "node_statistics": {
@@ -1681,72 +1710,315 @@
             }
           },
           "rssi": {
+            "unit": "ديسيبل ميلي واط",
             "rssi_error": {
-              "NotAvailable": "غير متاح"
+              "NotAvailable": "غير متاح",
+              "ReceiverSaturated": "المستقبل مشبع",
+              "NoSignalDetected": "لم يتم اكتشاف إشارة"
             }
           },
           "node_config": {
+            "header": "Z-Wave تكوين الجهاز",
+            "introduction": "إدارة وتعديل معاملات التكوين الخاصة بالجهاز للجهاز المحدد",
+            "attribution": "معاملات تكوين الجهاز وأوصافها مقدمة من {device_database}",
+            "endpoint": "نقطة النهاية {endpoint}",
+            "zwave_js_device_database": "Z-Wave قاعدة بيانات أجهزة JS",
+            "battery_device_notice": "يجب أن تكون الأجهزة التي تعمل بالبطارية مستيقظة لتحديث تكوينها. يُرجى الرجوع إلى دليل الجهاز للحصول على تعليمات حول كيفية إيقاظ الجهاز.",
+            "parameter_is_read_only": "هذا المعامل للقراءة فقط.",
+            "between_min_max": "بين {min} و{max}",
+            "error_not_in_range": "يجب أن تكون القيمة بين {min} و{max}",
+            "error_not_numeric": "يجب أن تكون القيمة رقمًا",
+            "error_required": "{entity} مطلوب",
+            "error_device_not_found": "لم يتم العثور على الجهاز",
+            "set_param_accepted": "تم تحديث المعامل.",
+            "set_param_queued": "تم وضع تغيير المعامل في قائمة الانتظار، وسيتم تحديثه عند استيقاظ الجهاز.",
+            "set_param_error": "حدث خطأ.",
+            "parameter": "معامل",
+            "bitmask": "قناع بت",
             "size": "الحجم",
             "value": "قيمة",
             "format": "الصيغة",
+            "custom_config": "تكوين مخصص",
+            "custom_config_description": "يمكنك استخدام هذا القسم للحصول على معاملات التكوين المخصصة للجهاز أو ضبطها. هذا مفيد عند العمل مع أجهزة غير مدعومة بالكامل.",
+            "get_value": "الحصول على القيمة",
+            "set_value": "ضبط القيمة",
+            "signed": "موقّع",
+            "unsigned": "غير موقّع",
+            "enumerated": "معدود",
+            "bitfield": "حقل بت",
             "default": "افتراضي",
             "reset_to_default": {
+              "button_label": "إعادة التعيين إلى التكوين الافتراضي",
               "dialog": {
+                "title": "إعادة التعيين إلى الافتراضي",
+                "text": "سيتم إعادة تعيين جميع معاملات الجهاز إلى قيمها الافتراضية.",
+                "text_loading": "جارٍ إعادة التعيين…",
+                "text_success": "تم إعادة تعيين تكوين الجهاز إلى قيمه الافتراضية.",
+                "text_error": "حدث خطأ ما أثناء إعادة تعيين الجهاز إلى قيمه الافتراضية. يُرجى التحقق من سجلاتك!",
                 "reset": "إعادة ضبط",
                 "cancel": "إلغاء"
               }
             }
           },
           "add_node": {
+            "title": "إضافة جهاز Z-Wave",
+            "searching_devices": "جارٍ البحث عن الأجهزة",
+            "follow_device_instructions": "اتبع التعليمات المرفقة مع جهازك لوضعه في وضع الاقتران (ويُسمى أحيانًا \"وضع الإدراج\")",
+            "security_options": "خيارات الأمان",
+            "choose_inclusion_strategy": "كيف تريد إضافة جهازك؟",
+            "add_device_failed": "فشل إضافة الجهاز",
+            "inclusion_failed": "تعذر إضافة الجهاز.",
+            "getting_device_information": "جارٍ الحصول على معلومات الجهاز",
+            "saving_device": "جارٍ حفظ الجهاز",
+            "check_logs": "يرجى فحص السجلات لمزيد من المعلومات.",
+            "timeout_error": "لم يتم العثور على جهاز بعد {minutes} دقيقة. يرجى فحص الجهاز ومحاولة الأمر مرة أخرى.",
             "qr": {
               "manual": {
+                "title": "أدخل رمز الاستجابة السريعة يدويًا",
+                "text": "يمكنك مسح رمز الاستجابة السريعة باستخدام ماسح ضوئي آخر لرموز الاستجابة السريعة ولصق الرمز هنا.",
                 "placeholder": "الرمز"
-              }
+              },
+              "scan_code": "امسح رمز الاستجابة السريعة",
+              "other_add_options": "خيارات إضافة أخرى",
+              "invalid_code": "رمز الاستجابة السريعة غير صالح ({code})",
+              "unsupported_code": "هذا الرمز للاستجابة السريعة غير مدعوم \"{code}\""
             },
             "configure_device": {
+              "title": "أضف جهازًا",
               "device_name": "الاسم",
-              "device_area": "منطقة"
+              "device_area": "منطقة",
+              "choose_network_type": "اختر نوع الشبكة",
+              "long_range_description": "اتصال مباشر بـ Home Assistant لتغطية ممتدة، دون شبكة شبكية.",
+              "mesh_label": "شبكة شبكية",
+              "mesh_description": "تقوم الأجهزة بإعادة توجيه الإشارات إلى بعضها البعض، مما يعزز التغطية والموثوقية.",
+              "add_device": "أضف جهازًا",
+              "save_device_failed": "فشل حفظ معلومات الجهاز الجديد"
+            },
+            "select_method": {
+              "qr_code_webcam": "امسح رمز الاستجابة السريعة باستخدام الكاميرا الويب",
+              "qr_code_webcam_description": "ابحث عن الرمز الموجود على جهازك وامسحه.",
+              "qr_code_manual": "أدخل رمز الاستجابة السريعة يدويًا",
+              "qr_code_manual_description": "يمكنك مسح رمز الاستجابة السريعة باستخدام ماسح ضوئي آخر لرموز الاستجابة السريعة ولصق الرمز.",
+              "search_device": "ابحث عن جهاز",
+              "search_device_description": "استخدم هذا الخيار لتضمين جهاز يدويًا لا يحتوي على رمز استجابة سريعة SmartStart."
+            },
+            "specific_device": {
+              "title": "جارٍ البحث عن الجهاز",
+              "turn_on_device": "شغّل الجهاز",
+              "turn_on_device_description": "إذا كان جهازك مشغّلاً بالفعل، فقد تحتاج إلى إيقاف تشغيله ثم تشغيله مرة أخرى. راجع دليل الجهاز إذا لم تكن متأكدًا.",
+              "add_another_z_wave_device": "أضف جهاز Z-Wave آخر",
+              "close_description": "يمكنك إغلاق هذه الشاشة بحرية، لأن هذه العملية ستستمر في الخلفية."
+            },
+            "select_strategy": {
+              "title": "اختر استراتيجية الأمان",
+              "default_label": "آمن إن أمكن",
+              "default_description": "يتطلب تفاعل المستخدم أثناء الإدراج. سريع وآمن باستخدام S2 عندما يكون مدعومًا. يسمح باختيار مفاتيح الأمان التي سيتم منحها يدويًا. يعود إلى S0 القديم أو عدم التشفير عند الضرورة.",
+              "s0_label": "آمن قديم",
+              "s0_description": "يستخدم أمان S0 الأقدم الذي هو آمن لكنه بطيء بسبب الكثير من النفقات العامة. يسمح بإدراج أجهزة قادرة على S2 بشكل آمن في حال فشل إدراجها باستخدام S2.",
+              "insecure_label": "غير آمن",
+              "insecure_description": "لا تستخدم التشفير.",
+              "inclusion_strategy": "استراتيجية الإدراج: {strategy}"
+            },
+            "validate_dsk_pin": {
+              "title": "تحقق من المفتاح",
+              "text": "ابحث عن المفتاح على جهازك أو في الدليل وأدخل رمز PIN المكون من 5 أرقام.",
+              "placeholder": "رمز PIN"
+            },
+            "added_insecure": {
+              "title": "تم إضافة الجهاز بشكل غير آمن",
+              "text": "تم إضافة الجهاز {name} إلى شبكة Z-Wave الخاصة بك.",
+              "added_insecurely_text": "{deviceName} تم إضافته دون إدراج آمن. لا يزال بإمكانك استخدام جهازك.",
+              "try_again_text": "يمكنك المحاولة مرة أخرى عبر إزالة الجهاز وإضافته مجددًا.",
+              "view_device": "عرض الجهاز",
+              "low_security_reason": {
+                "0": "ألغى المستخدم عملية تمهيد الأمان.",
+                "1": "لم يتم تهيئة مفاتيح الأمان المطلوبة في برنامج التشغيل.",
+                "2": "لم يتم توفير ردود استدعاء مستخدم أمان S2 (أو معلومات التوفير) لمنح فئات الأمان و/أو التحقق من صحة DSK.",
+                "3": "لم يتم استلام رسالة متوقعة ضمن المهلة المقابلة.",
+                "4": "لم يكن هناك تطابق ممكن في معاملات التشفير بين وحدة التحكم والعقدة.",
+                "5": "ألغت العقدة المُدرجة عملية تمهيد الأمان.",
+                "6": "كان رمز PIN غير صحيح، لذلك لم تتمكن العقدة المُدرجة من فك ترميز أوامر تبادل المفاتيح.",
+                "7": "كان هناك عدم تطابق في مفاتيح الأمان بين وحدة التحكم والعقدة.",
+                "8": "حدث خطأ غير معروف."
+              }
+            },
+            "grant_security_classes": {
+              "title": "فئات الأمان",
+              "description": "طلبت الجهاز فئات الأمان التالية"
             }
           },
           "provisioned": {
+            "caption": "الأجهزة المُزوَّدة",
             "name": "الاسم",
+            "dsk": "DSK",
+            "security_classes": "فئات الأمان",
+            "unprovision": "إلغاء التزويد",
             "included": "مدرج",
-            "active": "نشط"
+            "not_included": "غير مضمّن",
+            "confirm_unprovision_title": "هل تريد إزالة الجهاز؟",
+            "confirm_unprovision_text": "سيتم إزالة هذا الجهاز نهائيًا من شبكة Z-Wave الخاصة بك.",
+            "confirm_unprovision_text_included": "سيتم إزالة هذا الجهاز نهائيًا من Home Assistant وشبكة Z-Wave الخاصة بك.",
+            "active": "نشط",
+            "load_failed": "حدث خطأ غير معروف أثناء تحميل الأجهزة المُزوَّدة."
           },
           "security_classes": {
             "None": {
               "title": "لا يوجد"
+            },
+            "S2_Unauthenticated": {
+              "title": "S2 غير مصادق عليه",
+              "description": "مثل S2 المصادق عليه، لكن دون التحقق من أن الجهاز الصحيح هو المضمّن"
+            },
+            "S2_Authenticated": {
+              "title": "S2 مصادق عليه",
+              "description": "مثال: الإضاءة، المستشعرات، وأنظمة الأمان"
+            },
+            "S2_AccessControl": {
+              "title": "S2 التحكم في الوصول",
+              "description": "مثال: أقفال الأبواب وأبواب المرائب"
+            },
+            "S0_Legacy": {
+              "title": "S0 التقليدي",
+              "description": "مثال: أقفال الأبواب التقليدية التي لا تدعم S2"
             }
           },
           "rebuild_network_routes": {
+            "title": "إعادة بناء المسارات لشبكة Z-Wave الخاصة بك",
+            "introduction": "ابدأ إعادة بناء المسارات على شبكة Z-Wave الخاصة بك. ستؤدي إعادة بناء المسارات إلى جعل جميع الأجهزة تعيد حساب مساراتها عائدةً إلى وحدة التحكم، ويُوصى بذلك إذا كنت قد نقلت الأجهزة أو وحدة التحكم مؤخرًا.",
+            "traffic_warning": "تولّد عملية إعادة البناء كمية كبيرة من حركة المرور على شبكة Z-Wave الخاصة بك. قد يؤدي ذلك إلى استجابة الأجهزة ببطء (أو عدم استجابتها على الإطلاق) أثناء استمرار عملية إعادة البناء.",
+            "start_rebuilding_routes": "بدء إعادة بناء المسارات",
+            "in_progress": "جارٍ إعادة بناء مسارات الشبكة. سيستغرق ذلك بعض الوقت.",
+            "run_in_background": "يمكنك إغلاق هذا الحوار وستستمر إعادة بناء مسارات الشبكة في الخلفية.",
+            "stop_rebuilding_routes": "إيقاف إعادة بناء المسارات",
+            "rebuilding_routes_complete": "تم إعادة بناء المسارات.",
+            "rebuilding_routes_failed": "فشل إعادة بناء المسارات. قد تتوفر معلومات إضافية في السجلات.",
+            "rebuilding_routes_cancelled": "تم إلغاء إعادة بناء مسارات الشبكة.",
             "progress": {
+              "in_progress": "{count} جاري",
               "completed": "{count} مكتمل",
-              "failed": "{count} فشل"
+              "failed": "{count} فشل",
+              "skipped": "{count} تم تخطيه"
+            },
+            "details": {
+              "pending": "{count} أجهزة معلقة",
+              "done": "{count} أجهزة مكتملة",
+              "failed": "{count} أجهزة فاشلة",
+              "skipped": "{count} أجهزة تم تخطيها",
+              "no_devices": "لا توجد أجهزة"
             }
           },
           "update_firmware": {
+            "title": "تحديث برنامج الجهاز الثابت",
+            "warning": "تحذير: يمكن أن يتسبب تحديث البرنامج الثابت في تعطيل جهازك بشكل دائم إذا لم تتبع إرشادات الشركة المصنعة بشكل صحيح. لا تتحمل فرق Home Assistant وZ-Wave JS أي مسؤولية عن أي أضرار تلحق بجهازك نتيجة تحديث البرنامج الثابت، ولن تتمكنا من مساعدتك إذا تعطل جهازك. هل ما زلت ترغب في المتابعة؟",
+            "warning_controller": "تحذير: يمكن أن يتسبب تحديث البرنامج الثابت في تعطيل المحول بشكل دائم إذا لم تستخدم ملفات البرنامج الثابت الصحيحة، أو إذا حاولت إيقاف تحديث البرنامج الثابت قبل اكتماله. لا تتحمل فرق Home Assistant وZ-Wave JS أي مسؤولية عن أي أضرار تلحق بالمحول نتيجة تحديث البرنامج الثابت، ولن تتمكنا من مساعدتك إذا تعطل المحول. هل ما زلت ترغب في المتابعة؟",
+            "introduction": "اختر ملف البرنامج الثابت الذي ترغب في استخدامه لتحديث {device}.",
+            "introduction_controller": "اختر ملف البرنامج الثابت الذي ترغب في استخدامه لتحديث {device}. لاحظ أنه بمجرد بدء تحديث البرنامج الثابت، يجب عليك الانتظار حتى يكتمل التحديث.",
+            "firmware_target_intro": "اختر الهدف من البرنامج الثابت (0 لرقاقة Z-Wave، ≥1 للرقائق الأخرى إن وجدت) لهذا التحديث.",
+            "firmware_target": "هدف البرنامج الثابت (الرقاقة)",
+            "uploading": "جاري رفع {name}. يرجى عدم إغلاق هذه النافذة.",
+            "device_asleep": "الجهاز نائم. أيقظ الجهاز لبدء التحديث.",
+            "upload_firmware": "رفع البرنامج الثابت",
+            "upload_failed": "فشل الرفع",
+            "begin_update": "بدء تحديث البرنامج الثابت",
+            "queued": "تحديث البرنامج الثابت جاهز للإرسال إلى {device}، لكن الجهاز نائم؛ أيقظ الجهاز لبدء التحديث.",
+            "close_queued": "إذا أغلقت هذه النافذة، سيستمر التحديث في الانتظار في الخلفية وسيبدأ تلقائيًا بمجرد استيقاظ الجهاز.",
+            "awake": "من المفترض أن يبدأ إرسال تحديث البرنامج الثابت إلى {device} قريبًا.",
+            "close": "إذا أغلقت هذه النافذة، سيستمر التحديث في الخلفية.",
+            "in_progress": "تحديث البرنامج الثابت على {device} جاري ({progress}%).",
+            "abort": "إلغاء تحديث البرنامج الثابت",
+            "abort_failed": "فشل الإلغاء",
+            "confirm_abort": "هل أنت متأكد من أنك تريد إلغاء تحديث البرنامج الثابت على {device}؟",
             "finished_status": {
+              "success": "تم تحديث البرنامج الثابت على {device} بنجاح: {message}.",
+              "error": "تعذر تحديث البرنامج الثابت على {device}: {message}.",
+              "try_again": "للمحاولة مرة أخرى في تحديث البرنامج الثابت، اختر ملف البرنامج الثابت الجديد الذي ترغب في استخدامه.",
+              "done": "اكتمل تحديث البرنامج الثابت! إذا كنت تريد محاولة تحديث البرنامج الثابت مرة أخرى على هذا الجهاز، يرجى الانتظار حتى يتم إعادة مقابلته.",
+              "done_controller": "اكتمل تحديث البرنامج الثابت! يتم إعادة تشغيل المحول، وستكون شبكتك غير متاحة مؤقتًا.",
               "Error_Timeout": "انتهى الوقت المخصص",
+              "Error_Checksum": "خطأ في المجموع الاختباري",
+              "Error_TransmissionFailed": "فشل الإرسال",
+              "Error_InvalidManufacturerID": "معرّف الشركة المصنعة غير صالح",
+              "Error_InvalidFirmwareID": "معرّف البرنامج الثابت غير صالح",
+              "Error_InvalidFirmwareTarget": "الهدف الخاص بالبرنامج الثابت غير صالح",
+              "Error_InvalidHeaderInformation": "معلومات الرأس غير صالحة",
+              "Error_InvalidHeaderFormat": "تنسيق الرأس غير صالح",
+              "Error_InsufficientMemory": "ذاكرة غير كافية",
+              "Error_InvalidHardwareVersion": "إصدار العتاد غير صالح",
+              "OK_WaitingForActivation": "في انتظار التنشيط",
+              "OK_NoRestart": "لا إعادة تشغيل",
+              "OK_RestartPending": "إعادة التشغيل معلّقة",
+              "Error_RetryLimitReached": "تم بلوغ حد إعادة المحاولة",
+              "Error_Aborted": "تم إلغاء التحديث بواسطة محمّل الإقلاع",
+              "Error_NotSupported": "تحديثات البرامج الثابتة غير مدعومة",
               "OK": "نجاح"
             }
           },
           "visualization": {
+            "controller": "وحدة التحكم",
+            "node": "العقدة",
+            "asleep_node": "العقدة نائمة",
+            "dead_node": "العقدة ميتة",
+            "toggle_live": "تبديل التحديثات المباشرة",
             "node_id": "معرّف العقدة",
+            "manufacturer": "الشركة المصنعة",
             "model": "النموذج",
             "status": "الحالة",
             "version": "الإصدار",
-            "area": "منطقة"
+            "data_rate": "معدل البيانات",
+            "area": "منطقة",
+            "neighbor": "ضمن نطاق بعضهما البعض",
+            "toggle_neighbors": "تبديل اتصالات الجيران. تحميل بيانات الجيران يؤدي مؤقتًا إلى إيقاف محول Z-Wave.",
+            "neighbors_error": "فشل تحميل اتصالات الجيران"
           },
           "node_status": {
-            "0": "غير معروف"
+            "0": "غير معروف",
+            "1": "نائم",
+            "2": "مستيقظ",
+            "3": "ميت",
+            "4": "حي"
           },
           "credentials": {
+            "manage": "إدارة الوصول",
+            "dialog_title": "إدارة الوصول",
             "users": {
+              "title": "المستخدمون",
+              "add": "إضافة مستخدم",
+              "edit": "تحرير المستخدم",
+              "delete": "حذف المستخدم",
+              "delete_all": "حذف جميع المستخدمين",
               "name": "الاسم",
               "type": "نوع",
+              "no_users": "لا يوجد مستخدمون مهيأون",
+              "unnamed_user": "المستخدم {index}",
+              "credential_count": "{count,plural,zero{# اعتمادات} one{# اعتماد} two{# اعتمادات} few{# اعتمادات} many{# اعتمادات} other{# اعتمادات}}",
               "user_types": {
                 "general": {
-                  "label": "عام"
+                  "label": "عام",
+                  "description": "يمكنه تشغيل القفل"
+                },
+                "programming": {
+                  "label": "البرمجة",
+                  "description": "يمكنه برمجة الجهاز وإدارة المستخدمين وتشغيل القفل"
+                },
+                "non_access": {
+                  "label": "بدون وصول",
+                  "description": "يتم التعرف عليه، لكن لا يمكنه فتح القفل (يرسل الأحداث فقط)"
+                },
+                "duress": {
+                  "label": "الإكراه",
+                  "description": "يمكنه فتح القفل، لكنه يرسل إنذارًا إلى المركز"
+                },
+                "disposable": {
+                  "label": "قابل للاستخدام مرة واحدة",
+                  "description": "يمكنه فتح القفل مرة واحدة، ويتم تعطيله بعد الاستخدام الأول"
+                },
+                "expiring": {
+                  "label": "منتهٍ الصلاحية تدريجيًا",
+                  "description": "يمكنه تشغيل القفل. يتم تعطيل الوصول بعد مرور وقت معين عند الاستخدام الأول."
+                },
+                "remote_only": {
+                  "label": "عن بُعد فقط",
+                  "description": "يمكنه تشغيل القفل عن بُعد فقط"
                 }
               }
             },
@@ -1755,8 +2027,26 @@
               "password": "كلمة المرور"
             },
             "credential_data": {
+              "type": "نوع بيانات الاعتماد",
               "pin_code": "رمز PIN",
-              "password": "كلمة المرور"
+              "password": "كلمة المرور",
+              "placeholder": "{min}-{max} حرفًا",
+              "placeholder_pin": "{min}-{max} خانة رقمية"
+            },
+            "confirm_delete_user": "هل أنت متأكد من أنك تريد حذف المستخدم {name}؟ ستُحذف جميع البيانات الاعتمادية الخاصة بهذا المستخدم أيضًا.",
+            "confirm_delete_all_users": "هل أنت متأكد من أنك تريد حذف جميع المستخدمين؟ ستُحذف جميع البيانات الاعتمادية أيضًا. لا يمكن التراجع عن هذا الإجراء.",
+            "errors": {
+              "load_failed": "فشل تحميل معلومات بيانات الاعتماد",
+              "save_failed": "تعذر حفظ التغييرات",
+              "empty_response": "لم يرد الجهاز بأي استجابة. يرجى المحاولة مرة أخرى.",
+              "no_user_management": "هذا الجهاز لا يدعم إدارة المستخدمين. لا يمكن إدارة المستخدمين والبيانات الاعتمادية هنا.",
+              "no_compatible_credential_types": "هذا الجهاز لا يدعم أي أنواع بيانات اعتماد يمكن إدارتها هنا.",
+              "no_compatible_user_types": "لا توجد أنواع مستخدمين لهذا الجهاز يمكن إدارتها هنا. لا يمكن إضافة مستخدمين جدد.",
+              "name_required": "يرجى إدخال اسم لهذا المستخدم.",
+              "credential_required": "يرجى إدخال قيمة البيانات الاعتمادية.",
+              "credential_length": "يجب أن يكون طول البيانات الاعتمادية بين {min} و{max} حرفًا.",
+              "pin_digits_only": "يجب أن يحتوي رمز PIN على أرقام فقط.",
+              "add_user_failed": "تعذر إضافة المستخدم. {message}."
             }
           },
           "hard_reset_controller": {
@@ -1773,6 +2063,68 @@
               "title": "اكتملت إعادة ضبط المحول",
               "body": "تم إعادة ضبط المحول إلى الإعدادات المصنعية وأعيد تشغيله! يمكنك الآن إغلاق هذه النافذة."
             }
+          },
+          "network_status": {
+            "online": "متصل",
+            "offline": "غير متصل",
+            "online_named": "{name} متصل",
+            "offline_named": "{name} غير متصل"
+          },
+          "remove_node": {
+            "title": "إزالة الجهاز",
+            "introduction": "هناك طريقتان لإزالة جهاز من شبكة Z-Wave الخاصة بك، حسب حالة الجهاز. إذا كان الجهاز يعمل، يمكنك إزالته باتباع التعليمات المرفقة مع جهازك لوضعه في وضع الاستبعاد. إذا كان الجهاز غير متاح، يمكنك إزالته قسرًا من الشبكة.",
+            "exclusion_intro": "مفيد عندما يكون الجهاز عالقًا في شبكة أخرى ويجب استبعاده قبل إمكانية إدراجه مجددًا.",
+            "failed_node_intro": "{name} غير قادر على الاتصال بشبكة Z-Wave الخاصة بك. يمكن لـ Home Assistant إزالة جهاز قسرًا نيابة عنك. بعد إزالته، قد تحتاج إلى إعادة ضبط الجهاز إلى إعدادات المصنع.",
+            "menu_exclude_device": "إزالة جهاز عامل",
+            "menu_remove_device": "إزالة جهاز غير متاح قسرًا",
+            "start_exclusion": "بدء الاستبعاد",
+            "cancel_exclusion": "إلغاء الاستبعاد",
+            "ready_to_remove": "جاهز لإزالة الجهاز.",
+            "follow_device_instructions": "اتبع التعليمات المرفقة مع جهازك.",
+            "trigger_device_exclusion": "لتشغيل الاستبعاد على الجهاز:",
+            "removing_device": "جارٍ إزالة الجهاز",
+            "exclusion_failed": "حدث خطأ. يرجى مراجعة السجلات لمزيد من المعلومات.",
+            "exclusion_finished": "تم إزالة الجهاز {id} من شبكة Z-Wave الخاصة بك."
+          },
+          "reinterview_node": {
+            "title": "إعادة مقابلة جهاز Z-Wave",
+            "introduction": "أعد مقابلة جهاز على شبكة Z-Wave الخاصة بك. استخدم هذه الميزة إذا كانت وظائف جهازك مفقودة أو غير صحيحة.",
+            "battery_device_warning": "ستحتاج إلى إيقاظ الأجهزة التي تعمل بالبطارية قبل بدء إعادة المقابلة. راجع دليل جهازك للحصول على تعليمات حول كيفية إيقاظ الجهاز.",
+            "run_in_background": "يمكنك إغلاق هذا الحوار وستستمر المقابلة في الخلفية.",
+            "start_reinterview": "بدء إعادة المقابلة",
+            "in_progress": "يجري مقابلة الجهاز. قد يستغرق ذلك بعض الوقت.",
+            "interview_failed": "فشلت مقابلة الجهاز. قد تتوفر معلومات إضافية في السجلات.",
+            "interview_complete": "اكتملت مقابلة الجهاز."
+          },
+          "rebuild_node_routes": {
+            "title": "إعادة بناء المسارات لجهاز Z-Wave",
+            "introduction": "خصص مسارات جديدة بين {device} والمحول. قد يساعد هذا في مشكلات الاتصال إذا كنت قد نقلت الجهاز أو المحول مؤخرًا.",
+            "traffic_warning": "تولّد عملية إعادة بناء المسارات كمية كبيرة من حركة المرور على شبكة Z-Wave. قد يؤدي ذلك إلى استجابة الأجهزة ببطء (أو عدم استجابتها على الإطلاق) أثناء عملية إعادة البناء.",
+            "start_rebuilding_routes": "إعادة بناء المسارات للجهاز",
+            "rebuilding_routes_failed": "تعذر إعادة بناء مسارات {device}.",
+            "rebuilding_routes_failed_check_logs": "قد تتوفر معلومات إضافية في السجلات.",
+            "rebuilding_routes_complete": "تم إعادة بناء مسارات {device}.",
+            "in_progress": "إعادة بناء مسارات {device} جارية.",
+            "routes_rebuild_in_progress": "إعادة بناء مسارات Z-Wave جارية بالفعل. يرجى الانتظار حتى تنتهي قبل إعادة بناء المسارات لجهاز فردي."
+          },
+          "logs": {
+            "caption": "السجلات",
+            "title": "سجلات Z-Wave",
+            "log_level": "مستوى السجل",
+            "subscribed_to_logs": "مشترك في رسائل سجل Z-Wave…",
+            "log_level_changed": "تم تغيير مستوى السجل إلى: {level}",
+            "download_logs": "تنزيل السجلات"
+          },
+          "protocol_data_rate": {
+            "0": "غير محدد",
+            "1": "Z-Wave 9.6 كيلوبت/ثانية",
+            "2": "Z-Wave 40 كيلوبت/ثانية",
+            "3": "Z-Wave 100 كيلوبت/ثانية",
+            "4": "المدى الطويل 100 كيلوبت/ثانية"
+          },
+          "picker": {
+            "title": "اختر شبكة Z-Wave",
+            "no_entries": "لا توجد شبكات Z-Wave مهيأة. قم أولًا بإعداد تكامل Z-Wave."
           }
         },
         "logs": {
@@ -6915,31 +7267,85 @@
         },
         "matter": {
           "panel": {
+            "thread_panel": "إعدادات Thread",
+            "thread_panel_description": "إدارة إعدادات شبكة Thread",
+            "add_device": "إضافة جهاز",
+            "status_online": "على الإنترنت",
+            "status_offline": "غير متصل",
+            "devices_offline": "{count} غير متصل",
+            "my_network_title": "شبكتي",
+            "devices": "{count,plural,zero{# أجهزة} one{# جهاز} two{# أجهزة} few{# أجهزة} many{# أجهزة} other{# أجهزة}}",
+            "device_count": "{count,plural,zero{# أجهزة} one{# جهاز} two{# أجهزة} few{# أجهزة} many{# أجهزة} other{# أجهزة}}",
+            "entity_count": "{count,plural,zero{# كيانات} one{# كيان} two{# كيانات} few{# كيانات} many{# كيانات} other{# كيانات}}",
             "options_title": "خيارات",
+            "options_description": "إضافة الأجهزة وإعدادات الشبكة",
+            "mobile_app_commisioning": "إضافة عبر تطبيق Companion",
+            "mobile_app_commisioning_description": "أضف جهازًا عن طريق مسح رمز الإعداد الخاص به",
             "mobile_app_commisioning_action": "بدء",
+            "commission_device": "إضافة يدويًا",
+            "commission_device_description": "أضف جهازًا عن طريق إدخال رمز الإعداد الخاص به",
             "commission_device_action": "إضافة",
+            "add_shared_device": "إضافة جهاز مشترك",
+            "add_shared_device_description": "قبول جهاز تمت مشاركته من وحدة تحكم أخرى",
             "add_shared_device_action": "إضافة",
+            "set_wifi_credentials": "ضبط بيانات اعتماد Wi-Fi",
+            "set_wifi_credentials_description": "ضبط بيانات اعتماد Wi-Fi لأجهزة Matter",
+            "set_wifi_credentials_action": "ضبط",
+            "set_thread_credentials": "ضبط بيانات اعتماد Thread",
+            "set_thread_credentials_description": "ضبط مجموعة بيانات تشغيل Thread لأجهزة Matter",
+            "set_thread_credentials_action": "ضبط",
             "prompts": {
               "network_name": {
+                "title": "اسم الشبكة",
+                "input_label": "اسم الشبكة",
                 "confirm": "متابعة"
               },
               "passcode": {
-                "input_label": "الرمز"
+                "title": "رمز المرور",
+                "input_label": "الرمز",
+                "confirm": "ضبط Wi-Fi"
               },
               "commission_device": {
+                "title": "إضافة جهاز",
                 "input_label": "الرمز",
                 "confirm": "إضافة"
+              },
+              "add_shared_device": {
+                "title": "إضافة جهاز مشترك",
+                "input_label": "PIN",
+                "confirm": "قبول الجهاز"
+              },
+              "set_thread": {
+                "title": "ضبط تشغيل Thread",
+                "input_label": "المجموعة البيانية",
+                "confirm": "ضبط Thread"
               }
             }
           },
           "visualization": {
+            "header": "تصور الشبكة",
+            "refresh_topology": "تحديث الطوبولوجيا",
+            "border_router": "جهاز توجيه الحدود",
+            "router": "موجّه",
+            "end_device": "جهاز نهائي",
+            "wifi_ap": "نقطة وصول Wi-Fi",
+            "offline": "غير متصل",
+            "online": "على الإنترنت",
+            "unknown_device": "جهاز غير معروف",
+            "unknown_devices": "أجهزة غير معروفة",
+            "node": "العقدة {node_id}",
             "node_id": "معرّف العقدة",
             "network": "شبكة",
             "role": "الدور",
             "status": "الحالة",
+            "manufacturer": "الشركة المصنعة",
             "model": "النموذج",
             "area": "منطقة",
             "last_seen": "آخر ظهور",
+            "via_route_table": "تم التعرف عليه من جدول التوجيه",
+            "empty": "لا تتوفر بيانات طوبولوجيا الشبكة بعد.",
+            "not_supported": "خادم Matter المتصل لا يدعم طوبولوجيا الشبكة. حدّث خادم Matter لديك لاستخدام هذه الميزة.",
+            "error_loading": "تعذر تحميل طوبولوجيا الشبكة: {error}",
             "strength": {
               "strong": "قوية",
               "medium": "متوسط",
@@ -6948,142 +7354,620 @@
               "unknown": "غير معروف"
             },
             "roles": {
-              "unassigned": "غير مخصصة"
+              "leader": "قائد",
+              "router": "موجّه",
+              "reed": "جهاز نهائي مؤهل ليكون موجّهًا",
+              "end_device": "جهاز نهائي",
+              "sleepy_end_device": "جهاز نهائي نائم",
+              "unassigned": "غير مخصصة",
+              "station": "محطة",
+              "ap": "نقطة الوصول"
             }
           },
           "device_info": {
-            "node_id": "معرّف العقدة"
+            "matter_info": "Matter معلومات",
+            "node_id": "معرّف العقدة",
+            "network_type": "نوع الشبكة",
+            "node_type": "نوع الجهاز",
+            "network_name": "اسم الشبكة",
+            "ip_adresses": "عناوين IP",
+            "mac_address": "عنوان MAC",
+            "available": "متاح؟"
           },
           "network_type": {
+            "thread": "Thread",
+            "wifi": "Wi-Fi",
+            "ethernet": "إيثرنت",
             "unknown": "غير معروف"
           },
           "node_type": {
+            "end_device": "جهاز نهائي",
+            "sleepy_end_device": "جهاز نهائي نائم",
+            "routing_end_device": "جهاز نهائي موجّه",
+            "bridge": "جسر",
             "unknown": "غير معروف"
           },
+          "device_actions": {
+            "reinterview_device": "أعد مقابلة الجهاز",
+            "ping_device": "اختبر اتصال الجهاز",
+            "open_commissioning_window": "شارك الجهاز",
+            "manage_fabrics": "إدارة الشبكات",
+            "manage_lock": "إدارة الوصول",
+            "view_thread_network": "اعرض شبكة Thread"
+          },
           "open_commissioning_window": {
+            "title": "شارك الجهاز",
+            "description": "للمتابعة، اختر {startCommissioning}. بعد ذلك، سيضع Home Assistant جهازك في وضع التشغيل الأولي، مما يتيح له الاقتران مع وحدة تحكم Matter أخرى.",
+            "prevent_misuse_description": "ملاحظة: لا تضغط على زر الإعداد الفعلي الموجود على الجهاز، لأن ذلك سيعيد ضبطه.",
+            "start_commissioning": "شارك الجهاز",
+            "in_progress": "نحن نتواصل مع الجهاز. قد يستغرق الأمر بعض الوقت.",
+            "failed": "فشل الأمر. قد تتوفر معلومات إضافية في السجلات.",
+            "success": "جهازك جاهز لإضافته إلى منصة Matter أخرى.",
+            "scan_code": "باستخدام تطبيقهم، امسح الرمز الثنائي الأبعاد أو أدخل رمز المشاركة أدناه لإكمال الإعداد.",
             "copy_code": "نسخ الكود"
           },
           "lock": {
+            "manage": "إدارة الوصول",
+            "dialog_title": "إدارة الوصول",
             "users": {
+              "title": "المستخدمون",
+              "add": "أضف مستخدمًا",
+              "edit": "عدّل المستخدم",
+              "delete": "احذف المستخدم",
               "name": "الاسم",
               "status": "الحالة",
               "type": "نوع",
+              "credential_rule": "قاعدة بيانات الاعتماد",
               "credentials": "بيانات الاعتماد",
+              "no_users": "لا توجد مستخدمين مُهيّئين",
               "user_status": {
                 "available": "متاحة",
                 "occupied_enabled": "مفعّل",
                 "occupied_disabled": "معطل"
+              },
+              "user_type": {
+                "unrestricted_user": "غير مقيّد",
+                "year_day_schedule_user": "جدول يوم من السنة",
+                "week_day_schedule_user": "جدول يوم الأسبوع",
+                "programming_user": "برمجة",
+                "non_access_user": "بدون وصول",
+                "forced_user": "إجباري",
+                "disposable_user": "قابل للاستهلاك",
+                "expiring_user": "منتهي الصلاحية",
+                "schedule_restricted_user": "مقيد بالجدول",
+                "remote_only_user": "عن بُعد فقط"
+              },
+              "credential_rules": {
+                "single": "بيانات اعتماد واحدة",
+                "dual": "بيانات اعتماد مزدوجة",
+                "tri": "بيانات اعتماد ثلاثية"
+              },
+              "user_types": {
+                "unrestricted_user": {
+                  "label": "وصول كامل",
+                  "description": "يمكنه قفل/فك القفل في أي وقت، على مدار الساعة طوال أيام الأسبوع"
+                },
+                "disposable_user": {
+                  "label": "وصول لمرة واحدة",
+                  "description": "الرمز يعمل مرة واحدة ثم يُحذف"
+                }
               }
             },
             "credentials": {
+              "add": "إضافة بيانات اعتماد",
+              "edit": "تحرير بيانات الاعتماد",
+              "delete": "حذف بيانات الاعتماد",
               "type": "نوع",
               "data": "رمز PIN",
+              "pin": "PIN",
               "types": {
-                "pin": "رمز PIN"
+                "pin": "رمز PIN",
+                "rfid": "RFID",
+                "fingerprint": "بصمة الإصبع",
+                "finger_vein": "عروق الإصبع",
+                "face": "وجه",
+                "aliro_credential": "بيانات اعتماد Aliro",
+                "aliro_evictable": "Aliro قابل للإخلاء",
+                "aliro_non_evictable": "Aliro غير قابل للإخلاء"
               }
             },
             "events": {
+              "title": "أحداث القفل الأخيرة",
               "sources": {
                 "manual": "يدوي",
+                "pin": "PIN",
+                "remote": "عن بُعد",
                 "auto": "تلقائي"
+              },
+              "no_events": "لا توجد أحداث حديثة",
+              "types": {
+                "lock": "مقفل",
+                "unlock": "تم فك القفل",
+                "lock_jammed": "القفل عالق",
+                "lock_failure": "فشل القفل",
+                "invalid_pin": "PIN غير صالح"
               }
+            },
+            "confirm_delete_user": "هل أنت متأكد أنك تريد حذف المستخدم {name}؟ ستُحذف أيضًا جميع بيانات الاعتماد الخاصة بهذا المستخدم.",
+            "confirm_delete_credential": "هل أنت متأكد أنك تريد حذف هذه بيانات الاعتماد؟",
+            "errors": {
+              "load_failed": "تعذر تحميل معلومات القفل",
+              "save_failed": "تعذر حفظ التغييرات",
+              "not_supported": "هذه الميزة غير مدعومة من قبل قفلك",
+              "no_user_management": "هذا القفل لا يدعم إدارة المستخدمين. لا يمكن إدارة المستخدمين وبيانات الاعتماد هنا.",
+              "pin_not_supported": "هذا القفل لا يدعم رموز PIN. لا يزال بإمكانك عرض المستخدمين الحاليين وإدارتهم.",
+              "no_credential_types_supported": "هذا القفل لا يدعم أي أنواع بيانات اعتماد يمكن إدارتها هنا. لا يزال بإمكانك عرض المستخدمين الحاليين.",
+              "learn_more": "اعرف المزيد عن إدارة القفل",
+              "user_not_found": "لم يتم العثور على المستخدم",
+              "name_required": "يرجى إدخال اسم لهذا المستخدم.",
+              "pin_required": "يرجى إدخال رمز PIN.",
+              "pin_length": "يجب أن يكون رمز PIN مكونًا من {min} إلى {max} خانة.",
+              "pin_digits_only": "يجب أن يحتوي رمز PIN على أرقام فقط.",
+              "pin_placeholder": "{min} إلى {max} خانة"
             }
+          },
+          "manage_fabrics": {
+            "title": "الشبكات المتصلة",
+            "fabrics": "أدِر الشبكات التي لديها حق الوصول إلى هذا الجهاز.",
+            "remove_fabric_confirm_header": "هل تريد إزالة شبكة {fabric} من الجهاز؟",
+            "remove_fabric_confirm_text": "هل أنت متأكد من أنك تريد إزالة {fabric} من الجهاز؟ بعد هذا الإجراء، لن تتمكن من التحكم في الجهاز أو الوصول إليه من ذلك النظام البيئي/تلك الشبكة!",
+            "remove_fabric_failed_header": "فشلت إزالة شبكة {fabric}",
+            "remove_fabric_failed_text": "لم ينجح الإجراء؛ راجع السجلات لمزيد من المعلومات."
+          },
+          "reinterview_node": {
+            "title": "أعد مقابلة جهاز Matter",
+            "introduction": "نفّذ مقابلة كاملة مجددًا لجهاز Matter. استخدم هذه الميزة فقط إذا كان جهازك يعاني من وظائف مفقودة أو غير صحيحة.",
+            "battery_device_warning": "ستحتاج إلى إيقاظ الأجهزة التي تعمل بالبطارية قبل بدء إعادة المقابلة. راجع دليل الجهاز للحصول على تعليمات حول كيفية إيقاظ الجهاز.",
+            "run_in_background": "يمكنك إغلاق هذا الحوار، وستستمر المقابلة في الخلفية.",
+            "start_reinterview": "ابدأ إعادة المقابلة",
+            "in_progress": "يجري مقابلة الجهاز. قد يستغرق الأمر بعض الوقت.",
+            "interview_failed": "فشلت مقابلة الجهاز. قد تتوفر معلومات إضافية في السجلات.",
+            "interview_complete": "اكتملت مقابلة الجهاز."
+          },
+          "ping_node": {
+            "title": "اختبر اتصال جهاز Matter",
+            "introduction": "هذا الإجراء يقوم باختبار اتصال (من جانب الخادم) لجهاز Matter على جميع عناوين IP المعروفة له.",
+            "battery_device_warning": "لاحظ أنه، خاصةً بالنسبة للأجهزة التي تعمل بالبطارية، قد يستغرق الأمر بعض الوقت. قد تحتاج إلى إيقاظ الأجهزة التي تعمل بالبطارية قبل بدء اختبار الاتصال لتسريع العملية. راجع دليل الجهاز للحصول على تعليمات حول كيفية إيقاظ الجهاز.",
+            "start_ping": "ابدأ اختبار الاتصال",
+            "in_progress": "يجري اختبار اتصال الجهاز. قد يستغرق الأمر بعض الوقت.",
+            "ping_failed": "فشل اختبار اتصال الجهاز. قد تتوفر معلومات إضافية في السجلات.",
+            "ping_complete": "اكتمل اختبار اتصال الجهاز.",
+            "no_ip_found": "فشل اختبار اتصال الجهاز. لم يتم العثور على عناوين IP لهذا الجهاز."
           }
         },
         "tips": {
+          "tip": "نصيحة!",
+          "join": "انضم إلى المجتمع على {forums}، {social_media}، {discord}، {blog} أو {newsletter}",
+          "social_media": "وسائل التواصل الاجتماعي",
+          "join_forums": "المنتديات",
           "join_chat": "دردشة",
-          "join_blog": "مدونة"
+          "join_blog": "مدونة",
+          "join_newsletter": "النشرة الإخبارية",
+          "media_storage": "يمكنك إضافة مساحة تخزين إضافية إلى مثيل Home Assistant الخاص بك في لوحة {storage}."
         },
         "analytics": {
           "caption": "تحليلات",
+          "header": "Home Assistant",
+          "description": "اعرف كيفية مشاركة البيانات لتحسين Home Assistant",
           "preferences": {
             "base": {
-              "title": "تحليلات أساسية"
+              "title": "تحليلات أساسية",
+              "description": "يشمل هذا معلومات عن نظامك"
             },
             "usage": {
-              "title": "الاستخدام"
+              "title": "الاستخدام",
+              "description": "تفاصيل ما تستخدمه مع Home Assistant"
             },
             "snapshots": {
+              "title": "أجهزة",
+              "description": "معلومات عامة عن أجهزتك",
+              "header": "قاعدة بيانات الأجهزة",
+              "info": "شارك بيانات عن أجهزتك بشكل مجهول للمساعدة في بناء قاعدة بيانات الأجهزة التابعة لمؤسسة Open Home Foundation. هذا المورد المجاني مفتوح المصدر يساعد المستخدمين على العثور على معلومات مفيدة حول أجهزة المنزل الذكي. تُشارك فقط تفاصيل خاصة بالجهاز (مثل الطراز أو الشركة المصنعة) — ولا تُشارك أبدًا معلومات تحدد هويتك شخصيًا (مثل الأسماء التي تعيّنها). تعرّف أكثر على قاعدة بيانات الأجهزة وكيفية معالجتنا لبياناتك في {data_use_statement}، الذي توافق عليه عند اختيار المشاركة.",
+              "data_use_statement": "بيان استخدام البيانات",
               "alert": {
-                "title": "مهمة"
+                "title": "مهمة",
+                "content": "فعّل هذا الخيار فقط إذا كنت تفهم أن معلومات جهازك ستُشارك."
               }
+            },
+            "statistics": {
+              "title": "بيانات إحصائية",
+              "description": "عددات تحتوي على إجمالي عدد نقاط البيانات"
+            },
+            "diagnostics": {
+              "title": "تشخيصات",
+              "description": "شارك تقارير التعطل عند حدوث أخطاء غير متوقعة"
             }
-          }
+          },
+          "need_base_enabled": "يجب تفعيل التحليلات الأساسية حتى يكون هذا الخيار متاحًا.",
+          "learn_more": "تعرف على كيفية معالجتنا لبياناتك",
+          "intro": "شارك معلومات مجهولة المصدر من تركيبك للمساعدة في تحسين Home Assistant ومساعدتنا على إقناع المصنّعين بإضافة التحكم المحلي والميزات التي تركز على الخصوصية.",
+          "download_device_info": "معاينة تحليلات الأجهزة"
         },
         "entity_id_format": {
+          "caption": "تنسيق معرّف الكيان",
+          "description": "إدارة تنسيق معرّفات الكيانات التي يتم إنشاؤها حديثًا",
           "card": {
+            "header": "تنسيق معرّف الكيان للكيانات الجديدة",
+            "description": "تُستخدم معرّفات الكيانات للإشارة إلى الكيانات في عمليات الأتمتة والنصوص البرمجية ولوحات المعلومات. ينطبق هذا التنسيق فقط عند إنشاء كيان جديد. استخدامه اختياري، ويمكنك بعد ذلك إعادة تسمية كل معرّف كيان في إعداداته. الأجزاء التي لا تحتوي على قيمة تُحذف من معرّف الكيان.",
+            "learn_more": "تعرف أكثر",
             "preview": "أمثلة",
+            "preview_error": "تعذر إنشاء المعاينة",
+            "unused_part": "{name} (غير مستخدم في التنسيق)",
+            "reset": "إعادة التعيين إلى الافتراضي",
             "examples": {
               "thermostat": {
+                "name": "منظم الحرارة",
+                "floor": "الطابق الأرضي",
+                "area": "غرفة المعيشة",
+                "device": "منظم الحرارة",
                 "entity": "درجة الحرارة"
+              },
+              "power_strip": {
+                "name": "شريط توصيل الطاقة",
+                "floor": "الطابق الأول",
+                "area": "المكتب",
+                "parent_device": "شريط توصيل الطاقة",
+                "device": "مخرج 1",
+                "entity": "الطاقة"
               }
             },
             "editor": {
               "label": "الصيغة",
-              "add": "إضافة"
+              "add": "إضافة",
+              "search": "ابحث عن جزء"
             }
           }
         },
         "labs": {
+          "caption": "المختبرات",
+          "custom_integration": "التكامل المخصص",
+          "empty": {
+            "title": "لا تتوفر ميزات معاينة",
+            "description": "لا تتوفر حاليًا أي ميزات معاينة لتجربتها. راجع مرة أخرى في الإصدارات المستقبلية للحصول على ميزات جديدة!"
+          },
+          "description": "معاينة الميزات الجديدة",
+          "description_enabled": "ميزات المعاينة مفعّلة",
+          "intro_title": "Home Assistant المختبرات",
+          "intro_subtitle": "معاينة الميزات القادمة",
+          "intro_description": "Home Assistant المختبرات تتيح لك معاينة الميزات الجديدة التي نعمل عليها بنشاط. هذه الميزات مستقرة وتعمل بالكامل، لكن قد لا تتضمن بعد مجموعة الميزات الكاملة التي نتصورها. ما زلنا نُحسّن التصميم والنهج بناءً على ملاحظاتك.",
+          "intro_warning": "قد تتغير ميزات المعاينة أو تُستبدل بحلول مختلفة في الإصدارات المستقبلية.",
+          "learn_more": "تعرف أكثر",
+          "provide_feedback": "قدّم ملاحظات",
+          "report_issue": "بلغ عن مشكلة",
           "enable": "تمكين",
-          "disable": "تعطيل"
+          "disable": "تعطيل",
+          "enable_title": "هل تريد تفعيل ميزة المعاينة؟",
+          "enable_confirmation": "هذه الميزة التجريبية مستقرة لكنها قد تتطور بناءً على الملاحظات. تفعيلها قد يؤثر على إعداداتك، وقد تستمر التغييرات بعد تعطيلها.",
+          "disable_title": "هل تريد تعطيل ميزة المعاينة؟",
+          "disable_confirmation": "سيؤدي هذا إلى تعطيل ميزة المعاينة، لكن التغييرات التي أُجريت أثناء تفعيلها قد تظل تؤثر على إعداداتك.",
+          "enabled_success": "تم تفعيل ميزة المعاينة",
+          "disabled_success": "تم تعطيل ميزة المعاينة",
+          "enable_failed": "تعذر تفعيل ميزة المعاينة: {error}",
+          "disable_failed": "تعذر تعطيل ميزة المعاينة: {error}",
+          "progress": {
+            "creating_backup": "جارٍ إنشاء نسخة احتياطية",
+            "backing_up_before_enabling": "يتم عمل نسخة احتياطية من Home Assistant قبل تفعيل ميزة المعاينة في Home Assistant المختبرات",
+            "backing_up_before_disabling": "يتم عمل نسخة احتياطية من Home Assistant قبل تعطيل ميزة المعاينة في Home Assistant المختبرات"
+          },
+          "create_backup": {
+            "automatic": "نسخة احتياطية تلقائية قبل التفعيل",
+            "automatic_description_last": "آخر نسخة احتياطية تلقائية {relative_time}.",
+            "automatic_description_none": "لا توجد نسخة احتياطية تلقائية بعد.",
+            "manual": "أنشئ نسخة احتياطية يدوية قبل التفعيل",
+            "manual_description": "يتضمن إعدادات Home Assistant والسجل."
+          }
         },
         "network": {
           "caption": "شبكة",
+          "discovery": {
+            "title": "اكتشاف الشبكة",
+            "description": "استكشف البيانات التي يمكن لـ Home Assistant رؤيتها على الشبكة.",
+            "dhcp": "متصفح DHCP",
+            "dhcp_info": "اعرض الأجهزة التي تم اكتشافها باستخدام طرق مثل DHCP وعمليات بحث ARP+PTR ومتعقبي الأجهزة القائمين على جهاز التوجيه.",
+            "ssdp": "متصفح SSDP",
+            "ssdp_info": "اعرض الأجهزة التي تم اكتشافها باستخدام SSDP/UPnP.",
+            "zeroconf": "متصفح Zeroconf",
+            "zeroconf_info": "اعرض الخدمات التي تم اكتشافها باستخدام mDNS. لا تشمل الخدمات غير المعروفة لـ Home Assistant."
+          },
+          "description": "الوصول الخارجي {state}",
+          "enabled": "مفعّل",
+          "disabled": "معطّل",
           "supervisor": {
+            "title": "تكوين واجهات الشبكة",
+            "connected_to": "متصل بـ {ssid}",
+            "scan_ap": "بحث عن الشبكات",
+            "reset": "إعادة تعيين الإعدادات",
+            "signal_strength": "قوة الإشارة",
             "open": "مفتوح",
+            "wep": "WEP",
+            "wpa": "WPA-PSK",
+            "wifi": "Wi-Fi",
+            "wifi_password": "كلمة مرور Wi-Fi",
+            "warning": "إذا كنت تغيّر Wi-Fi أو عناوين IP أو البوابة، فقد تفقد الاتصال!",
             "static": "ثابت",
             "auto": "تلقائي",
             "disabled": "معطل",
-            "custom_dns": "مخصص"
+            "ip": "عنوان IP",
+            "netmask": "قناع الشبكة",
+            "prefix": "بادئة الشبكة الفرعية",
+            "add_address": "إضافة عنوان",
+            "gateway": "عنوان البوابة",
+            "dns_server": "خادم DNS",
+            "add_dns_server": "إضافة خادم DNS",
+            "custom_dns": "مخصص",
+            "unsaved": "لديك تغييرات غير محفوظة؛ ستضيع هذه التغييرات إذا غيّرت علامات التبويب. هل تريد المتابعة؟",
+            "failed_to_change": "تعذر تغيير إعدادات الشبكة",
+            "hostname": {
+              "title": "اسم المضيف",
+              "description": "الاسم الذي ستحمله مثيلتك على شبكتك",
+              "failed_to_set_hostname": "تعذر تعيين اسم المضيف"
+            }
           },
           "http": {
+            "caption": "خادم HTTP",
+            "description": "اضبط كيفية تقديم Home Assistant لواجهته web. سيؤدي الحفظ إلى إعادة تشغيل Home Assistant.",
             "save": "حفظ",
+            "save_no_changes": "لم يتغير شيء — لا حاجة لإعادة التشغيل.",
+            "save_error": "تعذر حفظ إعدادات HTTP.",
+            "port_warning": "ستفقد العملاء مثل تطبيقات Home Assistant الجوالة اتصالهم حتى تحدّث URL في إعداداتهم. إذا لم يتم تأكيد إمكانية الوصول إلى Home Assistant على المنفذ الجديد، فسيتم التراجع عن التغيير تلقائيًا بعد 5 دقائق.",
+            "server_host_warning": "اترك هذا الحقل فارغًا للاستماع على جميع الواجهات. إذا ضبطت عناوين محددة، فلن يكون Home Assistant قابلًا للوصول إلا عبر تلك العناوين — ربطه بعنوان لا يمكن للأجهزة الأخرى الوصول إليه (مثل localhost) سيجعله غير قابل للوصول من تلك الأجهزة.",
+            "invalid_host": "أدخل عنوان IP أو اسم مضيف صالحًا.",
+            "invalid_network": "أدخل عنوان IP أو شبكة صالحةً.",
+            "invalid_port": "أدخل رقم منفذ بين 1 و65535.",
+            "invalid_login_attempts_threshold": "أدخل رقمًا بين 1 و1000.",
+            "running_default": "تعذر تطبيق إعدادات HTTP المحفوظة، لذا يعمل Home Assistant بالإعداد الافتراضي المدمج.",
+            "running_default_legacy_port": "تعذر تطبيق إعدادات HTTP المحفوظة، وكان المنفذ الافتراضي غير متاح، لذا يعمل Home Assistant بالإعداد الافتراضي المدمج على المنفذ الافتراضي السابق.",
+            "reverted_not_confirmed": "لم يتم تأكيد آخر تغيير في إعدادات HTTP في الوقت المناسب، لذا تم التراجع عنه. يعمل Home Assistant بالإعداد السابق.",
+            "reverted_failed": "تعذر تطبيق آخر تغيير في إعدادات HTTP، لذا تم التراجع عنه. يعمل Home Assistant بالإعداد السابق. السبب: {error}",
+            "reverted_action": "راجع التغيير",
+            "ssl_profile_modern_v6": "حديث v6",
+            "ssl_profile_modern_v6_description": "TLS 1.3 فقط. موصى به لمعظم الإعدادات. دعمته المتصفحات والتطبيقات منذ حوالي عام 2018.",
+            "ssl_profile_intermediate_v6": "وسيط v6",
+            "ssl_profile_intermediate_v6_description": "TLS 1.2 وما بعده مع تشفيرات حالية. اختر هذا إذا لم تتمكن الأجهزة أو التطبيقات الأقدم من الاتصال.",
+            "ssl_profile_modern_v4": "حديث v4 (قديم)",
+            "ssl_profile_modern_v4_description": "TLS 1.2 وما بعده مع تشفيرات أقدم، وفقًا لإرشادات Mozilla لعام 2016. تم الإبقاء عليه للإعدادات الحالية.",
+            "ssl_profile_intermediate_v4": "وسيط v4 (قديم)",
+            "ssl_profile_intermediate_v4_description": "TLS 1.2 وما بعده مع تشفيرات قديمة، وفقًا لإرشادات Mozilla لعام 2016. تم الإبقاء عليه للإعدادات الحالية.",
             "sections": {
+              "ssl": "SSL/TLS",
+              "reverse_proxy": "بروكسي عكسي",
+              "ip_banning": "حظر IP",
               "advanced": "خيارات إضافية"
+            },
+            "save_confirm": {
+              "title": "يلزم إعادة التشغيل",
+              "text": "سيؤدي الحفظ إلى إعادة تشغيل Home Assistant لتطبيق إعدادات HTTP الجديدة.",
+              "confirm": "حفظ وإعادة تشغيل"
+            },
+            "restart_address": {
+              "title": "Home Assistant يعيد التشغيل",
+              "text": "تغيّر العنوان. بعد إعادة تشغيل Home Assistant، يمكنك الوصول إليه عند:",
+              "note": "بناءً على إعداد شبكتك، قد لا يكون هذا العنوان قابلًا للوصول من هذا الجهاز."
+            },
+            "fields": {
+              "server_port": "منفذ الخادم",
+              "server_host": "عناوين الاستماع",
+              "ssl_certificate": "مسار شهادة SSL",
+              "ssl_key": "مسار مفتاح SSL",
+              "ssl_peer_certificate": "مسار شهادة الندّ SSL",
+              "ssl_profile": "ملف تعريف SSL",
+              "cors_allowed_origins": "أصول CORS المسموح بها",
+              "use_x_forwarded_for": "الثقة في X-Forwarded-For",
+              "trusted_proxies": "بروكسيات موثوقة",
+              "use_x_frame_options": "إرسال X-Frame-Options",
+              "ip_ban_enabled": "تمكين حظر IP",
+              "login_attempts_unlimited": "محاولات تسجيل دخول غير محدودة",
+              "login_attempts_threshold": "محاولات تسجيل الدخول قبل الحظر"
+            },
+            "helpers": {
+              "server_port": "المنفذ الذي يستمع عليه Home Assistant. القيمة الافتراضية هي {port}.",
+              "server_host": "عناوين IP أو أسماء المضيفين التي سيتم الربط بها. اتركها فارغة للاستماع على جميع الواجهات.",
+              "ssl_certificate": "المسار المطلق لشهادة TLS الخاصة بك (مثال: /ssl/fullchain.pem).",
+              "ssl_key": "المسار المطلق للمفتاح الخاص لـ TLS الخاص بك (مثال: /ssl/privkey.pem).",
+              "ssl_peer_certificate": "المسار المطلق لشهادة العميل التي يجب أن يطلبها Home Assistant للاتصالات الآمنة.",
+              "ssl_profile": "ملف تعريف TLS جانب الخادم من Mozilla، يُسمى نسبةً إلى إصدار الإرشادات التي يتبعها.",
+              "cors_allowed_origins": "الأصول التي يمكنها إجراء طلبات عبر المصادر. أدرج المخطط، مثلاً https://example.com.",
+              "use_x_forwarded_for": "الثقة في رأس X-Forwarded-For خلف بروكسي عكسي. يتطلب قائمة البروكسيات الموثوقة أدناه.",
+              "trusted_proxies": "عناوين IP أو شبكات CIDR للبروكسيات العكسية المسموح لها بتعيين X-Forwarded-For. استخدم عنوان الشبكة، لا المضيف.",
+              "use_x_frame_options": "إرسال رأس X-Frame-Options للمساعدة في منع اختطاف النقر.",
+              "ip_ban_enabled": "حظر عناوين IP تلقائيًا بعد تكرار محاولات تسجيل الدخول الفاشلة. حظرات IP لا تنتهي صلاحيتها تلقائيًا. لإزالة حظر، احذف عنوان IP من ip_bans.yaml في دليل التكوين الخاص بك، ثم أعد تشغيل Home Assistant.",
+              "login_attempts_unlimited": "لا تحظر أي عنوان IP مهما تكررت محاولات تسجيل الدخول الفاشلة.",
+              "login_attempts_threshold": "محاولات تسجيل الدخول الفاشلة قبل حظر عنوان IP."
             }
+          },
+          "network_adapter": "محول الشبكة",
+          "network_adapter_info": "اضبط محولات الشبكة التي ستستخدمها التكاملات. يلزم إعادة التشغيل لتطبيق هذه الإعدادات.",
+          "ip_information": "معلومات IP",
+          "adapter": {
+            "auto_configure": "التكوين التلقائي",
+            "auto_configure_manual_hint": "ألغِ التحديد لاختيار محولات الشبكة يدويًا",
+            "detected": "مكتشف",
+            "adapter": "محول"
           }
         },
         "storage": {
           "caption": "سعة التخزين",
-          "used_space": "سعة التخزين",
-          "segments": {
-            "system": "النظام",
-            "share": "مشاركة"
+          "datadisk": {
+            "title": "نقل قرص البيانات",
+            "description": "أنت تستخدم حاليًا '‘{current_path}’' كقرص بيانات. سيؤدي نقل قرص البيانات إلى إعادة تشغيل جهازك، ويُقدَّر أن يستغرق {time} دقيقة. لن يكون تثبيت Home Assistant متاحًا خلال هذه الفترة. لا تفصل الطاقة أثناء النقل!",
+            "extra_information": "الحجم: {size}، الرقم التسلسلي: {serial}",
+            "select_device": "اختر قرص بيانات جديدًا",
+            "no_devices_title": "لم يتم العثور على وحدة تخزين مناسبة",
+            "no_devices_text": "لم يتم العثور على جهاز خارجي مناسب. يجب أن يكون سعة التخزين لقرص البيانات الخارجي أكبر من سعة التخزين للقرص الحالي.",
+            "moving_desc": "جارٍ إعادة التشغيل ونقل قرص البيانات. يرجى التحلي بالصبر.",
+            "moving": "جارٍ نقل قرص البيانات",
+            "loading_devices": "جارٍ تحميل الأجهزة",
+            "failed_to_move": "تعذر نقل قرص البيانات",
+            "move": "نقل"
           },
+          "description": "تم استخدام {percent_used} - مساحة متاحة {free_space}",
+          "used_space": "سعة التخزين",
+          "detailed_description": "تم استخدام {used} من {total}",
+          "loading_detailed": "جارٍ تحميل معلومات التخزين التفصيلية...",
+          "segments": {
+            "used": "المساحة المستخدمة",
+            "free": "المساحة المتاحة",
+            "system": "النظام",
+            "addons_data": "بيانات التطبيقات",
+            "addons_config": "تكوين التطبيقات",
+            "media": "الوسائط",
+            "share": "مشاركة",
+            "backup": "النسخ الاحتياطية",
+            "homeassistant": "Home Assistant",
+            "ssl": "SSL"
+          },
+          "lifetime": "العمر الافتراضي",
+          "lifetime_description": "تم استخدام {lifetime}",
+          "lifetime_used_description": "يُعرض مستوى تآكل القرص كنسبة مئوية، بناءً على مؤشرات المتانة التي يبلغ عنها الجهاز عبر NVMe SMART أو حقول تقدير العمر الافتراضي لـ eMMC.",
+          "disk_metrics": "مقاييس القرص",
+          "change_chart_type": "تغيير نوع الرسم البياني",
           "network_mounts": {
+            "title": "تخزين إضافي",
+            "add_title": "إضافة تخزين",
+            "update_title": "تحديث التخزين",
+            "no_mounts": "لم يتم تكوين أي تخزين إضافي",
+            "no_disks": "لم يتم العثور على أقراص مناسبة. اتصل بقرص يحتوي على نظام ملفات مدعوم، ثم أعد فتح هذا الحوار.",
             "documentation": "وثائق",
             "connect": "الاتصال",
             "update": "تحديث",
             "mount_usage": {
+              "backup": "نسخة احتياطية",
+              "media": "وسائط",
               "share": "مشاركة"
             },
             "options": {
               "name": {
-                "title": "الاسم"
+                "title": "الاسم",
+                "description": "سيظهر لك هذا الاسم في واجهة المستخدم، وسيكون أيضًا اسم المجلد الذي سيتم إنشاؤه على نظامك"
               },
               "type": {
-                "title": "نوع"
+                "title": "نوع",
+                "description": "يحدد هذا نوع التخزين الذي تريد إضافته"
               },
               "usage": {
-                "title": "الاستخدام"
+                "title": "الاستخدام",
+                "description": "يحدد هذا الطريقة المتوقعة لاستخدام المشاركة"
               },
               "read_only": {
-                "title": "للقراءة فقط"
+                "title": "للقراءة فقط",
+                "description": "Home Assistant لن يتمكن من الكتابة إلى هذا التخزين. لا يمكن أن يكون تخزين النسخ الاحتياطية للقراءة فقط"
               },
               "username": {
-                "title": "اسم المستخدم"
+                "title": "اسم المستخدم",
+                "description": "هذا هو اسم المستخدم الخاص بك لمشاركة Samba"
               },
               "password": {
-                "title": "كلمة المرور"
+                "title": "كلمة المرور",
+                "description": "هذا هو كلمة المرور الخاصة بك لمشاركة Samba"
+              },
+              "share": {
+                "title": "المشاركة عن بُعد",
+                "description": "هذا هو اسم المشاركة التي أنشأتها على خادم التخزين الخاص بك"
+              },
+              "server": {
+                "title": "الخادم",
+                "description": "هذا هو اسم النطاق (FQDN) أو عنوان IP لخادم التخزين الذي تريد الاتصال به"
+              },
+              "default_backup_mount": {
+                "title": "موقع النسخ الاحتياطي الافتراضي",
+                "description": "سيكون هذا هو الموقع الافتراضي للنسخ الاحتياطية"
+              },
+              "path": {
+                "title": "مسار المشاركة عن بُعد",
+                "description": "هذا هو مسار المشاركة عن بُعد على خادم التخزين الخاص بك"
+              },
+              "device": {
+                "title": "القرص",
+                "description": "هذا هو القرص المتصل بنظامك والذي تريد استخدامه"
+              },
+              "device_identity": {
+                "title": "القرص",
+                "description": "هذا هو القرص الذي تم إعداد هذا التخزين به، ولا يمكن تغييره"
+              },
+              "version": {
+                "title": "إصدار Samba/Windows (CIFS)",
+                "description": "يختار هذا الإصدار من البروتوكول الذي سيتم استخدامه"
               }
+            },
+            "not_supported": {
+              "title": "نظام التشغيل لا يدعم التخزين الإضافي",
+              "supervised": "التخزين الإضافي غير مدعوم على هذا المضيف",
+              "os": "لاستخدام التخزين الإضافي، تحتاج إلى تشغيل نظام التشغيل Home Assistant الإصدار {version} على الأقل",
+              "navigate_to_updates": "انتقل إلى التحديثات"
+            },
+            "mount_type": {
+              "nfs": "نظام الملفات الشبكي (NFS)",
+              "cifs": "Samba/Windows (CIFS)",
+              "disk": "قرص محلي"
+            },
+            "cifs_versions": {
+              "auto": "تلقائي (2.1+)",
+              "legacy": "قديم ({version})"
+            },
+            "errors": {
+              "reload": "تعذر إعادة تحميل التركيب {mount}",
+              "invalid_name": "الاسم غير صالح؛ يجب أن يحتوي فقط على أحرف وأرقام وشرطات سفلية"
+            },
+            "warnings": {
+              "not_recomeded_cifs_version": "إصدار CIFS المحدد غير موصى به للاستخدام؛ يجب استخدامه فقط إذا واجهت مشكلات مع الوضع التلقائي ولم يدعم خادمك الإصدار 2.1 أو أحدث"
             }
           }
         },
         "lorawan": {
+          "devices": "الأجهزة",
+          "all_connections": "جميع الاتصالات",
+          "title": "LoRaWAN",
+          "rssi": "RSSI",
+          "snr": "SNR",
+          "add_device": "إضافة جهاز",
+          "caption": "LoRaWAN",
+          "description": "الأجهزة عبر اتصالات LoRaWAN الخاصة بك",
+          "topology": {
+            "title": "شبكة LoRaWAN",
+            "connection": "اتصال",
+            "gateway": "بوابة",
+            "device": "جهاز",
+            "unobserved": "لم يتم رصد أي بوابة",
+            "no_connections": "لا توجد اتصالات LoRaWAN متاحة.",
+            "load_error": "تعذر تحميل شبكة LoRaWAN.",
+            "search": "ابحث عن جهاز أو بوابة"
+          },
+          "device": "جهاز",
+          "connection": "اتصال",
+          "dev_eui": "DevEUI",
           "application": "التطبيق",
           "overview": {
-            "connections": "الاتصالات"
+            "network": "شبكتي",
+            "show_map": "إظهار الخريطة",
+            "connections": "الاتصالات",
+            "total_connections": "{count} {count,plural,zero{اتصالات} one{اتصال} two{اتصالين} few{اتصالات} many{اتصالات} other{اتصالات}}",
+            "devices_count": "{count} {count,plural,zero{أجهزة} one{جهاز} two{أجهزة} few{أجهزة} many{أجهزة} other{أجهزة}}",
+            "view_devices": "عرض الأجهزة",
+            "no_connections": "لا توجد اتصالات LoRaWAN متاحة.",
+            "load_error": "تعذر تحميل اتصالات LoRaWAN."
+          },
+          "last_uplink": "آخر إرسال صاعد",
+          "last_join": "آخر انضمام",
+          "last_status": "آخر تقرير حالة",
+          "battery": "البطارية",
+          "external_power": "طاقة خارجية",
+          "downlink_margin": "هامش الإرسال النازل",
+          "gateways": "البوابات عند آخر إرسال صاعد",
+          "gateway": "بوابة",
+          "not_observed": "غير مرصود",
+          "no_devices": "لم يتم العثور على أجهزة LoRaWAN",
+          "search": "ابحث عن الأجهزة أو الاتصالات",
+          "device_info": "معلومات LoRaWAN",
+          "add_device_dialog": {
+            "choose_connection": "اختر اتصالًا",
+            "instructions": "لإضافة جهاز إلى هذا الاتصال، يرجى زيارة وحدة التحكم الإدارية.",
+            "no_console": "هذا الاتصال لا يوفر عنوان URL لوحدة التحكم الإدارية.",
+            "open_console": "فتح وحدة التحكم الإدارية"
+          },
+          "support": {
+            "missing_identity": "تعذر تحديد نوع الجهاز.",
+            "integration_not_configured": "قم بإعداد تكامل الجهاز لإضافة هذا الجهاز إلى Home Assistant.",
+            "unsupported_model": "نموذج هذا الجهاز غير مدعوم من قبل تكامل مُعدّ."
           }
         },
         "domains": {
@@ -7095,170 +7979,633 @@
           "hostname": "اسم المضيف",
           "ip_address": "عنوان IP",
           "no_devices_found": "لم يتم العثور على طلبات DHCP حديثة؛ لم يتم اكتشاف أي اكتشافات مطابقة"
+        },
+        "ai": {
+          "caption": "الذكاء الاصطناعي",
+          "description": "اضبط اقتراحات الذكاء الاصطناعي وتفضيلات المهام وخادم بروتوكول سياق النموذج"
+        },
+        "system_health": {
+          "caption": "صحة النظام",
+          "description": "الحالة والمقاييس ووقت بدء التكامل",
+          "cpu_usage": "استخدام المعالج",
+          "ram_usage": "استخدام الذاكرة",
+          "core_stats": "المقاييس الأساسية",
+          "supervisor_stats": "مقاييس المشرف",
+          "integration_start_time": "وقت بدء التكامل"
+        },
+        "system_dashboard": {
+          "restart_homeassistant": "إعادة تشغيل Home Assistant"
         }
       },
       "lovelace": {
         "strategy": {
           "light": {
+            "lights": "أضواء",
+            "other_lights": "أضواء أخرى",
             "on": "مفعّل",
             "off": "معطّل"
           },
           "security": {
+            "devices": "أجهزة",
+            "other_devices": "أجهزة أخرى",
+            "active_alerts": "تنبيهات نشطة",
             "activity": "النشاط"
           },
           "areas": {
+            "sensors": "مستشعرات",
+            "sensors_description": "لعرض مستشعرات درجة الحرارة والرطوبة في نظرة عامة وفي عرض المنطقة، أضف مستشعرًا إلى تلك المنطقة و{edit_the_area} لتهيئة المستشعرات ذات الصلة.",
+            "edit_the_area": "حرر المنطقة",
             "groups": {
+              "lights": "أضواء",
+              "covers": "أغطية",
+              "climate": "مناخ",
+              "media_players": "مشغلات الوسائط",
               "security": "الأمان",
-              "actions": "إجراءات"
-            }
+              "actions": "إجراءات",
+              "others": "أخرى"
+            },
+            "other_areas": "مناطق أخرى",
+            "areas": "مناطق"
           },
           "home": {
             "summary_list": {
-              "alerts": "تنبيهات"
+              "alerts": "تنبيهات",
+              "media_players": "مشغلات الوسائط",
+              "other_devices": "أجهزة أخرى",
+              "weather": "الطقس",
+              "maintenance": "صيانة",
+              "energy": "طاقة اليوم",
+              "persons": "الحضور"
             },
-            "automations": "عمليات الأتمتة"
+            "welcome_user": "مرحبًا {user}",
+            "summaries": "ملخصات",
+            "areas": "مناطق",
+            "other_areas": "مناطق أخرى",
+            "devices": "أجهزة",
+            "unnamed_device": "جهاز بدون اسم",
+            "others": "أخرى",
+            "scenes": "مشاهد",
+            "automations": "عمليات الأتمتة",
+            "favorites": "المفضلة",
+            "welcome_title": "لا توجد أجهزة هنا بعد",
+            "welcome_content": "أضف أضواء أو مفاتيح أو مستشعرات أو أجهزة منزلية ذكية أخرى للبدء.",
+            "welcome_add_device": "إضافة جهاز جديد",
+            "welcome_edit_areas": "حرر المناطق"
+          },
+          "original-states": {
+            "empty_state_title": "مرحبًا بك في المنزل",
+            "empty_state_content": "تتيح لك هذه الصفحة التحكم في أجهزتك، لكن يبدو أنه لم يتم إعداد أي أجهزة بعد.",
+            "empty_state_action": "انتقل إلى صفحة التكاملات"
+          },
+          "common_controls": {
+            "not_loaded": "تكامل توقع الاستخدام غير محمّل.",
+            "no_data": "ستمتلئ هذه المساحة قريبًا بالكيانات التي تستخدمها most frequently، بناءً على نشاطك."
+          },
+          "climate": {
+            "devices": "الأجهزة",
+            "other_devices": "أجهزة أخرى"
+          },
+          "maintenance": {
+            "devices": "الأجهزة",
+            "other_devices": "أجهزة أخرى"
+          },
+          "home_media_players": {
+            "media_players": "مشغلات الوسائط",
+            "other_media_players": "مشغلات وسائط أخرى"
+          },
+          "home-other-devices": {
+            "helpers": "المساعدات",
+            "entities": "الكيانات",
+            "assign_area": "تعيين منطقة",
+            "all_organized_title": "جميع الأجهزة مرتبة",
+            "all_organized_content": "لم يتبقَ أي أجهزة غير معيّنة. جميع الأجهزة مرتبة ضمن المناطق."
+          },
+          "home-area": {
+            "no_devices_title": "هذه لوحة فارغة",
+            "no_devices_content": "أضف مصابيحك الذكية أو مفاتيحك أو مستشعراتك إلى هذه المنطقة للبدء.",
+            "no_devices_add_device": "إضافة جهاز جديد",
+            "no_devices_assign_device": "تعيين جهاز موجود"
           }
         },
         "cards": {
+          "confirm_delete": "هل أنت متأكد من أنك تريد حذف هذه البطاقة؟",
+          "show_more_info": "إظهار مزيد من المعلومات",
           "todo-list": {
             "unchecked_items": "نشط",
+            "no_unchecked_items": "لا توجد عناصر مهام لديك!",
             "checked_items": "مكتمل",
+            "no_status_items": "لا يوجد حالة",
+            "clear_items": "إزالة العناصر المكتملة",
             "add_item": "إضافة بند",
-            "today": "اليوم"
+            "today": "اليوم",
+            "reorder_items": "إعادة ترتيب العناصر",
+            "exit_reorder_items": "خروج من وضع إعادة الترتيب",
+            "drag_and_drop": "اسحب وأفلت",
+            "delete_item": "حذف العنصر",
+            "delete_confirm_title": "هل تريد إزالة العناصر المكتملة؟",
+            "delete_confirm_text": "{number} {number,plural,zero{items} one{item} two{items} few{items} many{items} other{items}} سيتم إزالتها بشكل دائم من قائمة المهام."
           },
           "picture-elements": {
-            "url": "Open window to {url_path}"
+            "hold": "الضغط المطوّل:",
+            "tap": "النقر:",
+            "navigate_to": "الانتقال إلى {location}",
+            "url": "Open window to {url_path}",
+            "toggle": "تبديل {name}",
+            "perform_action": "تنفيذ الإجراء {name}",
+            "more_info": "إظهار مزيد من المعلومات: {name}"
           },
           "map": {
+            "reset_focus": "إعادة تعيين التركيز",
+            "toggle_grouping": "تبديل التجميع",
             "overview": {
+              "label": "نظرة عامة على الخريطة",
               "people": "الأشخاص",
+              "devices": "الأجهزة",
               "zones": "مناطق",
+              "me": "أنا",
               "activity": "النشاط",
               "show_more": "عرض المزيد",
-              "no_activity": "لا يوجد نشاط حديث"
+              "no_activity": "لا يوجد نشاط حديث",
+              "activity_unavailable": "تعذر تحميل النشاط",
+              "entered": "دخل",
+              "left": "غادر",
+              "people_in_zone": "{count,plural,=0{No one here} zero{{count} people} one{{count} person} two{{count} people} few{{count} people} many{{count} people} other{{count} people}}"
             }
           },
           "energy": {
             "loading": "جاري التحميل…",
+            "no_data": "لا توجد بيانات لعرضها. قد يستغرق وصول البيانات الجديدة ما يصل إلى ساعتين بعد تهيئة لوحة الطاقة الخاصة بك.",
+            "no_data_period": "لا توجد بيانات لهذه الفترة.",
             "energy_sources_table": {
+              "grid_total": "إجمالي الشبكة",
+              "gas_total": "إجمالي الغاز",
+              "solar_total": "إجمالي الطاقة الشمسية",
+              "water_total": "إجمالي الماء",
               "source": "المصدر",
-              "cost": "التكلفة"
+              "energy": "الطاقة",
+              "cost": "التكلفة",
+              "previous_energy": "الطاقة السابقة",
+              "previous_cost": "التكلفة السابقة",
+              "battery_total": "إجمالي البطارية",
+              "total_costs": "إجمالي التكاليف",
+              "named_battery_charged": "{name} مشحون",
+              "named_battery_discharged": "{name} مفرغ",
+              "named_grid_imported": "{name} مستورد",
+              "named_grid_exported": "{name} مصدر"
             },
             "energy_devices_graph": {
-              "total_energy_usage": "المجموع"
+              "energy_usage": "الطاقة",
+              "previous_energy_usage": "الطاقة السابقة",
+              "total_energy_usage": "المجموع",
+              "change_chart_type": "تغيير نوع الرسم البياني",
+              "untracked_consumption": "استهلاك غير متبع",
+              "untracked": "غير متبع"
             },
             "energy_devices_detail_graph": {
+              "untracked_consumption": "استهلاك غير متبع",
+              "over_reported_consumption": "استهلاك مبلغ عنه بشكل مفرط",
+              "untracked": "غير متبع",
               "other": "أخرى"
+            },
+            "power_total_title": "استهلاك الطاقة",
+            "energy_usage_graph": {
+              "total_consumed": "إجمالي {num} كيلوواط/ساعة",
+              "total_usage": "{num} كيلوواط/ساعة",
+              "combined_from_grid": "الشبكة",
+              "consumed_solar": "الطاقة الشمسية",
+              "consumed_battery": "البطارية",
+              "named_grid_consumed": "{name} المستهلك"
+            },
+            "energy_solar_graph": {
+              "production": "إنتاج {name}",
+              "forecast": "توقع {name}",
+              "total_produced": "إجمالي الإنتاج {num} كيلوواط/ساعة"
+            },
+            "energy_gas_graph": {
+              "total_consumed": "إجمالي {num} {unit}"
+            },
+            "solar_consumed_gauge": {
+              "card_indicates_solar_energy_used": "توضح هذه البطاقة مقدار الطاقة الشمسية التي أنتجتها والتي استخدمها منزلك بدلاً من تصديرها إلى الشبكة.",
+              "card_indicates_solar_energy_used_charge_home_bat": "إذا كان هذا الرقم منخفضًا جدًا عادةً، مما يشير إلى إنتاج شمسي زائد، فقد ترغب في التفكير في شحن بطارية منزلية أو سيارة كهربائية من الألواح الشمسية في أوقات الإنتاج الشمسي المرتفع.",
+              "self_consumed_solar_energy": "الطاقة الشمسية المستهلكة ذاتيًا",
+              "not_produced_solar_energy": "لم تنتج أي طاقة شمسية",
+              "self_consumed_solar_could_not_calc": "تعذر حساب الطاقة الشمسية المستهلكة ذاتيًا"
+            },
+            "self_sufficiency_gauge": {
+              "card_indicates_self_sufficiency_quota": "توضح هذه البطاقة نسبة الكهرباء التي يستهلكها منزلك والتي تأتي من مصادر داخل الموقع (مثل الألواح الشمسية أو البطاريات).",
+              "self_sufficiency_quota": "الاكتفاء الذاتي",
+              "self_sufficiency_could_not_calc": "تعذر حساب الاكتفاء الذاتي"
+            },
+            "grid_neutrality_gauge": {
+              "energy_dependency": "توضح هذه البطاقة استخدامك لطاقة الشبكة.",
+              "color_explain": "إذا كانت العقلة في المنطقة البنفسجية، فقد صدرت إلى الشبكة طاقة أكثر مما استوردته منها. وإذا كانت في المنطقة الزرقاء، فقد استوردت من الشبكة طاقة أكثر مما صدرته إليها.",
+              "net_returned_grid": "صافي ما تم تصديره إلى الشبكة",
+              "net_consumed_grid": "صافي ما تم استيراده من الشبكة",
+              "grid_neutrality_not_calculated": "تعذر حساب الحياد تجاه الشبكة"
+            },
+            "grid_balance": {
+              "title": "ميزان طاقة الشبكة",
+              "imported": "إجمالي الطاقة المستوردة: {value} كيلوواط/ساعة",
+              "exported": "إجمالي الطاقة المصدرة: {value} كيلوواط/ساعة",
+              "net_import": "صافي الطاقة المستوردة: {value} كيلوواط/ساعة",
+              "net_export": "صافي الطاقة المصدرة: {value} كيلوواط/ساعة"
+            },
+            "energy_distribution": {
+              "title_today": "توزيع الطاقة اليوم",
+              "grid": "الشبكة",
+              "gas": "الغاز",
+              "water": "الماء",
+              "solar": "شمسي",
+              "low_carbon": "منخفض الكربون",
+              "battery": "البطارية",
+              "go_to_energy_dashboard": "انتقل إلى لوحة تحكم الطاقة"
+            },
+            "carbon_consumed_gauge": {
+              "card_indicates_energy_used": "توضح هذه البطاقة نسبة الكهرباء التي يستهلكها منزلك والتي تم توليدها باستخدام وقود غير أحفوري مثل الطاقة الشمسية وطاقة الرياح والطاقة النووية. كلما كانت النسبة أعلى، كان ذلك أفضل!",
+              "low_carbon_energy_consumed": "الكهرباء منخفضة الكربون المستهلكة",
+              "low_carbon_energy_not_calculated": "تعذر حساب الكهرباء منخفضة الكربون المستهلكة"
+            },
+            "power_graph": {
+              "grid": "الشبكة",
+              "solar": "شمسي",
+              "battery": "البطارية",
+              "usage": "الاستهلاك"
+            },
+            "energy_compare": {
+              "info": "أنت تقارن الفترة {start} بالفترة {end}",
+              "compare_previous_year": "قارن بالعام السابق",
+              "compare_previous_period": "قارن بالفترة السابقة",
+              "compare_preview": "معاينة البطاقة"
             }
+          },
+          "actions": {
+            "action_confirmation": "هل أنت متأكد من أنك تريد تشغيل الإجراء '‘{action}’'؟",
+            "no_entity_more_info": "لم يتم توفير كيان لمربع حوار مزيد من المعلومات",
+            "no_entity_toggle": "لم يتم توفير كيان للتبديل",
+            "no_navigation_path": "لم يتم تحديد مسار التنقل",
+            "no_url": "لم يتم تحديد عنوان URL لفتحه",
+            "no_action": "لم يتم تحديد إجراء لتشغيله"
+          },
+          "entities": {
+            "never_triggered": "لم يتم التشغيل أبدًا"
+          },
+          "iframe": {
+            "error_secure_context": "لا يمكن تحميل الإطارات الداخلية التي تشير إلى مواقع ويب تستخدم {target_protocol} إذا تم تقديم Home Assistant عبر {context_protocol}."
+          },
+          "recovery-mode": {
+            "header": "تم تفعيل وضع الاسترداد",
+            "description": "Home Assistant واجه مشكلة أثناء تحميل تكوينك، وهو الآن يعمل في وضع الاسترداد. ألقِ نظرة على سجل الأخطاء لتعرف ما الخطأ الذي حدث."
+          },
+          "starting": {
+            "description": "Home Assistant يبدأ، يرجى الانتظار…"
+          },
+          "distribution": {
+            "no_entities": "لم يتم تحديد أي كيانات",
+            "domain_mismatch": "يجب أن تكون جميع الكيانات من المجال نفسه. تم العثور على: {domains}",
+            "device_class_mismatch": "يجب أن تكون جميع الكيانات من فئة الجهاز نفسها. تم العثور على: {classes}",
+            "no_data": "لا توجد بيانات لعرضها. جميع الكيانات مخفية أو قيمها صفر.",
+            "add_entities": "أضف كيانات لعرضها في مخطط التوزيع"
+          },
+          "heading": {
+            "default_heading": "المطبخ"
           }
         },
         "unused_entities": {
-          "state_icon": "الحالة"
+          "title": "كيانات غير مستخدمة",
+          "available_entities": "هذه هي الكيانات المتاحة لديك، لكنها ليست في لوحة التحكم الخاصة بك بعد.",
+          "select_to_add": "حدد الكيانات التي تريد إضافتها إلى بطاقة، ثم اضغط على زر إضافة بطاقة.",
+          "state_icon": "الحالة",
+          "entity": "الكيان",
+          "entity_id": "معرّف الكيان",
+          "domain": "المجال",
+          "last_changed": "آخر تغيير",
+          "search": "ابحث عن الكيانات",
+          "no_data": "لم يتم العثور على كيانات غير مستخدمة"
         },
         "menu": {
+          "configure_ui": "تحرير لوحة التحكم",
           "help": "مساعدة",
+          "search_entities": "ابحث عن الكيانات",
+          "assist": "المساعدة",
+          "assist_tooltip": "المساعدة",
+          "search_home_assistant": "ابحث عن Home Assistant",
+          "reload_resources": "إعادة تحميل الموارد",
           "exit_edit_mode": "مكتمل",
           "close": "إغلاق",
-          "create_automation": "إنشاء أتمتة"
+          "add": "أضف إلى Home Assistant",
+          "add_device": "أضف جهازًا",
+          "create_automation": "إنشاء أتمتة",
+          "create_area": "أنشئ منطقة",
+          "create_area_success": "تم إنشاء المنطقة",
+          "create_area_action": "عرض المنطقة",
+          "add_person_success": "تم إضافة الشخص",
+          "add_person_action": "عرض الأشخاص",
+          "add_person": "أضف شخصًا",
+          "edit_overview": "تحرير نظرة عامة",
+          "edit_area": "تحرير المنطقة"
         },
         "editor": {
+          "select_dashboard": {
+            "error_title": "خطأ عند جلب لوحات التحكم",
+            "error_text": "تعذر جلب لوحات التحكم، يرجى المحاولة مرة أخرى.",
+            "header": "اختر لوحة تحكم",
+            "cannot_move_to_strategy": "لا يمكن نقل العرض لأن لوحة التحكم المحددة تم إنشاؤها تلقائيًا.",
+            "get_config_failed": "تعذر تحميل تكوين لوحة التحكم المحددة.",
+            "move_failed": "تعذر نقل العرض إلى لوحة التحكم الجديدة، يرجى المحاولة مرة أخرى.",
+            "revert_failed": "تعذر نقل العرض إلى لوحة التحكم الجديدة؛ لوحات التحكم الخاصة بك في حالة غير معروفة. يرجى إعادة تحميل الصفحة والتحقق من أن كل شيء على ما يرام.",
+            "success": "تم نقل العرض بنجاح"
+          },
+          "header": "تحرير واجهة المستخدم",
+          "yaml_unsupported": "تحرير واجهة المستخدم غير متاح عندما تكون في وضع YAML.",
+          "undo_redo_failed_to_apply_changes": "تعذر تطبيق التغييرات: {error}",
           "common": {
             "edit": "تحرير",
             "clear": "مسح",
             "add": "إضافة",
             "none": "لا يوجد"
           },
+          "menu": {
+            "open": "افتح قائمة لوحة التحكم",
+            "raw_editor": "محرر الإعدادات الأولية",
+            "manage_dashboards": "إدارة لوحات التحكم",
+            "manage_resources": "إدارة الموارد"
+          },
           "raw_editor": {
+            "header": "تحرير الإعدادات",
             "save": "حفظ",
             "unsaved_changes": "تغييرات غير محفوظة",
             "saved": "تم الحفظ",
-            "reload": "إعادة تحميل"
+            "reload": "إعادة تحميل",
+            "confirm_reset_config_title": "هل تريد إعادة تعيين إعدادات لوحة التحكم؟",
+            "confirm_reset_config_text": "ستُعاد لوحة التحكم إلى حالة فارغة. يمكنك البدء من جديد وبناء لوحة التحكم من الصفر.",
+            "confirm_unsaved_changes": "لديك تغييرات غير محفوظة، هل أنت متأكد أنك تريد الخروج؟",
+            "confirm_unsaved_comments": "قد تحتوي إعداداتك على تعليقات، ولن يتم حفظ هذه التعليقات. هل تريد المتابعة؟",
+            "error_invalid_config": "إعداداتك غير صالحة: {error}",
+            "error_save_yaml": "تعذر حفظ YAML: {error}",
+            "resources_moved": "لم يعد ينبغي إضافة الموارد إلى إعدادات لوحة التحكم، بل يمكن إضافتها في لوحة إعدادات لوحة التحكم."
           },
           "edit_lovelace": {
+            "header": "عنوان لوحة التحكم الخاصة بك",
+            "explanation": "يظهر هذا العنوان فوق جميع العروض في لوحة التحكم.",
+            "edit_title": "تحرير العنوان",
             "title": "عنوان"
           },
           "edit_view": {
+            "header": "إعدادات العرض",
+            "header_name": "إعدادات عرض {name}",
+            "add": "أضف عرضًا",
+            "edit": "تحرير العرض",
+            "delete": "حذف العرض",
+            "move_left": "نقل العرض إلى اليسار",
+            "move_right": "نقل العرض إلى اليمين",
             "tab_settings": "إعدادات",
+            "tab_background": "الخلفية",
             "tab_visibility": "إمكانية الرؤية",
             "type": "تخطيط",
+            "convert_view": "تحويل",
+            "convert_view_title": "تحويل تخطيط العرض",
+            "convert_view_text": "سيتم إنشاء عرض جديد باستخدام الأقسام. سيبقى هذا العرض الحالي دون تغيير. سيتم استيراد جميع البطاقات الخاصة بك حتى تتمكن من إعادة ترتيبها بحرية.",
             "convert_view_action": "إنشاء",
             "background": {
+              "settings": "إعدادات الخلفية",
+              "image": "صورة الخلفية",
               "size": {
+                "name": "حجم الخلفية",
                 "options": {
-                  "auto": "النسخة الأصلية"
+                  "auto": "النسخة الأصلية",
+                  "cover": "ملء العرض",
+                  "contain": "ملاءمة العرض"
                 }
               },
+              "opacity": "عتامة الخلفية",
               "attachment": {
+                "name": "إرفاق الخلفية",
                 "options": {
+                  "scroll": "تمرير",
                   "fixed": "تم إصلاحه"
                 }
+              },
+              "alignment": {
+                "name": "محاذاة الخلفية",
+                "options": {
+                  "top left": "أعلى يسار",
+                  "top center": "أعلى وسط",
+                  "top right": "أعلى يمين",
+                  "center left": "وسط يسار",
+                  "center": "وسط",
+                  "center right": "وسط يمين",
+                  "bottom left": "أسفل يسار",
+                  "bottom center": "أسفل وسط",
+                  "bottom right": "أسفل يمين"
+                }
+              },
+              "repeat": {
+                "name": "تكرار الخلفية",
+                "options": {
+                  "repeat": "تكرار (بلاط)",
+                  "no-repeat": "بدون تكرار"
+                }
               }
+            },
+            "card_to_section_convert": "حوّل عرضك إلى عرض أقسام.",
+            "section_to_card_not_supported": "لا يمكنك تغيير عرض الأقسام إلى نوع آخر. ابدأ من الصفر بعرض جديد إذا أردت استخدام نوع عرض مختلف.",
+            "show_icon_and_title": "إظهار الأيقونة والعنوان",
+            "subview": "عرض فرعي",
+            "max_columns": "الحد الأقصى لعدد الأقسام الأفقية",
+            "section_specifics": "إعدادات خاصة بعرض الأقسام",
+            "dense_section_placement": "وضع الأقسام الكثيف",
+            "dense_section_placement_helper": "سيحاول ملء الفجوات بأقسام تناسب الفجوة. قد يجعل ذلك وضع الأقسام أقل قابلية للتنبؤ.",
+            "top_margin": "إضافة مساحة إضافية أعلى",
+            "top_margin_helper": "يساعد على إظهار المزيد من الخلفية",
+            "show_icon_and_title_helper": "إظهار الأيقونة وعنوان النص معًا.",
+            "subview_helper": "العروض الفرعية لا تظهر في التبويبات ولديها زر رجوع.",
+            "path_helper": "ستصبح هذه القيمة جزءًا من مسار URL لفتح هذا العرض.",
+            "edit_ui": "تحرير في المحرر المرئي",
+            "edit_yaml": "تحرير في YAML",
+            "saving_failed": "فشل الحفظ",
+            "error_same_url": "لا يمكنك حفظ عرض يحمل نفس عنوان URL مثل عرض آخر موجود.",
+            "error_invalid_path": "يتضمن عنوان URL أحرفًا غير صالحة/محجوزة. يرجى إدخال سلسلة بسيطة فقط لمسار هذا العرض.",
+            "error_number": "لا يجوز أن يكون عنوان URL رقمًا.",
+            "move_to_dashboard": "نقل إلى لوحة التحكم",
+            "move_to_view": "نقل إلى عرض",
+            "visibility": {
+              "select_users": "اختر المستخدمين الذين يجب أن يروا هذا العرض في التنقل"
+            },
+            "types": {
+              "sections": "أقسام (افتراضي)",
+              "masonry": "الماسونية",
+              "sidebar": "الشريط الجانبي",
+              "panel": "لوحة (بطاقة واحدة)"
             }
           },
           "edit_view_header": {
+            "add_title": "إضافة عنوان",
+            "header": "إعدادات الرأس",
+            "default_title": "# مرحبًا {user}\nأضف نصك هنا، متغيرات القوالب مدعومة ✨",
             "settings": {
               "layout": "تخطيط",
+              "badges_position": "موضع الشارات",
               "badges_position_options": {
-                "top": "الأعلى"
+                "top": "الأعلى",
+                "bottom": "أسفل"
+              },
+              "badges_wrap": "سلوك الشارات",
+              "layout_options": {
+                "responsive": "تكيفي",
+                "responsive_description": "مكدس على الهاتف",
+                "start": "محاذاة إلى اليسار",
+                "start_description": "مكدس دائمًا",
+                "start_rtl": "محاذاة إلى اليمين",
+                "center": "متمركز",
+                "center_description": "مكدس دائمًا"
+              },
+              "badges_wrap_options": {
+                "wrap": "لف",
+                "scroll": "تمرير",
+                "scroll_description": "مناسب للشاشات التي تعمل باللمس"
               }
             }
           },
           "edit_card": {
+            "header": "إعدادات البطاقة",
+            "typed_header": "{type} إعدادات البطاقة",
+            "pick_card": "أضف إلى لوحة التحكم",
+            "pick_card_title": "أي بطاقة تريد إضافتها إلى {name}؟",
+            "toggle_editor": "تبديل المحرر",
             "unsaved_changes": "لديك تغييرات غير محفوظة",
+            "confirm_cancel": "هل أنت متأكد من أنك تريد الإلغاء؟",
+            "show_visual_editor": "عرض المحرر المرئي",
+            "show_code_editor": "عرض محرر الكود",
+            "add": "إضافة بطاقة",
             "edit": "تحرير",
+            "edit_label": "تحرير البطاقة",
             "clear": "مسح",
             "delete": "حذف",
             "copy": "نسخ",
+            "cut": "قص",
             "duplicate": "تكرار",
+            "move": "انقل إلى العرض",
+            "move_before": "انقل البطاقة قبل",
+            "move_after": "انقل البطاقة بعد",
+            "change_position": "تغيير موضع البطاقة",
+            "decrease_position": "خفض موضع البطاقة",
+            "increase_position": "رفع موضع البطاقة",
             "options": "خيارات إضافية",
+            "search_cards": "بحث عن البطاقات",
             "tab_config": "إعدادات",
             "tab_visibility": "إمكانية الرؤية",
-            "tab_layout": "تخطيط"
+            "tab_layout": "تخطيط",
+            "paste_condition": "لصق الشرط",
+            "layout": {
+              "full_width": "العرض الكامل",
+              "full_width_helper": "يشغل العرض الكامل للقسم بغض النظر عن حجمه",
+              "auto_height": "الارتفاع التلقائي",
+              "auto_height_helper": "ضبط ارتفاع البطاقة بناءً على محتواها",
+              "precise_mode": "وضع دقيق",
+              "precise_mode_helper": "تغيير عرض البطاقة بدقة أكبر",
+              "no_grid_support": "هذه البطاقة لا تدعم تغيير الحجم بالكامل بعد، وقد لا تُعرض بشكل صحيح مع الأحجام المخصصة."
+            }
           },
           "select_view": {
+            "header": "اختر عرضًا",
             "dashboard_label": "لوحة التحكم",
-            "views_label": "عرض"
+            "views_label": "عرض",
+            "no_config": "لم يتم العثور على تكوين.",
+            "no_views": "لا توجد عروض في هذه لوحة التحكم.",
+            "strategy_type": "استراتيجية"
           },
           "error_section": {
             "title": "خطأ"
           },
           "edit_section": {
+            "header": "تحرير القسم",
             "tab_strategy": "إعدادات",
+            "tab_appearance": "المظهر",
             "settings": {
+              "column_span": "العرض",
+              "column_span_helper": "ستصبح الأقسام الأكبر أصغر لتناسب الشاشة. (مثلاً، على الأجهزة المحمولة)",
+              "background": "خيارات الخلفية",
+              "background_enabled": "الخلفية",
+              "background_enabled_helper": "اعرض خلفية ملونة خلف القسم",
+              "background_color": "اللون",
               "background_color_default": "افتراضي",
-              "theme": "اللون"
+              "background_opacity": "العتامة",
+              "theme": "اللون",
+              "theme_helper": "طبّق ثيمًا محددًا على هذا القسم، لتجاوز ثيم العرض"
             }
           },
           "save_config": {
-            "close": "إغلاق"
+            "header": "تولَّ السيطرة على لوحة تحكمك",
+            "para": "تتولى Home Assistant صيانة هذه اللوحة حاليًا. تُحدَّث تلقائيًا عندما تصبح كيانات أو مكونات لوحة تحكم جديدة متاحة. إذا توليت السيطرة، فلن تُحدَّث هذه اللوحة تلقائيًا بعد الآن. يمكنك دائمًا إنشاء لوحة تحكم جديدة في الإعدادات للتجربة.",
+            "para_sure": "هل أنت متأكد من أنك تريد تولي السيطرة على واجهة المستخدم الخاصة بك؟",
+            "yaml_mode": "أنت تستخدم وضع YAML لهذه اللوحة، ما يعني أنه لا يمكنك تغيير إعدادات لوحة التحكم من واجهة المستخدم. إذا أردت إدارة هذه اللوحة من واجهة المستخدم، فأزل 'mode: yaml' من إعدادات لوحة التحكم في 'configuration.yaml'.",
+            "yaml_control": "لتولي السيطرة في وضع YAML، أنشئ ملف YAML يحمل الاسم الذي حددته في إعداداتك لهذه اللوحة، أو الاسم الافتراضي 'ui-lovelace.yaml'.",
+            "yaml_config": "لمساعدتك على البدء، إليك إعدادات هذه اللوحة الحالية:",
+            "empty_config": "ابدأ بلوحة تحكم فارغة",
+            "close": "إغلاق",
+            "save": "تولَّ السيطرة"
           },
           "action-editor": {
+            "navigation_path": "مسار التنقل",
+            "url_path": "مسار URL",
+            "start_listening": "ابدأ الاستماع",
             "pipeline_id": "مساعد",
             "actions": {
               "default_action": "افتراضي",
+              "perform-action": "نفّذ الإجراء",
+              "more-info": "مزيد من المعلومات",
+              "toggle": "تبديل",
               "navigate": "التنقل",
+              "assist": "مساعدة",
               "url": "عنوان URL",
               "none": "لا شيء"
             }
           },
           "condition-editor": {
+            "add": "إضافة شرط",
             "condition": {
               "view_columns": {
-                "max": "أقصى"
+                "label": "عدد الأعمدة",
+                "min": "الحد الأدنى",
+                "max": "أقصى",
+                "unit": "أعمدة"
               },
               "screen": {
+                "label": "الشاشة",
+                "breakpoints": "أحجام الشاشات",
                 "breakpoints_list": {
                   "mobile": "هاتف محمول",
                   "tablet": "جهاز لوحي",
-                  "desktop": "حاسوب مكتبي"
-                }
+                  "desktop": "حاسوب مكتبي",
+                  "wide": "عريض"
+                },
+                "min": "الحد الأدنى: {size}px"
               },
               "time": {
-                "label": "الوقت"
+                "label": "الوقت",
+                "after": "بعد",
+                "before": "قبل",
+                "weekdays": "أيام الأسبوع"
               },
               "location": {
                 "label": "الموقع",
-                "target": "مناطق"
+                "migrated": "كانت هذه الشرطة تستخدم أسماء المناطق، والآن تُعرض باستخدام المناطق بدلاً من ذلك. وهي تتطابق بالطريقة نفسها كما كانت من قبل. المناطق التي لم يتم العثور عليها تُحفظ وتُعلَّم بأنها غير موجودة. يتم حفظ التنسيق الجديد عند تغيير هذا الشرط.",
+                "target": "مناطق",
+                "target_helper": "ستكون هذه الشرطة صحيحة إذا كان كيان الشخص الخاص بالمستخدم الذي يشاهد لوحة التحكم هذه موجودًا في إحدى المناطق المحددة، أو في منطقة تحمل التسميات أو المناطق أو الطوابق المحددة. حدد مجموعات التطابق التي تُحتسب فيها المناطق.",
+                "match_mode": "تطابق",
+                "passive_zones": "{zones} {count,plural,zero{هي مناطق سلبية، لذا لا تتطابق أبدًا} one{هي منطقة سلبية، لذا لا تتطابق أبدًا} two{هي مناطق سلبية، لذا لا تتطابق أبدًا} few{هي مناطق سلبية، لذا لا تتطابق أبدًا} many{هي مناطق سلبية، لذا لا تتطابق أبدًا} other{هي مناطق سلبية، لذا لا تتطابق أبدًا}}. المناطق السلبية لا تصبح أبدًا حالة الشخص.",
+                "away": "بعيد",
+                "away_helper": "ستكون هذه الشرطة صحيحة أيضًا إذا كان كيان الشخص الخاص بالمستخدم الذي يشاهد لوحة التحكم هذه بعيدًا. المناطق السلبية لا تغيّر هذا الوضع، لذا فإن الشخص الذي يكون في مناطق سلبية فقط يُعتبر بعيدًا.",
+                "match_mode_options": {
+                  "any_zone": {
+                    "label": "أي منطقة يكون فيها",
+                    "description": "تصبح صحيحة عندما يكون الشخص في أي من هذه المناطق، حتى إذا كانت منطقة أخرى تُعرض كحالته. تشمل المناطق السلبية."
+                  },
+                  "active_zone": {
+                    "label": "المنطقة المعروضة كحالته",
+                    "description": "تصبح صحيحة فقط عندما تكون إحدى هذه المناطق معروضة كحالة الشخص. المناطق السلبية لا تتطابق أبدًا."
+                  }
+                }
               },
               "user": {
                 "label": "مستخدم"
@@ -7268,75 +8615,201 @@
               },
               "zone": {
                 "label": "منطقة"
+              },
+              "numeric_state": {
+                "label": "الحالة الرقمية للكيان",
+                "above": "أعلى من",
+                "below": "أدنى من"
+              },
+              "state": {
+                "label": "حالة الكيان",
+                "attribute": "السمة (اختياري)",
+                "current_entity": "الكيان الحالي",
+                "state_equal": "الحالة تساوي",
+                "state_not_equal": "الحالة لا تساوي"
+              },
+              "or": {
+                "label": "أو"
+              },
+              "not": {
+                "label": "لا"
+              },
+              "and": {
+                "label": "و"
+              },
+              "sun": {
+                "label": "شمس"
+              },
+              "device": {
+                "label": "جهاز"
+              }
+            },
+            "visibility_status": {
+              "visible": {
+                "headline": "الرؤية الحالية: مرئي",
+                "supporting": "تم استيفاء جميع شروط الرؤية",
+                "supporting_empty": "لم يتم تعيين أي شروط رؤية"
+              },
+              "hidden": {
+                "headline": "الرؤية الحالية: مخفي",
+                "supporting": "لم يتم استيفاء جميع شروط الرؤية"
+              },
+              "unknown": {
+                "headline": "الرؤية الحالية: غير معروفة",
+                "supporting": "في انتظار نتيجة شرط واحد أو أكثر"
+              },
+              "invalid": {
+                "headline": "إعدادات غير صالحة",
+                "supporting": "شرط واحد أو أكثر به إعدادات غير صالحة"
               }
             }
           },
           "card": {
             "entities": {
+              "name": "الكيانات",
+              "show_header_toggle": "إظهار مفتاح التبديل في الرأس",
+              "toggle": "بدّل الكيانات.",
+              "description": "هذه البطاقة هي أكثر أنواع البطاقات شيوعًا. وهي تجمع العناصر في قوائم.",
+              "special_row": "صف خاص",
+              "edit_special_row": "اطلع على تفاصيل هذا الصف بالضغط على زر التحرير",
+              "entity_row_editor": "محرر صف الكيان",
               "secondary_info_values": {
+                "none": "لا معلومات ثانوية",
+                "entity-id": "معرّف الكيان",
+                "last-changed": "آخر تغيير",
+                "last-triggered": "آخر تحفيز",
+                "position": "الموضع",
+                "tilt-position": "موضع الإمالة",
+                "brightness": "السطوع",
                 "last-updated": "آخر تحديث",
                 "state": "الحالة",
                 "area": "منطقة"
               },
               "entity_row": {
+                "divider": "مقسّم",
+                "call-service": "تنفيذ إجراء",
+                "perform-action": "تنفيذ إجراء",
+                "section": "قسم",
+                "weblink": "رابط ويب",
+                "attribute": "سمة",
+                "buttons": "أزرار",
+                "conditional": "شرطي",
+                "cast": "بث",
                 "button": "زر"
               }
             },
             "area": {
-              "name": "منطقة"
+              "name": "منطقة",
+              "alert_classes": "فئات التنبيهات",
+              "alert_classes_helper": "في الأسلوب المضغوط، لن يُعرض سوى الأول. رتّب التنبيهات حسب الأولوية.",
+              "sensor_classes": "فئات المستشعرات",
+              "sum": "المجموع",
+              "median": "الوسيط",
+              "description": "تعرض هذه البطاقة تلقائيًا كيانات منطقة معينة.",
+              "display_type": "نوع العرض",
+              "image_tap_action": "سلوك النقر على الصورة",
+              "display_type_options": {
+                "compact": "مضغوط",
+                "icon": "أيقونة المنطقة",
+                "picture": "صورة المنطقة",
+                "camera": "بث الكاميرا"
+              }
             },
             "calendar": {
               "name": "التقويم",
+              "description": "تعرض هذه البطاقة تقويمًا يشمل طرق العرض اليومية والأسبوعية وقائمة.",
+              "initial_view": "العرض الأولي",
+              "calendar_entities": "كيانات التقويم",
               "views": {
+                "dayGridMonth": "شهر",
                 "dayGridWeek": "الأسبوع",
-                "dayGridDay": "اليوم"
+                "dayGridDay": "اليوم",
+                "listWeek": "قائمة (7 أيام)"
               },
+              "show_add_event": "إظهار زر إضافة حدث",
+              "add_event_style": "نمط زر إضافة الحدث",
+              "add_event_size": "حجم زر إضافة الحدث",
               "add_event": {
                 "size": {
                   "s": "صغير",
                   "m": "متوسط",
                   "l": "كبير"
+                },
+                "style": {
+                  "header": "رأس",
+                  "below": "أسفل",
+                  "on_top": "أعلى"
                 }
               }
             },
             "conditional": {
-              "card": "بطاقة"
+              "name": "شرطي",
+              "description": "تعرض هذه البطاقة بطاقة أخرى بناءً على حالات الكيانات.",
+              "conditions": "الشروط",
+              "card": "بطاقة",
+              "change_type": "نوع التغيير"
             },
             "config": {
+              "required": "مطلوب",
               "optional": "اختياري"
             },
             "empty_state": {
+              "name": "حالة فارغة",
+              "description": "تعرض هذه البطاقة رسالة متمركزة مع أيقونة اختيارية وأزرار إجراء.",
               "style": "نمط",
               "content": "المحتوى",
               "style_options": {
-                "card": "بطاقة"
-              }
+                "card": "بطاقة",
+                "content-only": "المحتوى فقط"
+              },
+              "buttons": "أزرار"
             },
             "button": {
-              "name": "زر"
+              "name": "زر",
+              "description": "تتيح لك هذه البطاقة إضافة أزرار لتنفيذ المهام.",
+              "default_action_help": "يعتمد الإجراء الافتراضي على قدرات الكيان؛ إما سيتم تبديل الحالة أو سيُعرض مربع الحوار معلومات إضافية."
             },
             "glance": {
-              "columns": "الأعمدة"
+              "name": "لمحة",
+              "columns": "الأعمدة",
+              "description": "تعد هذه البطاقة مفيدة لتجميع عدة مستشعرات في نظرة عامة مدمجة."
             },
             "grid": {
+              "name": "شبكة",
+              "description": "تتيح لك هذه البطاقة عرض عدة بطاقات في شبكة.",
               "title": "عنوان",
-              "columns": "الأعمدة"
+              "columns": "الأعمدة",
+              "square": "عرض البطاقات كمربعات"
             },
             "logbook": {
               "name": "النشاط",
+              "description": "تعرض هذه البطاقة قائمة بالأحداث المتعلقة بالكيانات.",
+              "state_filter": "مرشح الحالة",
+              "name_detail": "تفصيل الاسم",
               "name_detail_options": {
                 "auto": "تلقائي",
-                "none": "لا يوجد"
+                "none": "لا يوجد",
+                "entity": "كيان",
+                "device": "جهاز ▸ كيان",
+                "area": "منطقة ▸ جهاز ▸ كيان"
               }
             },
             "energy-date-selection": {
+              "name": "محدد تاريخ الطاقة",
+              "description": "تتيح لك هذه البطاقة اختيار البيانات التي ستُعرض على الرسوم البيانية الإحصائية المرتبطة وبطاقات الطاقة الأخرى.",
+              "disable_compare": "تعطيل مقارنة البيانات",
+              "vertical_opening_direction": "اتجاه الفتح الرأسي",
               "vertical_opening_directions": {
                 "auto": "تلقائي",
                 "up": "مفعّل",
                 "down": "متوقف"
               },
+              "opening_direction": "اتجاه الفتح الأفقي",
               "opening_directions": {
-                "auto": "تلقائي"
+                "auto": "تلقائي",
+                "right": "يمين",
+                "left": "يسار",
+                "center": "وسط"
               }
             },
             "energy-sankey": {
@@ -7480,6 +8953,56 @@
             "weather-forecast": {
               "daily": "يوميًا",
               "hourly": "كل ساعة"
+            },
+            "alarm-panel": {
+              "name": "لوحة إنذار",
+              "available_states": "الحالات المتاحة",
+              "description": "تتيح لك هذه البطاقة تفعيل وإلغاء تفعيل تكاملات لوحة التحكم في الإنذار الخاصة بك."
+            },
+            "entity": {
+              "name": "كيان",
+              "description": "توفر هذه البطاقة نظرة عامة سريعة على حالة الكيان الخاص بك."
+            },
+            "entity-filter": {
+              "name": "مرشح الكيانات",
+              "description": "تتيح لك هذه البطاقة تعريف قائمة بالكيانات التي تريد تتبعها فقط عندما تكون في حالة معينة."
+            },
+            "entity-row": {
+              "secondary_info": "معلومات ثانوية"
+            },
+            "gauge": {
+              "name": "مقياس",
+              "needle_gauge": "عرض كمقياس بمؤشر",
+              "description": "هذه بطاقة أساسية تتيح رؤية بيانات المستشعرات بصريًا.",
+              "severity": {
+                "define": "تعريف درجة الخطورة",
+                "green": "أخضر",
+                "red": "أحمر",
+                "yellow": "أصفر"
+              }
+            },
+            "history-graph": {
+              "name": "رسم بياني للسجل",
+              "description": "تتيح لك هذه البطاقة عرض رسم بياني لكل كيان من الكيانات المدرجة.",
+              "show_names": "إظهار أسماء الكيانات",
+              "logarithmic_scale": "مقياس لوغاريتمي",
+              "expand_legend": "توسيع مفتاح الرسم",
+              "min_y_axis": "الحد الأدنى لمحور Y",
+              "max_y_axis": "الحد الأقصى لمحور Y",
+              "fit_y_data": "تمديد حدود محور Y لملاءمة البيانات"
+            },
+            "energy-distribution": {
+              "name": "توزيع الطاقة",
+              "description": "تعرض هذه البطاقة كيفية تدفق الطاقة بين مصادر الطاقة والمنزل.",
+              "link_dashboard": "ربط لوحة تحكم الطاقة"
+            },
+            "energy-usage-graph": {
+              "name": "رسم بياني لاستهلاك الطاقة",
+              "description": "تعرض هذه البطاقة كمية الطاقة التي استهلكها منزلك، ومن أي مصدر جاءت هذه الطاقة."
+            },
+            "energy-solar-graph": {
+              "name": "رسم بياني لإنتاج الطاقة الشمسية",
+              "description": "تعرض هذه البطاقة كمية الطاقة التي أنتجتها الألواح الشمسية الخاصة بك."
             }
           },
           "elements": {
@@ -7577,6 +9100,77 @@
           "badge_picker": {
             "no_description": "لا يوجد وصف متاح.",
             "custom_badge": "مجتمع"
+          },
+          "edit_view_footer": {
+            "header": "إعدادات التذييل",
+            "add": "إضافة تذييل",
+            "settings": {
+              "max_width": "العرض الأقصى"
+            }
+          },
+          "edit_badges": {
+            "view_no_badges": "لا تدعم نوع العرض الحالي الشارات."
+          },
+          "edit_badge": {
+            "header": "إعدادات الشارة",
+            "typed_header": "{type} إعدادات الشارة",
+            "pick_badge": "أي شارة تريد إضافتها؟",
+            "pick_badge_title": "أي شارة تريد إضافتها إلى \"{name}\"؟",
+            "add": "إضافة شارة",
+            "edit_label": "تحرير الشارة"
+          },
+          "move_section": {
+            "header": "اختر عرضًا لتنقل القسم إليه",
+            "error_title": "تعذر نقل القسم",
+            "error_text": "لا يدعم النظام نقل قسم إلى عرض غير قسمي.",
+            "success": "تم نقل القسم بنجاح",
+            "error": "خطأ أثناء نقل القسم"
+          },
+          "move_card": {
+            "header": "اختر عرضًا لتنقل البطاقة إليه",
+            "strategy_error_title": "تعذر نقل البطاقة",
+            "strategy_error_text_strategy": "لا يدعم النظام نقل بطاقة إلى عرض تم إنشاؤه تلقائيًا.",
+            "success": "تم نقل البطاقة بنجاح",
+            "error": "خطأ أثناء نقل البطاقة"
+          },
+          "change_position": {
+            "title": "تغيير موضع البطاقة",
+            "text": "إلى أي موضع تريد نقل البطاقة؟"
+          },
+          "section": {
+            "automatic": "قسم تلقائي",
+            "edit_automatic": "تحرير القسم التلقائي",
+            "paste_above": "لصق أعلاه",
+            "paste_below": "لصق أدناه",
+            "copied_to_clipboard": "تم نسخ القسم إلى الحافظة",
+            "cut_to_clipboard": "تم قص القسم إلى الحافظة",
+            "cut_error": "خطأ أثناء قص القسم",
+            "paste_error": "خطأ أثناء لصق القسم",
+            "add_badge": "إضافة شارة",
+            "drop_card_create_section": "أسقط البطاقة هنا لإنشاء قسم جديد",
+            "create_section": "إنشاء قسم",
+            "default_section_title": "قسم جديد",
+            "imported_cards_title": "البطاقات المستوردة",
+            "imported_cards_description": "تم استيراد هذه البطاقات من عرض آخر. ستظهر فقط في وضع التحرير. انقلها إلى أقسام لعرضها في عرضك."
+          },
+          "delete_section": {
+            "title": "حذف القسم",
+            "text": "سيتم حذف هذا القسم وكل محتوياته."
+          },
+          "suggest_card": {
+            "header": "لقد أنشأنا لك اقتراحًا",
+            "create_own": "اختر بطاقة مختلفة",
+            "add": "إضافة إلى لوحة التحكم"
+          },
+          "migrate": {
+            "header": "الإعدادات غير متوافقة",
+            "para_no_id": "هذا العنصر لا يحمل معرّفًا. يرجى إضافة معرّف إلى هذا العنصر في 'ui-lovelace.yaml'.",
+            "para_migrate": "يمكن لـ Home Assistant إضافة معرّفات إلى جميع بطاقاتك وعروضك تلقائيًا لك بالضغط على زر 'ترحيل الإعدادات'.",
+            "migrate": "ترحيل الإعدادات"
+          },
+          "strategy-editor": {
+            "header": "تحرير لوحة التحكم",
+            "take_control": "تولي التحكم"
           }
         },
         "components": {
@@ -7585,6 +9179,25 @@
             "previous": "السابق",
             "next": "التالي"
           }
+        },
+        "add_entities": {
+          "yaml_unsupported": "لا يمكنك استخدام هذه الوظيفة عند استخدام لوحة التحكم في وضع YAML.",
+          "generated_unsupported": "لا يمكنك استخدام هذه الوظيفة إلا عندما تكون قد سيطرت على لوحة التحكم الخاصة بك.",
+          "saving_failed": "فشل حفظ إعدادات لوحة التحكم."
+        },
+        "views": {
+          "unnamed_view": "عرض بلا اسم",
+          "delete_title": "حذف العرض",
+          "delete_named_view_only": "سيتم حذف عرض '‘{name}’'.",
+          "delete_unnamed_view_only": "سيتم حذف هذا العرض.",
+          "delete_named_view_cards": "سيتم حذف عرض '‘{name}’' وجميع بطاقاته.",
+          "delete_unnamed_view_cards": "سيتم حذف هذا العرض وجميع بطاقاته.",
+          "delete_named_view_sections": "سيتم حذف عرض '‘{name}’' وجميع أقسامه.",
+          "delete_unnamed_view_sections": "سيتم حذف هذا العرض وجميع أقسامه."
+        },
+        "reload_resources": {
+          "refresh_header": "هل تريد التحديث؟",
+          "refresh_body": "يجب عليك تحديث الصفحة لإكمال إعادة التحميل. هل تريد التحديث الآن؟"
         }
       },
       "profile": {
