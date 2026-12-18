@@ -9378,6 +9378,16 @@
           "edit_area": "Redigera område"
         },
         "editor": {
+          "select_dashboard": {
+            "error_title": "Fel vid hämtning av instrumentpaneler",
+            "error_text": "Kunde inte hämta instrumentpaneler. Försök igen.",
+            "header": "Välj en instrumentpanel",
+            "cannot_move_to_strategy": "Vyn kan inte flyttas eftersom den valda instrumentpanelen är automatiskt genererad.",
+            "get_config_failed": "Kunde inte ladda konfigurationen för den valda instrumentpanelen.",
+            "move_failed": "Kunde inte flytta vyn till den nya instrumentpanelen. Försök igen.",
+            "revert_failed": "Kunde inte flytta vyn till den nya instrumentpanelen. Dina instrumentpaneler befinner sig i ett okänt tillstånd. Ladda om sidan och kontrollera att allt är på plats.",
+            "success": "Vyn flyttades framgångsrikt"
+          },
           "header": "Redigera UI",
           "yaml_unsupported": "Redigering av UI är inte tillgänglig i YAML-läge.",
           "undo_redo_failed_to_apply_changes": "Kunde inte tillämpa ändringar: {error}",
@@ -9507,73 +9517,168 @@
             "default_title": "# Hej {user}\nLägg till din text här; mallvariabler stöds ✨",
             "settings": {
               "layout": "Layout",
+              "badges_position": "Badges-placering",
               "badges_position_options": {
-                "top": "Ovanifrån"
+                "top": "Ovanifrån",
+                "bottom": "Nederst"
               },
               "layout_options": {
                 "responsive": "Responsiv",
                 "responsive_description": "Staplad på mobil",
                 "start": "Vänsterjusterad",
                 "start_description": "Alltid staplad",
-                "start_rtl": "Högerjusterad"
+                "start_rtl": "Högerjusterad",
+                "center": "Centrerat",
+                "center_description": "Alltid staplat"
+              },
+              "badges_wrap": "Badges-beteende",
+              "badges_wrap_options": {
+                "wrap": "Ombrytning",
+                "scroll": "Rulla",
+                "scroll_description": "Lämpligt för pekskärmar"
               }
             }
           },
           "edit_card": {
+            "header": "Kortkonfiguration",
+            "typed_header": "{type} kortkonfiguration",
+            "pick_card": "Lägg till på instrumentpanelen",
+            "pick_card_title": "Vilket kort vill du lägga till i {name}?",
+            "toggle_editor": "Växla redigerare",
             "unsaved_changes": "Du har osparade ändringar",
+            "confirm_cancel": "Är du säker på att du vill avbryta?",
+            "show_visual_editor": "Visa visuell redigerare",
+            "show_code_editor": "Visa kodredigerare",
+            "add": "Lägg till kort",
             "edit": "Redigera",
+            "edit_label": "Redigera kort",
             "clear": "Rensa",
             "delete": "Ta bort",
             "copy": "Kopiera",
+            "cut": "Klipp ut",
             "duplicate": "Dubblett",
+            "move": "Flytta till vy",
+            "move_before": "Flytta kort före",
+            "move_after": "Flytta kort efter",
+            "change_position": "Ändra kortposition",
+            "decrease_position": "Minska kortposition",
+            "increase_position": "Öka kortposition",
             "options": "Fler alternativ",
+            "search_cards": "Sök kort",
             "tab_config": "Konfiguration",
-            "tab_visibility": "Synlighet"
+            "tab_visibility": "Synlighet",
+            "tab_layout": "Layout",
+            "paste_condition": "Klistra in villkor",
+            "layout": {
+              "full_width": "Full bredd",
+              "full_width_helper": "Upptar hela sektionens bredd oavsett storlek",
+              "auto_height": "Automatisk höjd",
+              "auto_height_helper": "Justerar kortets höjd efter dess innehåll",
+              "precise_mode": "Precisionsläge",
+              "precise_mode_helper": "Ändrar kortets bredd med större precision",
+              "no_grid_support": "Det här kortet stöder ännu inte ändring av storlek fullt ut och kanske inte visas korrekt med anpassade storlekar."
+            }
           },
           "select_view": {
+            "header": "Välj en vy",
             "dashboard_label": "Översikt",
-            "views_label": "Visa"
+            "views_label": "Visa",
+            "no_config": "Ingen konfiguration hittad.",
+            "no_views": "Inga vyer i den här instrumentpanelen.",
+            "strategy_type": "strategi"
           },
           "error_section": {
             "title": "Fel"
           },
           "edit_section": {
+            "header": "Redigera sektion",
             "tab_strategy": "Konfiguration",
+            "tab_appearance": "Utseende",
             "settings": {
+              "column_span": "Bredd",
+              "column_span_helper": "Större sektioner görs mindre för att passa skärmen. (till exempel på mobila enheter)",
+              "background": "Bakgrundsalternativ",
+              "background_enabled": "Bakgrund",
+              "background_enabled_helper": "Visa en färgad bakgrund bakom sektionen",
+              "background_color": "Färg",
               "background_color_default": "Förvald",
-              "theme": "Tema"
+              "background_opacity": "Opacitet",
+              "theme": "Tema",
+              "theme_helper": "Tillämpa ett specifikt tema på denna sektion, vilket åsidosätter vyns tema"
             }
           },
           "save_config": {
-            "close": "Stäng"
+            "header": "Ta kontroll över din instrumentpanel",
+            "para": "Denna instrumentpanel underhålls för närvarande av Home Assistant. Den uppdateras automatiskt när nya entiteter eller instrumentpanelskomponenter blir tillgängliga. Om du tar kontroll kommer denna instrumentpanel inte längre att uppdateras automatiskt. Du kan alltid skapa en ny instrumentpanel i inställningarna för att leka runt.",
+            "para_sure": "Är du säker på att du vill ta kontroll över din användargränssnitt?",
+            "yaml_mode": "Du använder YAML-läge för denna instrumentpanel, vilket innebär att du inte kan ändra instrumentpanelens konfiguration från användargränssnittet. Om du vill hantera denna instrumentpanel från användargränssnittet, ta bort 'mode: yaml' från instrumentpanelens konfiguration i 'configuration.yaml'.",
+            "yaml_control": "För att ta kontroll i YAML-läge, skapa en YAML-fil med det namn du angav i konfigurationen för denna instrumentpanel, eller det standardmässiga 'ui-lovelace.yaml'.",
+            "yaml_config": "För att hjälpa dig att komma igång: här är den aktuella konfigurationen för denna instrumentpanel:",
+            "empty_config": "Börja med en tom instrumentpanel",
+            "close": "Stäng",
+            "save": "Ta kontroll"
           },
           "action-editor": {
+            "navigation_path": "Navigationssökväg",
+            "url_path": "URL-sökväg",
+            "start_listening": "Börja lyssna",
             "pipeline_id": "Assistent",
             "actions": {
               "default_action": "Förvald",
+              "perform-action": "Utför åtgärd",
+              "more-info": "Mer info",
+              "toggle": "Växla",
               "navigate": "Navigera",
+              "assist": "Assistera",
               "url": "URL",
               "none": "Inga aviseringar"
             }
           },
           "condition-editor": {
+            "add": "Lägg till villkor",
             "condition": {
               "view_columns": {
-                "max": "Maximal"
+                "label": "Antal kolumner",
+                "min": "Minimim",
+                "max": "Maximal",
+                "unit": "kolumner"
               },
               "screen": {
+                "label": "Skärm",
+                "breakpoints": "Skärmstorlekar",
                 "breakpoints_list": {
                   "mobile": "Mobil",
                   "tablet": "Surfplatta",
-                  "desktop": "Dator"
-                }
+                  "desktop": "Dator",
+                  "wide": "Bred"
+                },
+                "min": "min: {size}px"
               },
               "time": {
-                "label": "Tid"
+                "label": "Tid",
+                "after": "Efter",
+                "before": "Före",
+                "weekdays": "Veckodagar"
               },
               "location": {
                 "label": "Plats",
-                "target": "Zoner"
+                "migrated": "Detta villkor använde zonnamn och visas nu med zoner istället. Det matchar på samma sätt som tidigare. Zoner som inte kunde hittas behålls och markeras som ej hittade. Det nya formatet sparas när du ändrar detta villkor.",
+                "target": "Zoner",
+                "target_helper": "Detta villkor blir sant om personentiteten för användaren som tittar på denna instrumentpanel finns i en av de valda zonerna, eller i en zon med de valda etiketterna, områdena eller våningarna. Matchning anger vilka zoner som räknas.",
+                "match_mode": "Matchning",
+                "passive_zones": "{zones} {count, plural,\n one {är en passiv zon, så den matchar aldrig}\n other {är passiva zoner, så de matchar aldrig}\n}. Passiva zoner blir aldrig en persons tillstånd.",
+                "away": "Borta",
+                "away_helper": "Detta villkor blir också sant om personentiteten för användaren som tittar på denna instrumentpanel är borta. Passiva zoner ändrar inte detta, så en person som endast är i passiva zoner är borta.",
+                "match_mode_options": {
+                  "any_zone": {
+                    "label": "Vilken zon de än befinner sig i",
+                    "description": "Sant när personen är i någon av dessa zoner, även om en annan zon visas som deras tillstånd. Inkluderar passiva zoner."
+                  },
+                  "active_zone": {
+                    "label": "Zon som visas som deras tillstånd",
+                    "description": "Sant endast när en av dessa zoner visas som personens tillstånd. Passiva zoner matchar aldrig."
+                  }
+                }
               },
               "user": {
                 "label": "Användare"
@@ -9583,150 +9688,409 @@
               },
               "zone": {
                 "label": "Område"
+              },
+              "numeric_state": {
+                "label": "Entitetens numeriska tillstånd",
+                "above": "Över",
+                "below": "Under"
+              },
+              "state": {
+                "label": "Entitetstillstånd",
+                "attribute": "Attribut (valfritt)",
+                "current_entity": "Aktuell entitet",
+                "state_equal": "Tillståndet är lika med",
+                "state_not_equal": "Tillståndet är inte lika med"
+              },
+              "or": {
+                "label": "Eller"
+              },
+              "not": {
+                "label": "Inte"
+              },
+              "and": {
+                "label": "Och"
+              },
+              "sun": {
+                "label": "Sol"
+              },
+              "device": {
+                "label": "Enhet"
+              }
+            },
+            "visibility_status": {
+              "visible": {
+                "headline": "Aktuell synlighet: Synlig",
+                "supporting": "Alla synlighetsvillkor är uppfyllda",
+                "supporting_empty": "Inga synlighetsvillkor är satta"
+              },
+              "hidden": {
+                "headline": "Aktuell synlighet: Dold",
+                "supporting": "Inte alla synlighetsvillkor är uppfyllda"
+              },
+              "unknown": {
+                "headline": "Aktuell synlighet: Okänd",
+                "supporting": "Väntar på resultatet av ett eller flera villkor"
+              },
+              "invalid": {
+                "headline": "Ogiltig konfiguration",
+                "supporting": "Ett eller flera villkor har en ogiltig konfiguration"
               }
             }
           },
           "card": {
             "entities": {
+              "name": "Entiteter",
+              "show_header_toggle": "Visa växlingsknapp i rubrik",
+              "toggle": "Växla entiteter.",
+              "description": "Det här kortet är den vanligaste korttypen. Det grupperar objekt i listor.",
+              "special_row": "Särskild rad",
+              "edit_special_row": "Visa detaljerna för denna rad genom att trycka på redigeringsknappen",
+              "entity_row_editor": "Redigerare för entitetsrad",
               "secondary_info_values": {
+                "none": "Ingen sekundär information",
+                "entity-id": "Entitets-ID",
+                "last-changed": "Senast ändrad",
+                "last-triggered": "Senast utlöst",
+                "position": "Position",
+                "tilt-position": "Tiltposition",
+                "brightness": "Ljusstyrka",
                 "last-updated": "Senast uppdaterad",
                 "state": "Status",
                 "area": "Område"
               },
               "entity_row": {
+                "divider": "Dela",
+                "call-service": "Utför åtgärd",
+                "perform-action": "Utför åtgärd",
+                "section": "Sektion",
+                "weblink": "Webblänk",
+                "attribute": "Attribut",
+                "buttons": "Knappar",
+                "conditional": "Villkorligt",
+                "cast": "Cast",
                 "button": "Knapp"
               }
             },
             "area": {
-              "name": "Område"
+              "name": "Område",
+              "alert_classes": "Varningsklasser",
+              "alert_classes_helper": "I kompakt stil visas endast den första. Ordna varningarna efter prioritet.",
+              "sensor_classes": "Sensorklasser",
+              "sum": "summa",
+              "median": "median",
+              "description": "Detta kort visar automatiskt entiteter i ett specifikt område.",
+              "display_type": "Visningstyp",
+              "image_tap_action": "Bildtryckhandling",
+              "display_type_options": {
+                "compact": "Kompakt",
+                "icon": "Områdesikon",
+                "picture": "Områdesbild",
+                "camera": "Kameraström"
+              }
             },
             "calendar": {
               "name": "Kalender",
+              "description": "Detta kort visar en kalender med dag-, vecko- och listvyer.",
+              "initial_view": "Startvy",
+              "calendar_entities": "Kalenderentiteter",
               "views": {
+                "dayGridMonth": "Månad",
                 "dayGridWeek": "Vecka",
-                "dayGridDay": "Dag"
+                "dayGridDay": "Dag",
+                "listWeek": "Lista (7 dagar)"
               },
+              "show_add_event": "Visa knappen Lägg till händelse",
+              "add_event_style": "Stil för knappen Lägg till händelse",
+              "add_event_size": "Storlek på knappen Lägg till händelse",
               "add_event": {
                 "size": {
                   "s": "Liten",
                   "m": "Medel",
                   "l": "Stor"
+                },
+                "style": {
+                  "header": "Rubrik",
+                  "below": "Nedanför",
+                  "on_top": "Ovanpå"
                 }
               }
             },
             "conditional": {
-              "card": "Kort"
+              "name": "Villkorligt",
+              "description": "Det här kortet visar ett annat kort baserat på entitetsstatuser.",
+              "conditions": "Villkor",
+              "card": "Kort",
+              "change_type": "Ändringstyp"
             },
             "config": {
+              "required": "Obligatoriskt",
               "optional": "valfritt"
             },
             "empty_state": {
+              "name": "Tomt tillstånd",
+              "description": "Det här kortet visar ett centrerat meddelande med valfri ikon och åtgärdsknappar.",
               "style": "Stil",
               "content": "Innehåll",
               "style_options": {
-                "card": "Kort"
-              }
+                "card": "Kort",
+                "content-only": "Endast innehåll"
+              },
+              "buttons": "Knappar"
             },
             "button": {
-              "name": "Knapp"
+              "name": "Knapp",
+              "description": "Det här kortet låter dig lägga till knappar för att utföra uppgifter.",
+              "default_action_help": "Standardåtgärden beror på entitetens kapaciteter; den kommer antingen att växlas eller så visas dialogrutan Mer information."
             },
             "glance": {
-              "columns": "Kolumner"
+              "name": "Överblick",
+              "columns": "Kolumner",
+              "description": "Det här kortet är användbart för att gruppera flera sensorer i en kompakt översikt."
             },
             "grid": {
+              "name": "Rutnät",
+              "description": "Det här kortet låter dig visa flera kort i ett rutnät.",
               "title": "Titel",
-              "columns": "Kolumner"
+              "columns": "Kolumner",
+              "square": "Rendera kort som kvadrater"
             },
             "logbook": {
               "name": "Aktivitet",
+              "description": "Det här kortet visar en lista över händelser för entiteter.",
+              "state_filter": "Tillståndsfilter",
+              "name_detail": "Namnsdetalj",
               "name_detail_options": {
                 "auto": "Automatiskt",
-                "none": "Inga"
+                "none": "Inga",
+                "entity": "Entitet",
+                "device": "Enhet ▸ Entitet",
+                "area": "Område ▸ Enhet ▸ Entitet"
               }
             },
             "energy-date-selection": {
+              "name": "Energidatumväljare",
+              "description": "Det här kortet låter dig välja vilka data som ska visas i kopplade statistikgrafer och andra energikort.",
+              "disable_compare": "Inaktivera datajämförelse",
+              "vertical_opening_direction": "Vertikal öppningsriktning",
               "vertical_opening_directions": {
                 "auto": "Automatiskt",
                 "up": "Uppe",
                 "down": "Nere"
               },
+              "opening_direction": "Horisontell öppningsriktning",
               "opening_directions": {
-                "auto": "Automatiskt"
+                "auto": "Automatiskt",
+                "right": "Höger",
+                "left": "Vänster",
+                "center": "Mitten"
               }
             },
             "energy-sankey": {
+              "name": "Elektrisk energi Sankey-graf",
+              "description": "Det här kortet visar energifördelningen i ditt hem med en Sankey-graf.",
+              "group_by_floor": "Gruppera efter våning",
+              "group_by_area": "Gruppera efter område",
+              "max_devices": "Maximalt antal enheter per förälder",
+              "max_devices_description": "Enheter som överskrider denna gräns grupperas i en nod \"Övrigt\", med de minsta först. Gränsen gäller per överordnad enhet, inte per våning eller område. Standard är 20.",
+              "show_values": "Visa värden",
+              "layout": "Grafriktning",
               "layout_directions": {
-                "auto": "Automatiskt"
+                "auto": "Automatiskt",
+                "vertical": "Vertikal",
+                "horizontal": "Horisontell"
               }
             },
             "statistics-graph": {
+              "name": "Statistikgraf",
+              "description": "Det här kortet låter dig visa en graf över statistiken för var och en av de angivna entiteterna.",
+              "period": "Period",
               "unit": "Enhetstest",
+              "stat_types": "Visa statistiktyper",
               "stat_type_labels": {
+                "mean": "Medelvärde",
+                "min": "Min",
+                "max": "Max",
                 "state": "Status",
+                "sum": "Summa",
                 "change": "Ändra"
               },
+              "chart_type": "Diagramtyp",
               "chart_type_labels": {
-                "line": "Rad"
+                "line": "Rad",
+                "line-stack": "Stapellinje",
+                "bar": "Stapel",
+                "bar-stack": "Stapelstapel"
               },
               "periods": {
                 "auto": "Automatiskt",
+                "5minute": "5 minuter",
                 "hour": "Timme",
                 "day": "Dag",
-                "week": "Vecka"
-              }
+                "week": "Vecka",
+                "month": "Månad",
+                "year": "År"
+              },
+              "pick_statistic": "Lägg till en statistik",
+              "picked_statistic": "Statistik",
+              "hide_legend": "Dölj legend",
+              "expand_legend": "Utökad legend",
+              "logarithmic_scale": "Logaritmisk skala",
+              "min_y_axis": "Y-axelns minimivärde",
+              "max_y_axis": "Y-axelns maximivärde",
+              "fit_y_data": "Utöka Y-axelns gränser så att data får plats"
             },
             "statistic": {
+              "name": "Statistik",
+              "description": "Det här kortet låter dig visa ett statistiskt värde för en entitet under en viss period.",
+              "period": "Period",
+              "stat_types": "Visa statistik",
               "stat_type_labels": {
+                "mean": "Medelvärde",
+                "min": "Min",
+                "max": "Max",
                 "change": "Ändra"
               },
               "periods": {
                 "today": "I dag",
                 "yesterday": "I går",
                 "this_week": "Den här veckan",
+                "last_week": "Förra veckan",
+                "this_month": "Den här månaden",
                 "last_month": "Förra månaden",
+                "this_year": "Det här året",
                 "last_year": "Senaste året"
               }
             },
             "light": {
-              "name": "Ljust"
+              "name": "Ljust",
+              "description": "Det här kortet låter dig ändra ljusets ljusstyrka."
             },
             "generic": {
+              "alt_text": "Alternativ text",
+              "aspect_ratio": "Bildförhållande",
+              "aspect_ratio_ignored": "Kommer att ignoreras eftersom kortet ändras i storlek.",
+              "attribute": "Attribut",
+              "camera_image": "Kameraentitet",
+              "image_entity": "Bildentitet",
+              "show_entity_picture": "Visa entitetsbild",
+              "show_entity_picture_helper": "Använd entitetens bild om den finns; annars används den konfigurerade bilden.",
+              "camera_view": "Kameravy",
+              "energy_date_selection": "Länk till energikortsamling",
+              "collection_key": "Nyckel för energikortsamling",
+              "collection_key_description": "Valfri nyckel för att koppla en samling energikort till valfri matchande datumväljare. Energikort på den här instrumentpanelen utan nyckel kommer automatiskt att länkas samman.",
+              "double_tap_action": "Dubbeltappbeteende",
+              "entities": "Entiteter",
+              "entity": "Entitet",
+              "expand_legend": "Utökad legend",
+              "fit_mode": "Anpassningsläge",
+              "hold_action": "Tryckhållningsbeteende",
+              "hours_to_show": "Timmar att visa",
+              "days_to_show": "Dagar att visa",
+              "icon": "Ikon",
+              "icon_height": "Ikonhöjd",
+              "image": "Bildsökväg",
+              "label_mode": "Etikettläge",
               "maximum": "Maximal",
               "manual": "Manuell",
+              "manual_description": "Behöver du lägga till ett community-kort eller vill du bara skriva YAML manuellt?",
+              "minimum": "Minimivärde",
               "name": "Namn",
+              "paste": "Klistra in från urklipp",
+              "paste_description": "Klistra in ett {type}-kort från urklippet",
+              "refresh_interval": "Uppdateringsintervall",
+              "show_icon": "Visa ikon",
+              "show_name": "Visa namn",
+              "show_state": "Visa status",
+              "show_last_changed": "Visa senaste ändring",
+              "tap_action": "Tryckbeteende",
+              "time_format": "Tidsformat",
+              "interactions": "Interaktioner",
               "title": "Titel",
               "theme": "Tema",
               "unit": "Enhetstest",
               "url": "URL",
               "state": "Status",
+              "secondary_info_attribute": "Attribut för sekundär information",
               "search": "Sökning",
+              "state_color": "Visa statusfärg",
+              "suggested_cards": "Föreslagna kort",
+              "core_cards": "Kärnkort",
+              "energy_cards": "Energikort",
+              "custom_cards": "Community-kort",
+              "favorite_cards": "Favoritkort",
+              "add_favorite": "Lägg till i favoriter",
+              "remove_favorite": "Ta bort från favoriter",
+              "reorder_favorites": "Ordna om favoriter",
+              "favorite_save_failed": "Misslyckades med att spara favoritkorten",
+              "round_temperature": "Avrunda temperatur",
               "features": "Funktioner",
               "actions": "Åtgärder",
               "content": "Innehåll",
               "camera_view_options": {
                 "auto": "Automatiskt",
                 "live": "Aktiv"
+              },
+              "fit_mode_options": {
+                "contain": "Skalad (contain)",
+                "cover": "Beskuren (Omslag)",
+                "fill": "Sträckt (Fyllning)"
               }
             },
             "heading": {
+              "name": "Rubrik",
+              "description": "Detta kort strukturerar din instrumentpanel genom att tillhandahålla titel, ikon och navigering.",
+              "heading": "Rubrik",
+              "heading_style": "Rubriksstil",
               "heading_style_options": {
                 "title": "Titel",
                 "subtitle": "Underrubrik"
               },
+              "badges": "Badges",
               "entity_config": {
-                "visibility": "Synlighet"
+                "name_helper": "Synligt om valt i statusinnehåll",
+                "visibility": "Synlighet",
+                "visibility_explanation": "Entiteten visas när ALLA nedanstående villkor är uppfyllda. Om inga villkor anges visas entiteten alltid.",
+                "state_content": "Statusinnehåll"
               },
               "button_config": {
-                "visibility": "Synlighet"
-              }
+                "text": "Text",
+                "color": "Färg",
+                "visibility": "Synlighet",
+                "visibility_explanation": "Knappen visas när ALLA nedanstående villkor är uppfyllda. Om inga villkor anges visas knappen alltid."
+              },
+              "default_heading": "Kök"
             },
             "shortcut": {
+              "name": "Genväg",
+              "description": "Ett kort som utlöser navigering till en sida, öppnande av en URL eller utförande av en åtgärd.",
               "label": "Etikett",
-              "card_description": "Beskrivning"
+              "card_description": "Beskrivning",
+              "text": "Text",
+              "additional_interactions": "Ytterligare interaktioner"
             },
             "map": {
               "name": "Kartlägg",
+              "geo_location_sources": "Geolokationskällor",
+              "no_geo_location_sources": "Inga geolokationskällor tillgängliga",
+              "focus": "Fokus",
+              "focus_helper": "Inkludera denna entitet vid beräkning av automatisk anpassning",
+              "appearance": "Utseende",
+              "theme_mode": "Temaläge",
+              "map_style": "Kartstil",
+              "map_style_helper": "Varje stil har en ljus och en mörk version. Temaläget väljer vilken som visas.",
+              "scale_ruler": "Skalrätt",
+              "scale_ruler_helper": "Visa en avståndsskala i kartans hörn",
+              "default_zoom": "Standardzoom",
+              "auto_fit": "Automatisk anpassning",
+              "auto_fit_helper": "Håll alla entiteter synliga genom att zooma och panorera när de rör sig",
+              "fit_zones": "Anpassa zoner",
+              "fit_zones_helper": "Inkludera zoner vid anpassning av kartan, inte bara entiteter",
+              "show_zone_radius": "Visa zonradie",
+              "show_zone_radius_helper": "I panellayouten ska radien för varje zon visas alltid, inte bara på fliken Zoner",
+              "cluster": "Klustra markörer",
+              "cluster_helper": "Gruppera närliggande markörer i en bubbla",
               "show_all": "Visa alla",
+              "show_all_helper": "Lägg automatiskt till alla entiteter med koordinater",
               "source": "Källa",
               "theme_modes": {
                 "auto": "Automatiskt",
@@ -9734,150 +10098,797 @@
                 "dark": "Mörkt"
               },
               "map_styles": {
-                "default": "Förvald"
+                "default": "Förvald",
+                "colorful": "Färgstark",
+                "natural": "Naturlig",
+                "muted": "Mjuk",
+                "gray": "Grå",
+                "toner": "Toner"
               },
               "label_modes": {
                 "name": "Namn",
-                "state": "Status"
-              }
+                "icon": "Ikon",
+                "state": "Status",
+                "attribute": "Attribut"
+              },
+              "conditions": "Entitetssynlighetsvillkor",
+              "conditions_helper": "Varje vald entitet visas när alla nedanstående villkor är uppfyllda. Om inga villkor anges visas entiteterna alltid.",
+              "description": "Det här kortet låter dig visa entiteter på en karta."
             },
             "markdown": {
+              "name": "Markdown",
               "content": "Innehåll",
               "style": "Stil",
               "style_options": {
-                "card": "Kort"
-              }
+                "card": "Kort",
+                "text-only": "Endast text"
+              },
+              "actions_warning": "Om du lägger till en åtgärd inaktiveras länkarna i innehållet.",
+              "description": "Det här kortet används för att rendera Markdown."
             },
             "clock": {
               "name": "Tidsformat",
+              "border": {
+                "label": "Kantlinje",
+                "description": "Om en kantlinje ska visas runt klockan"
+              },
+              "seconds_motion": {
+                "label": "Sekundvisarens rörelse",
+                "continuous": {
+                  "label": "Kontinuerlig",
+                  "description": "Sekundvisaren rör sig kontinuerligt"
+                },
+                "tick": {
+                  "label": "Stegvis",
+                  "description": "Sekundvisaren rör sig i steg om 1 sekund"
+                },
+                "description": "Hur sekundvisaren rör sig på klockan"
+              },
+              "description": "Det här kortet visar aktuell tid med din önskade storlek och format.",
+              "clock_style": "Klocksstil",
+              "clock_size": "Klockstorlek",
               "clock_sizes": {
                 "small": "Liten",
                 "medium": "Medel",
                 "large": "Stor"
               },
+              "show_seconds": "Visa sekunder",
               "date": {
                 "label": "Datum",
+                "description": "Välj och ordna datumdelarna. Lägg till en avgränsare för att styra interpunktionen.",
                 "sections": {
                   "weekday": "Veckodag",
-                  "day": "Dag"
+                  "day": "Dag",
+                  "month": "Månad",
+                  "year": "År",
+                  "separator": "Avgränsare"
+                },
+                "parts": {
+                  "weekday-short": "Kort",
+                  "weekday-long": "Långt",
+                  "day-numeric": "Numeriskt",
+                  "day-2-digit": "2-siffrigt",
+                  "month-short": "Kort",
+                  "month-long": "Långt",
+                  "month-numeric": "Numeriskt",
+                  "month-2-digit": "2-siffrigt",
+                  "year-2-digit": "2-siffrigt",
+                  "year-numeric": "Fullt",
+                  "separator-dash": "Bindestreck",
+                  "separator-slash": "Snedstreck",
+                  "separator-dot": "Punkt",
+                  "separator-new-line": "Ny rad"
                 }
               },
+              "no_background": "Ingen bakgrund",
               "ticks": {
+                "label": "Markeringar",
+                "quarter": {
+                  "label": "Kvart",
+                  "description": "4 markeringar (var 15:e minut)"
+                },
+                "minute": {
+                  "label": "Minut",
+                  "description": "60 markeringar (varje minut)"
+                },
+                "description": "Om markeringar (index) ska visas utanför klockan",
                 "none": {
-                  "label": "Inga"
+                  "label": "Inga",
+                  "description": "Inga markeringar (endast visare)"
                 },
                 "hour": {
-                  "label": "Timme"
+                  "label": "Timme",
+                  "description": "12 markeringar (varje timme)"
                 }
               },
               "face_style": {
+                "label": "Klockans ytterkantsstil",
+                "markers": {
+                  "label": "Markörer",
+                  "description": "Visa enkla markörer runt klockans ytterkant (standard)"
+                },
+                "roman": {
+                  "label": "Romerska siffror",
+                  "description": "Visa romerska siffror (I-XII) runt klockans ytterkant"
+                },
+                "description": "Vilken typ av index som ska användas på klockans ytterkant",
                 "numbers_upright": {
-                  "label": "Tal"
+                  "label": "Tal",
+                  "description": "Visa siffror runt klockans ytterkant"
                 }
+              },
+              "clock_styles": {
+                "digital": "Digital",
+                "analog": "Analog"
+              },
+              "time_formats": {
+                "auto": "Använd användarinställningar"
+              },
+              "time_zones": {
+                "auto": "Använd användarinställningar"
               }
             },
             "sensor": {
+              "name": "Sensor",
+              "show_more_detail": "Visa mer detalj",
+              "graph_type": "Diagramtyp",
               "graph_options": {
                 "none": "Inga",
                 "line": "Rad"
-              }
+              },
+              "description": "Det här kortet ger en snabb översikt över en sensors tillstånd, med ett valfritt diagram för att visualisera förändringar över tid.",
+              "limit_min": "Minimivärde",
+              "limit_max": "Maximivärde"
             },
             "todo-list": {
+              "name": "Att-göra-lista",
+              "description": "Det här kortet gör det möjligt att lägga till, redigera, markera som slutfört och ta bort objekt från din att-göra-lista.",
+              "integration_not_loaded": "Det här kortet kräver att integrationen `todo` har konfigurerats.",
+              "hide_completed": "Dölj slutförda objekt",
+              "hide_create": "Dölj fältet 'Lägg till objekt'",
+              "hide_section_headers": "Dölj sektionsrubriker",
+              "hide_section_headers_helper": "Tar bort sektionsrubrikerna 'Aktiva' och 'Slutförda' samt deras översiktsmenyer.",
+              "display_order": "Visningsordning",
+              "due_date_period": "Förfallodatum",
+              "due_date_period_helper": "Filtrerar objekt till de som har ett förfallodatum inom den valda perioden.",
+              "item_tap_action": "Åtgärd vid tryck på objekt",
               "sort_modes": {
                 "none": "Förvald",
-                "manual": "Manuell"
+                "manual": "Manuell",
+                "alpha_asc": "Alfabetisk (A–Ö)",
+                "alpha_desc": "Alfabetisk (Ö–A)",
+                "duedate_asc": "Förfallodatum (tidigast först)",
+                "duedate_desc": "Förfallodatum (senast först)"
+              },
+              "actions": {
+                "edit": "Standard (redigera objekt)",
+                "toggle": "Växla objekt"
               }
             },
             "weather-forecast": {
+              "name": "Väderprognos",
+              "description": "Det här kortet visar vädret. Mycket användbart att inkludera på gränssnitt som folk visar på väggen.",
+              "weather_to_show": "Väder att visa",
+              "show_both": "Visa aktuellt väder och prognos",
+              "show_only_current": "Visa endast aktuellt väder",
+              "show_only_forecast": "Visa endast prognos",
+              "forecast_type": "Välj prognostyp",
+              "forecast_slots": "Maximalt antal prognoselement att visa",
+              "no_type": "Ingen typ",
               "daily": "Dagligen",
-              "hourly": "Varje timme"
+              "hourly": "Varje timme",
+              "twice_daily": "Två gånger per dag"
+            },
+            "alarm-panel": {
+              "name": "Larmpanel",
+              "available_states": "Tillgängliga tillstånd",
+              "description": "Denna kort visar hur du aktiverar och inaktiverar dina larmkontrollpanelsintegrationer."
+            },
+            "entity": {
+              "name": "Entitet",
+              "description": "Det här kortet ger en snabb översikt över din entitets status."
+            },
+            "entity-filter": {
+              "name": "Entitetsfilter",
+              "description": "Det här kortet låter dig definiera en lista över entiteter som du vill spåra endast när de är i ett visst tillstånd."
+            },
+            "entity-row": {
+              "secondary_info": "Sekundär information"
+            },
+            "gauge": {
+              "name": "Mätare",
+              "needle_gauge": "Visa som nålmätare",
+              "description": "Det här kortet är ett grundläggande kort som gör det möjligt att visuellt se sensordata.",
+              "severity": {
+                "define": "Definiera allvarlighetsgrad",
+                "green": "Grön",
+                "red": "Röd",
+                "yellow": "Gul"
+              }
+            },
+            "history-graph": {
+              "name": "Historikgraf",
+              "description": "Det här kortet låter dig visa en graf för var och en av de listade entiteterna.",
+              "show_names": "Visa entitetsnamn",
+              "logarithmic_scale": "Logaritmisk skala",
+              "expand_legend": "Utöka legenden",
+              "min_y_axis": "Y-axelns minimivärde",
+              "max_y_axis": "Y-axelns maximivärde",
+              "fit_y_data": "Utöka Y-axelns gränser för att passa data"
+            },
+            "energy-distribution": {
+              "name": "Energifördelning",
+              "description": "Det här kortet visar hur energin flödade mellan energikällor och hemmet.",
+              "link_dashboard": "Länk till energidashbord"
+            },
+            "energy-usage-graph": {
+              "name": "Energianvändningsgraf",
+              "description": "Det här kortet visar hur mycket energi ditt hus har förbrukat och från vilken källa denna energi kom."
+            },
+            "energy-solar-graph": {
+              "name": "Solproduktionsgraf",
+              "description": "Det här kortet visar hur mycket energi dina solpaneler har producerat."
+            },
+            "energy-gas-graph": {
+              "name": "Gaskonsumtionsgraf",
+              "description": "Det här kortet visar hur mycket gas som förbrukas per källa."
+            },
+            "energy-water-graph": {
+              "name": "Vattenförbrukningsgraf",
+              "description": "Det här kortet visar hur mycket vatten som förbrukas per källa."
+            },
+            "power-sources-graph": {
+              "name": "Effektkällgraf",
+              "description": "Det här kortet visar historiska effektdata.",
+              "show_legend": "Visa legend"
+            },
+            "energy-devices-graph": {
+              "name": "Enhetsenergigraf",
+              "description": "Det här kortet visar energianvändningen per enhet; den är sorterad efter användning.",
+              "max_devices": "Maximalt antal enheter tillåtet",
+              "hide_compound_stats": "Dölj överordnade enheter",
+              "modes": "Diagramtyper",
+              "mode_options": {
+                "bar": "Stapel",
+                "pie": "Pie"
+              }
+            },
+            "energy-sources-table": {
+              "name": "Energikälltabell",
+              "description": "Det här kortet visar alla dina energikällor och motsvarande energimängd för var och en.",
+              "show_only_totals": "Visa endast totaler",
+              "types": "Typer",
+              "type_options": {
+                "grid": "Nät",
+                "solar": "Sol",
+                "battery": "Batteri",
+                "gas": "Gas",
+                "water": "Vatten"
+              }
+            },
+            "energy-compare": {
+              "name": "Energijämförelsevarning",
+              "description": "Det här kortet visar vilka datumintervall som jämförs. Det döljs om jämförelsen är inaktiverad."
+            },
+            "energy-devices-detail-graph": {
+              "name": "Enhetsenergi detaljgraf",
+              "description": "Det här kortet visar energianvändningen per enhet över tid."
+            },
+            "power-sankey": {
+              "name": "Effekt Sankey-graf",
+              "description": "Det här kortet visar den realtidsflödande effekten i ditt hem."
+            },
+            "water-sankey": {
+              "name": "Vatten Sankey-graf",
+              "description": "Det här kortet visar fördelningen av vattenförbrukningen i ditt hem med en Sankey-graf."
+            },
+            "water-flow-sankey": {
+              "name": "Vattenflödes Sankey-graf",
+              "description": "Det här kortet visar det realtidsflödande vattnet i ditt hem."
+            },
+            "energy-solar-consumed-gauge": {
+              "name": "Solenergi förbrukad mätare",
+              "description": "Det här kortet visar hur mycket av solenergin som användes av ditt hem och som inte exporterades till nätet."
+            },
+            "energy-self-sufficiency-gauge": {
+              "name": "Självförsörjningsmätare",
+              "description": "Det här kortet visar hur självförsörjande ditt hem är på nätet."
+            },
+            "energy-grid-balance": {
+              "name": "Nätenergibalans",
+              "description": "Det här kortet visar balansen mellan importerad och exporterad nätenergi."
+            },
+            "energy-grid-neutrality-gauge": {
+              "name": "Nätneutralitetsmätare",
+              "description": "Den här kortet visar din energiberoendehet på elnätet."
+            },
+            "energy-carbon-consumed-gauge": {
+              "name": "Mätare för förbrukad koldioxid",
+              "description": "Det här kortet visar hur stor del av den energi som förbrukas i ditt hem som genererats med icke-fossila bränslen."
+            },
+            "horizontal-stack": {
+              "name": "Horisontell stapling",
+              "description": "Det här kortet låter dig stapla flera kort så att de alltid ligger bredvid varandra inom utrymmet för en kolumn."
+            },
+            "distribution": {
+              "name": "Fördelning",
+              "description": "Det här kortet visar flera numeriska entiteter som ett proportionellt diagram med en interaktiv legend."
+            },
+            "humidifier": {
+              "name": "Luftfuktare",
+              "description": "Det här kortet ger kontroll över en luftfuktare-entitet för luftfuktning eller avfuktning, vilket gör det möjligt att ställa in dess läge och önskad luftfuktighet.",
+              "show_current_as_primary": "Visa aktuell luftfuktighet som primär information"
+            },
+            "iframe": {
+              "name": "Webbsida",
+              "description": "Det här kortet låter dig bädda in din favoritwebbsida direkt i Home Assistant.",
+              "hide_background": "Dölj bakgrund",
+              "hide_background_helper": "Användbart för sidor som tillåter genomskinlig bakgrund."
+            },
+            "media-control": {
+              "name": "Mediekontroll",
+              "description": "Det här kortet används för att visa mediaplayer-entiteter i ett gränssnitt med enkla att använda kontroller."
+            },
+            "picture": {
+              "name": "Bild",
+              "description": "Det här kortet låter dig ange en bild som ska användas för att navigera till olika sökvägar i ditt gränssnitt eller för att utföra en åtgärd.",
+              "content_id_helper": "Ange ett media_source-id eller en URL för bilden som ska visas."
+            },
+            "picture-elements": {
+              "name": "Bildelement",
+              "description": "Det här kortet är en av de mest mångsidiga korttyperna. Det gör det möjligt att placera ikoner eller text och till och med åtgärder på en bild utifrån koordinater.",
+              "card_options": "Kortalternativ",
+              "elements": "Element",
+              "new_element": "Lägg till nytt element",
+              "confirm_delete_element": "Är du säker på att du vill ta bort elementet {type}?",
+              "dark_mode_image": "Sökväg för bild i mörkt läge",
+              "state_filter": "Tillståndsfilter",
+              "dark_mode_filter": "Tillståndsfilter för mörkt läge",
+              "position_hint": "Klicka på bildförhandsvisningen för att placera det här elementet",
+              "element_types": {
+                "state-badge": "Tillståndsbadge",
+                "state-icon": "Tillståndsikon",
+                "state-label": "Tillståndsetikett",
+                "service-button": "Knapp för att utföra åtgärd",
+                "action-button": "Knapp för att utföra åtgärd",
+                "icon": "Ikon",
+                "image": "Bild",
+                "conditional": "Villkorligt"
+              }
+            },
+            "picture-entity": {
+              "name": "Bildentitet",
+              "description": "Det här kortet visar en entitet i form av en bild. Istället för bilder från URL kan det också visa bilden från kameraentiteter."
+            },
+            "picture-glance": {
+              "name": "Bildöversikt",
+              "description": "Det här kortet gör det möjligt att ange en bild som ska användas för navigering till olika sökvägar i gränssnittet eller för att utföra en åtgärd.",
+              "state_entity": "Tillståndsentitet"
+            },
+            "plant-status": {
+              "name": "Växtstatus",
+              "description": "Det här kortet är för alla där ute som älskar växter."
+            },
+            "thermostat": {
+              "name": "Termostat",
+              "description": "Det här kortet ger kontroll över en klimat- eller vattenvärmarentitet för uppvärmning eller kylning, vilket gör det möjligt att ställa in dess läge och önskad temperatur.",
+              "show_current_as_primary": "Visa aktuell temperatur som primär information"
+            },
+            "tile": {
+              "name": "Tegel",
+              "description": "Det här kortet ger en snabb översikt över en entitet. Det gör det möjligt att växla entiteten, visa dialogrutan Mer information eller utlösa anpassade åtgärder.",
+              "color": "Färg",
+              "color_helper": "Inaktivt tillstånd (till exempel av eller stängt) får ingen färg.",
+              "icon_tap_action": "Åtgärd vid tryck på ikon",
+              "icon_hold_action": "Åtgärd vid hållning av ikon",
+              "icon_double_tap_action": "Åtgärd vid dubbeltryck på ikon",
+              "show_entity_picture": "Visa entitetsbild",
+              "hide_state": "Dölj tillstånd",
+              "state_content": "Tillståndsinnehåll",
+              "features_position": "Placering av funktioner",
+              "features_position_helper_vertical": "Visas alltid längst ner om innehållslayouten är vertikal",
+              "content_layout": "Innehållslayout",
+              "features_position_options": {
+                "bottom": "Nederst",
+                "bottom_description": "Visar alla funktioner staplade",
+                "inline": "Ickelinjärt",
+                "inline_description": "Visar funktioner i två kolumner, med start bredvid namnet"
+              },
+              "content_layout_options": {
+                "horizontal": "Horisontellt",
+                "vertical": "Vertikalt"
+              }
+            },
+            "vertical-stack": {
+              "name": "Vertikal staplning",
+              "description": "Den här kortet låter dig gruppera flera kort så att de alltid ligger i samma kolumn."
             }
           },
           "elements": {
             "style": "Stil",
+            "prefix": "Prefix",
+            "suffix": "Suffix",
+            "state_image": "Tillståndsbild",
             "filter": "Filtrera"
           },
           "badge": {
             "entity": {
+              "name": "Enhet",
+              "description": "Enhetstecknet ger dig en snabb översikt över en enhet.",
+              "show_entity_picture": "Visa enhetsbild",
+              "state_content": "Tillståndsinnehåll",
+              "displayed_elements": "Visade element",
               "displayed_elements_options": {
+                "icon": "Ikon",
                 "name": "Namn",
                 "state": "Status"
               }
             },
             "generic": {
-              "manual": "Manuell"
+              "manual": "Manuell",
+              "manual_description": "Behöver du lägga till ett gemenskapstecken eller vill du bara skriva YAML manuellt?",
+              "paste": "Klistra in från urklipp",
+              "paste_description": "Klistra in ett {type}-tecken från urklippet",
+              "suggested_badges": "Föreslagna tecken",
+              "other_badges": "Andra tecken",
+              "custom_badges": "Gemenskapstecken"
+            },
+            "shortcut": {
+              "name": "Genväg",
+              "description": "Ett tecken som utlöser navigering till en sida, öppnar en URL eller utför en åtgärd."
             }
           },
           "features": {
             "name": "Funktioner",
+            "not_compatible": "Inte kompatibelt",
+            "no_compatible_available": "Inga kompatibla funktioner finns tillgängliga för den här enheten",
+            "add": "Lägg till funktion",
+            "edit": "Redigera funktion",
+            "remove": "Ta bort funktion",
             "types": {
               "button": {
                 "label": "Knapp"
               },
               "media-player-source": {
-                "sources": "Källor"
+                "label": "Källa för mediespelare",
+                "sources": "Källor",
+                "customize": "Anpassa källor"
               },
               "vacuum-commands": {
+                "label": "Dammsugarkommandon",
+                "customize": "Anpassa kommandon",
                 "commands": "Kommandon"
               },
               "climate-preset-modes": {
-                "style": "Stil"
+                "label": "Klimatets förinställningslägen",
+                "style": "Stil",
+                "customize_modes": "Anpassa förinställningslägen",
+                "preset_modes": "Förinställningslägen",
+                "style_list": {
+                  "dropdown": "Rullgardinsmeny",
+                  "icons": "Ikoner"
+                }
               },
               "counter-actions": {
+                "label": "Räknaråtgärder",
+                "customize": "Anpassa åtgärder",
                 "actions": "Åtgärder",
                 "actions_list": {
+                  "increment": "Öka",
+                  "decrement": "Minska",
                   "reset": "Återställ"
                 }
               },
               "select-options": {
-                "options": "Alternativ"
-              },
-              "numeric-input": {
-                "style": "Stil"
-              },
-              "lawn-mower-commands": {
-                "commands": "Kommandon"
-              },
-              "update-actions": {
-                "backup_options": {
-                  "ask": "Fråga"
+                "label": "Väljalternativ",
+                "options": "Alternativ",
+                "customize_options": "Anpassa alternativ",
+                "style_list": {
+                  "buttons": "Knappar"
                 }
               },
+              "numeric-input": {
+                "label": "Numeriskt inmatningsfält",
+                "style": "Stil",
+                "style_list": {
+                  "buttons": "Knappar",
+                  "buttons_description": "Ändra värdet stegvis med minus- och plustecken",
+                  "slider": "Reglage",
+                  "slider_description": "Dra för att ställa in värdet"
+                }
+              },
+              "lawn-mower-commands": {
+                "label": "Kommandon för gräsmatteklippare",
+                "customize": "Anpassa kommandon",
+                "commands": "Kommandon",
+                "commands_list": {
+                  "start_pause": "Starta/Pausa"
+                }
+              },
+              "update-actions": {
+                "label": "Uppdateringsåtgärder",
+                "backup": "Säkerhetskopiering",
+                "backup_options": {
+                  "ask": "Fråga"
+                },
+                "backup_not_supported": "Säkerhetskopiering stöds inte."
+              },
               "area-controls": {
+                "label": "Områdesstyrningar",
+                "customize_controls": "Anpassa styrningar",
+                "controls": "Styrningar",
                 "controls_options": {
-                  "cover-gate": "Kvalitetsgrindar"
+                  "light": "Lampor",
+                  "fan": "Fläktar",
+                  "switch": "Strömbrytare",
+                  "cover-awning": "Markiser",
+                  "cover-blind": "Persienner",
+                  "cover-curtain": "Gardiner",
+                  "cover-damper": "Dämpare",
+                  "cover-door": "Dörrar",
+                  "cover-garage": "Garagedörrar",
+                  "cover-gate": "Kvalitetsgrindar",
+                  "cover-shade": "Skärmar",
+                  "cover-shutter": "Persienner",
+                  "cover-window": "Fönster"
+                },
+                "no_compatible_controls": "Inga kompatibla styrningar finns tillgängliga för det här området",
+                "sections": {
+                  "domain": "Domäner",
+                  "entity": "Enheter"
                 }
               },
               "temperature-forecast": {
+                "label": "Temperaturprognos",
+                "no_forecast": "Inga prognosdata tillgängliga",
+                "failed_to_load": "Misslyckades att ladda prognos: {error}",
+                "forecast_type": "Prognostyp",
                 "forecast_type_options": {
                   "daily": "Dagligen",
+                  "twice_daily": "Två gånger per dag",
                   "hourly": "Varje timme"
-                }
+                },
+                "color": "Färg",
+                "show_labels": "Visa etiketter"
               },
               "precipitation-forecast": {
+                "label": "Nederbördsprognos",
+                "precipitation_type": "Nederbördstyp",
                 "precipitation_type_options": {
-                  "amount": "Belopp"
+                  "amount": "Belopp",
+                  "probability": "Sannolikhet"
                 }
+              },
+              "cover-open-close": {
+                "label": "Persienn öppna/stänga"
+              },
+              "cover-position": {
+                "label": "Persiennposition"
+              },
+              "cover-position-favorite": {
+                "label": "Persienns favoritpositioner",
+                "description": "Den här funktionen använder persiennens favoritpositioner. För att redigera dem öppnar du persiennens merinfo-dialog och håller inne en favorit."
+              },
+              "cover-tilt": {
+                "label": "Persiennvridning"
+              },
+              "cover-tilt-favorite": {
+                "label": "Persienns favoritvridningspositioner",
+                "description": "Den här funktionen använder persiennens favoritvridningspositioner. För att redigera dem öppnar du persiennens merinfo-dialog och håller inne en favorit."
+              },
+              "cover-tilt-position": {
+                "label": "Persiennvridningsposition"
+              },
+              "date-set": {
+                "label": "Ställ in datum"
+              },
+              "fan-oscillate": {
+                "label": "Fläktoscillation"
+              },
+              "fan-direction": {
+                "label": "Fläktriktning"
+              },
+              "fan-speed": {
+                "label": "Fläkthastighet"
+              },
+              "alarm-modes": {
+                "label": "Larmlägen",
+                "customize_modes": "Anpassa larmlägen"
+              },
+              "light-brightness": {
+                "label": "Ljusstyrka"
+              },
+              "light-color": {
+                "label": "Ljusfärg",
+                "controls": "Reglage",
+                "controls_list": {
+                  "hue": "Nyans",
+                  "saturation": "Mättnad",
+                  "hue_saturation": "Nyans och mättnad"
+                }
+              },
+              "light-color-favorites": {
+                "label": "Ljusfärgsfavoriter",
+                "description": "Den här funktionen använder lampans favoritfärger. För att redigera dem öppnar du lampans mer info-dialog och trycker och håller in en favorit."
+              },
+              "light-color-temp": {
+                "label": "Lampans färgtemperatur"
+              },
+              "light-effect": {
+                "label": "Lampeffekt",
+                "effects": "Effekter",
+                "customize": "Anpassa effekter"
+              },
+              "lock-commands": {
+                "label": "Låskommandon"
+              },
+              "lock-open-door": {
+                "label": "Lås upp dörr"
+              },
+              "media-player-playback": {
+                "label": "Uppspelningskontroller för mediespelare",
+                "customize": "Anpassa kontroller",
+                "controls": "Kontroller",
+                "hide_disabled_controls": "Dölj inaktiverade kontroller",
+                "hide_disabled_controls_helper": "Dölj kontroller som inte gäller för det aktuella läget istället för att visa dem som inaktiverade"
+              },
+              "media-player-sound-mode": {
+                "label": "Ljudläge för mediespelare",
+                "sound_modes": "Ljudlägen",
+                "customize": "Anpassa ljudlägen"
+              },
+              "media-player-volume-buttons": {
+                "label": "Volymknappar för mediespelare",
+                "step": "Stegstorlek",
+                "show_mute_button": "Visa tystknapp"
+              },
+              "media-player-volume-slider": {
+                "label": "Volymreglage för mediespelare",
+                "show_mute_button": "Visa tystknapp"
+              },
+              "vacuum-fan-speed": {
+                "label": "Dammsugarens fläktgeschwindigkeit",
+                "fan_speeds": "Fläktgeschwindigheter",
+                "customize": "Anpassa fläktgeschwindigheter"
+              },
+              "valve-open-close": {
+                "label": "Ventil öppen/stängd"
+              },
+              "valve-position-favorite": {
+                "label": "Ventilens favoritlägen",
+                "description": "Den här funktionen använder ventilens favoritlägen. För att redigera dem öppnar du ventilens mer info-dialog och trycker och håller in en favorit."
+              },
+              "valve-position": {
+                "label": "Ventilläge"
+              },
+              "climate-fan-modes": {
+                "label": "Klimatets fläktlägen",
+                "customize_modes": "Anpassa fläktlägen",
+                "fan_modes": "Fläktlägen"
+              },
+              "climate-swing-modes": {
+                "label": "Klimatets svänglägen",
+                "swing_modes": "Svänglägen",
+                "customize_modes": "Anpassa svänglägen"
+              },
+              "climate-swing-horizontal-modes": {
+                "label": "Klimatets horisontella svänglägen",
+                "swing_horizontal_modes": "Horisontella svänglägen",
+                "customize_modes": "Anpassa horisontella svänglägen"
+              },
+              "climate-hvac-modes": {
+                "label": "Klimatets HVAC-lägen",
+                "hvac_modes": "HVAC-lägen",
+                "customize_modes": "Anpassa HVAC-lägen"
+              },
+              "timer-actions": {
+                "label": "Timerråtgärder"
+              },
+              "timer-presets": {
+                "label": "Timerförinställningar",
+                "description": "Den här funktionen använder timerns förinställningar. För att hantera dem öppnar du timerns mer info-dialog och väljer 'Redigera förinställningar' i översiktsmenyn."
+              },
+              "fan-preset-modes": {
+                "label": "Fläktens förinställningslägen"
+              },
+              "humidifier-toggle": {
+                "label": "Luftfuktarens växling"
+              },
+              "humidifier-modes": {
+                "label": "Luftfuktarens lägen",
+                "customize_modes": "Anpassa lägen",
+                "modes": "Lägen"
+              },
+              "toggle": {
+                "label": "Växling"
+              },
+              "target-temperature": {
+                "label": "Måltemperatur"
+              },
+              "target-humidity": {
+                "label": "Målfuktighet"
+              },
+              "water-heater-operation-modes": {
+                "label": "Driftslägen för vattenvärmare",
+                "operation_modes": "Driftslägen",
+                "customize_modes": "Anpassa driftslägen"
+              },
+              "bar-gauge": {
+                "label": "Stapelmätare",
+                "min": "Minimivärde",
+                "max": "Maximivärde"
+              },
+              "trend-graph": {
+                "label": "Trendgraf",
+                "detail": "Visa mer detalj"
               }
             }
           },
           "heading-badges": {
+            "add": "Lägg till badge",
+            "no_entity": "Ingen enhet vald",
+            "entity_not_found": "Enhet hittades inte",
             "types": {
               "button": {
                 "label": "Knapp"
+              },
+              "entity": {
+                "label": "Enhet"
               }
             }
           },
           "strategy": {
             "iframe": {
               "url": "URL"
+            },
+            "common_controls": {
+              "limit": "Maximalt antal kort",
+              "limit_helper": "Standard är 8 kort",
+              "entities": "Enheter",
+              "include_entities": "Inkludera alltid",
+              "include_entities_helper": "Visas först, i den ordning du väljer, inom kortgränsen",
+              "exclude_entities": "Uteslut från förslag",
+              "exclude_entities_helper": "Dessa enheter kommer inte att föreslås utifrån din aktivitet",
+              "hide_empty": "Dölj när tom"
+            },
+            "original-states": {
+              "areas": "Områden att visa",
+              "hide_entities_without_area": "Dölj enheter utan område",
+              "hide_energy": "Dölj energi"
+            },
+            "areas": {
+              "areas_display": "Områden att visa",
+              "no_entities": "Inga enheter i denna grupp; avsnittet visas inte",
+              "use_compact_card": "Använd kompakt kort",
+              "use_large_card": "Använd stort kort"
+            },
+            "home": {
+              "favorite_entities": "Favoritentiteter",
+              "add_favorite_entity": "Lägg till favorit"
             }
           },
           "cardpicker": {
             "no_description": "Ingen beskrivning finns tillgänglig.",
+            "domain": "Domän",
+            "entity": "Entitet",
+            "by_entity": "Efter entitet",
+            "by_card": "Efter kortlek",
+            "search_entities": "Sök entiteter",
+            "entities": "Entiteter",
+            "devices": "Enheter",
+            "browse_cards": "Bläddra i alla kortlekar",
+            "more_cards": "+{count} fler",
+            "content_empty_title": "Välj en entitet för att se förslag",
+            "content_empty_description": "Eller bläddra i alla korttyper.",
+            "no_search_results_title": "Ingen entitet matchar din sökning",
+            "no_search_results_description": "Prova ett annat nyckelord.",
+            "selected_entity": "Vald entitet",
             "suggestions_title": "Förslag",
+            "community_title": "Gemenskap",
+            "not_found": "Kan inte hitta den kortlek du vill ha?",
             "suggestions": {
               "periods": {
+                "last_24h": "Senaste 24 timmarna",
                 "last_7d": "Senaste 7 dagarna",
                 "last_30d": "Senaste 30 dagarna",
                 "last_year": "Senaste året"
@@ -9885,14 +10896,143 @@
             }
           },
           "badge_picker": {
-            "no_description": "Ingen beskrivning finns tillgänglig."
+            "no_description": "Ingen beskrivning finns tillgänglig.",
+            "custom_badge": "Gemenskap",
+            "domain": "Domän",
+            "entity": "Entitet",
+            "by_entity": "Efter entitet",
+            "by_badge": "Efter badge",
+            "with_name": "Med namn",
+            "content_empty_description": "Eller bläddra i alla badge-typer.",
+            "browse_badges": "Bläddra i alla badge:ar",
+            "not_found": "Kan inte hitta den badge du vill ha?"
+          },
+          "edit_view_footer": {
+            "header": "Fotspanninställningar",
+            "add": "Lägg till fotspann",
+            "settings": {
+              "max_width": "Maxbredd"
+            }
+          },
+          "edit_badges": {
+            "view_no_badges": "Badges stöds inte av den aktuella vyttypen."
+          },
+          "edit_badge": {
+            "header": "Badge-konfiguration",
+            "typed_header": "{type} Badge-konfiguration",
+            "pick_badge": "Vilken badge vill du lägga till?",
+            "pick_badge_title": "Vilken badge vill du lägga till i \"{name}\"?",
+            "add": "Lägg till badge",
+            "edit_label": "Redigera badge"
+          },
+          "move_section": {
+            "header": "Välj en vy att flytta sektionen till",
+            "error_title": "Det går inte att flytta sektionen",
+            "error_text": "Det går inte att flytta en sektion till en vy som inte är sektionsvy.",
+            "success": "Sektionen flyttades framgångsrikt",
+            "error": "Fel vid flytt av sektion"
+          },
+          "move_card": {
+            "header": "Välj en vy att flytta kortet till",
+            "strategy_error_title": "Det går inte att flytta kortet",
+            "strategy_error_text_strategy": "Det går inte att flytta ett kort till en automatiskt genererad vy.",
+            "success": "Kortet flyttades framgångsrikt",
+            "error": "Fel vid flytt av kort"
+          },
+          "change_position": {
+            "title": "Ändra kortposition",
+            "text": "Till vilken position vill du flytta ditt kort?"
+          },
+          "section": {
+            "automatic": "Automatisk sektion",
+            "edit_automatic": "Redigera automatisk sektion",
+            "paste_above": "Klistra in ovanför",
+            "paste_below": "Klistra in nedanför",
+            "copied_to_clipboard": "Sektion kopierad till urklipp",
+            "cut_to_clipboard": "Sektion skuren till urklipp",
+            "cut_error": "Fel vid skärning av sektion",
+            "paste_error": "Fel vid klistring av sektion",
+            "add_badge": "Lägg till badge",
+            "drop_card_create_section": "Släpp kort här för att skapa en ny sektion",
+            "create_section": "Skapa sektion",
+            "default_section_title": "Ny sektion",
+            "imported_cards_title": "Importerade kort",
+            "imported_cards_description": "Dessa kort är importerade från en annan vy. De visas endast i redigeringsläge. Flytta dem till sektioner för att visa dem i din vy."
+          },
+          "delete_section": {
+            "title": "Ta bort sektion",
+            "text": "Denna sektion och allt dess innehåll kommer att tas bort."
+          },
+          "suggest_card": {
+            "header": "Vi har skapat ett förslag åt dig",
+            "create_own": "Välj ett annat kort",
+            "add": "Lägg till på instrumentpanelen"
+          },
+          "migrate": {
+            "header": "Konfigurationen är inkompatibel",
+            "para_no_id": "Detta element har inget ID. Lägg till ett ID för detta element i 'ui-lovelace.yaml'.",
+            "para_migrate": "Home Assistant kan automatiskt lägga till ID:n för alla dina kort och vyer åt dig genom att trycka på knappen 'Migrera konfiguration'.",
+            "migrate": "Migrera konfiguration"
+          },
+          "strategy-editor": {
+            "header": "Redigera instrumentpanel",
+            "take_control": "Ta kontroll"
+          },
+          "entities": {
+            "name": "Enheter",
+            "add": "Lägg till enhet",
+            "edit": "Redigera enhet",
+            "remove": "Ta bort enhet",
+            "form-label": "Redigera enhet"
+          },
+          "badges": {
+            "name": "Tecken",
+            "edit": "Redigera tecken",
+            "remove": "Ta bort tecken"
+          },
+          "view": {
+            "panel_mode": {
+              "warning_multiple_cards": "Den här vyn innehåller mer än en kortlek, men en panelvy kan endast visa 1 kortlek."
+            }
+          },
+          "header-footer": {
+            "header": "Rubrik",
+            "footer": "Fotnot",
+            "choose_header_footer": "Välj en {type}",
+            "types": {
+              "graph": {
+                "name": "Graf"
+              },
+              "picture": {
+                "name": "Bild"
+              },
+              "buttons": {
+                "name": "Knappar"
+              }
+            }
+          },
+          "sub-element-editor": {
+            "types": {
+              "header": "Rubriksredigerare",
+              "footer": "Fotnotsredigerare",
+              "row": "Entitetsradredigerare",
+              "feature": "Funktionsredigerare",
+              "element": "Elementredigerare",
+              "heading-badge": "Rubriksbadge-redigerare",
+              "element_type": "{type} elementredigerare"
+            }
           }
         },
         "components": {
           "energy_period_selector": {
             "now": "Nu",
             "previous": "Föregående",
-            "next": "Nästa"
+            "next": "Nästa",
+            "compare": "Jämför data"
+          },
+          "timestamp-display": {
+            "invalid": "Ogiltig tidsstämpel",
+            "invalid_format": "Ogiltigt visningsformat"
           }
         },
         "add_entities": {
@@ -9913,87 +11053,276 @@
         "reload_resources": {
           "refresh_header": "Vill du uppdatera?",
           "refresh_body": "Du måste uppdatera sidan för att slutföra omläsningen. Vill du uppdatera nu?"
+        },
+        "reload_lovelace": "Uppdatera UI",
+        "warning": {
+          "attribute_not_found": "Attributet {attribute} finns inte i: {entity}",
+          "attribute_not_numeric": "Attributet {attribute} är icke-numeriskt",
+          "entity_not_found": "Entiteten finns inte: {entity}",
+          "entity_non_numeric": "Entiteten är icke-numerisk: {entity}",
+          "entity_unavailable": "Entiteten är för närvarande inte tillgänglig: {entity}",
+          "starting": "Home Assistant startar. Allt kanske inte är tillgängligt ännu."
+        },
+        "externally_updated_toast": {
+          "message": "Instrumentpanelen uppdaterades i en annan session. Om du uppdaterar nu förloras dina osparade ändringar."
         }
       },
       "profile": {
         "tabs": {
           "security": "Säkerhet"
         },
+        "is_owner": "Du är ägare.",
+        "user_preferences_header": "Utseende",
+        "user_preferences_description": "Standardinstrumentpanel och sidofält",
+        "user_preferences_detail": "Följande inställningar är kopplade till ditt konto och behålls över alla sessioner och enheter.",
         "localization_header": "Lokalisering",
+        "localization_description": "Språk, tidszon, datum-, tid- och siffrformat",
+        "localization_detail": "Dessa inställningar är kopplade till ditt konto och styr hur datum, tider och siffror visas.",
+        "mobile_app_settings": "Den här mobila appen",
         "browser_settings": "Den här webbläsaren",
+        "browser_description": "Meddelanden, visning och genvägar",
+        "security_description": "Lösenord, multifaktorsautentisering och åtkomsttoken",
+        "client_settings_detail": "Följande inställningar gäller endast för den här klienten och kan återställas till standard vid utloggning eller när lokala data rensas.",
+        "logout": "Logga ut",
+        "logout_title": "Logga ut?",
+        "logout_text": "Är du säker på att du vill logga ut?",
         "edit_profile": {
-          "name": "Namn"
+          "button": "Redigera profil",
+          "title": "Redigera profil",
+          "name": "Namn",
+          "name_helper": "Detta namn används också för personen som är kopplad till din användare.",
+          "name_helper_yaml": "Din person är konfigurerad i YAML, så endast din användarnamn ändras.",
+          "name_error_msg": "Namn krävs",
+          "no_person": "Din användare är inte kopplad till någon person, så du kan inte lägga till en bild. Be en administratör om att koppla din användare till en person.",
+          "picture_not_editable": "Din person är konfigurerad i YAML, så dess bild kan inte ändras här."
         },
         "customize_sidebar": {
+          "header": "Ändra ordningen och dölj objekt i sidofältet",
+          "description": "Du kan också trycka och hålla ned sidofältets rubrik för att aktivera redigeringsläge.",
           "button": "Redigera"
         },
         "language": {
           "header": "Språk",
+          "link_promo": "Hjälp med översättning",
           "dropdown_label": "Språk"
         },
         "number_format": {
+          "header": "Nummerformat",
+          "dropdown_label": "Nummerformat",
+          "description": "Välj hur tal formateras.",
           "formats": {
+            "language": "Automatiskt (använd språkinställning)",
+            "system": "Använd systemets lokala inställningar",
+            "comma_decimal": "1,234,567.89",
+            "decimal_comma": "1.234.567,89",
+            "quote_decimal": "1'234'567.89",
+            "space_comma": "1 234 567,89",
             "none": "Inga"
           }
         },
         "time_format": {
+          "header": "Tidsformat",
+          "dropdown_label": "Tidsformat",
+          "description": "Välj hur tider formateras.",
           "formats": {
+            "language": "Automatiskt (använd språkinställning)",
+            "system": "Använd systemets lokala inställningar",
+            "12": "12-timmarsformat (AM/PM)",
             "24": "24 timmar"
           }
         },
         "time_zone": {
           "header": "Tidszon",
-          "dropdown_label": "Tidszon"
+          "dropdown_label": "Tidszon",
+          "description": "Välj tidszon som ska användas för att visa tider.",
+          "options": {
+            "local": "Använd din lokala tidszon ({timezone})",
+            "server": "Använd serverns tidszon ({timezone})"
+          }
         },
         "themes": {
           "header": "Tema",
+          "error_no_theme": "Inga teman tillgängliga.",
+          "link_promo": "Läs om teman",
           "dropdown_label": "Tema",
+          "migrate_header": "Migrera temainställningar",
+          "migrate_description": "Spara ditt temaval i din Home Assistant-användarprofil.",
+          "migrate_button": "Migrera",
+          "migrate_success": "Temainställningarna har migrerats.",
+          "migrate_failed": "Kunde inte migrera temainställningarna.",
+          "theme_mode": "Temaläge",
+          "colors": "Anpassade färger",
           "dark_mode": {
             "auto": "Automatiskt",
             "light": "Ljust",
             "dark": "Mörkt"
-          }
+          },
+          "primary_color": "Primärfärg",
+          "accent_color": "Accentfärg",
+          "reset": "Återställ färger",
+          "use_default": "Använd standardtema"
         },
         "dashboard": {
           "header": "Översikt",
+          "description": "Välj ett standardinstrumentpanel att visa.",
           "dropdown_label": "Översikt",
           "lovelace": "Översikt",
-          "home": "Hem"
+          "home": "Hem",
+          "system": "Automatiskt (använd systeminställningar)"
         },
         "change_password": {
           "header": "Byt lösenord",
           "current_password": "Nuvarande lösenord",
           "new_password": "Nytt lösenord",
           "confirm_new_password": "Bekräfta nytt lösenord",
-          "error_required": "Obligatorisk"
+          "error_required": "Obligatorisk",
+          "submit": "Skicka",
+          "error_new_mismatch": "Angivna värden för det nya lösenordet stämmer inte överens",
+          "error_new_is_old": "Det nya lösenordet måste skilja sig från det nuvarande lösenordet",
+          "success": "Lösenordet ändrades framgångsrikt",
+          "logout_all_sessions": "Vill du logga ut från alla enheter?",
+          "logout_all_sessions_text": "Då måste du logga in igen på alla enheter med ditt nya lösenord, inklusive den här.",
+          "delete_failed": "Det gick inte att logga ut från alla enheter"
         },
         "mfa": {
+          "header": "Moduler för multifaktorautentisering",
           "disable": "Inaktivera",
-          "enable": "Aktivera"
+          "enable": "Aktivera",
+          "confirm_disable": "Är du säker på att du vill inaktivera {name}?"
         },
         "mfa_setup": {
-          "close": "Stäng"
+          "title_aborted": "Avbruten",
+          "title_success": "Lyckat!",
+          "step_done": "Konfigurationen slutförd för {step}",
+          "close": "Stäng",
+          "submit": "Skicka"
         },
         "refresh_tokens": {
+          "header": "Förnyelsetoken",
+          "description": "Varje förnyelsetoken representerar en inloggningssession. Förnyelsetoken tas automatiskt bort när du loggar ut. Oanvända förnyelsetoken tas automatiskt bort efter 90 dagar. Följande förnyelsetoken är för närvarande aktiva för ditt konto.",
+          "ios_app": "iOS-app",
+          "android_app": "Android-app",
+          "current_session": "Din nuvarande session",
           "created_at": "Skapade {date}",
-          "expires_in": "Förfaller {date}"
+          "last_used": "Senast använt {date} från {location}",
+          "not_used": "Har aldrig använts",
+          "expires_in": "Förfaller {date}",
+          "never_expires": "Utlöper aldrig",
+          "disable_token_expiration": "Inaktivera tokenutlöp",
+          "enable_token_expiration": "Aktivera tokenutlöp",
+          "confirm_disable_token_expiration_title": "Inaktivera tokenutlöp?",
+          "confirm_disable_token_expiration_text": "Förnyelsetokenen för '‘{name}’' kommer aldrig att utlöpa. Att inaktivera tokenutlöpet kan minska säkerheten. Inaktivera endast tokenutlöpet på enheter som används sällan (+90 dagar mellan användningstillfällena).",
+          "disable_expiration_failed": "Kunde inte inaktivera förnyelsetokenens utlöp",
+          "enable_expiration_failed": "Kunde inte aktivera förnyelsetokenens utlöp",
+          "confirm_delete_title": "Ta bort förnyelsetoken?",
+          "confirm_delete_text": "Förnyelsetokenen för '‘{name}’' kommer att raderas permanent. Den associerade enheten får inte längre åtkomst.",
+          "delete_all_tokens": "Ta bort alla token",
+          "confirm_delete_all_title": "Ta bort alla förnyelsetoken?",
+          "confirm_delete_all": "Är du säker på att du vill ta bort alla förnyelsetoken? De associerade enheterna får inte längre åtkomst. Din nuvarande session och långlivade åtkomsttoken tas inte bort.",
+          "delete_failed": "Kunde inte ta bort förnyelsetokenen.",
+          "current_token_tooltip": "Kan inte ta bort den aktuella förnyelsetokenen"
         },
         "long_lived_access_tokens": {
+          "header": "Långlivade åtkomsttoken",
+          "description": "Skapa långlivade åtkomsttoken för att låta dina skript interagera med din Home Assistant-instans. Varje token gäller i 10 år från skapandet. Följande långlivade åtkomsttoken är för närvarande aktiva.",
+          "learn_auth_requests": "Lär dig hur du gör autentiserade förfrågningar.",
           "created": "Skapade {date}",
+          "confirm_delete_title": "Ta bort långlivad åtkomsttoken?",
+          "confirm_delete_text": "Är du säker på att du vill ta bort långlivade åtkomsttokenen för {name}?",
+          "delete_failed": "Kunde inte ta bort åtkomsttokenen.",
           "create": "Skapa token",
-          "name": "Namn"
+          "created_title": "Token skapad: {name}",
+          "create_failed": "Kunde inte skapa åtkomsttokenen.",
+          "name": "Namn",
+          "name_exists": "En token med det här namnet finns redan.",
+          "prompt_name": "Ge tokenen ett namn",
+          "prompt_copy_token": "Kopiera din åtkomsttoken. Den visas inte igen.",
+          "empty_state": "Du har ännu inga långlivade åtkomsttoken.",
+          "qr_code_image": "QR-kod för token {name}",
+          "generate_qr_code": "Generera QR-kod"
+        },
+        "force_narrow": {
+          "header": "Dölj sidofältet alltid",
+          "description": "Detta döljer sidofältet som standard, likt mobilupplevelsen."
+        },
+        "vibrate": {
+          "header": "Vibration",
+          "description": "Aktivera eller inaktivera vibration på denna enhet vid styrning av enheter."
+        },
+        "enable_shortcuts": {
+          "header": "Tangentbordsgenvägar",
+          "description": "Aktivera eller inaktivera tangentbordsgenvägar för att utföra olika åtgärder i gränssnittet."
+        },
+        "suspend": {
+          "header": "Suspendera bakgrundsanslutningar",
+          "description": "För dolda fönster eller bakgrundsflikar: stäng serveranslutningen efter 5 minuter."
+        },
+        "push_notifications": {
+          "header": "Ta emot meddelanden",
+          "description": "Aktivera HTML5-webbläsarmeddelanden på denna enhet.",
+          "error_load_platform": "Konfigurera notify.html5.",
+          "error_not_supported": "Din webbläsare stöder inte push-meddelanden.",
+          "push_notifications": "Push-meddelanden",
+          "link_promo": "Läs mer",
+          "add_device_prompt": {
+            "title": "Vad ska denna enhet heta?",
+            "input_label": "Enhetsnamn"
+          }
+        },
+        "date_format": {
+          "header": "Datumformat",
+          "dropdown_label": "Datumformat",
+          "description": "Välj hur datum formateras.",
+          "formats": {
+            "language": "Automatiskt (använd språkinställning)",
+            "system": "Använd systemets lokala inställningar",
+            "DMY": "Dag-månad-år",
+            "MDY": "Månad-dag-år",
+            "YMD": "År-månad-dag"
+          }
+        },
+        "first_weekday": {
+          "header": "Veckans första dag",
+          "dropdown_label": "Veckans första dag",
+          "description": "Välj startdag för kalendrar.",
+          "values": {
+            "language": "Automatiskt (använd språkinställning)"
+          }
+        },
+        "entity_id_picker": {
+          "title": "Visa entitets-ID:n i väljaren",
+          "description": "Visar de fullständiga entitets-ID:n när du väljer entiteter från en menylista."
         }
       },
       "todo": {
         "create_list": "Skapa lista",
-        "add_item": "Lägg till punkt"
+        "delete_list": "Ta bort lista",
+        "add_item": "Lägg till punkt",
+        "information": "Mer info",
+        "delete_confirm_title": "Ta bort {name}?",
+        "delete_confirm_text": "Är du säker på att du vill ta bort den här listan och alla dess objekt?",
+        "restart_confirm": "Starta om Home Assistant för att slutföra borttagningen av den här att-göra-listan"
       },
       "page-authorize": {
         "initializing": "Initierar",
+        "authorizing": "Logga in på din Home Assistant-instans",
+        "authorizing_app": "Du håller på att ge Home Assistant Companion-appen för {app} åtkomst till din Home Assistant-instans.",
+        "authorizing_client": "Du håller på att ge {clientId} åtkomst till din Home Assistant-instans.",
+        "pick_auth_provider": "Eller logga in med",
+        "abort_intro": "Inloggning avbruten",
+        "store_token": "Behåll mig inloggad",
         "help": "Hjälp",
+        "welcome_home": "Välkommen hem!",
+        "just_checking": "Kollar bara",
+        "who_is_logging_in": "Vem loggar in?",
+        "other_options": "Andra inloggningsalternativ",
+        "forgot_password": "Glömt lösenordet?",
         "form": {
+          "working": "Vänta, snälla",
           "unknown_error": "Något gick fel",
+          "next": "Logga in",
           "previous": "Föregående",
+          "start_over": "Börja om",
           "error": "Fel: {error}",
           "hide_password": "Dölj lösenord",
           "show_password": "Visa lösenord",
@@ -10005,7 +11334,20 @@
                     "username": "Användarnamn",
                     "password": "Lösenord"
                   }
+                },
+                "mfa": {
+                  "data": {
+                    "code": "Kod för tvåfaktorsautentisering"
+                  },
+                  "description": "Öppna {mfa_module_name} på din enhet för att se koden för tvåfaktorsautentisering."
                 }
+              },
+              "error": {
+                "invalid_auth": "Ogiltigt användarnamn eller lösenord",
+                "invalid_code": "Ogiltig autentiseringskod"
+              },
+              "abort": {
+                "login_expired": "Sessionen har gått ut. Logga in igen."
               }
             },
             "trusted_networks": {
@@ -10013,8 +11355,28 @@
                 "init": {
                   "data": {
                     "user": "Användare"
-                  }
+                  },
+                  "description": "Välj vilken användare du vill logga in som:"
                 }
+              },
+              "abort": {
+                "not_allowed": "Din dator är inte tillåten."
+              }
+            },
+            "legacy_api_password": {
+              "step": {
+                "init": {
+                  "data": {
+                    "password": "API-lösenord"
+                  },
+                  "description": "Ange API-lösenordet i din HTTP-konfiguration:"
+                }
+              },
+              "error": {
+                "invalid_auth": "Ogiltigt API-lösenord"
+              },
+              "abort": {
+                "no_api_password_set": "Du har inget konfigurerat API-lösenord."
               }
             }
           }
@@ -10023,82 +11385,290 @@
       "page-demo": {
         "cards": {
           "demo": {
-            "demo_by": "av {name}"
+            "demo_by": "av {name}",
+            "interactive_demo": "Interaktiv demo",
+            "next_demo": "Nästa demo",
+            "introduction": "Välkommen hem! Du har kommit till Home Assistant-demot, där vi visar upp de bästa användargränssnitten som skapats av vårt samhälle.",
+            "learn_more": "Läs mer om Home Assistant"
           }
         },
         "config": {
           "arsaboo": {
             "labels": {
+              "lights": "Lampor",
+              "information": "Information",
+              "morning_commute": "Morgonpendling",
+              "commute_home": "Pendla hem",
+              "entertainment": "Underhållning",
               "activity": "Aktivitet",
-              "volume": "Volym"
+              "hdmi_input": "HDMI-ingång",
+              "hdmi_switcher": "HDMI-omkopplare",
+              "volume": "Volym",
+              "total_tv_time": "Total TV-tid",
+              "turn_tv_off": "Stäng av televisionsapparaten",
+              "air": "Luft"
+            },
+            "names": {
+              "upstairs": "Upstairs",
+              "family_room": "Familjerum",
+              "kitchen": "Kök",
+              "patio": "Patio",
+              "hallway": "Hall",
+              "master_bedroom": "Huvudsovrum",
+              "left": "Vänster",
+              "right": "Höger",
+              "mirror": "Spegel",
+              "temperature_study": "Temperaturstudie"
+            },
+            "unit": {
+              "watching": "tittar",
+              "minutes_abbr": "min"
             }
           },
           "sections": {
             "titles": {
+              "welcome": "Välkommen",
+              "living_room": "Vardagsrum",
+              "study": "Studie",
+              "kitchen": "Kök",
+              "outdoor": "Ute",
+              "energy": "Energi",
+              "climate": "Klimat",
               "updates": "Uppdateringar"
+            },
+            "entities": {
+              "media_player": {
+                "living_room_nest_mini": "Nest mini",
+                "kitchen_nest_audio": "Nest Audio",
+                "study_nest_hub": "Nest Hub"
+              }
             }
           }
         }
       },
       "page-onboarding": {
+        "integration": {
+          "header": "Vi hittade kompatibla enheter!",
+          "intro": "Dessa finns på ditt lokala nätverk. Vissa är redan tillagda, andra kan behöva ytterligare konfiguration.",
+          "more_integrations": "+{count} fler",
+          "finish": "Slutför",
+          "all_set": "Klart!",
+          "lets_start": "Låt oss börja din privata smarta hem-resa."
+        },
+        "intro": "Är du redo att väcka ditt hem, återta din integritet och ansluta dig till ett världsomspännande samhälle av pysslande entusiaster?",
         "back": "Tillbaka",
         "next": "Nästa",
+        "finish": "Slutför",
         "help": "Hjälp",
         "user": {
+          "header": "Skapa användare",
+          "intro": "Låt oss börja med att skapa ett användarkonto.",
           "required_field": "Obligatorisk",
           "create_account": "Skapa konto",
           "data": {
             "name": "Namn",
             "username": "Användarnamn",
-            "password": "Lösenord"
+            "password": "Lösenord",
+            "password_confirm": "Bekräfta lösenord"
           },
           "error": {
+            "username_not_normalized": "Användarnamnet får endast innehålla små bokstäver och får inte innehålla mellanslag.",
             "password_not_match": "Lösenorden matchar inte"
+          },
+          "helper": {
+            "password": "Välj ett starkt och unikt lösenord. Se till att spara det så att du inte glömmer det."
           }
         },
         "core-config": {
+          "location_header": "Hemmets plats",
+          "intro_location": "Denna data lagras på din Home Assistant-system, men vissa molnbaserade integrationer kan använda denna data för att fungera.",
+          "location_address": "Drivs av {openstreetmap} ({osm_privacy_policy}).",
           "osm_privacy_policy": "Integritetspolicy",
+          "title_location_detect": "Vill du att vi ska upptäcka din plats?",
+          "intro_location_detect": "Vi kan upptäcka din plats genom att göra en engångsförfrågan till en extern tjänst.",
+          "country_intro": "Vi vill veta i vilket land ditt hem finns så att vi kan använda rätt enheter.",
+          "location_name": "Namn på din Home Assistant-installation",
           "location_name_default": "Hem",
+          "address_label": "Sök adress",
+          "button_detect": "Upptäck",
           "finish": "Nästa"
         },
         "analytics": {
-          "finish": "Nästa"
+          "header": "Hjälp oss att hjälpa dig",
+          "finish": "Nästa",
+          "waiting": "Väntar på att Home Assistant ska slutföra uppstarten…"
         },
         "restore": {
+          "header": "Återställ säkerhetskopiering",
+          "upload_backup_subtitle": "Ladda upp en säkerhetskopieringsfil från din enhet",
+          "restore_no_home_assistant": "Säkerhetskopieringen innehåller inte Home Assistant-data. För att återställa Home Assistant behöver du en säkerhetskopiering av Home Assistant Core.",
+          "in_progress": "Återställning pågår",
+          "in_progress_description": "Återställningsprocessen körs i bakgrunden. Home Assistant startar automatiskt igen när återställningen är klar. Var tålmodig – det kan ta en stund. Stäng inte eller uppdatera inte den här sidan.",
+          "failed": "Återställning misslyckades",
+          "failed_status_description": "Säkerhetskopieringen kunde inte återställas. Försök igen.",
+          "failed_description": "Det senaste försöket att återställa misslyckades. Försök igen.",
+          "failed_wrong_password_description": "Det senaste försöket att återställa misslyckades eftersom krypteringsnyckeln var felaktig. Försök igen.",
+          "upload_supports": "Stöder .TAR-filer",
+          "show_log": "Visa fullständig logg",
+          "hide_log": "Dölj fullständig logg",
+          "full_backup": "Fullständig säkerhetskopiering",
+          "partial_backup": "Delvis säkerhetskopiering",
+          "name": "Säkerhetskopieringsnamn",
+          "select_type": "Välj vad som ska återställas",
           "folders": "Mappar",
+          "apps": "Appar",
+          "password_protection": "Lösenordsskydd",
+          "password": "Säkerhetskopieringskrypteringsnyckel",
+          "confirm_password": "Bekräfta krypteringsnyckel",
+          "confirm_restore_partial_backup_title": "Återställ delvis säkerhetskopiering",
+          "confirm_restore_partial_backup_text": "Säkerhetskopieringen kommer att återställas. Beroende på säkerhetskopieringens storlek kan det ta upp till 45 minuter. Home Assistant måste stängas av, och återställningsförloppet körs i bakgrunden. Om det lyckas startar Home Assistant automatiskt igen och du ser inloggningsskärmen. Om det misslyckas kommer du tillbaka till onboardingen.",
+          "confirm_restore_full_backup_title": "Återställ fullständig säkerhetskopiering",
+          "confirm_restore_full_backup_text": "Beroende på säkerhetskopieringens storlek kan det ta upp till 45 minuter. Home Assistant startar om, och när återställningen är klar ser du inloggningsskärmen.",
           "restore": "Återställ",
           "retry": "Försök igen",
           "details": {
+            "home_assistant_missing": "Denna säkerhetskopiering innehåller inte din Home Assistant-konfiguration; du kan inte använda den för att återställa din instans.",
+            "apps_unsupported": "Din installationsmetod stöder inte appar. Om du vill återställa dessa måste du installera Home Assistant OS",
             "summary": {
               "content": "Innehåll"
+            },
+            "restore": {
+              "action": "Återställ säkerhetskopiering",
+              "encryption": {
+                "label": "Kryptering",
+                "description_cloud": "Home Assistant Cloud är molnet med fokus på integritet. Vi lagrar inte din krypteringsnyckel. Ange krypteringsnyckeln du sparat eller använd nödkittet du har laddat ner."
+              }
             }
+          },
+          "restore_start_failed": "Kunde inte starta återställningen. Okänt fel.",
+          "no_backup_found": "Ingen säkerhetskopiering hittad.",
+          "unnamed_backup": "Onamngiven säkerhetskopiering",
+          "cancel_restore": {
+            "title": "Avbryta återställningsprocessen?",
+            "text": "Är du säker på att du vill avbryta återställningsprocessen och återgå till onboardingen?"
+          },
+          "ha-cloud": {
+            "description": "Återställ från din Home Assistant Cloud-säkerhetskopiering.",
+            "no_cloud_backup": "Ingen säkerhetskopiering tillgänglig",
+            "no_cloud_backup_description": "Detta Home Assistant Cloud-konto har ingen lagrad säkerhetskopiering. Du kan läsa mer om hur Cloud-säkerhetskopieringar fungerar på Nabu Casa-webbplatsen.",
+            "sign_out_progress": "Home Assistant loggar ut från molnet...",
+            "sign_out_success": "Home Assistant har loggat ut från molnet",
+            "sign_out_error": "Misslyckades med att logga ut från Home Assistant molnet",
+            "learn_more": "Läs mer",
+            "sign_in_description": "Logga in på ditt Nabu Casa-konto och återställ din Home Assistant molnbackup."
+          },
+          "options": {
+            "title": "Hur ska du återställa?",
+            "upload_description": "Ladda upp och återställ en Home Assistant backup till den här systemet"
           }
+        },
+        "welcome": {
+          "header": "Välkommen!",
+          "start": "Skapa mitt smarta hem",
+          "or_restore": "Eller återställ",
+          "vision": "Läs vår vision",
+          "community": "Gå med i vårt samhälle",
+          "download_app": "Ladda ner vår app",
+          "forums": "Home Assistant-forum",
+          "open_home_newsletter": "Nyhetsbrevet Building the Open Home",
+          "discord": "Discord-chatt",
+          "social_media": "Sociala medier",
+          "playstore": "Hämta från Google Play",
+          "appstore": "Ladda ner från App Store"
         }
       },
       "energy": {
+        "error_loading_preferences": "Ett fel uppstod när energipreferenserna laddades: {error}",
         "title": {
           "overview": "Sammanfattning",
+          "electricity": "Elektricitet",
+          "gas": "Gas",
+          "water": "Vatten",
           "now": "Nu"
         },
         "setup": {
           "next": "Nästa",
-          "back": "Tillbaka"
+          "back": "Tillbaka",
+          "done": "Visa mig min energidashboard!",
+          "step": "Steg {step} av {steps}",
+          "no_statistics_selected_title": "Inga statistikvalda",
+          "no_statistics_selected_description": "Du måste välja åtminstone en statistik för att slutföra konfigurationen av din energidashboard."
+        },
+        "charts": {
+          "stat_house_energy_meter": "Total energiförbrukning",
+          "solar": "Sol",
+          "by_device": "Förbrukning per enhet"
+        },
+        "cards": {
+          "energy_usage_graph_title": "Elektricitet",
+          "energy_solar_graph_title": "Solproduktion",
+          "energy_gas_graph_title": "Gasförbrukning",
+          "energy_water_graph_title": "Vattenförbrukning",
+          "energy_distribution_title": "Energifördelning",
+          "energy_sources_table_title": "Totaler",
+          "energy_devices_graph_title": "Individuella enheter",
+          "energy_devices_detail_graph_title": "Detalj om individuella enheter",
+          "energy_sankey_title": "Energiflöde",
+          "water_sankey_title": "Vattenflöde",
+          "energy_top_consumers_title": "Största förbrukarna",
+          "power_sankey_title": "Aktuellt effektförlöde",
+          "water_flow_sankey_title": "Aktuellt vattenflöde",
+          "power_sources_graph_title": "Effektkällor",
+          "energy_grid_balance_title": "Nätets energibalans",
+          "energy_grid_neutrality_gauge_title": "Mätare för nätneutralitet",
+          "energy_solar_consumed_gauge_title": "Mätare för solenergi som förbrukats",
+          "energy_self_sufficiency_gauge_title": "Mätare för självförsörjning",
+          "energy_carbon_consumed_gauge_title": "Mätare för konsumerad koldioxid"
         }
       },
       "history": {
-        "sources": "Källor"
+        "sources": "Källor",
+        "sources_count": "Källor: {count}",
+        "change_sources": "Ändra källor",
+        "no_targets": "Inga mål valda",
+        "start_search_title": "Inget att visa ännu",
+        "start_search": "Välj områden, enheter, entiteter eller etiketter för att se deras historik",
+        "no_results_title": "Inga resultat hittades",
+        "no_results": "Ingen historik för det aktuella valet. Prova att ändra målen, filtren eller tidsintervallet.",
+        "add_all": "Lägg till alla entiteter",
+        "download_data": "Ladda ner data",
+        "download_data_error": "Kunde inte ladda ner data",
+        "add_card": "Lägg till aktuell vy som kort",
+        "add_card_error": "Kunde inte lägga till kort",
+        "error_no_data": "Du måste först välja några datakällor."
       },
       "marketplace": {
+        "title": "Marknadsplats",
+        "not_loaded": "Marknadsplatsen är inte tillgänglig. Den laddas inte i återställningsläge eller om den misslyckades att starta; kontrollera Home Assistant-loggarna för mer information.",
+        "load_failed": "Marknadsplatsen kunde inte ladda sina data: {error}",
         "warning": {
+          "title": "Innan du installerar från marknadsplatsen",
+          "intro": "Marknadsplatsobjekt skapas av bidragsgivare i gemenskapen och granskas inte av Home Assistant-projektet. Behanda dem som tillägg för annan programvara.",
+          "risks_title": "Allt du installerar kan",
+          "mindful_title": "Var därför uppmärksam",
+          "understand": "Jag förstår riskerna och godkänner",
           "go_back": "Gå tillbaka",
-          "continue": "Fortsätt"
+          "continue": "Fortsätt",
+          "risks": {
+            "internet": "Ansluta till internet",
+            "data": "Dela dina data med andra",
+            "stability": "Göra Home Assistant långsammare eller få det att krascha"
+          },
+          "mindful": {
+            "read": "Läs dokumentationen och förstå vad objektet ändrar.",
+            "monitor": "Håll ett öga på ditt system efter installationen.",
+            "uninstall": "Om något går fel, avinstallera det direkt."
+          }
         },
         "common": {
           "install": "Installera",
+          "learn_more": "Läs mer",
           "reload": "Ladda om",
           "repository": "Repo",
           "retry": "Försök igen",
           "show": "Visa information",
+          "unknown_error": "Okänt fel, kontrollera Home Assistant-loggarna",
+          "uninstall": "Avinstallera",
           "type": {
             "integration": "Integrationstest",
             "plugin": "Översikt",
@@ -10107,14 +11677,33 @@
           }
         },
         "dashboard": {
+          "search": "Sök i {number} {number, plural,\n  one {repository}\n  other {repositories}\n}",
+          "empty_header": "Inget i Marknadsplatsen ännu",
+          "empty_text": "Marknadsplatsen hämtar sin lista från gemenskapskatalogen, som ännu inte kunnat nås. Listan visas här när den har laddats.",
+          "no_data": "Inga repository som matchar sökningen och filtren",
           "repository_not_found": "Repository hittades inte"
         },
+        "custom_repositories": {
+          "title": "Anpassade repository",
+          "github": "GitHub-repository",
+          "no_repositories": "Du har ännu inte lagt till några repository från en länk.",
+          "remove_title": "Vill du ta bort {name} från listan?",
+          "remove_text": "Det visas inte längre i Marknadsplatsen. Du kan lägga till det igen senare.",
+          "remove_installed": "Avinstallera det först"
+        },
         "github": {
-          "connect": "Anslut GitHub"
+          "connect": "Anslut GitHub",
+          "add_repository_needs_github": "Anslut till GitHub för att lägga till det anpassade repositoryt {repository}; öppna sedan länken igen.",
+          "rate_limited_title": "GitHub-gränsen nådd",
+          "rate_limited": "GitHub begränsar hur ofta Marknadsplatsen kan nå det utan en GitHub-anslutning. Försök igen senare eller anslut till GitHub för en högre gräns."
         },
         "column": {
           "name": "Repositorynamn",
+          "downloads": "Nedladdningar",
+          "stars": "Stjärnor",
+          "icon": "Ikon",
           "installed_version": "Installerad version",
+          "available_version": "Tillgänglig version",
           "status": "Status för underlaget",
           "type": "Typ",
           "source": "Källa",
@@ -10127,36 +11716,165 @@
           "source": "Källa"
         },
         "dialog_custom_repositories": {
-          "type": "Typ"
+          "title": "Lägg till från en GitHub-länk",
+          "intro": "Lägg till något som ännu inte finns i Marknadsplatsen, direkt från dess sida på GitHub. Liksom allt i Marknadsplatsen är det skapat av gemenskapen och inte testat eller granskat av Home Assistant-projektet.",
+          "link": "GitHub-länk",
+          "link_helper": "Adressen till dess sida på GitHub, till exempel https://github.com/owner/name",
+          "type": "Typ",
+          "type_helper": "Vad det lägger till i Home Assistant. Dess dokumentation anger vanligtvis vilken typ det är.",
+          "type_unknown": "Kunde inte avgöra vad detta lägger till i Home Assistant. Välj vilken typ det är.",
+          "type_several": "Detta innehåller mer än en sorts sak. Välj vilken som ska läggas till.",
+          "no_repository": "Saknar repository",
+          "github_needed": "Att lägga till ett repository kräver en GitHub-anslutning. När du väljer Lägg till ombeds du först ansluta till GitHub."
         },
         "discover": {
-          "popular": "Populärt"
+          "title": "Gör Home Assistant till din egen",
+          "intro": "Skapade av människor i gemenskapen och delade med alla. Här är några att börja med, eller bläddra bland allt.",
+          "popular": "Populärt",
+          "updated": "Nyligen uppdaterat",
+          "see_all": "Se allt"
         },
         "tabs": {
           "discover": "Utforska",
           "browse": "Bläddra",
-          "installed": "Installerad"
+          "installed": "Installerad",
+          "updates": "{count, plural,\n  one {# uppdatering}\n  other {# uppdateringar}\n}",
+          "add_from_link": "Lägg till från länk"
         },
         "repository": {
           "status": {
-            "not_installed": "Inte installerad"
+            "not_installed": "Inte installerad",
+            "available": "Version {version} finns tillgänglig att installera.",
+            "update_available": "Uppdatering tillgänglig",
+            "pending_restart": "Omstart krävs"
           },
           "next_step": {
-            "set_up": "Konfigurera"
+            "restart": "Home Assistant behöver startas om för att börja använda {name}.",
+            "restart_button": "Starta om Home Assistant",
+            "integration_set_up": "{name} är installerad och konfigurerad.",
+            "open_integration": "Öppna integration",
+            "integration_to_set_up": "{name} är installerad. Konfigurera den för att börja använda den.",
+            "set_up": "Konfigurera",
+            "integration_without_set_up": "{name} är installerad. Den är inte konfigurerad via användargränssnittet; dess dokumentation förklarar hur du konfigurerar och använder den.",
+            "plugin": "{name} är installerad och lagd till i dina instrumentpanelresurser. Lägg till den på en instrumentpanel från instrumentpanelredigeraren.",
+            "theme": "{name} är installerad. Välj den i din profil för att använda den.",
+            "open_profile": "Öppna profil",
+            "template": "{name} är installerad. Dess dokumentation förklarar hur du använder den i dina mallar."
+          },
+          "version_installed": "Version {version} installerad",
+          "version_update": "Version {installed} installerad, {version} tillgänglig",
+          "requires_homeassistant": "Den senaste versionen kräver Home Assistant {version} eller nyare.",
+          "requires_newer_homeassistant": "Den senaste versionen kräver en nyare version av Home Assistant.",
+          "earlier_version_hint": "Uppdatera Home Assistant, eller välj en äldre version med Inställer in annan version i menyn.",
+          "community": {
+            "title": "Skapat av gemenskapen",
+            "made_by": "Skapat av {authors}, {count, plural,\n  one {en av många personer}\n  other {några av många personer}\n} som delar sitt arbete med Home Assistant-gemenskapen. Det är inte testat eller granskat av Home Assistant-projektet.",
+            "made_by_community": "Skapat av en av många personer som delar sitt arbete med Home Assistant-gemenskapen. Det är inte testat eller granskat av Home Assistant-projektet.",
+            "last_change": "Senaste ändringen på GitHub {time}",
+            "downloads": "{number, plural,\n  one {Hämtat {count} gång}\n  other {Hämtat {count} gånger}\n}",
+            "stars": "{number, plural,\n  one {{count} stjärna på GitHub}\n  other {{count} stjärnor på GitHub}\n}",
+            "open_issues": "{number, plural,\n  one {{count} öppen fråga på GitHub}\n  other {{count} öppna frågor på GitHub}\n}",
+            "no_open_issues": "Inga öppna frågor på GitHub"
+          },
+          "details": {
+            "requires": "Kräver Home Assistant {version} eller nyare",
+            "source_code": "Visa källkod",
+            "issue_tracker": "Problemspårning"
           }
         },
         "repository_status": {
+          "pending-restart": "Omstart krävs",
+          "pending-upgrade": "Uppdatering tillgänglig",
           "installed": "Installerad",
           "new": "Ny",
           "default": "Tillgängligt"
         },
         "menu": {
+          "custom_repositories": "Anpassade arkiv",
+          "dismiss": "Avvisa nya arkiv",
           "documentation": "Dokumentation"
         },
         "dialog": {
           "error": {
             "title": "Fel"
+          },
+          "reload": {
+            "description": "Du måste ladda om webbläsaren för att de uppdaterade resurserna ska användas.",
+            "confirm": "Vill du göra det nu?"
+          },
+          "uninstall": {
+            "title": "Avinstallera {name}?",
+            "message": "Detta tar bort filerna som Marketplace installerade för det."
+          },
+          "disabled": {
+            "title": "Marketplace är inaktiverad",
+            "reason": {
+              "invalid_token": "GitHub-anslutningen fungerar inte längre. Konfigurera om Marketplace-integrationen för att ansluta till GitHub igen.",
+              "rate_limit": "Gränsen för antalet anrop till GitHub API har nåtts. Marketplace fungerar igen när gränsen återställs.",
+              "removed": "Marketplace-integrationen har tagits bort.",
+              "unknown": "Marketplace är inte tillgänglig. Kontrollera Home Assistant-loggarna för mer information."
+            }
+          },
+          "in_use": {
+            "title": "{name} används",
+            "message": "{name} är fortfarande konfigurerat, och den konfigurationen körs på filerna som Marketplace installerade. Utan dem skulle det misslyckas med att laddas och lämna kvar sina enheter och entiteter. Ta bort det först, eller låt Marketplace ta bort det och avinstallera {name} åt dig.",
+            "ignored": "Ignorerad",
+            "view_integration": "Visa integration",
+            "delete_and_uninstall": "Ta bort och avinstallera",
+            "confirm_title": "Ta bort och avinstallera {name}?",
+            "confirm_message": "Detta tar bort {count, plural, one {dess post} other {dess # poster}} tillsammans med deras enheter och entiteter, och avinstallerar {name}. Detta kan inte ångras."
           }
+        },
+        "entry": {
+          "disabled": "Marknadsplatsen är inaktiverad. Aktivera den på integrationssidan för att använda den.",
+          "open_integration": "Öppna integrationssida",
+          "failed": "Marknadsplatsen kunde inte laddas. Kontrollera Home Assistant-loggarna för mer information.",
+          "failed_reason": "Marknadsplatsen kunde inte laddas: {reason}",
+          "retrying": "Marknadsplatsen kan ännu inte starta; försöker igen om ett ögonblick"
+        },
+        "my": {
+          "not_supported": "Denna omdirigering stöds inte. Kontrollera {link} för de stödda omdirigeringarna och den version där de introducerades.",
+          "faq_link": "Min Home Assistant-FAQ",
+          "error": "Ett okänt fel uppstod",
+          "repository_not_found": "Repositoryt {repository} hittades inte",
+          "add_repository_title": "Lägg till anpassat repository",
+          "add_repository_description": "Vill du lägga till det anpassade repositoryt {repository} i Marknadsplatsen?"
+        },
+        "dialog_install": {
+          "loading": "Läser in repository",
+          "already_installing": "Detta installeras redan; vänta lite.",
+          "install_failed": "Installationen misslyckades. Kontrollera Home Assistant-loggarna för detaljer.",
+          "pre_release": "Förhandsrelease",
+          "install_intro": "Detta installerar {name} version {version} i Home Assistant.",
+          "update_intro": "Detta uppdaterar {name} från version {installed} till {version}.",
+          "reinstall_intro": "Detta installerar version {version} av {name} igen.",
+          "fetching_releases": "Läser in versioner…",
+          "no_releases": "Det finns inga andra versioner att välja mellan.",
+          "release": "Version",
+          "release_warning": "För att återgå till en tidigare version är det säkrare att återställa en säkerhetskopiering.",
+          "older_version_hint": "En tidigare version kan fortfarande fungera; välj en nedan.",
+          "restart": "Home Assistant måste startas om för att börja använda den nya versionen.",
+          "lovelace_instruction": "Dina instrumentpanelsresurser hanteras i YAML, så lägg till denna resurs i din konfiguration efter installationen:",
+          "releases_failed": "Kunde inte ladda versionerna.",
+          "new_install_title": "Du installerar detta på egen risk",
+          "new_install_warning": "{repository} är skapat av {authors}. Det granskas inte och stöds inte av Home Assistant-projektet.",
+          "replaces_built_in_title": "Detta ersätter den inbyggda integrationen {domain}",
+          "replaces_built_in_warning": "{repository} använder domänen {domain}, som tillhör en integration som medföljer Home Assistant. Efter omstart läser Home Assistant in denna i stället för den inbyggda integrationen, för allt du har konfigurerat med den. Enheter och tjänster som du redan har konfigurerat kan sluta fungera. Korrigeringar och förbättringar av den inbyggda integrationen når dig inte längre via Home Assistant-uppdateringar, och Home Assistant-projektet kan inte hjälpa till med problem som den orsakar. För att återgå till den inbyggda integrationen, avinstallera den och starta om Home Assistant.",
+          "replaces_built_in_confirm": "Jag förstår att detta ersätter den inbyggda integrationen",
+          "installed_title": "{name} är installerad",
+          "installed_without_set_up": "{name} är inte konfigurerad via användargränssnittet. Dess dokumentation förklarar hur du konfigurerar och använder den. Home Assistant läser in den efter omstart.",
+          "view_documentation": "Visa dokumentation"
+        },
+        "repository_menu": {
+          "dismiss_new": "Avvisa nytt",
+          "issue_tracker": "Problemspårning",
+          "install_other_version": "Inställer in annan version",
+          "reinstall": "Installera om",
+          "update_information": "Uppdatera information"
+        },
+        "repository_source": {
+          "catalog": "Gemenskapskatalog",
+          "custom": "Anpassade arkiv"
         }
       },
       "my": {
@@ -10169,6 +11887,31 @@
         "download_app": "Klicka här för att ladda ner appen",
         "faq_link": "Min Home Assistant-FAQ",
         "error": "Ett okänt fel uppstod"
+      },
+      "media-browser": {
+        "error": {
+          "player_not_exist": "Mediespelaren {name} existerar inte"
+        }
+      },
+      "map": {
+        "edit_zones": "Redigera zoner"
+      },
+      "notfound": {
+        "no_access_title": "Ingen åtkomst",
+        "no_access_content": "Du har inte åtkomst till den här sidan. Kontakta en administratör eller ändra standardinstrumentpanelen i dina profilinställningar.",
+        "no_access_go_to_profile": "Gå till profil"
+      },
+      "custom": {
+        "external_panel": {
+          "question_trust": "Är du trygg med det externa panelen {name} vid {link}?",
+          "complete_access": "Det kommer ha åtkomst till alla data i Home Assistant.",
+          "hide_message": "Kontrollera dokumentationen för integrationen 'Custom panel' för att dölja det här meddelandet"
+        }
+      },
+      "logbook": {
+        "no_targets": "Visar all aktivitet. Lägg till mål för att avgränsa.",
+        "no_results": "Ingen aktivitet för det aktuella urvalet. Prova att ändra målen, filtren eller tidsintervallet.",
+        "error_no_data": "Ingen aktivitet för det valda målet inom det valda tidsintervallet."
       }
     },
     "errors": {
@@ -10206,17 +11949,39 @@
       "default": "standard",
       "reset_to_defaults": "Återställ till standard",
       "reset_confirmation": "Är du säker på att du vill återställa sidofältet till dess standardkonfiguration? Detta återställer det ursprungliga ordningsföljden och synligheten för alla paneler."
+    },
+    "tips": {
+      "keyboard_shortcut": "tangentbordsgenväg",
+      "key_c_tip": "Tryck på {keyboard_shortcut} 'c' på vilken sida som helst för att öppna kommandodialogen",
+      "key_e_tip": "Tryck på {keyboard_shortcut} 'e' på vilken sida som helst för att öppna entitetssökningsdialogen",
+      "key_m_tip": "Tryck på {keyboard_shortcut} 'm' på vilken sida som helst för att få länken till Min Home Assistant",
+      "key_a_tip": "Tryck på {keyboard_shortcut} 'a' på vilken sida som helst för att öppna Assist-dialogen",
+      "key_shortcut_quick_search": "Tryck på {keyboard_shortcut} '‘{modifier}+k'' på vilken sida som helst för att öppna snabb sökning"
     }
   },
   "landing-page": {
+    "header": "Förbereder Home Assistant",
+    "subheader": "Den senaste versionen av Home Assistant hämtas. Det kan ta 20 minuter eller mer.",
     "show_details": "Visa information",
     "hide_details": "Dölj information",
     "network_issue": {
+      "title": "Nätverksproblem upptäckt",
+      "error_get_network_info": "Kan inte hämta nätverksinformation",
+      "description": "Home Assistant OS har upptäckt ett nätverksproblem i din installation. Som en del av den inledande konfigurationen hämtar Home Assistant OS den senaste versionen av Home Assistant Core. Detta nätverksproblem förhindrar nedladdningen. Nätverksproblemet kan vara relaterat till DNS. Den DNS-tjänst som för närvarande används är: {dns}.",
+      "resolve_different": "För att lösa detta kan du prova en annan DNS-server. Välj ett av alternativen nedan. Alternativt kan du ändra routerns konfiguration så att den använder din egen anpassade DNS-server.",
+      "use_cloudflare": "Använd Cloudflare DNS",
+      "use_google": "Använd Google DNS",
+      "no_primary_interface": "Home Assistant OS kunde inte upptäcka en primär nätverksgränssnitt, så du kan inte definiera en DNS-server!",
       "failed": "Misslyckades",
+      "set_dns_failed": "Ett fel uppstod när DNS-servern skulle ställas in. Kontrollera loggarna för mer information och försök igen.",
       "error": "Fel"
     },
     "logs": {
+      "scroll_down_button": "Nya loggar – klicka för att bläddra ner",
+      "fetch_error": "Kunde inte hämta loggar",
       "retry": "Försök igen"
-    }
+    },
+    "error_title": "Fel vid installation av Home Assistant",
+    "error_description": "Ett fel uppstod vid installation av Home Assistant. Kontrollera loggarna för mer information."
   }
 }
