@@ -1535,104 +1535,515 @@
         },
         "zwave_js": {
           "navigation": {
-            "statistics": "统计数据"
+            "general": "Z-Wave",
+            "statistics": "统计数据",
+            "logs": "日志",
+            "visualization": "Z-Wave 可视化"
           },
           "common": {
             "network": "网络",
+            "node_id": "设备 ID",
+            "home_id": "家庭 ID",
             "source": "来源",
-            "back": "返回"
+            "back": "返回",
+            "add_node": "添加设备",
+            "remove_node": "移除外部设备",
+            "remove_a_node": "移除一个设备",
+            "rebuild_network_routes": "发现并分配新路由",
+            "in_progress_inclusion_exclusion": "Z-Wave 正在搜索设备",
+            "cancel_inclusion_exclusion": "停止搜索"
           },
           "dashboard": {
+            "network_card_title": "我的网络",
+            "show_map": "显示地图",
             "options_title": "选项",
+            "options_description": "管理网络路由并移除设备",
+            "network_info_title": "网络信息",
+            "network_info_description": "查看驱动程序、服务器和家庭 ID 详情",
+            "visualization_description": "可视化网络拓扑和设备连接",
+            "statistics_description": "查看适配器和网络通信统计信息",
+            "logs_description": "查看并下载 Z-Wave 日志",
             "analytics_title": "分析",
+            "analytics_description": "与 Z-Wave JS 共享匿名遥测数据和统计信息",
             "analytics_on": "开启",
             "analytics_off": "关闭",
+            "driver_version": "驱动程序版本",
+            "server_version": "服务器版本",
+            "home_id": "家庭 ID",
             "server_url": "服务器 URL",
+            "devices": "{count} {count,plural,other{设备}}",
+            "device_count": "{count} {count,plural,other{设备}}",
+            "entity_count": "{count} {count,plural,other{实体}}",
+            "provisioned_devices": "已配置设备",
+            "provisioned_count": "{count} {count,plural,other{已配置设备}}",
+            "not_included": "{count} 未包含",
+            "not_ready": "{count} 未就绪",
+            "devices_offline": "{count} 离线",
+            "rebuild_routes_description": "重建路由会产生大量流量，并可能在数分钟到数小时内导致性能下降",
+            "rebuild_routes_action": "重建",
+            "remove_node_description": "当设备卡在另一个网络中，且必须先将其排除才能再次包含时，此功能很有用",
             "remove_node_action": "删除",
             "nvm_backup": {
+              "title": "备份与恢复",
+              "download_backup": "下载备份",
+              "download_backup_description": "创建并下载您的 Z-Wave 适配器的备份",
               "download_action": "下载",
-              "restore_action": "恢复"
+              "restore_backup": "从备份恢复",
+              "restore_backup_description": "将先前下载的备份恢复到您的 Z-Wave 适配器",
+              "restore_action": "恢复",
+              "backup_failed": "备份下载失败",
+              "restore_complete": "备份已恢复",
+              "restore_failed": "备份恢复失败",
+              "creating": "正在创建备份",
+              "restoring": "正在恢复备份",
+              "migrate": "迁移适配器",
+              "migrate_description": "将您的 Z-Wave 网络迁移到另一台适配器",
+              "migrate_action": "迁移"
+            },
+            "data_collection": {
+              "title": "Z-Wave JS 分析",
+              "info": "启用向 Z-Wave JS 组织报告匿名遥测数据和统计信息。这些数据将用于聚焦开发工作并改善用户体验。关于所收集数据及其使用方式的信息，包括所收集数据示例，可在 {documentation_link} 中查看。",
+              "documentation_link": "Z-Wave JS 数据收集文档",
+              "toggle_title": "数据报告",
+              "toggle_description": "与 Z-Wave JS 共享匿名遥测数据和统计信息"
+            },
+            "statistics": {
+              "title": "适配器统计信息",
+              "messages_tx": {
+                "label": "发送消息数",
+                "tooltip": "成功发送到适配器的消息数量"
+              },
+              "messages_rx": {
+                "label": "接收消息数",
+                "tooltip": "适配器成功接收到的消息数量"
+              },
+              "messages_dropped_tx": {
+                "label": "丢弃的发送消息数",
+                "tooltip": "来自适配器的、被主机丢弃的消息数量"
+              },
+              "messages_dropped_rx": {
+                "label": "丢弃的接收消息数",
+                "tooltip": "因无法发送而丢弃的传出消息数量"
+              },
+              "nak": {
+                "label": "NAK",
+                "tooltip": "适配器未接受的消息数量"
+              },
+              "can": {
+                "label": "CAN",
+                "tooltip": "向适配器发送消息时发生冲突的次数"
+              },
+              "timeout_ack": {
+                "label": "ACK 超时",
+                "tooltip": "传输尝试中未从适配器收到 ACK 的次数"
+              },
+              "timeout_response": {
+                "label": "响应超时",
+                "tooltip": "传输尝试中适配器响应未及时到达的次数"
+              },
+              "timeout_callback": {
+                "label": "回调超时",
+                "tooltip": "传输尝试中适配器回调未及时到达的次数"
+              }
             }
           },
           "device_info": {
+            "zwave_info": "Z-Wave 信息",
+            "node_id": "ID",
             "node_ready": "就绪",
             "device_config": "配置",
+            "reinterview_device": "重新访谈",
+            "rebuild_routes": "重建路由",
             "update_firmware": "更新",
+            "highest_security": "最高安全级别",
+            "hard_reset_controller": "恢复出厂设置",
             "unknown": "未知",
+            "zwave_plus": "Z-Wave Plus",
             "zwave_plus_version": "版本号：{version}",
-            "node_statistics": "统计数据"
+            "node_statistics": "统计数据",
+            "custom_device_config": "此设备使用的是 Z-Wave JS 未提供的自定义设备配置文件。如果希望使用 Z-Wave JS 提供的默认设备配置，必须从 Z-Wave JS 读取的文件夹中移除该自定义设备配置文件。"
           },
           "route_statistics": {
             "route_failed_between": {
+              "label": "路由在以下节点之间失败",
+              "tooltip": "最近传输失败的节点之间",
               "not_applicable": "暂不可用"
+            },
+            "protocol": {
+              "label": "协议",
+              "tooltip": "此路由所使用的协议",
+              "protocol_data_rate": {
+                "ZWave_9k6": "Z-Wave",
+                "ZWave_40k": "Z-Wave",
+                "ZWave_100k": "Z-Wave",
+                "LongRange_100k": "Z-Wave 长距离"
+              }
+            },
+            "data_rate": {
+              "label": "数据速率",
+              "tooltip": "此路由所用数据速率",
+              "protocol_data_rate": {
+                "ZWave_9k6": "9.6 kbps",
+                "ZWave_40k": "40 kbps",
+                "ZWave_100k": "100 kbps",
+                "LongRange_100k": "100 kbps"
+              }
+            },
+            "repeaters": {
+              "label": "中继器 + RSSI",
+              "tooltip": "作为此路由中继器的节点及其 RSSI",
+              "repeaters": "中继器设备",
+              "rssi": "RSSI",
+              "direct": "无，直接连接"
+            },
+            "rssi": {
+              "label": "RSSI",
+              "tooltip": "适配器接收到的 ACK 帧的 RSSI"
+            }
+          },
+          "node_statistics": {
+            "title": "设备统计信息",
+            "lwr": "最后可用路由",
+            "nlwr": "倒数第二个可用路由",
+            "commands_tx": {
+              "label": "发送命令数",
+              "tooltip": "成功发送到节点的命令数量"
+            },
+            "commands_rx": {
+              "label": "接收命令数",
+              "tooltip": "从节点接收到的命令数量，包括对已发送命令的响应"
+            },
+            "commands_dropped_tx": {
+              "label": "丢弃的发送命令数",
+              "tooltip": "因无法发送而丢弃的传出命令数量"
+            },
+            "commands_dropped_rx": {
+              "label": "丢弃的接收命令数",
+              "tooltip": "来自节点的、被主机丢弃的命令数量"
+            },
+            "timeout_response": {
+              "label": "响应超时",
+              "tooltip": "Get 类型命令中节点响应未及时到达的次数"
+            },
+            "rtt": {
+              "label": "RTT",
+              "tooltip": "发往此节点的命令的平均往返时间，单位为毫秒"
+            },
+            "rssi": {
+              "label": "RSSI",
+              "tooltip": "此节点接收到的帧的平均 RSSI，单位为 dBm"
             }
           },
           "rssi": {
+            "unit": "dBm",
             "rssi_error": {
-              "NotAvailable": "暂不可用"
+              "NotAvailable": "暂不可用",
+              "ReceiverSaturated": "接收器饱和",
+              "NoSignalDetected": "未检测到信号"
             }
           },
           "node_config": {
+            "header": "Z-Wave 设备配置",
+            "introduction": "管理并调整所选设备的设备专用配置参数",
+            "attribution": "设备配置参数及说明由 {device_database} 提供",
+            "endpoint": "端点 {endpoint}",
+            "zwave_js_device_database": "Z-Wave JS 设备数据库",
+            "battery_device_notice": "电池设备必须处于唤醒状态才能更新其配置。请参阅设备手册，了解如何唤醒设备。",
+            "parameter_is_read_only": "此参数为只读。",
+            "between_min_max": "介于 {min} 和 {max} 之间",
+            "error_not_in_range": "数值必须介于 {min} 和 {max} 之间",
+            "error_not_numeric": "数值必须为数字",
+            "error_required": "{entity} 为必填项",
+            "error_device_not_found": "未找到设备",
+            "set_param_accepted": "参数已更新。",
+            "set_param_queued": "参数更改已排队，将在设备唤醒时更新。",
+            "set_param_error": "发生错误。",
+            "parameter": "参数",
+            "bitmask": "位掩码",
             "size": "大小",
             "value": "值",
             "format": "格式",
+            "custom_config": "自定义配置",
+            "custom_config_description": "您可以使用此部分获取/设置设备的自定义配置参数。这对于处理未完全支持的设备很有用。",
+            "get_value": "获取值",
+            "set_value": "设置值",
+            "signed": "有符号",
+            "unsigned": "无符号",
+            "enumerated": "枚举",
+            "bitfield": "位域",
             "default": "默认",
             "reset_to_default": {
+              "button_label": "重置为默认配置",
               "dialog": {
+                "title": "重置为默认值",
+                "text": "所有设备参数都将重置为默认值。",
+                "text_loading": "正在重置…",
+                "text_success": "设备配置已重置为默认值。",
+                "text_error": "将设备重置为默认值时出现问题。请检查日志！",
                 "reset": "重置",
                 "cancel": "取消"
               }
             }
           },
           "add_node": {
+            "title": "添加 Z-Wave 设备",
+            "searching_devices": "正在搜索设备",
+            "follow_device_instructions": "请按照设备随附的说明将设备置于配对模式（有时称为“加入模式”）",
+            "security_options": "安全选项",
+            "choose_inclusion_strategy": "您希望如何添加设备？",
+            "add_device_failed": "添加设备失败",
+            "inclusion_failed": "无法添加设备。",
+            "getting_device_information": "获取设备信息",
+            "saving_device": "保存设备",
+            "check_logs": "请查看日志以获取更多信息。",
+            "timeout_error": "经过 {minutes} 分钟后未找到设备。请检查设备后重试。",
             "qr": {
               "manual": {
+                "title": "手动输入二维码",
+                "text": "您可以使用另一个二维码扫描器扫描二维码，然后在此处粘贴该代码。",
                 "placeholder": "验证码"
-              }
+              },
+              "scan_code": "扫描二维码",
+              "other_add_options": "其他添加选项",
+              "invalid_code": "二维码无效 ({code})",
+              "unsupported_code": "此二维码不受支持 \"{code}\""
             },
             "configure_device": {
+              "title": "添加设备",
               "device_name": "名称",
-              "device_area": "地区"
+              "device_area": "地区",
+              "choose_network_type": "选择网络类型",
+              "long_range_description": "直接连接到 Home Assistant，以实现扩展覆盖范围，无需网状网络。",
+              "mesh_label": "网状网络",
+              "mesh_description": "设备之间互相中继信号，从而增强覆盖范围和可靠性。",
+              "add_device": "添加设备",
+              "save_device_failed": "保存新设备信息失败"
+            },
+            "select_method": {
+              "qr_code_webcam": "使用网络摄像头扫描二维码",
+              "qr_code_webcam_description": "找到设备上的二维码并扫描。",
+              "qr_code_manual": "手动输入二维码",
+              "qr_code_manual_description": "您可以使用另一个二维码扫描器扫描二维码，然后粘贴该代码。",
+              "search_device": "搜索设备",
+              "search_device_description": "使用此选项手动添加没有 SmartStart 二维码的设备。"
+            },
+            "specific_device": {
+              "title": "正在搜索设备",
+              "turn_on_device": "打开设备",
+              "turn_on_device_description": "如果您的设备已处于开启状态，可能需要先关闭再重新开启。如有疑问，请查阅设备手册。",
+              "add_another_z_wave_device": "添加另一个 Z-Wave 设备",
+              "close_description": "您可以随时关闭此屏幕，因为该过程将在后台继续。"
+            },
+            "select_strategy": {
+              "title": "选择安全策略",
+              "default_label": "尽可能采用安全方式",
+              "default_description": "纳入过程中需要用户交互。在受支持的情况下，使用 S2 可实现快速且安全的操作。允许手动选择要授予的安全密钥。必要时回退到旧版 S0 或无加密。",
+              "s0_label": "旧版安全模式",
+              "s0_description": "使用较旧的 S0 安全机制，该机制具有安全性，但由于开销较大而速度较慢。允许以安全方式纳入具备 S2 能力的设备，这些设备若使用 S2 则无法纳入。",
+              "insecure_label": "不安全",
+              "insecure_description": "不使用加密。",
+              "inclusion_strategy": "纳入策略：{strategy}"
+            },
+            "validate_dsk_pin": {
+              "title": "验证密钥",
+              "text": "在设备或手册中找到密钥，并输入 5 位 PIN 码。",
+              "placeholder": "PIN"
+            },
+            "added_insecure": {
+              "title": "设备以不安全方式添加",
+              "text": "设备 {name} 已添加到您的 Z-Wave 网络。",
+              "added_insecurely_text": "{deviceName} 已在未通过安全纳入的情况下添加。您仍可使用该设备。",
+              "try_again_text": "您可以先移除该设备，再重新添加，从而尝试再次操作。",
+              "view_device": "查看设备",
+              "low_security_reason": {
+                "0": "用户取消了安全引导过程。",
+                "1": "驱动程序中未配置所需的安全密钥。",
+                "2": "未提供用于授予安全类和/或验证 DSK 的安全 S2 用户回调（或配置信息）。",
+                "3": "在相应超时时间内未收到预期消息。",
+                "4": "控制器与节点之间的加密参数无法匹配。",
+                "5": "被纳入的节点取消了安全引导过程。",
+                "6": "PIN 不正确，因此被纳入的节点无法解码密钥交换命令。",
+                "7": "控制器与节点之间的安全密钥不匹配。",
+                "8": "发生未知错误。"
+              }
+            },
+            "grant_security_classes": {
+              "title": "安全类别",
+              "description": "设备已请求以下安全类别"
             }
           },
           "provisioned": {
+            "caption": "已配置设备",
             "name": "名称",
+            "dsk": "DSK",
+            "security_classes": "安全类别",
+            "unprovision": "取消配置",
             "included": "包含在内",
-            "active": "已激活"
+            "not_included": "未包含",
+            "confirm_unprovision_title": "移除设备？",
+            "confirm_unprovision_text": "此设备将从您的 Z-Wave 网络中永久移除。",
+            "confirm_unprovision_text_included": "此设备将从 Home Assistant 及您的 Z-Wave 网络中永久移除。",
+            "active": "已激活",
+            "load_failed": "加载已配置设备时发生未知错误。"
           },
           "security_classes": {
             "None": {
               "title": "无"
+            },
+            "S2_Unauthenticated": {
+              "title": "S2 未认证",
+              "description": "与 S2 已认证类似，但不验证设备是否正确包含"
+            },
+            "S2_Authenticated": {
+              "title": "S2 已认证",
+              "description": "示例：照明、传感器和安全系统"
+            },
+            "S2_AccessControl": {
+              "title": "S2 访问控制",
+              "description": "示例：门锁和车库门"
+            },
+            "S0_Legacy": {
+              "title": "S0 传统",
+              "description": "示例：不支持 S2 的传统门锁"
             }
           },
           "rebuild_network_routes": {
+            "title": "为您的 Z-Wave 网络重建路由",
+            "introduction": "开始在您的 Z-Wave 网络上重建路由。重建路由会使所有设备重新计算返回控制器的路由；如果您最近移动过设备或控制器，建议执行此操作。",
+            "traffic_warning": "重建过程会在 Z-Wave 网络上产生大量流量。在重建进行期间，设备可能响应缓慢（或完全无响应）。",
+            "start_rebuilding_routes": "开始重建路由",
+            "in_progress": "网络路由重建正在进行中。这需要一些时间。",
+            "run_in_background": "您可以关闭此对话框，网络路由重建将在后台继续。",
+            "stop_rebuilding_routes": "停止重建路由",
+            "rebuilding_routes_complete": "路由已重建完毕。",
+            "rebuilding_routes_failed": "路由重建失败。日志中可能有更多信息。",
+            "rebuilding_routes_cancelled": "网络路由重建已取消。",
             "progress": {
-              "failed": "{count} 执行失败"
+              "in_progress": "{count} 进行中",
+              "completed": "{count} 已完成",
+              "failed": "{count} 执行失败",
+              "skipped": "{count} 已跳过"
+            },
+            "details": {
+              "pending": "{count} 待处理设备",
+              "done": "{count} 已完成设备",
+              "failed": "{count} 失败设备",
+              "skipped": "{count} 已跳过设备",
+              "no_devices": "无设备"
             }
           },
           "update_firmware": {
+            "title": "更新设备固件",
+            "warning": "警告：如果未正确遵循制造商指导，固件更新可能导致设备变砖。Home Assistant 和 Z-Wave JS 团队对因固件更新导致的任何设备损坏不承担任何责任，若您的设备变砖，他们也无法为您提供帮助。您仍要继续吗？",
+            "warning_controller": "警告：如果使用错误的固件文件，或在固件更新完成前尝试停止该更新，固件更新可能导致适配器变砖。Home Assistant 和 Z-Wave JS 团队对因固件更新导致的任何适配器损坏不承担任何责任，若您的适配器变砖，他们也无法为您提供帮助。您仍要继续吗？",
+            "introduction": "选择您要用于更新 {device} 的固件文件。",
+            "introduction_controller": "选择您要用于更新 {device} 的固件文件。请注意，一旦开始固件更新，就必须等待更新完成。",
+            "firmware_target_intro": "为此更新选择固件目标（0 表示 Z-Wave 芯片，≥1 表示其他芯片，如果存在）。",
+            "firmware_target": "固件目标（芯片）",
+            "uploading": "正在上传 {name}。请勿关闭此对话框。",
+            "device_asleep": "设备处于休眠状态。唤醒设备以开始更新。",
+            "upload_firmware": "上传固件",
+            "upload_failed": "上传失败",
+            "begin_update": "开始固件更新",
+            "queued": "固件更新已准备好发送至 {device}，但设备处于休眠状态，请唤醒设备以开始更新。",
+            "close_queued": "如果您关闭此对话框，更新仍会在后台排队，并在设备唤醒后自动开始。",
+            "awake": "固件更新应很快开始发送至 {device}。",
+            "close": "如果您关闭此对话框，更新仍会在后台继续。",
+            "in_progress": "{device} 上的固件更新正在进行中（{progress}%）。",
+            "abort": "中止固件更新",
+            "abort_failed": "中止失败",
+            "confirm_abort": "您确定要中止 {device} 上的固件更新吗？",
             "finished_status": {
+              "success": "已成功更新 {device} 上的固件：{message}。",
+              "error": "无法更新 {device} 上的固件：{message}。",
+              "try_again": "要再次尝试固件更新，请选择您要使用的新固件文件。",
+              "done": "固件更新已完成！如果您想在此设备上再次尝试固件更新，请等待设备重新访谈完成。",
+              "done_controller": "固件更新已完成！正在重启适配器，您的网络将暂时不可用。",
               "Error_Timeout": "执行超时",
+              "Error_Checksum": "校验和错误",
+              "Error_TransmissionFailed": "传输失败",
+              "Error_InvalidManufacturerID": "制造商 ID 无效",
+              "Error_InvalidFirmwareID": "固件 ID 无效",
+              "Error_InvalidFirmwareTarget": "固件目标无效",
+              "Error_InvalidHeaderInformation": "标头信息无效",
+              "Error_InvalidHeaderFormat": "标头格式无效",
+              "Error_InsufficientMemory": "内存不足",
+              "Error_InvalidHardwareVersion": "硬件版本无效",
+              "OK_WaitingForActivation": "等待激活",
+              "OK_NoRestart": "不重启",
+              "OK_RestartPending": "待重启",
+              "Error_RetryLimitReached": "已达到重试上限",
+              "Error_Aborted": "更新被引导加载程序中止",
+              "Error_NotSupported": "不支持固件更新",
               "OK": "成功"
             }
           },
           "visualization": {
+            "controller": "控制器",
+            "node": "节点",
+            "asleep_node": "休眠节点",
+            "dead_node": "失效节点",
+            "toggle_live": "切换实时更新",
             "node_id": "节点 ID",
+            "manufacturer": "制造商",
             "model": "模型",
             "status": "状态",
             "version": "版本",
-            "area": "地区"
+            "data_rate": "数据速率",
+            "area": "地区",
+            "neighbor": "彼此在范围内",
+            "toggle_neighbors": "切换邻居连接。加载邻居数据会暂时关闭 Z-Wave 适配器。",
+            "neighbors_error": "加载邻居连接失败"
           },
           "node_status": {
-            "0": "未知"
+            "0": "未知",
+            "1": "休眠",
+            "2": "唤醒",
+            "3": "失效",
+            "4": "存活"
           },
           "credentials": {
+            "manage": "管理访问权限",
+            "dialog_title": "管理访问权限",
             "users": {
+              "title": "用户",
+              "add": "添加用户",
+              "edit": "编辑用户",
+              "delete": "删除用户",
+              "delete_all": "删除所有用户",
               "name": "名称",
               "type": "类型",
+              "no_users": "未配置用户",
+              "unnamed_user": "用户 {index}",
+              "credential_count": "{count,plural,other{# 凭据}}",
               "user_types": {
                 "general": {
-                  "label": "常规"
+                  "label": "常规",
+                  "description": "可操作锁具"
+                },
+                "programming": {
+                  "label": "编程",
+                  "description": "可对设备进行编程、管理用户，并可操作锁具"
+                },
+                "non_access": {
+                  "label": "非访问",
+                  "description": "可被识别，但无法打开锁具（仅发送事件）"
+                },
+                "duress": {
+                  "label": "胁迫",
+                  "description": "可打开锁具，但会向中枢发送警报"
+                },
+                "disposable": {
+                  "label": "一次性",
+                  "description": "可打开锁具一次，首次使用后即禁用"
+                },
+                "expiring": {
+                  "label": "过期型",
+                  "description": "可操作锁具。首次使用时，访问权限会在一定时间后失效。"
+                },
+                "remote_only": {
+                  "label": "仅远程",
+                  "description": "只能远程操作锁具"
                 }
               }
             },
@@ -1641,9 +2052,104 @@
               "password": "密码"
             },
             "credential_data": {
+              "type": "凭据类型",
               "pin_code": "PIN编码",
-              "password": "密码"
+              "password": "密码",
+              "placeholder": "{min}-{max} 个字符",
+              "placeholder_pin": "{min}-{max} 位"
+            },
+            "confirm_delete_user": "确定要删除用户 {name} 吗？此用户的所有凭据也将被删除。",
+            "confirm_delete_all_users": "确定要删除所有用户吗？所有凭据也将被删除。此操作不可撤销。",
+            "errors": {
+              "load_failed": "加载凭据信息失败",
+              "save_failed": "保存更改失败",
+              "empty_response": "设备未返回响应。请重试。",
+              "no_user_management": "此设备不支持用户管理。无法在此处管理用户和凭据。",
+              "no_compatible_credential_types": "此设备不支持任何可在此处管理的凭据类型。",
+              "no_compatible_user_types": "此设备没有可在此处管理的用户类型。无法添加新用户。",
+              "name_required": "请输入此用户的名称。",
+              "credential_required": "请输入凭据值。",
+              "credential_length": "凭据必须是 {min}-{max} 个字符。",
+              "pin_digits_only": "PIN 码只能包含数字。",
+              "add_user_failed": "无法添加用户。{message}。"
             }
+          },
+          "hard_reset_controller": {
+            "NotStarted": {
+              "title": "将适配器重置为出厂设置",
+              "body": "如果继续操作，将把适配器重置为出厂设置。因此，适配器会忘记所有已配对的设备，且此网络的所有 Z-Wave 设备都将从 Home Assistant 中移除。重置时若仍有设备与适配器保持配对状态，则这些设备在重新配对前必须经过排除流程。是否继续？"
+            },
+            "confirmation": "除非拥有适配器的备份，否则此操作无法撤销。",
+            "InProgress": {
+              "title": "正在重置适配器",
+              "body": "正在重置并重启适配器。请等待该过程完成后再关闭此对话框。"
+            },
+            "Done": {
+              "title": "适配器重置完成",
+              "body": "适配器已重置为出厂设置并已重启！现在可以关闭此对话框了。"
+            }
+          },
+          "network_status": {
+            "online": "在线",
+            "offline": "离线",
+            "online_named": "{name} 在线",
+            "offline_named": "{name} 离线"
+          },
+          "remove_node": {
+            "title": "移除设备",
+            "introduction": "根据设备状态，有两种方法可将设备从您的 Z-Wave 网络中移除。如果设备正常工作，可按照随设备提供的说明将其设为排除模式来移除设备。如果设备不可用，则可强制将其从网络中移除。",
+            "exclusion_intro": "当设备卡在另一个网络中，且必须先将其排除才能再次包含时，此功能很有用。",
+            "failed_node_intro": "{name} 无法连接到您的 Z-Wave 网络。Home Assistant 可为您强制移除设备。移除后，您可能需要对设备进行恢复出厂设置。",
+            "menu_exclude_device": "移除正常工作的设备",
+            "menu_remove_device": "强制移除不可用的设备",
+            "start_exclusion": "开始排除",
+            "cancel_exclusion": "取消排除",
+            "ready_to_remove": "准备移除设备。",
+            "follow_device_instructions": "请遵循随设备提供的说明。",
+            "trigger_device_exclusion": "要在设备上触发排除：",
+            "removing_device": "正在移除设备",
+            "exclusion_failed": "发生错误。请查看日志以获取更多信息。",
+            "exclusion_finished": "设备 {id} 已从您的 Z-Wave 网络中移除。"
+          },
+          "reinterview_node": {
+            "title": "重新访谈 Z-Wave 设备",
+            "introduction": "对您 Z-Wave 网络中的设备进行重新访谈。如果设备缺少功能或功能不正确，请使用此功能。",
+            "battery_device_warning": "开始重新访谈前，您需要唤醒电池供电的设备。有关如何唤醒设备的说明，请参阅设备手册。",
+            "run_in_background": "您可以关闭此对话框，访谈将在后台继续。",
+            "start_reinterview": "开始重新访谈",
+            "in_progress": "正在对设备进行访谈。这可能需要一些时间。",
+            "interview_failed": "设备访谈失败。日志中可能包含更多信息。",
+            "interview_complete": "设备访谈完成。"
+          },
+          "rebuild_node_routes": {
+            "title": "为 Z-Wave 设备重建路由",
+            "introduction": "在 {device} 与适配器之间分配新路由。如果您最近移动过设备或适配器，此操作可能有助于解决通信问题。",
+            "traffic_warning": "路由重建过程会在 Z-Wave 网络上产生大量流量。重建进行期间，设备响应可能变慢（或完全无响应）。",
+            "start_rebuilding_routes": "为设备重建路由",
+            "rebuilding_routes_failed": "{device} 路由无法重建。",
+            "rebuilding_routes_failed_check_logs": "日志中可能有更多信息。",
+            "rebuilding_routes_complete": "{device} 路由已重建。",
+            "in_progress": "{device} 路由重建正在进行中。",
+            "routes_rebuild_in_progress": "Z-Wave 路由重建已在进行中。请等待其完成，再为单个设备重建路由。"
+          },
+          "logs": {
+            "caption": "日志",
+            "title": "Z-Wave 日志",
+            "log_level": "日志级别",
+            "subscribed_to_logs": "已订阅 Z-Wave 日志消息…",
+            "log_level_changed": "日志级别已更改为：{level}",
+            "download_logs": "下载日志"
+          },
+          "protocol_data_rate": {
+            "0": "未指定",
+            "1": "Z-Wave 9.6 kbps",
+            "2": "Z-Wave 40 kbps",
+            "3": "Z-Wave 100 kbps",
+            "4": "长距离 100 kbps"
+          },
+          "picker": {
+            "title": "选择 Z-Wave 网络",
+            "no_entries": "未配置 Z-Wave 网络。请先设置 Z-Wave 集成。"
           }
         },
         "logs": {
@@ -3880,8 +4386,43 @@
           }
         },
         "labs": {
+          "caption": "实验功能",
+          "custom_integration": "自定义集成",
+          "empty": {
+            "title": "无可用预览功能",
+            "description": "目前没有可供尝试的预览功能。请在未来版本中再次查看，获取新功能！"
+          },
+          "description": "预览新功能",
+          "description_enabled": "预览功能已启用",
+          "intro_title": "Home Assistant 实验功能",
+          "intro_subtitle": "预览即将推出的功能",
+          "intro_description": "Home Assistant 实验功能让您可以预览我们正在积极开发的新功能。这些功能稳定且完全可用，但可能尚未包含我们设想的完整功能集。我们仍在根据您的反馈完善设计和方案。",
+          "intro_warning": "预览功能可能会在后续版本中发生变化，或被不同的解决方案取代。",
+          "learn_more": "了解更多",
+          "provide_feedback": "提供反馈",
+          "report_issue": "报告问题",
           "enable": "启用",
-          "disable": "禁用"
+          "disable": "禁用",
+          "enable_title": "是否启用预览功能？",
+          "enable_confirmation": "此预览功能稳定，但可能会根据反馈演变。启用它可能会影响您的设置，且禁用后更改可能仍会保留。",
+          "disable_title": "是否禁用预览功能？",
+          "disable_confirmation": "这将禁用预览功能，但在其启用期间所做的更改可能仍会影响您的设置。",
+          "enabled_success": "预览功能已启用",
+          "disabled_success": "预览功能已禁用",
+          "enable_failed": "启用预览功能失败：{error}",
+          "disable_failed": "禁用预览功能失败：{error}",
+          "progress": {
+            "creating_backup": "正在创建备份",
+            "backing_up_before_enabling": "在启用 Home Assistant 实验功能之前，正在对 Home Assistant 进行备份",
+            "backing_up_before_disabling": "在禁用 Home Assistant 实验功能之前，正在对 Home Assistant 进行备份"
+          },
+          "create_backup": {
+            "automatic": "启用前自动备份",
+            "automatic_description_last": "上次自动备份 {relative_time}。",
+            "automatic_description_none": "尚无自动备份。",
+            "manual": "启用前创建手动备份",
+            "manual_description": "包含 Home Assistant 设置和历史记录。"
+          }
         },
         "generic": {
           "headers": {
@@ -6002,21 +6543,112 @@
           "what_to_add": "您想添加什么？",
           "confirm_add_discovered": "要添加这些已发现的设备吗？",
           "config_entry": {
+            "devices": "{count} {count,plural,other{设备}}",
+            "entities": "{count} {count,plural,other{实体}}",
+            "services": "{count} {count,plural,other{服务}}",
+            "entries": "{count} {count,plural,other{条目}}",
+            "no_devices_or_entities": "无设备或实体",
+            "devices_without_subentry": "不属于子条目的设备",
+            "copy": "复制条目 ID",
             "rename": "重命名",
+            "device": {
+              "enable": "启用设备",
+              "disable": "禁用设备",
+              "confirm_disable_title": "禁用设备？",
+              "confirm_disable_message": "确定要禁用 {name} 及其所有实体吗？",
+              "configure": "配置设备",
+              "edit": "编辑设备",
+              "delete": "移除设备"
+            },
             "configure": "配置",
+            "system_options": "系统选项",
             "documentation": "文档",
+            "download_diagnostics": "下载诊断信息",
+            "disable_debug_logging": "禁用调试日志记录",
+            "known_issues": "已知问题",
             "delete": "删除",
+            "delete_confirm_title": "删除 {title}？",
+            "delete_confirm_text": "其设备和实体将被永久删除。",
+            "enable_debug_logging": "启用调试日志记录",
+            "reconfigure": "重新配置",
             "reload": "重新加载",
+            "restart_confirm": "重启 Home Assistant 以完成此集成的移除",
+            "reload_confirm": "集成已重新加载",
+            "reload_restart_confirm": "重启 Home Assistant 以完成此集成的重新加载",
+            "disable_restart_confirm": "重启 Home Assistant 以完成此集成的禁用",
+            "enable_restart_confirm": "重启 Home Assistant 以完成此集成的启用",
+            "disable_confirm_title": "禁用 {title}？",
+            "disable_confirm_text": "其设备和实体将被禁用。",
+            "disable_error": "集成的启用或禁用操作失败",
+            "manuf": "由 {manufacturer} 提供",
+            "via": "通过以下方式连接：",
+            "part_of": "属于",
+            "firmware": "固件：{version}",
+            "hardware": "硬件：{version}",
             "version": "版本号：{version}",
+            "serial_number": "序列号：{serial_number}",
+            "unnamed_entry": "未命名条目",
+            "unknown_via_device": "未知设备",
+            "area": "位于 {area}",
+            "no_area": "无区域",
+            "check_the_logs": "查看日志",
+            "custom_integration": "自定义集成",
+            "helper": "辅助项",
+            "legacy_integration": "旧版集成",
+            "custom_overwrites_core": "替换核心组件的自定义集成",
+            "depends_on_cloud": "需要互联网连接",
+            "yaml_only": "此集成无法通过界面设置",
+            "no_config_flow": "此集成并非通过界面设置",
+            "disabled_polling": "已禁用自动轮询以获取更新数据",
+            "debug_logging_enabled": "已启用调试日志记录",
+            "debug_logging_enabled_description": "来自此集成的额外详情正写入日志。复现问题后，请将其禁用。如果日志文件下载可用，Home Assistant 将下载日志以用于您的问题报告。保持开启可能会拖慢 Home Assistant 并占满日志空间。",
+            "show_logs": "显示日志",
             "state": {
               "loaded": "已加载",
+              "setup_error": "设置失败",
+              "migration_error": "迁移错误",
+              "setup_retry": "设置失败，将重试",
               "not_loaded": "未加载",
-              "setup_in_progress": "正在初始化"
+              "failed_unload": "卸载失败",
+              "setup_in_progress": "正在初始化",
+              "unload_in_progress": "正在卸载"
             },
             "not_loaded": "未加载",
             "setup_in_progress": "正在初始化",
             "disable": {
-              "disabled": "已禁用"
+              "disabled": "已禁用",
+              "disabled_cause": "由 {cause} 禁用",
+              "disabled_by": {
+                "user": "用户",
+                "integration": "集成",
+                "device": "设备"
+              }
+            },
+            "open_configuration_url": "访问设备",
+            "bronze_quality": "青铜级质量",
+            "silver_quality": "白银级质量",
+            "gold_quality": "黄金级质量",
+            "platinum_quality": "白金级质量",
+            "application_credentials": {
+              "delete_title": "应用程序凭据",
+              "delete_prompt": "是否还要删除此集成的应用程序凭据？",
+              "delete_detail": "如果删除它们，再次设置集成时需要输入凭据。如果保留它们，再次设置集成时会自动使用这些凭据，也可以从“应用程序凭据”菜单访问它们。",
+              "delete_error_title": "删除应用程序凭据失败",
+              "dismiss": "保留",
+              "learn_more": "了解更多关于应用程序凭据的信息"
+            },
+            "marketplace_uninstall": {
+              "title": "还要卸载 {name} 吗？",
+              "text": "{name} 来自应用市场。其文件会保留在系统中，而且在您卸载它之前，应用市场会持续检查更新。",
+              "confirm": "卸载",
+              "dismiss": "保留",
+              "failed": "卸载失败。请查看 Home Assistant 日志以了解详情。"
+            },
+            "live_log": {
+              "title": "实时日志",
+              "waiting": "正在等待来自 {integration} 的日志消息…",
+              "unsupported": "此版本的 Home Assistant 无法流式传输日志。",
+              "no_matches": "没有日志行匹配搜索条件"
             }
           },
           "configure": "配置",
@@ -6033,16 +6665,55 @@
             "entries_helper": "辅助项",
             "entries_hardware": "硬件",
             "no_entries": "无条目",
+            "yaml_entry": "此集成未通过界面设置。您要么已在 YAML 中设置过它，要么它是由另一个集成设置的依赖项。如果要配置它，则需要在您的 configuration.yaml 文件中进行配置。",
             "attention_entries": "需关注",
-            "add_entry": "添加条目"
+            "add_entry": "添加条目",
+            "add_device": "添加设备",
+            "add_hub": "添加中枢",
+            "add_service": "添加服务",
+            "add_helper": "添加辅助项",
+            "add_hardware": "添加硬件"
           },
           "config_flow": {
             "success": "成功",
+            "device_created": "命名并分配",
+            "device_name": "设备名称",
+            "aborted": "已中止",
             "close": "关闭",
+            "finish": "完成",
+            "finish_skip": "跳过并完成",
+            "submit": "提交",
             "next": "下一步",
             "preview": "预览",
+            "yaml_only_title": "此集成无法通过界面添加",
+            "yaml_only": "您可以通过将其添加到您的 ''configuration.yaml'' 来添加此集成。更多信息请参阅文档。",
+            "open_documentation": "打开文档",
+            "no_config_flow": "此集成不支持通过界面进行配置。如果您是从 Home Assistant 网站点击此链接的，请确保运行的是最新版本的 Home Assistant。",
+            "not_all_required_fields": "并非所有必填字段都已填写。",
+            "error_saving_device": "更新设备时出错：{error}",
+            "error_saving_entity": "更新实体时出错：{error}",
+            "created_config": "已为 {name} 创建配置。",
             "error": "错误",
-            "proceed": "继续"
+            "could_not_load": "无法加载配置流程",
+            "not_loaded": "无法加载该集成，请尝试重启 Home Assistant。",
+            "supported_brand_flow": "{supported_brand} 设备的支持由 {flow_domain_name} 提供。是否继续？",
+            "missing_zwave_zigbee_title": "{integration} 尚未设置",
+            "missing_zwave_zigbee": "要添加 {brand} 设备，您首先需要设置好 {supported_hardware_link} 和 {integration} 集成。如果您已有硬件，则可以继续设置 {integration}。",
+            "missing_matter": "要添加 {brand} 设备，您首先需要设置好 {integration} 集成和 {supported_hardware_link}。是否继续设置 {integration}？",
+            "supported_hardware": "受支持的硬件",
+            "proceed": "继续",
+            "single_config_entry_title": "此集成仅允许一个配置",
+            "show_integration": "显示集成",
+            "single_config_entry": "{integration_name} 仅支持一个配置。无需添加其他配置。",
+            "external_step": {
+              "description": "此步骤需要您访问外部网站才能完成。",
+              "open_site": "打开网站"
+            },
+            "loading": {
+              "loading_flow": "请稍候，正在为 {integration} 启动配置向导",
+              "loading_step": "正在为 {integration} 加载下一步",
+              "fallback_title": "该集成"
+            }
           },
           "ignore": {
             "ignore": "忽略",
@@ -6056,29 +6727,56 @@
           }
         },
         "users": {
+          "caption": "用户",
+          "description": "管理 Home Assistant 用户账户",
+          "users_privileges_note": "用户组功能仍在开发中。该用户将无法通过界面管理实例。我们仍在审核所有管理 API 端点，以确保它们正确限制对管理员的访问。",
           "is_not_active": "已禁用",
+          "is_system": "系统用户",
+          "is_local": "本地用户",
           "is_owner": "所有者",
           "picker": {
             "headers": {
+              "name": "显示名称",
               "username": "用户名",
               "group": "组",
               "system": "系统",
-              "is_active": "已激活"
-            }
+              "is_active": "已激活",
+              "local": "本地",
+              "icon": "图标"
+            },
+            "add_user": "添加用户",
+            "load_failed": "加载用户时发生未知错误。"
           },
           "editor": {
+            "caption": "查看用户",
+            "name": "显示名称",
             "username": "用户名",
             "password": "密码",
             "change_password": "更改密码",
+            "change_username": "更改用户名",
+            "activate_user": "激活用户",
+            "deactivate_user": "停用用户",
+            "delete_user": "删除用户",
             "update_user": "更新",
             "id": "ID",
             "owner": "所有者",
+            "admin": "管理员",
+            "admin_description": "管理员可以管理用户、设备、自动化和仪表板。",
             "group": "组",
             "active": "已激活",
-            "confirm_user_deletion_title": "确定要删除 {name} 吗？"
+            "active_description": "控制用户是否可以登录",
+            "local_access_only": "仅本地访问",
+            "local_access_only_description": "只能从本地网络登录",
+            "system_generated": "系统用户",
+            "system_generated_read_only_users": "系统用户无法更新。",
+            "unnamed_user": "未命名用户",
+            "confirm_user_deletion_title": "确定要删除 {name} 吗？",
+            "confirm_user_deletion_text": "此用户将被永久删除。"
           },
           "add_user": {
+            "caption": "添加用户",
             "password": "密码",
+            "password_confirm": "确认密码",
             "password_not_match": "两次输入的密码不一致",
             "local_only": "仅本地",
             "create": "创建"
@@ -6086,142 +6784,609 @@
           "change_password": {
             "caption": "更改密码",
             "new_password": "新密码",
+            "password_confirm": "确认密码",
             "change": "更改",
-            "password_no_match": "两次输入的密码不一致"
+            "password_no_match": "两次输入的密码不一致",
+            "password_changed": "密码已成功更改。"
           },
           "change_username": {
-            "change": "更改"
+            "caption": "更改用户名",
+            "new_username": "新用户名",
+            "change": "更改",
+            "username_changed": "用户名已成功更改。",
+            "failed": "更改用户名失败"
           }
         },
         "mqtt": {
-          "publish": "发布"
+          "title": "MQTT",
+          "option_flow": "MQTT 选项",
+          "option_flow_description": "设置发现选项",
+          "config_flow": "连接",
+          "config_flow_description": "代理连接设置",
+          "not_configured_title": "MQTT 尚未设置",
+          "not_configured_description": "将 Home Assistant 连接到 MQTT 代理，以发布和监听消息。",
+          "set_up": "设置 MQTT",
+          "status_online": "在线",
+          "status_offline": "离线",
+          "my_network_title": "我的网络",
+          "devices": "{count,plural,other{# 个设备}}",
+          "device_count": "{count,plural,other{# 个设备}}",
+          "entity_count": "{count,plural,other{# 个实体}}",
+          "description_publish": "发布数据包",
+          "topic": "主题",
+          "payload": "载荷（允许使用模板）",
+          "publish": "发布",
+          "description_listen": "监听主题",
+          "json_formatting": "格式化 JSON 内容",
+          "listening_to": "正在监听",
+          "subscribe_to": "要订阅的主题",
+          "start_listening": "开始监听",
+          "stop_listening": "停止监听",
+          "message_received": "在 {topic} 上于 {time} 接收到消息 {id}：",
+          "qos": "QoS",
+          "retain": "保留"
         },
         "infrared": {
+          "title": "红外",
+          "status_online": "在线",
           "status_warning": "警告",
+          "status_offline": "离线",
+          "devices_online_summary": "{online}/{total} 台设备在线",
+          "my_devices": "我的设备",
+          "devices_count": "{count} {count,plural,other{设备}}",
+          "devices_navigation": "设备",
           "name": "名称",
           "type": "类型",
-          "last_used": "最近使用"
+          "last_used": "最近使用",
+          "no_devices": "未找到红外代理"
         },
         "zeroconf": {
           "name": "名称",
-          "type": "类型"
+          "type": "类型",
+          "port": "端口",
+          "ip_addresses": "IP 地址",
+          "properties": "属性",
+          "discovery_information": "发现信息",
+          "copy_to_clipboard": "复制到剪贴板",
+          "no_devices_found": "未找到匹配的 Zeroconf 发现结果"
         },
         "zha": {
           "common": {
+            "clusters": "集群",
+            "manufacturer_code_override": "制造商代码覆盖",
             "value": "值"
           },
           "configuration_page": {
+            "status_title": "状态",
+            "status_online": "在线",
+            "status_offline": "离线",
+            "devices": "{count} {count,plural,other{设备}}",
+            "devices_offline": "{count} 离线",
+            "device_count": "{count} {count,plural,other{设备}}",
+            "entity_count": "{count} {count,plural,other{实体}}",
+            "group_count": "{count} {count,plural,other{组}}",
+            "show_map": "显示地图",
+            "update_button": "更新配置",
+            "download_backup": "下载备份",
+            "download_backup_description": "将您的 Zigbee 网络配置保存到文件",
             "download_backup_action": "下载",
+            "backup_failed": "创建备份失败",
+            "backup_incomplete_title": "备份不完整",
+            "backup_incomplete_text": "已创建备份，但备份不完整，无法恢复。这是您适配器固件的一项限制。",
+            "migrate_radio": "迁移适配器",
+            "migrate_radio_description": "将您的 Zigbee 网络迁移到另一台适配器",
+            "migrate_radio_action": "迁移",
+            "group_members_assume_state_label": "假设组状态",
+            "enable_identify_on_join_label": "加入时识别",
+            "default_light_transition_label": "灯光过渡时间",
+            "enhanced_light_transition_label": "平滑通电过渡",
+            "light_transitioning_flag_label": "过渡期间防止滑块跳动",
+            "consider_unavailable_mains_label": "此后将市电供电设备视为不可用",
+            "consider_unavailable_battery_label": "此后将电池供电设备视为不可用",
+            "enable_mains_startup_polling_label": "启动时刷新市电供电设备状态",
+            "my_network_title": "我的网络",
             "options_title": "选项",
+            "options_description": "配置设备行为和网络超时",
+            "network_info_title": "网络信息",
+            "network_info_description": "查看信道和协调器详情",
+            "backup_restore_title": "备份与恢复",
+            "backup_restore_description_short": "下载或迁移您的 Zigbee 网络备份",
+            "backup_restore_description": "备份或恢复您的 Zigbee 适配器。备份仅包含您的网络信息。",
+            "group_members_assume_state_description": "组实体的状态乐观地基于其成员的状态",
+            "enable_identify_on_join_description": "设备加入网络时显示识别效果",
+            "channel_description": "网络使用的 Zigbee 信道",
+            "default_light_transition_description": "灯光变化的默认过渡时间，以秒为单位",
+            "enhanced_light_transition_description": "灯光直接淡入所选颜色或色温，不会短暂闪烁旧设置",
+            "light_transitioning_flag_description": "灯光渐变期间将亮度滑块保持在所选水平，以免滑块乱跳",
+            "consider_unavailable_mains_description": "设备停止响应后，需等待多久才将市电供电设备显示为不可用",
+            "consider_unavailable_battery_description": "设备停止响应后，需等待多久才将电池供电设备显示为不可用",
+            "enable_mains_startup_polling_description": "在 Home Assistant 启动时获取市电供电设备的当前状态",
+            "channel_label": "信道",
+            "radio_type": "无线电类型",
+            "serial_port": "串行端口",
+            "baudrate": "波特率",
             "custom_seconds": "自定义",
-            "timeout_custom": "自定义"
-          },
-          "device_page": {
-            "tabs": {
-              "signature": "签名"
+            "timeout_30_min": "30分钟{default}",
+            "timeout_1_hour": "1小时{default}",
+            "timeout_2_hours": "2小时{default}",
+            "timeout_6_hours": "6小时{default}",
+            "timeout_12_hours": "12小时{default}",
+            "timeout_24_hours": "24小时{default}",
+            "timeout_default": "默认",
+            "timeout_custom": "自定义",
+            "change_channel": "更改信道",
+            "channel_dialog": {
+              "title": "正在使用多协议应用",
+              "text": "Zigbee 与 Thread 共用同一适配器，且必须使用相同信道。请通过硬件菜单重新配置多协议，以同时更改两个网络的信道。"
             }
           },
-          "clusters": {
+          "device_page": {
+            "heading": "管理 Zigbee 设备",
+            "information": "设备信息",
+            "ieee": "IEEE",
+            "nwk": "NWK",
+            "bindings_error": "加载绑定选项失败",
+            "no_bindings": "未找到可绑定的设备或组",
+            "not_found": "Zigbee 设备未找到",
             "tabs": {
+              "clusters": "集群",
+              "bindings": "绑定",
+              "signature": "签名",
+              "neighbors": "邻居"
+            },
+            "tab_descriptions": {
+              "signature": "查看此设备的原始 Zigbee 签名。",
+              "neighbors": "查看此设备上报的相邻 Zigbee 设备。"
+            }
+          },
+          "add_device": "添加设备",
+          "clusters": {
+            "header": "集群",
+            "change_cluster": "更改集群",
+            "cluster_description": "端点 ID：{endpoint} · ID：{id} · 类型：{type}",
+            "load_failed": "加载集群失败",
+            "no_clusters": "未找到集群",
+            "tabs": {
+              "attributes": "属性",
               "commands": "命令"
             }
           },
           "device_pairing_card": {
-            "CONFIGURED_status_text": "正在初始化"
+            "PAIRED": "已发现设备",
+            "PAIRED_status_text": "正在开始访谈",
+            "INTERVIEW_COMPLETE": "访谈完成",
+            "INTERVIEW_COMPLETE_status_text": "正在配置",
+            "CONFIGURED": "配置完成",
+            "CONFIGURED_status_text": "正在初始化",
+            "INITIALIZED": "初始化完成",
+            "INITIALIZED_status_text": "设备已准备好使用"
           },
           "groups": {
-            "endpoint": "端点"
+            "add_group": "创建组",
+            "caption": "组",
+            "groups": "组",
+            "group_id": "组ID",
+            "members": "设备",
+            "group_info": "组信息",
+            "group_details": "以下是所选 Zigbee 组的所有详细信息。",
+            "group_not_found": "未找到组！",
+            "add_members": "添加设备",
+            "remove_members": "移除设备",
+            "removing_members": "正在移除设备",
+            "no_members": "此组没有设备",
+            "no_devices_found": "未找到设备",
+            "no_devices_to_add": "没有可添加的设备",
+            "no_entities": "无实体",
+            "entity_count": "{count} 个实体",
+            "entity_count_plural": "{count} 个实体",
+            "open_device": "打开设备",
+            "create_group_details": "输入所需详细信息以创建新的 Zigbee 组",
+            "group_name_placeholder": "组名称",
+            "group_id_placeholder": "组ID（可选）",
+            "create_group": "创建组",
+            "create": "创建组",
+            "creating_group": "正在创建组",
+            "delete": "删除组",
+            "endpoint": "端点",
+            "associated_entities": "关联实体",
+            "no_associated_entities": "此端点没有关联实体",
+            "load_failed": "加载组时发生未知错误。"
           },
           "visualization": {
+            "header": "Zigbee 可视化",
+            "caption": "可视化",
+            "refresh_topology": "刷新拓扑",
+            "device": "设备",
+            "device_type": "设备类型",
+            "device_not_in_db": "设备不在 'zigbee.db' 中",
             "area": "地区",
-            "coordinator": "协调员"
+            "coordinator": "协调员",
+            "router": "路由器",
+            "end_device": "终端设备",
+            "offline": "离线"
           },
           "neighbors": {
             "name": "名称",
-            "depth": "深度"
+            "lqi": "LQI",
+            "relationship": "关系",
+            "depth": "深度",
+            "load_failed": "加载邻居失败",
+            "no_neighbors": "未找到邻居"
+          },
+          "add_device_page": {
+            "spinner": "正在搜索 Zigbee 设备…",
+            "pairing_mode": "请确保设备处于配对模式。请查看设备说明或 {documentation_link} 中的相关说明，了解如何操作。",
+            "pairing_mode_link": "文档",
+            "discovered_text": "发现设备后，设备将显示在此处。",
+            "no_devices_found": "未找到设备。请确保设备处于配对模式，并在 Home Assistant 搜索期间保持设备唤醒状态。",
+            "search_again": "再次搜索"
+          },
+          "cluster_attributes": {
+            "header": "集群属性",
+            "introduction": "查看并编辑集群属性。",
+            "attributes_of_cluster": "所选集群的属性",
+            "read_zigbee_attribute": "读取属性",
+            "write_zigbee_attribute": "写入属性"
+          },
+          "cluster_commands": {
+            "header": "集群命令",
+            "introduction": "查看并发起集群命令。",
+            "commands_of_cluster": "所选集群的命令",
+            "issue_zigbee_command": "发起 Zigbee 命令",
+            "help_command_dropdown": "选择要交互的命令。"
+          },
+          "network": {
+            "caption": "Zigbee"
+          },
+          "device_binding": {
+            "header": "设备绑定",
+            "introduction": "将此设备绑定到另一个 Zigbee 设备，或解除其绑定。",
+            "bind": "绑定",
+            "unbind": "解除绑定",
+            "picker_label": "可绑定设备"
+          },
+          "group_binding": {
+            "header": "组绑定",
+            "introduction": "绑定和解除组绑定。",
+            "group_picker_label": "可绑定组",
+            "group_picker_help": "选择组以发起绑定命令。",
+            "cluster_selection_help": "选择要绑定到所选组的集群。",
+            "bind_button_label": "绑定组",
+            "unbind_button_label": "解除组绑定",
+            "bind_button_help": "将所选组绑定到所选设备集群。",
+            "unbind_button_help": "将所选组从所选设备集群解除绑定。"
+          },
+          "change_channel_dialog": {
+            "title": "更改 Zigbee 信道",
+            "new_channel": "新信道",
+            "change_channel": "更改信道",
+            "migration_warning_title": "实验性功能",
+            "migration_warning": "Zigbee 信道迁移为实验性功能，取决于设备支持情况。部分设备可能无法迁移。所有受支持的设备完成更新可能需要长达一小时。",
+            "description": "仅在减少其他 2.4 GHz 干扰后再更改您的 Zigbee 信道，例如使用 USB 延长线，并让协调器远离 USB 3.0 设备、SSD 及附近的 Wi-Fi。",
+            "smart_explanation": "设置优化完成后，建议使用智能选项。该选项会扫描所有 Zigbee 信道并选择最佳信道，但只更改一次信道，之后不会自动切换。",
+            "channel_has_been_changed": "网络信道已更改",
+            "devices_will_rejoin": "设备将随时间重新加入网络。这可能需要几分钟。",
+            "channel_auto": "智能"
           }
         },
         "application_credentials": {
+          "caption": "应用程序凭据",
+          "description": "管理集成所使用的 OAuth 应用程序凭据",
           "editor": {
+            "caption": "添加应用程序凭据",
+            "description": "OAuth 用于向 Home Assistant 授予对其他网站上信息的安全委托访问权限，而无需透露您的个人凭据。",
+            "missing_credentials": "设置 {integration} 需要配置应用程序凭据。",
+            "missing_credentials_domain_link": "查看 {integration} 文档",
+            "view_documentation": "查看应用程序凭据文档",
             "add": "添加",
             "domain": "集成",
             "name": "名称",
-            "client_id": "OAuth 客户端 ID"
+            "client_id": "OAuth 客户端 ID",
+            "client_id_helper": "OAuth 应用程序的公共标识符",
+            "client_secret": "OAuth 客户端密钥",
+            "client_secret_helper": "OAuth 应用程序的密钥"
           },
           "picker": {
+            "add_application_credential": "添加应用程序凭据",
             "headers": {
               "name": "名称",
               "client_id": "OAuth 客户端 ID",
               "application": "集成"
+            },
+            "selected": "{number} 已选中",
+            "load_failed": "加载应用程序凭据时发生未知错误。",
+            "remove": {
+              "button": "删除应用程序凭据",
+              "confirm_title": "删除应用程序凭据？"
+            },
+            "remove_selected": {
+              "button": "删除所选项",
+              "confirm_title": "您要删除 {number} {number,plural,other{凭据}} 吗？",
+              "confirm_text": "正在被集成使用的应用程序凭据可能无法删除。",
+              "error_title": "删除应用程序凭据失败"
             }
           }
         },
         "bluetooth": {
+          "title": "Bluetooth",
+          "adapters_count": "{count} {count,plural,other{适配器}}",
+          "connections_count": "{count} {count,plural,other{连接}}",
+          "advertisements_count": "{count} {count,plural,other{广播}}",
+          "status_online": "在线",
           "status_warning": "警告",
+          "status_offline": "离线",
+          "connections_summary": "{used}/{total} 个连接处于活动状态",
+          "adapter_info_title": "Bluetooth 适配器",
+          "my_network": "我的网络",
+          "show_map": "显示地图",
+          "disabled_by_user": "已由用户禁用",
+          "manage_integration": "管理集成",
+          "option_flow": "配置 Bluetooth 选项",
+          "no_connections": "无活动连接",
+          "active_connections": "连接",
+          "no_advertisements_found": "未找到匹配的 Bluetooth 广播",
+          "no_connection_slot_allocations": "可以监听 Bluetooth 广播，但无法连接到设备",
+          "no_connection_slots": "无连接槽位",
+          "no_scanner_state_available": "无扫描器状态可用",
+          "scanner_state_unknown": "状态未知",
           "scanning_mode_none": "无",
+          "scanning_mode_active": "活动",
+          "scanning_mode_passive": "被动",
+          "scanning_mode_active_label": "主动扫描",
+          "scanning_mode_passive_label": "被动扫描",
+          "scanning_mode_auto_with_current": "自动（{current}）",
+          "scanning_mode_none_label": "不扫描",
+          "scanner_mode_mismatch": "{name} 请求了 {requested} 模式，但当前运行在 {current} 模式。扫描器状态异常，需要断电重启。",
+          "scanner_mode_mismatch_remote": "对于代理：重启设备",
+          "scanner_mode_mismatch_usb": "对于 USB 适配器：拔下后重新插入",
+          "scanner_mode_mismatch_uart": "对于 UART/板载适配器：完全断电后再通电",
           "address": "地址",
           "name": "名称",
           "source": "来源",
+          "rssi": "RSSI",
+          "source_address": "源地址",
           "updated": "更新时间",
+          "device": "设备",
+          "device_information": "设备信息",
+          "open_device": "打开设备",
+          "advertisement_data": "广播数据",
+          "manufacturer_data": "制造商数据",
+          "service_data": "服务数据",
+          "service_uuids": "服务 UUID",
+          "raw_advertisement": "原始广播",
           "area": "地区",
           "scanners": "扫描工具",
           "navigation": {
-            "connections": "连接"
-          }
+            "adapter_info": "适配器",
+            "adapter_info_description": "查看扫描模式、连接分配和适配器设置",
+            "advertisements": "广播",
+            "advertisements_description": "监控已发现的 Bluetooth 低功耗设备",
+            "connections": "连接",
+            "connections_description": "查看每个扫描器的活动 Bluetooth 连接",
+            "visualization": "可视化"
+          },
+          "known_devices": "已知设备",
+          "unknown_devices": "未知设备"
         },
         "radio_frequency": {
+          "title": "无线电频率",
+          "status_online": "在线",
+          "status_offline": "离线",
+          "devices_online_summary": "{online}/{total} 台设备在线",
+          "devices_count": "{count} {count,plural,other{设备}}",
+          "no_devices": "未找到无线电频率设备",
+          "loading_error": "加载无线电频率设备失败",
           "name": "名称",
           "type": "类型",
-          "last_used": "最近使用"
+          "frequencies": "频率",
+          "last_used": "最近使用",
+          "devices_navigation": "设备"
         },
         "serial": {
+          "title": "串行",
+          "status_ok": "所有端口已连接",
+          "status_disconnected": "端口已断开",
+          "status_summary": "{in_use}/{total} 已连接端口使用中",
+          "status_summary_disconnected": "{count} 已断开",
           "connected": "已连接",
+          "connected_description": "这些端口至少被一个集成或应用使用。",
           "available": "可用",
+          "available_description": "这些端口已连接，但未被任何集成或应用使用。",
           "disconnected": "未连接",
+          "disconnected_description": "这些端口被某个集成或应用使用，但目前未连接。",
+          "no_ports": "未找到串行端口",
+          "loading_error": "加载串行端口失败",
+          "serial_number": "序列号: {serial_number}",
+          "consumer_not_running": "{name}（未运行）",
+          "can_be_used_with": "可与 {integrations} 配合使用",
+          "discovered_by": "由 {integration} 发现，请进行设置",
+          "used_by_modbus": "由 Modbus 使用",
+          "port_information": "端口信息",
           "fields": {
-            "description": "描述"
+            "device": "设备",
+            "resolved_device": "解析后的设备",
+            "description": "描述",
+            "manufacturer": "制造商",
+            "interface_description": "接口描述",
+            "interface_number": "接口编号",
+            "serial_number": "序列号",
+            "vid": "供应商 ID",
+            "pid": "产品 ID",
+            "bcd_device": "设备修订版"
           }
         },
         "modbus": {
+          "title": "Modbus",
+          "status_summary": "{units,plural,other{# 个单元}}，在 {total,plural,other{# 个连接}} 上",
           "connections": "连接",
+          "connections_description": "每个与 Modbus 设备通信的集成都共享一个到该设备的连接。在 YAML 中配置的枢纽会保持自己的连接。",
+          "configured_in_yaml": "在 YAML 中配置",
           "state_connected": "已连接",
           "state_not_connected": "未连接",
           "state_open": "未结清",
-          "state_closed": "已关闭"
+          "state_closed": "已关闭",
+          "no_connections": "无 Modbus 连接",
+          "no_connections_description": "一旦集成开始与 Modbus 设备通信，就会打开一个连接。",
+          "loading_error": "加载 Modbus 连接失败",
+          "units": "{count,plural,other{单元 {ids}}}",
+          "view_serial_port": "在“串行”下查看此端口",
+          "transport": {
+            "tcp": "TCP",
+            "udp": "UDP",
+            "serial": "串行"
+          }
         },
         "thread": {
-          "more_info": "更多信息"
+          "other_networks": "其他网络",
+          "my_network": "首选网络",
+          "no_preferred_network": "您尚未设置首选网络。",
+          "more_info": "更多信息",
+          "add_open_thread_border_router": "添加 OpenThread 边界路由器",
+          "reset_border_router": "重置边界路由器",
+          "add_to_my_network": "添加到首选网络",
+          "default_router_not_found": "找不到用于此网络的 Android + iOS 凭据的边界路由器。",
+          "default_router": "用于 Android + iOS 凭据",
+          "set_default_router": "将路由器用于 Android + iOS 凭据",
+          "no_routers_otbr_network": "未找到边界路由器。请检查边界路由器是否已正确配置，或将其重置为出厂设置。",
+          "add_dataset_from_tlv": "从 TLV 添加数据集",
+          "add_dataset": "添加 Thread 数据集",
+          "add_dataset_label": "操作数据集 TLV",
+          "add_dataset_button": "添加数据集",
+          "confirm_reset_border_router": "重置边界路由器？",
+          "confirm_reset_border_router_text": "Home Assistant 将创建一个新的 Thread 网络。当前已加入此 Home Assistant Thread 网络的所有设备都需要重新加入。",
+          "confirm_set_dataset_border_router": "重新配置边界路由器？",
+          "confirm_set_dataset_border_router_text": "Home Assistant 将加入现有的 Thread 网络。当前已加入此 Home Assistant Thread 网络的所有设备都需要重新加入。",
+          "otbr_config_failed": "配置边界路由器失败",
+          "confirm_delete_dataset": "删除 {name} 数据集？",
+          "confirm_delete_dataset_text": "此网络将从 Home Assistant 中移除。",
+          "no_border_routers": "未找到边界路由器",
+          "no_preferred_router": "未定义首选边界路由器",
+          "border_routers": "{count} 边界 {count,plural,other{路由器}}",
+          "managed_by_home_assistant": "由 Home Assistant 管理",
+          "operational_dataset": "操作数据集",
+          "change_channel": "更改信道",
+          "change_channel_initiated_title": "信道更改正在进行中",
+          "change_channel_initiated_text": "已发起信道切换，将在 {delay} {delay,plural,other{分钟}} 内完成。",
+          "change_channel_invalid": "无效信道",
+          "change_channel_label": "信道",
+          "change_channel_multiprotocol_enabled_title": "Thread 适配器已启用多协议",
+          "change_channel_multiprotocol_enabled_text": "当 Thread 适配器已启用多协议时，若要更改信道，请使用硬件设置菜单。",
+          "change_channel_range": "信道必须在 11 到 26 的范围内",
+          "change_channel_text": "对您的 Home Assistant Thread 网络发起信道切换时应谨慎操作。部分 Thread 设备可能不会自动迁移到新信道；如果新信道拥塞，您的 Thread 设备可能会间歇性不可用。部分设备可能需要手动重新加入您的 Thread 网络，之后才会再次显示在 Home Assistant 中。此操作无法撤销（除非再执行一次信道切换）。",
+          "thread_network_delete_credentials": "删除 Thread 网络凭据",
+          "thread_network_send_credentials_ha": "将凭据发送至 Home Assistant",
+          "thread_network_send_credentials_ha_description": "将 Thread 网络凭据从手机导入到 Home Assistant。如果您已通过其他平台（例如 Apple Home 或 Google Home）设置了 Thread 网络，请使用此选项。",
+          "thread_network_send_credentials_phone": "将凭据发送至手机",
+          "thread_network_send_credentials_phone_description": "将您的 Thread 网络凭据共享给手机，以便手机能直接将新的 Thread 设备接入您的网络。",
+          "thread_network_make_preferred": "设为首选网络",
+          "network_info": {
+            "title": "网络信息",
+            "description": "查看信道和数据集详情",
+            "nav_label": "{name} 的网络信息",
+            "network_name": "网络名称",
+            "channel": "信道",
+            "pan_id": "PAN ID",
+            "extended_pan_id": "扩展 PAN ID",
+            "dataset_id": "数据集 ID",
+            "otbr_url": "OpenThread 边界路由器 URL",
+            "active_dataset_tlvs": "活动数据集 TLV",
+            "loading_otbr": "正在加载边界路由器详情…",
+            "not_found": "未找到网络"
+          }
         },
         "ssdp": {
-          "name": "名称"
+          "name": "名称",
+          "ssdp_st": "搜索目标 (ST)",
+          "ssdp_location": "设备描述 URL",
+          "ssdp_headers": "SSDP 标头",
+          "upnp": "通用即插即用 (UPnP)",
+          "discovery_information": "发现信息",
+          "copy_to_clipboard": "复制到剪贴板",
+          "no_devices_found": "未找到匹配的 SSDP/UPnP 发现结果",
+          "show_raw_data": "显示原始数据",
+          "raw_data_title": "原始数据"
         },
         "matter": {
           "panel": {
+            "thread_panel": "Thread 设置",
+            "thread_panel_description": "管理 Thread 网络设置",
+            "add_device": "添加设备",
+            "status_online": "在线",
+            "status_offline": "离线",
+            "devices_offline": "{count} 离线",
+            "my_network_title": "我的网络",
+            "devices": "{count,plural,other{# 台设备}}",
+            "device_count": "{count,plural,other{# 台设备}}",
+            "entity_count": "{count,plural,other{# 个实体}}",
             "options_title": "选项",
+            "options_description": "添加设备和网络设置",
+            "mobile_app_commisioning": "使用 Companion 应用添加",
+            "mobile_app_commisioning_description": "通过扫描设备的设置代码来添加设备",
             "mobile_app_commisioning_action": "启动",
+            "commission_device": "手动添加",
+            "commission_device_description": "通过输入设备的设置代码来添加设备",
             "commission_device_action": "添加",
+            "add_shared_device": "添加共享设备",
+            "add_shared_device_description": "接受从另一个控制器共享的设备",
             "add_shared_device_action": "添加",
+            "set_wifi_credentials": "设置 Wi-Fi 凭据",
+            "set_wifi_credentials_description": "为 Matter 设备设置 Wi-Fi 凭据",
+            "set_wifi_credentials_action": "设置",
+            "set_thread_credentials": "设置 Thread 凭据",
+            "set_thread_credentials_description": "为 Matter 设备设置 Thread 操作数据集",
+            "set_thread_credentials_action": "设置",
             "prompts": {
               "network_name": {
+                "title": "网络名称",
+                "input_label": "网络名称",
                 "confirm": "继续"
               },
               "passcode": {
-                "input_label": "验证码"
+                "title": "密码",
+                "input_label": "验证码",
+                "confirm": "设置 Wi-Fi"
               },
               "commission_device": {
+                "title": "添加设备",
                 "input_label": "验证码",
                 "confirm": "添加"
+              },
+              "add_shared_device": {
+                "title": "添加共享设备",
+                "input_label": "PIN",
+                "confirm": "接受设备"
+              },
+              "set_thread": {
+                "title": "设置 Thread 操作",
+                "input_label": "数据集",
+                "confirm": "设置 Thread"
               }
             }
           },
           "visualization": {
+            "header": "网络可视化",
+            "refresh_topology": "刷新拓扑",
+            "border_router": "边界路由器",
+            "router": "路由器",
+            "end_device": "终端设备",
+            "wifi_ap": "Wi-Fi 接入点",
+            "offline": "离线",
+            "online": "在线",
+            "unknown_device": "未知设备",
+            "unknown_devices": "未知设备",
+            "node": "节点 {node_id}",
             "node_id": "节点 ID",
             "network": "网络",
             "role": "角色",
             "status": "状态",
+            "manufacturer": "制造商",
             "model": "模型",
             "area": "地区",
             "last_seen": "最后发现时间",
+            "via_route_table": "从路由表获知",
+            "empty": "目前尚无网络拓扑数据可用。",
+            "not_supported": "已连接的 Matter 服务器不支持网络拓扑。请更新您的 Matter 服务器以使用此功能。",
+            "error_loading": "加载网络拓扑失败：{error}",
             "strength": {
               "strong": "较强",
               "medium": "中",
@@ -6230,165 +7395,672 @@
               "unknown": "未知"
             },
             "roles": {
-              "unassigned": "未分配"
+              "leader": "领导者",
+              "router": "路由器",
+              "reed": "具备路由器资格的终端设备",
+              "end_device": "终端设备",
+              "sleepy_end_device": "睡眠型终端设备",
+              "unassigned": "未分配",
+              "station": "站点",
+              "ap": "接入点"
             }
           },
           "device_info": {
-            "node_id": "节点 ID"
+            "matter_info": "Matter 信息",
+            "node_id": "节点 ID",
+            "network_type": "网络类型",
+            "node_type": "设备类型",
+            "network_name": "网络名称",
+            "ip_adresses": "IP 地址",
+            "mac_address": "MAC 地址",
+            "available": "可用？"
           },
           "network_type": {
+            "thread": "Thread",
+            "wifi": "Wi-Fi",
+            "ethernet": "以太网",
             "unknown": "未知"
           },
           "node_type": {
+            "end_device": "终端设备",
+            "sleepy_end_device": "睡眠型终端设备",
+            "routing_end_device": "路由型终端设备",
+            "bridge": "网桥",
             "unknown": "未知"
           },
+          "device_actions": {
+            "reinterview_device": "重新访谈设备",
+            "ping_device": "Ping 设备",
+            "open_commissioning_window": "共享设备",
+            "manage_fabrics": "管理 Fabric",
+            "manage_lock": "管理访问权限",
+            "view_thread_network": "查看 Thread 网络"
+          },
           "open_commissioning_window": {
+            "title": "共享设备",
+            "description": "要继续，请选择 {startCommissioning}。随后 Home Assistant 会将您的设备置于配网模式，以便其与另一个 Matter 控制器配对。",
+            "prevent_misuse_description": "注意：请勿按下设备上的物理设置按钮，否则会重置设备。",
+            "start_commissioning": "共享设备",
+            "in_progress": "我们正在与设备通信。这可能需要一些时间。",
+            "failed": "命令失败。日志中可能包含更多信息。",
+            "success": "您的设备已准备好添加到另一个 Matter 平台。",
+            "scan_code": "使用对方应用扫描二维码，或输入下方的共享码以完成设置。",
             "copy_code": "复制代码"
           },
           "lock": {
+            "manage": "管理访问权限",
+            "dialog_title": "管理访问权限",
             "users": {
+              "title": "用户",
+              "add": "添加用户",
+              "edit": "编辑用户",
+              "delete": "删除用户",
               "name": "名称",
               "status": "状态",
               "type": "类型",
+              "credential_rule": "凭据规则",
               "credentials": "凭证",
+              "no_users": "未配置用户",
               "user_status": {
                 "available": "可用",
                 "occupied_enabled": "已启用",
                 "occupied_disabled": "已禁用"
+              },
+              "user_type": {
+                "unrestricted_user": "无限制",
+                "year_day_schedule_user": "年日计划",
+                "week_day_schedule_user": "星期计划",
+                "programming_user": "编程",
+                "non_access_user": "无访问权限",
+                "forced_user": "强制",
+                "disposable_user": "一次性",
+                "expiring_user": "即将过期",
+                "schedule_restricted_user": "计划受限",
+                "remote_only_user": "仅远程"
+              },
+              "credential_rules": {
+                "single": "单一凭证",
+                "dual": "双凭证",
+                "tri": "三凭证"
+              },
+              "user_types": {
+                "unrestricted_user": {
+                  "label": "完全访问权限",
+                  "description": "可随时上锁/解锁，全天候可用"
+                },
+                "disposable_user": {
+                  "label": "一次性访问权限",
+                  "description": "代码仅可使用一次，随后即删除"
+                }
               }
             },
             "credentials": {
+              "add": "添加凭证",
+              "edit": "编辑凭证",
+              "delete": "删除凭证",
               "type": "类型",
               "data": "PIN编码",
+              "pin": "PIN码",
               "types": {
-                "pin": "PIN编码"
+                "pin": "PIN编码",
+                "rfid": "RFID",
+                "fingerprint": "指纹",
+                "finger_vein": "指静脉",
+                "face": "人脸",
+                "aliro_credential": "Aliro凭证",
+                "aliro_evictable": "Aliro可驱逐",
+                "aliro_non_evictable": "Aliro不可驱逐"
               }
             },
             "events": {
+              "title": "近期锁事件",
               "sources": {
                 "manual": "手动",
+                "pin": "PIN码",
+                "remote": "远程",
                 "auto": "自动"
+              },
+              "no_events": "无近期事件",
+              "types": {
+                "lock": "已上锁",
+                "unlock": "已解锁",
+                "lock_jammed": "锁卡住",
+                "lock_failure": "上锁失败",
+                "invalid_pin": "PIN码无效"
               }
+            },
+            "confirm_delete_user": "确定要删除用户 {name} 吗？该用户的所有凭证也将被删除。",
+            "confirm_delete_credential": "确定要删除此凭证吗？",
+            "errors": {
+              "load_failed": "加载锁信息失败",
+              "save_failed": "保存更改失败",
+              "not_supported": "您的锁不支持此功能",
+              "no_user_management": "此锁不支持用户管理。无法在此处管理用户和凭证。",
+              "pin_not_supported": "此锁不支持PIN码。仍可查看和管理现有用户。",
+              "no_credential_types_supported": "此锁不支持此处可管理的任何凭证类型。仍可查看现有用户。",
+              "learn_more": "了解有关锁管理的更多信息",
+              "user_not_found": "未找到用户",
+              "name_required": "请输入此用户的名称。",
+              "pin_required": "请输入PIN码。",
+              "pin_length": "PIN码必须为 {min}-{max} 位数字。",
+              "pin_digits_only": "PIN码只能包含数字。",
+              "pin_placeholder": "{min}-{max} 位数字"
             }
+          },
+          "manage_fabrics": {
+            "title": "已连接 Fabric",
+            "fabrics": "管理有权访问此设备的 Fabric。",
+            "remove_fabric_confirm_header": "是否从设备中移除 {fabric} Fabric？",
+            "remove_fabric_confirm_text": "您确定要从设备中移除 {fabric} 吗？执行此操作后，您将无法从该生态系统/Fabric 控制或访问该设备！",
+            "remove_fabric_failed_header": "移除 {fabric} Fabric 失败",
+            "remove_fabric_failed_text": "操作未成功，请查看日志以获取更多信息。"
+          },
+          "reinterview_node": {
+            "title": "重新访谈 Matter 设备",
+            "introduction": "对 Matter 设备执行完整重新访谈。仅当您的设备存在缺失或不正确的功能时，才使用此功能。",
+            "battery_device_warning": "开始重新访谈之前，您需要唤醒电池供电的设备。有关如何唤醒设备的说明，请参阅设备手册。",
+            "run_in_background": "您可以关闭此对话框，访谈将在后台继续。",
+            "start_reinterview": "开始重新访谈",
+            "in_progress": "正在对设备进行访谈。这可能需要一些时间。",
+            "interview_failed": "设备访谈失败。日志中可能包含更多信息。",
+            "interview_complete": "设备访谈完成。"
+          },
+          "ping_node": {
+            "title": "Ping Matter 设备",
+            "introduction": "此操作会对您的 Matter 设备在其所有（已知）IP 地址上执行（服务端）Ping 操作。",
+            "battery_device_warning": "请注意，对于电池供电的设备而言，这尤其可能耗时较长。为加快进程，在开始 Ping 操作之前，您可能需要唤醒电池供电的设备。有关如何唤醒设备的说明，请参阅设备手册。",
+            "start_ping": "开始 Ping",
+            "in_progress": "正在对设备进行 Ping 操作。这可能需要一些时间。",
+            "ping_failed": "设备 Ping 失败。日志中可能包含更多信息。",
+            "ping_complete": "设备 Ping 完成。",
+            "no_ip_found": "设备 Ping 失败。未找到该设备的 IP 地址。"
           }
         },
         "tips": {
+          "tip": "提示！",
+          "join": "加入我们的社区，途径包括 {forums}、{social_media}、{discord}、{blog} 或 {newsletter}",
+          "social_media": "社交媒体",
+          "join_forums": "论坛",
           "join_chat": "聊天",
-          "join_blog": "博客"
+          "join_blog": "博客",
+          "join_newsletter": "通讯简报",
+          "media_storage": "可在 {storage} 面板中为您的 Home Assistant 实例添加额外存储。"
         },
         "analytics": {
           "caption": "分析",
+          "header": "Home Assistant",
+          "description": "了解如何共享数据以改进 Home Assistant",
           "preferences": {
             "base": {
-              "title": "基础分析功能"
+              "title": "基础分析功能",
+              "description": "这包括有关您系统的信息"
             },
             "usage": {
-              "title": "使用情况"
+              "title": "使用情况",
+              "description": "您使用 Home Assistant 的相关详情"
             },
             "snapshots": {
+              "title": "设备",
+              "description": "关于您设备的通用信息",
+              "header": "设备数据库",
+              "info": "匿名共享有关您设备的数据，以帮助构建 Open Home Foundation 的设备数据库。这一免费开源资源可帮助用户查找有关智能家居设备的有用信息。仅共享设备特定详情（如型号或制造商），绝不会共享个人身份信息（如您指定的名称）。在您的 {data_use_statement} 中了解有关设备数据库及我们如何处理您数据的更多信息；您选择加入即表示接受该条款。",
+              "data_use_statement": "数据使用声明",
               "alert": {
-                "title": "重要"
+                "title": "重要",
+                "content": "仅当您理解您的设备信息将会被共享时，才启用此选项。"
               }
+            },
+            "statistics": {
+              "title": "统计数据",
+              "description": "包含数据点总数的计数"
+            },
+            "diagnostics": {
+              "title": "诊断信息",
+              "description": "发生意外错误时共享崩溃报告"
             }
-          }
+          },
+          "need_base_enabled": "您需要启用基础分析，此选项才可用",
+          "learn_more": "了解我们如何处理您的数据",
+          "intro": "共享来自您安装环境的匿名化信息，以帮助改进 Home Assistant，并帮助我们说服制造商添加本地控制和注重隐私的功能。",
+          "download_device_info": "预览设备分析"
         },
         "entity_id_format": {
+          "caption": "实体 ID 格式",
+          "description": "管理新建实体 ID 的格式",
           "card": {
+            "header": "新实体的实体 ID 格式",
+            "description": "实体 ID 用于在自动化、脚本和仪表板中引用实体。此格式仅适用于创建新实体时。使用此格式是可选的，之后仍可在各实体的设置中重命名每个实体 ID。没有值的部分会从实体 ID 中省略。",
+            "learn_more": "了解更多",
             "preview": "示例",
+            "preview_error": "预览生成失败",
+            "unused_part": "{name}（未在格式中使用）",
+            "reset": "重置为默认值",
             "examples": {
               "thermostat": {
+                "name": "恒温器",
+                "floor": "底层",
+                "area": "客厅",
+                "device": "恒温器",
                 "entity": "温度"
+              },
+              "power_strip": {
+                "name": "电源插排",
+                "floor": "二层",
+                "area": "办公室",
+                "parent_device": "电源插排",
+                "device": "插座 1",
+                "entity": "电力"
               }
             },
             "editor": {
               "label": "格式",
-              "add": "添加"
+              "add": "添加",
+              "search": "搜索部分"
             }
           }
         },
         "network": {
           "caption": "网络",
+          "discovery": {
+            "title": "网络发现",
+            "description": "查看 Home Assistant 在网络上能看到哪些数据。",
+            "dhcp": "DHCP 浏览器",
+            "dhcp_info": "显示通过 DHCP、ARP+PTR 查询以及基于路由器的设备跟踪器等方法检测到的设备。",
+            "ssdp": "SSDP 浏览器",
+            "ssdp_info": "显示使用 SSDP/UPnP 发现的设备。",
+            "zeroconf": "Zeroconf 浏览器",
+            "zeroconf_info": "显示使用 mDNS 发现的服务。不包括 Home Assistant 未知的服务。"
+          },
+          "description": "外部访问 {state}",
+          "enabled": "已启用",
+          "disabled": "已禁用",
           "supervisor": {
+            "title": "配置网络接口",
+            "connected_to": "已连接到 {ssid}",
+            "scan_ap": "搜索网络",
+            "reset": "重置配置",
+            "signal_strength": "信号强度",
             "open": "未结清",
+            "wep": "WEP",
+            "wpa": "WPA-PSK",
+            "wifi": "Wi-Fi",
+            "wifi_password": "Wi-Fi 密码",
+            "warning": "如果您更改 Wi-Fi、IP 或网关地址，可能会断开连接！",
             "static": "静态",
             "auto": "自动",
             "disabled": "已禁用",
-            "custom_dns": "自定义"
+            "ip": "IP 地址",
+            "netmask": "子网掩码",
+            "prefix": "子网前缀",
+            "add_address": "添加地址",
+            "gateway": "网关地址",
+            "dns_server": "DNS 服务器",
+            "add_dns_server": "添加 DNS 服务器",
+            "custom_dns": "自定义",
+            "unsaved": "您有未保存的更改，如果切换标签页，这些更改将会丢失。是否继续？",
+            "failed_to_change": "更改网络设置失败",
+            "hostname": {
+              "title": "主机名",
+              "description": "您的实例在网络中的名称",
+              "failed_to_set_hostname": "设置主机名失败"
+            }
           },
           "http": {
+            "caption": "HTTP 服务器",
+            "description": "配置 Home Assistant 提供其 Web 界面的方式。保存将重启 Home Assistant。",
             "save": "保存",
+            "save_no_changes": "未更改 — 无需重启。",
+            "save_error": "无法保存 HTTP 配置。",
+            "port_warning": "诸如 Home Assistant 移动应用之类的客户端将断开连接，直到您在其设置中更新 URL。如果在新端口上无法确认可访问 Home Assistant，则会在 5 分钟后自动回滚此更改。",
+            "server_host_warning": "留空即监听所有接口。如果设置特定地址，则只能通过这些地址访问 Home Assistant — 仅绑定到其他设备无法到达的地址（例如 localhost）会使其无法从这些设备访问。",
+            "invalid_host": "请输入有效的 IP 地址或主机名。",
+            "invalid_network": "请输入有效的 IP 地址或网络。",
+            "invalid_port": "请输入介于 1 和 65535 之间的端口号。",
+            "invalid_login_attempts_threshold": "请输入介于 1 和 1000 之间的数字。",
+            "running_default": "无法应用您保存的 HTTP 配置，因此 Home Assistant 正在内置默认配置下运行。",
+            "running_default_legacy_port": "无法应用您保存的 HTTP 配置，且默认端口不可用，因此 Home Assistant 正在先前默认端口上的内置默认配置下运行。",
+            "reverted_not_confirmed": "上次 HTTP 配置更改未及时确认，已回滚。Home Assistant 正在先前配置下运行。",
+            "reverted_failed": "上次 HTTP 配置更改无法应用，已回滚。Home Assistant 正在先前配置下运行。原因：{error}",
             "reverted_action": "审核变更",
+            "ssl_profile_modern_v6": "现代 v6",
+            "ssl_profile_modern_v6_description": "仅 TLS 1.3。建议用于大多数设置。浏览器和应用自 2018 年左右起就支持它了。",
+            "ssl_profile_intermediate_v6": "中间 v6",
+            "ssl_profile_intermediate_v6_description": "TLS 1.2 及更高版本，使用当前加密套件。如果较旧的设备或应用无法连接，请选择此项。",
+            "ssl_profile_modern_v4": "现代 v4（已过时）",
+            "ssl_profile_modern_v4_description": "TLS 1.2 及更高版本，使用较旧的加密套件，遵循 2016 年 Mozilla 指南。为现有设置保留。",
+            "ssl_profile_intermediate_v4": "中间 v4（已过时）",
+            "ssl_profile_intermediate_v4_description": "TLS 1.2 及更高版本，使用传统加密套件，遵循 2016 年 Mozilla 指南。为现有设置保留。",
             "sections": {
+              "ssl": "SSL/TLS",
+              "reverse_proxy": "反向代理",
+              "ip_banning": "IP 封禁",
               "advanced": "更多选项"
+            },
+            "save_confirm": {
+              "title": "需要重启",
+              "text": "保存将重启 Home Assistant 以应用新的 HTTP 设置。",
+              "confirm": "保存并重启"
+            },
+            "restart_address": {
+              "title": "Home Assistant 正在重启",
+              "text": "地址已更改。Home Assistant 重启后，您可以通过以下地址访问它：",
+              "note": "根据您的网络设置，可能无法从此设备访问此地址。"
+            },
+            "fields": {
+              "server_port": "服务器端口",
+              "server_host": "监听地址",
+              "ssl_certificate": "SSL 证书路径",
+              "ssl_key": "SSL 密钥路径",
+              "ssl_peer_certificate": "SSL 对端证书路径",
+              "ssl_profile": "SSL 配置文件",
+              "cors_allowed_origins": "允许的 CORS 源",
+              "use_x_forwarded_for": "信任 X-Forwarded-For",
+              "trusted_proxies": "受信任的代理",
+              "use_x_frame_options": "发送 X-Frame-Options",
+              "ip_ban_enabled": "启用 IP 封禁",
+              "login_attempts_unlimited": "登录尝试次数不限",
+              "login_attempts_threshold": "封禁前的登录尝试次数"
+            },
+            "helpers": {
+              "server_port": "Home Assistant 监听的端口。默认值为 {port}。",
+              "server_host": "要绑定的 IP 地址或主机名。留空即监听所有接口。",
+              "ssl_certificate": "您的 TLS 证书的绝对路径（例如 /ssl/fullchain.pem）。",
+              "ssl_key": "您的 TLS 私钥的绝对路径（例如 /ssl/privkey.pem）。",
+              "ssl_peer_certificate": "客户端证书的绝对路径，Home Assistant 应要求提供该证书以建立安全连接。",
+              "ssl_profile": "Mozilla 服务器端 TLS 配置文件，以其所遵循的指南版本命名。",
+              "cors_allowed_origins": "可发起跨源请求的源。请包含协议方案，例如 https://example.com.",
+              "use_x_forwarded_for": "在反向代理之后信任 X-Forwarded-For 标头。需要下方的受信任代理列表。",
+              "trusted_proxies": "允许设置 X-Forwarded-For 的反向代理 IP 地址或 CIDR 网络。请使用网络地址，而非主机名。",
+              "use_x_frame_options": "发送 X-Frame-Options 标头，以帮助防止点击劫持。",
+              "ip_ban_enabled": "多次登录失败后自动封禁 IP 地址。IP 封禁不会自动过期。要移除封禁，请从配置目录中的 ip_bans.yaml 删除该 IP 地址，然后重启 Home Assistant。",
+              "login_attempts_unlimited": "无论登录失败多少次，都永不封禁 IP 地址。",
+              "login_attempts_threshold": "封禁 IP 地址之前的登录失败次数。"
             }
+          },
+          "network_adapter": "网络适配器",
+          "network_adapter_info": "配置集成将使用的网络适配器。应用这些设置需要重启。",
+          "ip_information": "IP 信息",
+          "adapter": {
+            "auto_configure": "自动配置",
+            "auto_configure_manual_hint": "取消勾选以手动选择网络适配器",
+            "detected": "已检测",
+            "adapter": "适配器"
           }
         },
         "storage": {
           "caption": "存储空间",
-          "used_space": "存储空间",
-          "segments": {
-            "system": "系统",
-            "share": "分享"
+          "datadisk": {
+            "title": "移动数据盘",
+            "description": "您当前正使用 '‘{current_path}’' 作为数据盘。移动数据盘将重启您的设备，预计耗时 {time} 分钟。在此期间，您的 Home Assistant 安装将不可访问。移动过程中请勿断开电源！",
+            "extra_information": "大小: {size}, 序列号: {serial}",
+            "select_device": "选择新的数据盘",
+            "no_devices_title": "未找到合适的存储设备",
+            "no_devices_text": "未找到合适的外部设备。外部数据盘的存储容量必须大于现有磁盘的存储容量。",
+            "moving_desc": "正在重启并迁移数据盘。请耐心等待。",
+            "moving": "正在迁移数据盘",
+            "loading_devices": "正在加载设备",
+            "failed_to_move": "数据盘迁移失败",
+            "move": "移动"
           },
+          "description": "已使用 {percent_used} - 剩余 {free_space}",
+          "used_space": "存储空间",
+          "detailed_description": "已使用 {used} / {total}",
+          "loading_detailed": "正在加载详细存储信息...",
+          "segments": {
+            "used": "已用空间",
+            "free": "可用空间",
+            "system": "系统",
+            "addons_data": "应用数据",
+            "addons_config": "应用配置",
+            "media": "媒体",
+            "share": "分享",
+            "backup": "备份",
+            "homeassistant": "Home Assistant",
+            "ssl": "SSL"
+          },
+          "lifetime": "寿命",
+          "lifetime_description": "已使用 {lifetime}",
+          "lifetime_used_description": "驱动器的磨损程度以百分比显示，基于设备通过 NVMe SMART 或 eMMC 寿命估算字段报告的耐久性指标。",
+          "disk_metrics": "磁盘指标",
+          "change_chart_type": "更改图表类型",
           "network_mounts": {
+            "title": "附加存储",
+            "add_title": "添加存储",
+            "update_title": "更新存储",
+            "no_mounts": "未配置附加存储",
+            "no_disks": "未找到合适的磁盘。请连接使用受支持文件系统的磁盘，然后重新打开此对话框。",
             "documentation": "文档",
             "connect": "连接",
             "update": "更新",
             "mount_usage": {
+              "backup": "备份",
+              "media": "媒体",
               "share": "分享"
             },
             "options": {
               "name": {
-                "title": "名称"
+                "title": "名称",
+                "description": "此名称将在界面中向您显示，也将是您的系统上创建的文件夹的名称"
               },
               "type": {
-                "title": "类型"
+                "title": "类型",
+                "description": "这决定您要添加的存储类型"
               },
               "usage": {
-                "title": "使用情况"
+                "title": "使用情况",
+                "description": "这决定共享的预期用途"
               },
               "read_only": {
-                "title": "只读"
+                "title": "只读",
+                "description": "Home Assistant 将无法写入此存储。备份存储不能为只读"
               },
               "username": {
-                "title": "用户名"
+                "title": "用户名",
+                "description": "这是您用于 Samba 共享的用户名"
               },
               "password": {
-                "title": "密码"
+                "title": "密码",
+                "description": "这是您用于 Samba 共享的密码"
+              },
+              "share": {
+                "title": "远程共享",
+                "description": "这是您在存储服务器上创建的共享的名称"
+              },
+              "server": {
+                "title": "服务器",
+                "description": "这是您要连接的存储服务器的域名 (FQDN) 或 IP 地址"
+              },
+              "default_backup_mount": {
+                "title": "默认备份位置",
+                "description": "这将是备份的默认位置"
+              },
+              "path": {
+                "title": "远程共享路径",
+                "description": "这是您的存储服务器上远程共享的路径"
+              },
+              "device": {
+                "title": "磁盘",
+                "description": "这是连接到您系统的、您想要使用的磁盘"
+              },
+              "device_identity": {
+                "title": "磁盘",
+                "description": "这是设置此存储时所用的磁盘，无法更改"
+              },
+              "version": {
+                "title": "Samba/Windows (CIFS) 版本",
+                "description": "这用于选择要使用的协议版本"
               }
+            },
+            "not_supported": {
+              "title": "操作系统不支持附加存储",
+              "supervised": "此主机不支持附加存储",
+              "os": "要使用附加存储，您需要运行至少 Home Assistant 操作系统 {version}",
+              "navigate_to_updates": "转到更新"
+            },
+            "mount_type": {
+              "nfs": "网络文件系统 (NFS)",
+              "cifs": "Samba/Windows (CIFS)",
+              "disk": "本地磁盘"
+            },
+            "cifs_versions": {
+              "auto": "自动 (2.1+)",
+              "legacy": "旧版 ({version})"
+            },
+            "errors": {
+              "reload": "无法重新加载挂载点 {mount}",
+              "invalid_name": "名称无效，只能包含字母数字字符和下划线"
+            },
+            "warnings": {
+              "not_recomeded_cifs_version": "所选 CIFS 版本不建议使用；仅当自动模式出现问题且您的服务器不支持 2.1 或更高版本时，才应使用此版本"
             }
           }
         },
         "lorawan": {
+          "devices": "设备",
+          "all_connections": "所有连接",
+          "title": "LoRaWAN",
+          "rssi": "RSSI",
+          "snr": "SNR",
+          "add_device": "添加设备",
+          "caption": "LoRaWAN",
+          "description": "您各 LoRaWAN 连接中的设备",
+          "topology": {
+            "title": "LoRaWAN 网络",
+            "connection": "连接",
+            "gateway": "网关",
+            "device": "设备",
+            "unobserved": "未观测到网关",
+            "no_connections": "无可用的 LoRaWAN 连接。",
+            "load_error": "无法加载 LoRaWAN 网络。",
+            "search": "查找设备或网关"
+          },
+          "device": "设备",
+          "connection": "连接",
+          "dev_eui": "DevEUI",
           "application": "应用程序",
           "overview": {
-            "connections": "连接"
+            "network": "我的网络",
+            "show_map": "显示地图",
+            "connections": "连接",
+            "total_connections": "{count} {count,plural,other{连接}}",
+            "devices_count": "{count} {count,plural,other{设备}}",
+            "view_devices": "查看设备",
+            "no_connections": "无可用的 LoRaWAN 连接。",
+            "load_error": "无法加载 LoRaWAN 连接。"
+          },
+          "last_uplink": "最后一次上行",
+          "last_join": "最后一次入网",
+          "last_status": "最后一次状态报告",
+          "battery": "电池",
+          "external_power": "外部电源",
+          "downlink_margin": "下行链路余量",
+          "gateways": "最后一次上行所用的网关",
+          "gateway": "网关",
+          "not_observed": "未观测到",
+          "no_devices": "未找到 LoRaWAN 设备",
+          "search": "搜索设备或连接",
+          "device_info": "LoRaWAN 信息",
+          "add_device_dialog": {
+            "choose_connection": "选择连接",
+            "instructions": "要将设备添加到此连接，请访问管理控制台。",
+            "no_console": "此连接未提供管理控制台 URL。",
+            "open_console": "打开管理控制台"
+          },
+          "support": {
+            "missing_identity": "无法识别设备类型。",
+            "integration_not_configured": "设置设备集成，以便将此设备添加到 Home Assistant。",
+            "unsupported_model": "此设备型号不受已配置的集成支持。"
           }
         },
         "domains": {
           "caption": "域"
+        },
+        "dhcp": {
+          "title": "DHCP 发现",
+          "mac_address": "MAC 地址",
+          "hostname": "主机名",
+          "ip_address": "IP 地址",
+          "no_devices_found": "未找到近期的 DHCP 请求；未检测到匹配的发现项"
+        },
+        "ai": {
+          "caption": "AI",
+          "description": "配置 AI 建议、任务偏好以及模型上下文协议服务器"
+        },
+        "system_health": {
+          "caption": "系统健康状态",
+          "description": "状态、指标和集成启动时间",
+          "cpu_usage": "处理器使用率",
+          "ram_usage": "内存使用率",
+          "core_stats": "核心指标",
+          "supervisor_stats": "Supervisor 指标",
+          "integration_start_time": "集成启动时间"
+        },
+        "system_dashboard": {
+          "restart_homeassistant": "重启 Home Assistant"
         }
       },
       "lovelace": {
         "strategy": {
           "light": {
+            "lights": "灯光",
+            "other_lights": "其他灯光",
             "on": "开启",
             "off": "关闭"
           },
           "areas": {
+            "sensors": "传感器",
+            "sensors_description": "要在概览和区域视图中显示温湿度传感器，请向该区域添加一个传感器，并 {edit_the_area} 以配置相关传感器。",
+            "edit_the_area": "编辑区域",
             "groups": {
+              "lights": "灯光",
+              "covers": "遮帘",
+              "climate": "气候",
+              "media_players": "媒体播放器",
               "security": "安全",
-              "actions": "操作"
-            }
+              "actions": "操作",
+              "others": "其他"
+            },
+            "other_areas": "其他区域",
+            "areas": "区域"
           },
           "home": {
             "summary_list": {
-              "alerts": "警报"
+              "alerts": "警报",
+              "media_players": "媒体播放器",
+              "other_devices": "其他设备",
+              "weather": "天气",
+              "maintenance": "维护",
+              "energy": "今日能耗",
+              "persons": "在场情况"
             },
-            "automations": "自动化任务"
+            "welcome_user": "欢迎 {user}",
+            "summaries": "摘要",
+            "areas": "区域",
+            "other_areas": "其他区域",
+            "devices": "设备",
+            "unnamed_device": "未命名设备",
+            "others": "其他",
+            "scenes": "场景",
+            "automations": "自动化任务",
+            "favorites": "收藏",
+            "welcome_title": "此处尚无设备",
+            "welcome_content": "添加灯光、开关、传感器或其他智能家居设备以开始使用。",
+            "welcome_add_device": "添加新设备",
+            "welcome_edit_areas": "编辑区域"
           },
           "security": {
+            "devices": "设备",
+            "other_devices": "其他设备",
             "activity": "活动记录"
+          },
+          "original-states": {
+            "empty_state_title": "欢迎回家",
+            "empty_state_content": "此页面可用于控制您的设备，但看起来您尚未设置任何设备。",
+            "empty_state_action": "前往集成页面"
+          },
+          "common_controls": {
+            "not_loaded": "用量预测集成未加载。",
+            "no_data": "根据您的活动，此位置很快会填满您最常用的实体。"
           }
         },
         "cards": {
