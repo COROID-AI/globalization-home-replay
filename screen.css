@@ -1,0 +1,187 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fafdff;
+  color: #153e50;
+  font:
+    17px/1.5 "Avenir Next",
+    system-ui,
+    sans-serif;
+}
+main,
+header {
+  width: min(94%, 960px);
+  margin: auto;
+}
+header,
+.inspect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  padding: 24px 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  padding: 0.5em 0.9em;
+  background: white;
+  border: 1px solid #86a6b0;
+  border-radius: 8px;
+  max-width: 100%;
+  min-height: 44px;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  background: #d9f3f4;
+}
+*:focus-visible {
+  outline: 3px solid #b43d11;
+  outline-offset: 3px;
+}
+#room {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  border-radius: 20px;
+  gap: 28px;
+  background: #d9f3f4;
+  padding: clamp(20px, 5vw, 58px);
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(36px, 6vw, 65px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0.2em 0 0.55em;
+}
+#room p {
+  margin: 8px 0;
+}
+bdi {
+  font-variant-numeric: tabular-nums;
+}
+#devices {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  border-top: 1px solid #86a6b0;
+  padding-top: 20px;
+  font-weight: 600;
+}
+.thermostat {
+  width: min(100%, 246px);
+  justify-self: center;
+  position: relative;
+}
+.dial {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 220deg,
+    #153e50 0 var(--level),
+    #86a6b0 var(--level) 280deg,
+    transparent 280deg
+  );
+  position: relative;
+}
+.dial:before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  background: #d9f3f4;
+  border-radius: 50%;
+}
+output {
+  isolation: isolate;
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 600;
+  max-width: 80%;
+  text-align: center;
+}
+.adjust {
+  display: flex;
+  position: absolute;
+  bottom: 0;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  direction: ltr;
+}
+.adjust button {
+  width: 48px;
+  height: 48px;
+  line-height: 1;
+  border: 0;
+  border-radius: 50%;
+  background: #153e50;
+  color: white;
+  font-size: 26px;
+  padding: 0;
+}
+.adjust button:hover {
+  background: #b43d11;
+}
+.inspect {
+  margin: 32px 0 64px;
+}
+h2 {
+  margin: 0;
+  font-size: 30px;
+}
+#rows,
+#count {
+  width: 100%;
+  margin: 0;
+}
+#count,
+small {
+  font-size: 14px;
+  color: #496675;
+}
+article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+  padding: 14px 0;
+  border-top: 1px solid #b9d1da;
+  overflow-wrap: anywhere;
+}
+small {
+  grid-column: 1/-1;
+}
+.missing {
+  color: #95320e;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+#more {
+  margin: auto;
+}
+@media (max-width: 620px) {
+  #room,
+  article {
+    grid-template-columns: 1fr;
+  }
+  #filter {
+    width: 100%;
+  }
+  .thermostat {
+    width: 190px;
+  }
+  body {
+    font-size: 16px;
+  }
+}
