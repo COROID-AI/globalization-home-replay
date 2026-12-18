@@ -4621,105 +4621,515 @@
         },
         "zwave_js": {
           "navigation": {
-            "statistics": "統計"
+            "general": "Z-Wave",
+            "statistics": "統計",
+            "logs": "ログ",
+            "visualization": "Z-Wave 可視化"
           },
           "common": {
             "network": "ネットワーク",
+            "node_id": "デバイスID",
+            "home_id": "ホームID",
             "source": "ソース",
-            "back": "戻る"
+            "back": "戻る",
+            "add_node": "デバイスを追加",
+            "remove_node": "外部デバイスを削除",
+            "remove_a_node": "デバイスを削除",
+            "rebuild_network_routes": "新しいルートを検出して割り当てる",
+            "in_progress_inclusion_exclusion": "Z-Wave がデバイスを検索中です",
+            "cancel_inclusion_exclusion": "検索を停止"
           },
           "dashboard": {
+            "network_card_title": " myネットワーク",
+            "show_map": "地図を表示",
             "options_title": "オプション",
+            "options_description": "ネットワークルートを管理し、デバイスを削除します",
+            "network_info_title": "ネットワーク情報",
+            "network_info_description": "ドライバー、サーバー、ホームIDの詳細を表示します",
+            "visualization_description": "ネットワークトポロジーとデバイス接続を可視化します",
+            "statistics_description": "アダプターとネットワーク通信の統計情報を表示します",
+            "logs_description": "Z-Wave ログを表示してダウンロードします",
             "analytics_title": "分析",
+            "analytics_description": "Z-Wave JS と匿名化されたテレメトリおよび統計情報を共有します",
             "analytics_on": "オン",
             "analytics_off": "無効",
+            "driver_version": "ドライバーバージョン",
+            "server_version": "サーバーバージョン",
+            "home_id": "ホームID",
             "server_url": "サーバーURL",
+            "devices": "{count} {count,plural,other{デバイス}}",
+            "device_count": "{count} {count,plural,other{デバイス}}",
+            "entity_count": "{count} {count,plural,other{エンティティ}}",
+            "provisioned_devices": "プロビジョニング済みデバイス",
+            "provisioned_count": "{count} {count,plural,other{プロビジョニング済みデバイス}}",
+            "not_included": "{count} 未登録",
+            "not_ready": "{count} 準備中",
+            "devices_offline": "{count} オフライン",
+            "rebuild_routes_description": "ルートの再構築では大量のトラフィックが発生し、数分から数時間にわたってパフォーマンスが低下する可能性があります",
+            "rebuild_routes_action": "再構築",
+            "remove_node_description": "デバイスが別のネットワークに留まっており、再度登録する前に除外する必要がある場合に役立ちます",
             "remove_node_action": "削除",
             "nvm_backup": {
+              "title": "バックアップと復元",
+              "download_backup": "バックアップをダウンロード",
+              "download_backup_description": "Z-Wave アダプターのバックアップを作成してダウンロードします",
               "download_action": "ダウンロード",
-              "restore_action": "復元"
+              "restore_backup": "バックアップから復元",
+              "restore_backup_description": "以前にダウンロードしたバックアップをZ-Wave アダプターに復元します",
+              "restore_action": "復元",
+              "backup_failed": "バックアップのダウンロードに失敗しました",
+              "restore_complete": "バックアップを復元しました",
+              "restore_failed": "バックアップの復元に失敗しました",
+              "creating": "バックアップを作成中",
+              "restoring": "バックアップを復元中",
+              "migrate": "アダプターを移行",
+              "migrate_description": "Z-Wave ネットワークを別のアダプターに移動します",
+              "migrate_action": "移行"
+            },
+            "data_collection": {
+              "title": "Z-Wave JS 分析",
+              "info": "Z-Wave JS 組織への匿名化されたテレメトリおよび統計情報の報告を有効にします。このデータは開発の重点化とユーザーエクスペリエンスの向上に使用されます。収集されるデータとその使用方法、および収集されるデータの例については、{documentation_link} で確認できます。",
+              "documentation_link": "Z-Wave JS データ収集ドキュメント",
+              "toggle_title": "データ報告",
+              "toggle_description": "匿名化されたテレメトリと統計を Z-Wave JS と共有します"
+            },
+            "statistics": {
+              "title": "アダプター統計",
+              "messages_tx": {
+                "label": "送信メッセージ数",
+                "tooltip": "アダプターへ正常に送信されたメッセージ数"
+              },
+              "messages_rx": {
+                "label": "受信メッセージ数",
+                "tooltip": "アダプターが正常に受信したメッセージ数"
+              },
+              "messages_dropped_tx": {
+                "label": "送信ドロップメッセージ数",
+                "tooltip": "ホストによってドロップされた、アダプターからのメッセージ数"
+              },
+              "messages_dropped_rx": {
+                "label": "受信ドロップメッセージ数",
+                "tooltip": "送信できなかったためドロップされた送信メッセージ数"
+              },
+              "nak": {
+                "label": "NAK",
+                "tooltip": "アダプターが受け入れなかったメッセージ数"
+              },
+              "can": {
+                "label": "CAN",
+                "tooltip": "アダプターへメッセージを送信中に発生した衝突回数"
+              },
+              "timeout_ack": {
+                "label": "ACKタイムアウト",
+                "tooltip": "アダプターからACKが得られなかった送信試行回数"
+              },
+              "timeout_response": {
+                "label": "応答タイムアウト",
+                "tooltip": "アダプターからの応答が間に合わなかった送信試行回数"
+              },
+              "timeout_callback": {
+                "label": "コールバックタイムアウト",
+                "tooltip": "アダプターからのコールバックが間に合わなかった送信試行回数"
+              }
             }
           },
           "device_info": {
+            "zwave_info": "Z-Wave 情報",
+            "node_id": "ID",
             "node_ready": "準備完了",
             "device_config": "設定",
+            "reinterview_device": "再インタビュー",
+            "rebuild_routes": "ルート再構築",
             "update_firmware": "更新",
+            "highest_security": "最高セキュリティ",
+            "hard_reset_controller": "工場出荷時リセット",
             "unknown": "不明",
+            "zwave_plus": "Z-Wave Plus",
             "zwave_plus_version": "バージョン {version}",
-            "node_statistics": "統計"
+            "node_statistics": "統計",
+            "custom_device_config": "このデバイスは、Z-Wave JS が提供していないカスタムデバイス設定ファイルを使用しています。Z-Wave JS が提供するデフォルトのデバイス設定を使用する場合は、Z-Wave JS が読み込むフォルダーからカスタムデバイス設定ファイルを削除する必要があります。"
           },
           "route_statistics": {
             "route_failed_between": {
+              "label": "ルート失敗区間",
+              "tooltip": "直近で送信に失敗したノード間",
               "not_applicable": "該当なし"
+            },
+            "protocol": {
+              "label": "プロトコル",
+              "tooltip": "このルートのプロトコル",
+              "protocol_data_rate": {
+                "ZWave_9k6": "Z-Wave",
+                "ZWave_40k": "Z-Wave",
+                "ZWave_100k": "Z-Wave",
+                "LongRange_100k": "Z-Wave 長距離"
+              }
+            },
+            "data_rate": {
+              "label": "データレート",
+              "tooltip": "このルートで使用されるデータレート",
+              "protocol_data_rate": {
+                "ZWave_9k6": "9.6 kbps",
+                "ZWave_40k": "40 kbps",
+                "ZWave_100k": "100 kbps",
+                "LongRange_100k": "100 kbps"
+              }
+            },
+            "repeaters": {
+              "label": "中継器 + RSSI",
+              "tooltip": "このルートの中継器となるノードとそのRSSI",
+              "repeaters": "中継デバイス",
+              "rssi": "RSSI",
+              "direct": "なし、直接接続"
+            },
+            "rssi": {
+              "label": "RSSI",
+              "tooltip": "アダプターが受信したACKフレームのRSSI"
+            }
+          },
+          "node_statistics": {
+            "title": "デバイス統計",
+            "lwr": "最後の有効ルート",
+            "nlwr": "最後から2番目の有効ルート",
+            "commands_tx": {
+              "label": "送信コマンド数",
+              "tooltip": "ノードへ正常に送信されたコマンド数"
+            },
+            "commands_rx": {
+              "label": "受信コマンド数",
+              "tooltip": "送信したコマンドへの応答を含め、ノードから受信したコマンド数"
+            },
+            "commands_dropped_tx": {
+              "label": "送信ドロップコマンド数",
+              "tooltip": "送信できなかったためドロップされた送信コマンド数"
+            },
+            "commands_dropped_rx": {
+              "label": "受信ドロップコマンド数",
+              "tooltip": "ホストによってドロップされた、ノードからのコマンド数"
+            },
+            "timeout_response": {
+              "label": "応答タイムアウト",
+              "tooltip": "ノードからの応答が間に合わなかったGet型コマンド数"
+            },
+            "rtt": {
+              "label": "RTT",
+              "tooltip": "このノードへのコマンドの平均往復時間（ミリ秒）"
+            },
+            "rssi": {
+              "label": "RSSI",
+              "tooltip": "このノードが受信したフレームの平均RSSI（dBm）"
             }
           },
           "rssi": {
+            "unit": "dBm",
             "rssi_error": {
-              "NotAvailable": "利用不可"
+              "NotAvailable": "利用不可",
+              "ReceiverSaturated": "受信機飽和",
+              "NoSignalDetected": "信号なし"
             }
           },
           "node_config": {
+            "header": "Z-Wave デバイス設定",
+            "introduction": "選択したデバイスのデバイス固有設定パラメータを管理および調整します",
+            "attribution": "デバイス設定パラメータと説明は {device_database} により提供されます",
+            "endpoint": "エンドポイント {endpoint}",
+            "zwave_js_device_database": "Z-Wave JS デバイスデータベース",
+            "battery_device_notice": "バッテリーデバイスは設定を更新するために起動状態である必要があります。デバイスを起動する方法については、デバイスのマニュアルを参照してください。",
+            "parameter_is_read_only": "このパラメータは読み取り専用です。",
+            "between_min_max": "{min} から {max} まで",
+            "error_not_in_range": "値は {min} から {max} の範囲内である必要があります",
+            "error_not_numeric": "値は数値である必要があります",
+            "error_required": "{entity} は必須です",
+            "error_device_not_found": "デバイスが見つかりません",
+            "set_param_accepted": "パラメータが更新されました。",
+            "set_param_queued": "パラメータ変更はキューに入れられ、デバイスが起動したときに更新されます。",
+            "set_param_error": "エラーが発生しました。",
+            "parameter": "パラメータ",
+            "bitmask": "ビットマスク",
             "size": "サイズ",
             "value": "値",
             "format": "形式",
+            "custom_config": "カスタム設定",
+            "custom_config_description": "このセクションを使用して、デバイスのカスタム設定パラメータを取得または設定できます。完全にはサポートされていないデバイスを扱う際に役立ちます。",
+            "get_value": "値を取得",
+            "set_value": "値を設定",
+            "signed": "符号付き",
+            "unsigned": "符号なし",
+            "enumerated": "列挙型",
+            "bitfield": "ビットフィールド",
             "default": "デフォルト",
             "reset_to_default": {
+              "button_label": "既定の設定にリセット",
               "dialog": {
+                "title": "既定値にリセット",
+                "text": "すべてのデバイスパラメータが既定値にリセットされます。",
+                "text_loading": "リセット中…",
+                "text_success": "デバイス設定が既定値にリセットされました。",
+                "text_error": "デバイスを既定値にリセット中に問題が発生しました。ログを確認してください！",
                 "reset": "リセット",
                 "cancel": "キャンセル"
               }
             }
           },
           "add_node": {
+            "title": "Z-Wave デバイスを追加",
+            "searching_devices": "デバイスを検索中",
+            "follow_device_instructions": "デバイスをペアリングモード（「インクルージョンモード」とも呼ばれる）にするには、デバイス付属の手順に従ってください",
+            "security_options": "セキュリティオプション",
+            "choose_inclusion_strategy": "デバイスの追加方法を選択してください",
+            "add_device_failed": "デバイスの追加に失敗しました",
+            "inclusion_failed": "デバイスを追加できませんでした。",
+            "getting_device_information": "デバイス情報を取得中",
+            "saving_device": "デバイスを保存中",
+            "check_logs": "詳細についてはログを確認してください。",
+            "timeout_error": "{minutes}分経過してもデバイスが見つかりません。デバイスを確認して、もう一度お試しください。",
             "qr": {
               "manual": {
+                "title": "QRコードを手動で入力",
+                "text": "別のQRスキャナーでQRコードをスキャンし、コードをここに貼り付けることができます。",
                 "placeholder": "コード"
-              }
+              },
+              "scan_code": "QRコードをスキャン",
+              "other_add_options": "その他の追加オプション",
+              "invalid_code": "無効なQRコード ({code})",
+              "unsupported_code": "このQRコードはサポートされていません \"{code}\""
             },
             "configure_device": {
+              "title": "デバイスを追加",
               "device_name": "名前",
-              "device_area": "地域"
+              "device_area": "地域",
+              "choose_network_type": "ネットワークタイプを選択",
+              "long_range_description": "メッシュネットワークなしで、拡張カバレッジのためにHome Assistantへ直接接続します。",
+              "mesh_label": "メッシュネットワーク",
+              "mesh_description": "デバイス同士が信号を中継し合うことで、カバレッジと信頼性が向上します。",
+              "add_device": "デバイスを追加",
+              "save_device_failed": "新しいデバイス情報の保存に失敗しました"
+            },
+            "select_method": {
+              "qr_code_webcam": "ウェブカメラでQRコードをスキャン",
+              "qr_code_webcam_description": "お使いのデバイス上のコードを見つけてスキャンしてください。",
+              "qr_code_manual": "QRコードを手動で入力",
+              "qr_code_manual_description": "別のQRスキャナーでQRコードをスキャンし、コードを貼り付けることができます。",
+              "search_device": "デバイスを検索",
+              "search_device_description": "SmartStart QRコードを持たないデバイスを手動で追加するには、このオプションを使用します。"
+            },
+            "specific_device": {
+              "title": "デバイスを検索中",
+              "turn_on_device": "デバイスの電源を入れる",
+              "turn_on_device_description": "デバイスの電源がすでに入っている場合は、一度電源を切ってから再度入れる必要があるかもしれません。不明な点がある場合は、デバイスの取扱説明書を参照してください。",
+              "add_another_z_wave_device": "別のZ-Waveデバイスを追加",
+              "close_description": "この画面は閉じてもかまいません。この処理はバックグラウンドで続行されます。"
+            },
+            "select_strategy": {
+              "title": "セキュリティ戦略を選択",
+              "default_label": "可能ならセキュアに",
+              "default_description": "追加時にはユーザーの操作が必要です。S2がサポートされている場合は高速かつセキュアです。付与するセキュリティキーを手動で選択できます。必要に応じて、レガシーのS0または暗号化なしにフォールバックします。",
+              "s0_label": "レガシーセキュア",
+              "s0_description": "より古いS0セキュリティを使用します。セキュアではありますが、オーバーヘッドが多いため遅くなります。S2対応デバイスでS2による追加に失敗した場合でも、セキュアに追加できます。",
+              "insecure_label": "非セキュア",
+              "insecure_description": "暗号化を使用しません。",
+              "inclusion_strategy": "追加戦略: {strategy}"
+            },
+            "validate_dsk_pin": {
+              "title": "キーを確認",
+              "text": "デバイスまたは取扱説明書でキーを確認し、5桁のPINを入力してください。",
+              "placeholder": "PIN"
+            },
+            "added_insecure": {
+              "title": "デバイスが非セキュアに追加されました",
+              "text": "デバイス{name}があなたのZ-Waveネットワークに追加されました。",
+              "added_insecurely_text": "{deviceName}はセキュアな追加なしで追加されました。引き続きデバイスを使用できます。",
+              "try_again_text": "デバイスを削除して再度追加することで、もう一度お試しいただけます。",
+              "view_device": "デバイスを表示",
+              "low_security_reason": {
+                "0": "セキュリティブートストラッピングがユーザーによってキャンセルされました。",
+                "1": "ドライバー内で必要なセキュリティキーが設定されていませんでした。",
+                "2": "セキュリティクラスを付与および/またはDSKを検証するための、セキュリティS2ユーザーコールバック（またはプロビジョニング情報）が提供されませんでした。",
+                "3": "対応するタイムアウト内に、期待されるメッセージが受信されませんでした。",
+                "4": "コントローラーとノードの間で、暗号化パラメータに一致するものがありませんでした。",
+                "5": "セキュリティブートストラッピングが追加されたノードによってキャンセルされました。",
+                "6": "PINが正しくなかったため、追加されたノードはキー交換コマンドを復号できませんでした。",
+                "7": "コントローラーとノードの間でセキュリティキーが一致しませんでした。",
+                "8": "不明なエラーが発生しました。"
+              }
+            },
+            "grant_security_classes": {
+              "title": "セキュリティクラス",
+              "description": "デバイスが以下のセキュリティクラスを要求しています"
             }
           },
           "provisioned": {
+            "caption": "プロビジョニング済みデバイス",
             "name": "名前",
+            "dsk": "DSK",
+            "security_classes": "セキュリティクラス",
+            "unprovision": "プロビジョニング解除",
             "included": "含まれる",
-            "active": "有効"
+            "not_included": "未含まれ",
+            "confirm_unprovision_title": "デバイスを削除しますか？",
+            "confirm_unprovision_text": "このデバイスは、あなたの Z-Wave ネットワークから永久に削除されます。",
+            "confirm_unprovision_text_included": "このデバイスは、Home Assistant およびあなたの Z-Wave ネットワークから永久に削除されます。",
+            "active": "有効",
+            "load_failed": "プロビジョニング済みデバイスの読み込み中に不明なエラーが発生しました。"
           },
           "security_classes": {
             "None": {
               "title": "なし"
+            },
+            "S2_Unauthenticated": {
+              "title": "S2 未認証",
+              "description": "S2 認証と同様ですが、正しいデバイスが含まれていることの検証はありません"
+            },
+            "S2_Authenticated": {
+              "title": "S2 認証",
+              "description": "例: 照明、センサー、セキュリティシステム"
+            },
+            "S2_AccessControl": {
+              "title": "S2 アクセス制御",
+              "description": "例: ドアロック、ガレージドア"
+            },
+            "S0_Legacy": {
+              "title": "S0 レガシー",
+              "description": "例: S2 非対応のレガシードアロック"
             }
           },
           "rebuild_network_routes": {
+            "title": "Z-Wave ネットワークのルートを再構築",
+            "introduction": "Z-Wave ネットワークでルートの再構築を開始します。ルートの再構築により、すべてのデバイスがコントローラーへの戻りルートを再計算します。最近デバイスまたはコントローラーを移動した場合に推奨されます。",
+            "traffic_warning": "再構築処理では、Z-Wave ネットワーク上で大量のトラフィックが生成されます。再構築中は、デバイスの応答が遅くなる（または全く応答しなくなる）場合があります。",
+            "start_rebuilding_routes": "ルートの再構築を開始",
+            "in_progress": "ネットワークルートの再構築中です。時間がかかります。",
+            "run_in_background": "このダイアログを閉じても、ネットワークルートの再構築はバックグラウンドで続行されます。",
+            "stop_rebuilding_routes": "ルートの再構築を停止",
+            "rebuilding_routes_complete": "ルートが再構築されました。",
+            "rebuilding_routes_failed": "ルート再構築に失敗しました。詳細情報はログで確認できる場合があります。",
+            "rebuilding_routes_cancelled": "ネットワークルートの再構築はキャンセルされました。",
             "progress": {
+              "in_progress": "{count} 実行中",
               "completed": "{count} 件完了",
-              "failed": "{count} が失敗しました"
+              "failed": "{count} が失敗しました",
+              "skipped": "{count} スキップ"
+            },
+            "details": {
+              "pending": "{count} 保留中のデバイス",
+              "done": "{count} 完了したデバイス",
+              "failed": "{count} 失敗したデバイス",
+              "skipped": "{count} スキップされたデバイス",
+              "no_devices": "デバイスなし"
             }
           },
           "update_firmware": {
+            "title": "デバイスファームウェアの更新",
+            "warning": "警告: メーカーの手順に正しく従わない場合、ファームウェア更新によってデバイスが使用不能になることがあります。Home Assistant および Z-Wave JS チームは、ファームウェア更新に起因するデバイスへのいかなる損害についても一切責任を負わず、デバイスが使用不能になった場合にも支援できません。それでも続行しますか？",
+            "warning_controller": "警告: 正しいファームウェアファイルを使用しない場合、またはファームウェア更新が完了する前に停止しようとした場合、ファームウェア更新によってアダプターが使用不能になることがあります。Home Assistant および Z-Wave JS チームは、ファームウェア更新に起因するアダプターへのいかなる損害についても一切責任を負わず、アダプターが使用不能になった場合にも支援できません。それでも続行しますか？",
+            "introduction": "{device} を更新するために使用するファームウェアファイルを選択してください。",
+            "introduction_controller": "{device} を更新するために使用するファームウェアファイルを選択してください。ファームウェア更新を開始したら、必ず完了するまで待つ必要があります。",
+            "firmware_target_intro": "この更新のファームウェア対象（0 は Z-Wave チップ、≥1 は存在する場合の他のチップ）を選択してください。",
+            "firmware_target": "ファームウェア対象（チップ）",
+            "uploading": "{name} をアップロード中です。このダイアログを閉じないでください。",
+            "device_asleep": "デバイスはスリープ中です。更新を開始するにはデバイスを起こしてください。",
+            "upload_firmware": "ファームウェアをアップロード",
+            "upload_failed": "アップロード失敗",
+            "begin_update": "ファームウェア更新を開始",
+            "queued": "ファームウェア更新は {device} へ送信する準備ができていますが、デバイスはスリープ中です。更新を開始するにはデバイスを起こしてください。",
+            "close_queued": "このダイアログを閉じると、更新はバックグラウンドでキューに残り、デバイスが起きたら自動的に開始されます。",
+            "awake": "{device} へのファームウェア更新がまもなく送信され始めるはずです。",
+            "close": "このダイアログを閉じると、更新はバックグラウンドで続行されます。",
+            "in_progress": "{device} でのファームウェア更新が実行中です（{progress}%）。",
+            "abort": "ファームウェア更新を中止",
+            "abort_failed": "中止失敗",
+            "confirm_abort": "{device} でのファームウェア更新を中止してもよろしいですか？",
             "finished_status": {
+              "success": "{device} のファームウェアを正常に更新しました: {message}。",
+              "error": "{device} のファームウェアを更新できませんでした: {message}。",
+              "try_again": "ファームウェア更新を再度試みるには、使用する新しいファームウェアファイルを選択してください。",
+              "done": "ファームウェア更新が完了しました！このデバイスで別のファームウェア更新を試みる場合は、再インタビューが完了するまでお待ちください。",
+              "done_controller": "ファームウェア更新が完了しました！アダプターが再起動されており、ネットワークは一時的に利用できなくなります。",
               "Error_Timeout": "処理時間が制限を超えました",
+              "Error_Checksum": "チェックサムエラー",
+              "Error_TransmissionFailed": "送信失敗",
+              "Error_InvalidManufacturerID": "メーカーIDが無効です",
+              "Error_InvalidFirmwareID": "ファームウェアIDが無効です",
+              "Error_InvalidFirmwareTarget": "ファームウェアターゲットが無効です",
+              "Error_InvalidHeaderInformation": "ヘッダー情報が無効です",
+              "Error_InvalidHeaderFormat": "ヘッダー形式が無効です",
+              "Error_InsufficientMemory": "メモリ不足",
+              "Error_InvalidHardwareVersion": "ハードウェアバージョンが無効です",
+              "OK_WaitingForActivation": "有効化待機中",
+              "OK_NoRestart": "再起動なし",
+              "OK_RestartPending": "再起動保留中",
+              "Error_RetryLimitReached": "リトライ上限に達しました",
+              "Error_Aborted": "ブートローダーにより更新が中止されました",
+              "Error_NotSupported": "ファームウェア更新はサポートされていません",
               "OK": "成功"
             }
           },
           "visualization": {
+            "controller": "コントローラー",
+            "node": "ノード",
+            "asleep_node": "スリープ中のノード",
+            "dead_node": "応答なしのノード",
+            "toggle_live": "ライブ更新を切り替え",
             "node_id": "ノードID",
+            "manufacturer": "メーカー",
             "model": "モデル",
             "status": "ステータス",
             "version": "バージョン",
-            "area": "地域"
+            "data_rate": "データレート",
+            "area": "地域",
+            "neighbor": "互いに通信範囲内",
+            "toggle_neighbors": "隣接接続を切り替え。隣接データの読み込み中は Z-Wave アダプターが一時的に無効になります。",
+            "neighbors_error": "隣接接続の読み込みに失敗しました"
           },
           "node_status": {
-            "0": "不明"
+            "0": "不明",
+            "1": "スリープ中",
+            "2": "起動中",
+            "3": "応答なし",
+            "4": "生存中"
           },
           "credentials": {
+            "manage": "アクセスを管理",
+            "dialog_title": "アクセスを管理",
             "users": {
+              "title": "ユーザー",
+              "add": "ユーザーを追加",
+              "edit": "ユーザーを編集",
+              "delete": "ユーザーを削除",
+              "delete_all": "すべてのユーザーを削除",
               "name": "名前",
               "type": "タイプ",
+              "no_users": "ユーザーは設定されていません",
+              "unnamed_user": "ユーザー {index}",
+              "credential_count": "{count,plural,other{# 資格情報}}",
               "user_types": {
                 "general": {
-                  "label": "一般"
+                  "label": "一般",
+                  "description": "ロックを操作できます"
+                },
+                "programming": {
+                  "label": "プログラミング",
+                  "description": "デバイスのプログラミング、ユーザーの管理、ロックの操作ができます"
+                },
+                "non_access": {
+                  "label": "非アクセス",
+                  "description": "認識されますが、ロックを開けません（イベントのみ送信）"
+                },
+                "duress": {
+                  "label": "脅迫用",
+                  "description": "ロックを開けますが、ハブにアラームを送信します"
+                },
+                "disposable": {
+                  "label": "使い捨て",
+                  "description": "一度だけロックを開けられ、初回使用後に無効になります"
+                },
+                "expiring": {
+                  "label": "有効期限付き",
+                  "description": "ロックを操作できます。初回使用時から一定時間経過するとアクセスが無効になります"
+                },
+                "remote_only": {
+                  "label": "リモートのみ",
+                  "description": "ロックはリモートでのみ操作できます"
                 }
               }
             },
@@ -4728,9 +5138,104 @@
               "password": "パスワード"
             },
             "credential_data": {
+              "type": "資格情報の種類",
               "pin_code": "PINコード",
-              "password": "パスワード"
+              "password": "パスワード",
+              "placeholder": "{min}～{max} 文字",
+              "placeholder_pin": "{min}～{max} 桁"
+            },
+            "confirm_delete_user": "ユーザー {name} を削除してもよろしいですか？このユーザーの認証情報もすべて削除されます。",
+            "confirm_delete_all_users": "すべてのユーザーを削除してもよろしいですか？認証情報もすべて削除されます。この操作は取り消せません。",
+            "errors": {
+              "load_failed": "資格情報の読み込みに失敗しました",
+              "save_failed": "変更の保存に失敗しました",
+              "empty_response": "デバイスから応答がありませんでした。もう一度お試しください。",
+              "no_user_management": "このデバイスはユーザー管理に対応していません。ここではユーザーや認証情報を管理できません。",
+              "no_compatible_credential_types": "このデバイスは、ここで管理できる認証情報タイプを一切サポートしていません。",
+              "no_compatible_user_types": "このデバイスには、ここで管理できるユーザータイプがありません。新しいユーザーを追加できません。",
+              "name_required": "このユーザーの名前を入力してください。",
+              "credential_required": "認証情報の値を入力してください。",
+              "credential_length": "認証情報は {min}～{max} 文字である必要があります。",
+              "pin_digits_only": "PINコードには数字のみを含める必要があります。",
+              "add_user_failed": "ユーザーを追加できませんでした。{message}。"
             }
+          },
+          "hard_reset_controller": {
+            "NotStarted": {
+              "title": "アダプターを工場出荷時設定にリセット",
+              "body": "続行すると、アダプターが工場出荷時設定にリセットされます。その結果、アダプターはペアリングされているすべてのデバイスを忘れ、このネットワークのすべての Z-Wave デバイスが Home Assistant から削除されます。リセット時にアダプターとまだペアリングされているデバイスがある場合、再ペアリングする前に除外処理を行う必要があります。続行しますか？"
+            },
+            "confirmation": "アダプターのバックアップがない限り、この操作は取り消せません。",
+            "InProgress": {
+              "title": "アダプターをリセット中",
+              "body": "アダプターがリセットされて再起動されています。処理が完了するまで、このダイアログを閉じないでください。"
+            },
+            "Done": {
+              "title": "アダプターのリセット完了",
+              "body": "アダプターが工場出荷時設定にリセットされて再起動されました！これでこのダイアログを閉じることができます。"
+            }
+          },
+          "network_status": {
+            "online": "オンライン",
+            "offline": "オフライン",
+            "online_named": "{name} オンライン",
+            "offline_named": "{name} オフライン"
+          },
+          "remove_node": {
+            "title": "デバイスを削除",
+            "introduction": "デバイスの状態に応じて、Z-Wave ネットワークからデバイスを削除する方法は2つあります。デバイスが正常に動作している場合は、デバイス付属の手順に従って除外モードに切り替えて削除できます。デバイスが利用できない場合は、ネットワークから強制削除できます。",
+            "exclusion_intro": "デバイスが別のネットワークで動作停止状態になっており、再び含める前に除外する必要がある場合に役立ちます。",
+            "failed_node_intro": "{name} はあなたの Z-Wave ネットワークに接続できません。Home Assistant が代わりにデバイスを強制削除できます。削除後、デバイスを工場出荷時設定にリセットする必要がある場合があります。",
+            "menu_exclude_device": "正常に動作しているデバイスを削除",
+            "menu_remove_device": "利用できないデバイスを強制削除",
+            "start_exclusion": "除外を開始",
+            "cancel_exclusion": "除外をキャンセル",
+            "ready_to_remove": "デバイスを削除する準備ができました。",
+            "follow_device_instructions": "デバイス付属の手順に従ってください。",
+            "trigger_device_exclusion": "デバイスで除外を開始するには:",
+            "removing_device": "デバイスを削除中",
+            "exclusion_failed": "エラーが発生しました。詳細はログを確認してください。",
+            "exclusion_finished": "デバイス {id} は、あなたの Z-Wave ネットワークから削除されました。"
+          },
+          "reinterview_node": {
+            "title": "Z-Wave デバイスを再インタビュー",
+            "introduction": "Z-Wave ネットワーク上のデバイスを再インタビューします。デバイスに機能が欠けている、または正しくない場合にこの機能を使用してください。",
+            "battery_device_warning": "再インタビューを開始する前に、電池駆動のデバイスを起動させる必要があります。デバイスを起動させる方法については、デバイスのマニュアルを参照してください。",
+            "run_in_background": "このダイアログを閉じても、インタビューはバックグラウンドで続行されます。",
+            "start_reinterview": "再インタビューを開始",
+            "in_progress": "デバイスのインタビュー中です。時間がかかる場合があります。",
+            "interview_failed": "デバイスのインタビューに失敗しました。追加情報はログで確認できる場合があります。",
+            "interview_complete": "デバイスのインタビューが完了しました。"
+          },
+          "rebuild_node_routes": {
+            "title": "Z-Wave デバイスのルートを再構築",
+            "introduction": "{device} とアダプター間の新しいルートを割り当てます。最近デバイスまたはアダプターを移動した場合、これにより通信問題の解消が図れます。",
+            "traffic_warning": "ルート再構築処理では、Z-Wave ネットワーク上で大量のトラフィックが生成されます。再構築中は、デバイスの応答が遅くなる（または全く応答しなくなる）可能性があります。",
+            "start_rebuilding_routes": "デバイスのルートを再構築",
+            "rebuilding_routes_failed": "{device} のルートを再構築できませんでした。",
+            "rebuilding_routes_failed_check_logs": "詳細情報はログで確認できる場合があります。",
+            "rebuilding_routes_complete": "{device} のルートを再構築しました。",
+            "in_progress": "{device} のルート再構築が実行中です。",
+            "routes_rebuild_in_progress": "Z-Wave のルート再構築がすでに実行中です。個々のデバイスのルートを再構築する前に、完了するまでお待ちください。"
+          },
+          "logs": {
+            "caption": "ログ",
+            "title": "Z-Wave ログ",
+            "log_level": "ログレベル",
+            "subscribed_to_logs": "Z-Wave ログメッセージを購読中…",
+            "log_level_changed": "ログレベルを {level} に変更しました",
+            "download_logs": "ログをダウンロード"
+          },
+          "protocol_data_rate": {
+            "0": "未指定",
+            "1": "Z-Wave 9.6 kbps",
+            "2": "Z-Wave 40 kbps",
+            "3": "Z-Wave 100 kbps",
+            "4": "ロングレンジ 100 kbps"
+          },
+          "picker": {
+            "title": "Z-Wave ネットワークを選択",
+            "no_entries": "Z-Wave ネットワークは設定されていません。まず Z-Wave インテグレーションを設定してください。"
           }
         },
         "logs": {
@@ -5097,34 +5602,212 @@
           }
         },
         "devices": {
+          "add_prompt": "この{type}を使用して、まだ{name}が追加されていません。",
+          "add_prompt_enabled": "上の+ボタンを押すと、1つ追加できます。",
+          "add_prompt_disabled": "デバイスを再有効化したら、上の+ボタンを押して1つ追加できます。",
+          "add_device": "デバイスを追加",
+          "caption": "デバイス",
+          "linked_devices": {
+            "heading": "リンク済みデバイス",
+            "description": "これらのデバイスはこのデバイスとハードウェアを共有しており、他のインテグレーションによって管理されています。"
+          },
+          "description": "設定済みデバイスを管理",
+          "config_entries_load_failed": "デバイスのインテグレーションを読み込む際に不明なエラーが発生しました。",
+          "device_info_heading": "デバイス情報",
+          "service_info_heading": "サービス情報",
+          "edit_settings": "設定を編集",
+          "restore_entity_ids": "エンティティIDを再作成",
+          "unnamed_device": "名前未設定の{type}",
+          "unknown_error": "不明なエラー",
           "name": "名前",
           "update": "更新",
+          "no_devices": "デバイスなし",
+          "enabled_label": "{type}を有効にする",
+          "enabled_cause": "{cause}によって{type}が無効になっています",
+          "enabled_description": "無効になっているデバイスとサービスは表示されず、それらに属するエンティティも無効になります。",
+          "open_configuration_url": "開く",
+          "set_up_voice_assistant": "音声アシスタントを設定",
+          "download_diagnostics": "診断情報をダウンロード",
+          "download_diagnostics_integration": "{integration}の診断情報をダウンロード",
           "delete_device": "削除",
+          "delete_device_integration": "{integration}からデバイスを削除",
+          "cant_edit": "UI で作成された項目のみ編集できます。",
+          "device_not_found": "デバイス / サービスが見つかりません。",
+          "confirm_disable_config_entry_title": "設定エントリを無効にしますか？",
+          "confirm_disable_config_entry_message": "設定エントリ {name} 用のデバイスがもうありません。代わりに設定エントリを無効にしますか？",
+          "update_device_error": "デバイスの更新に失敗しました",
           "disabled": "無効",
           "delete": "削除",
           "automation": {
-            "automations_heading": "自動化"
+            "related_heading": "関連",
+            "automations_scripts_or_scenes": "オートメーション、スクリプト、またはシーン",
+            "automations_heading": "自動化",
+            "automations": "オートメーション",
+            "no_automations": "オートメーションなし",
+            "unknown_automation": "不明なオートメーション",
+            "create": "{type} でオートメーションを作成",
+            "create_disable": "無効な {type} ではオートメーションを作成できません",
+            "new": {
+              "title": "新しいオートメーションを作成",
+              "description": "空のオートメーションから一から始める"
+            },
+            "triggers": {
+              "no_triggers": "トリガーなし",
+              "unknown_trigger": "不明なトリガー"
+            },
+            "conditions": {
+              "no_conditions": "条件なし",
+              "unknown_condition": "不明な条件"
+            },
+            "actions": {
+              "no_actions": "アクションなし",
+              "unknown_action": "不明なアクション"
+            }
           },
           "entities": {
+            "entities": "エンティティ",
+            "control": "コントロール",
             "event": "イベント",
+            "sensor": "センサー",
+            "diagnostic": "診断",
+            "notify": "通知先",
             "config": "設定",
-            "show_less": "少なく表示"
+            "add_entities_lovelace": "ダッシュボードに追加",
+            "none": "このデバイスにはエンティティがありません",
+            "show_less": "少なく表示",
+            "disabled_entities": "+{count} 無効な {count,plural,other{エンティティ}}",
+            "hidden": "非表示"
           },
           "data_table": {
+            "icon": "アイコン",
+            "device": "デバイス",
+            "manufacturer": "メーカー",
             "model": "モデル",
             "integration": "連携性",
+            "parent_device": "親デバイス",
+            "part_of_device": "{name} の一部",
+            "firmware_version": "ファームウェア",
+            "battery": "バッテリー",
             "disabled_by": "無効",
+            "no_devices": "デバイスなし",
+            "no_integration": "統合なし",
             "unknown": "不明"
           },
+          "confirm_delete": "このデバイスを削除してもよろしいですか？",
+          "confirm_delete_integration": "このデバイスを {integration} から削除してもよろしいですか？",
+          "error_delete": "デバイスの削除中にエラーが発生しました",
           "picker": {
-            "state": "ステータス"
+            "search": "{number} {number,plural,other{デバイス}}を検索",
+            "state": "ステータス",
+            "bulk_actions": {
+              "move_area": "エリアへ移動",
+              "no_area": "エリアなし",
+              "add_area": "エリアを追加",
+              "delete_selected": {
+                "confirm_title": "選択したデバイスを削除しますか？",
+                "confirm_text": "デバイスを削除してもよろしいですか？",
+                "confirm_partly_text": "{selected} 台のデバイスのうち {deletable} 台のみ削除できます。残りのデバイスは、デバイス削除に対応していない統合によって提供されています。",
+                "partial_failure_title": "削除に失敗しました",
+                "partial_failure": "一部のデバイスの削除に失敗しました。詳細はシステムログを確認してください。"
+              }
+            }
           },
           "esphome": {
+            "show_encryption_key": "暗号化キーを表示",
+            "encryption_key_title": "ESPHome 暗号化キー",
+            "encryption_key_description": "これは ESPHome デバイスの暗号化キーです。安全な場所に保管してください。Home Assistant インスタンス間でデバイスを移行する際に必要になる場合があります。",
+            "setup_title": "ESPHome プロキシを設定",
+            "setup_continue_title": "{name} の設定を続行",
+            "setup_intro": "{count,plural,other{このアダプターは Home Assistant で {count} の同時機能を利用できるようにします。今すぐ設定するか、いつでもこのチェックリストに戻ってきてください。}}",
             "setup_action": "設定",
             "setup_later": "後で",
+            "setup_learn_more": "詳細情報",
+            "setup_reminder_remaining": "あと {count} 個の {count,plural,other{機能}} を設定してください",
+            "setup_reminder_done": "すべて設定済みです",
+            "setup_reminder_intro": "{count,plural,other{このアダプターは Home Assistant で {count} 個の同時機能を利用できるようにします。}}",
+            "setup_reminder_done_intro": "{count,plural,other{{count} 個の同時機能はすべて設定済みです。}}",
+            "setup_capability_bluetooth_title": "Bluetooth プロキシ",
+            "setup_capability_bluetooth_short": "Bluetooth の範囲を拡張",
+            "setup_capability_bluetooth_description": "近くにある Bluetooth デバイスを Home Assistant に追加します。複数の Bluetooth プロキシを追加すると、家全体のデバイスとの接続性が向上します。",
+            "setup_capability_audio_title": "Sendspin 経由で音声をストリーミング",
+            "setup_capability_audio_short": "Music Assistant による同期マルチルームサウンド",
+            "setup_capability_audio_description": "このデバイスのスピーカーを、Home Assistant に対応した無料のメディアライブラリマネージャーである Music Assistant を使って、同期されたマルチルームプレーヤーに変えます。ライブラリ、Spotify、その他数十種類のソースを各部屋で同期してストリーミングできます。",
+            "setup_capability_connectivity_title": "Z-Wave アダプターを接続",
+            "setup_capability_connectivity_short": "ZWA-2 用のネットワーク接続性",
+            "setup_capability_connectivity_description": "Connect ZWA-2 を USB ポートに差し込むと、Ethernet または Wi-Fi 経由で Z-Wave 接続が有効になります。アンテナを最適な位置に設置して、デバイスの応答性を高めてください。",
+            "setup_capability_serial_title": "シリアル経由でデバイスを操作",
+            "setup_capability_serial_short": "AV レシーバー、アンプなど",
+            "setup_capability_serial_description": "Home Assistant にシリアルデバイスを追加すると、A/V レシーバーやマルチゾーンアンプを操作できます。",
+            "setup_audio_music_assistant": "Music Assistant",
+            "setup_audio_byline": "Open Home Foundation 提供",
+            "setup_audio_offer_title": "音楽体験を向上させる",
+            "setup_audio_offer_body": "Music Assistant は無料のメディアライブラリマネージャーで、このデバイスのスピーカーを同期されたマルチルームプレーヤーに変えます。Sendspin はこれを通じてストリーミングされます。",
+            "setup_audio_skip": "今はスキップ",
+            "setup_enable_stream_audio": "音声ストリーミングを有効にする",
+            "setup_audio_sendspin": "Sendspin",
+            "setup_enabling_sendspin": "Sendspin を有効中",
+            "setup_audio_benefit_multiroom": "同期マルチルーム再生",
+            "setup_audio_benefit_lossless": "ロスレス高解像度音声",
+            "setup_audio_benefit_album_art": "すべての画面にアルバムアート",
+            "setup_install_music_assistant": "Music Assistant をインストール",
+            "setup_installing_music_assistant": "Music Assistant をインストール中",
+            "setup_starting_music_assistant": "Music Assistant を起動中",
+            "setup_discovering_music_assistant": "Music Assistant の検出を待っています",
+            "setup_error_music_assistant": "Music Assistant をインストールできませんでした",
+            "setup_error_capabilities": "デバイスの機能を読み込めませんでした",
+            "setup_error_defer": "後で設定を保存できませんでした",
+            "setup_error_zwave": "Z-Wave のこのデバイス向けセットアップは現在利用できません。しばらくしてからもう一度お試しください。",
             "setup_status_completed": "完了",
+            "setup_zwave": "Z-Wave を設定",
             "setup_zwave_configured": "設定済み",
-            "setup_serial_configured": "設定済み"
+            "setup_what_are_adapters": "このアダプターとは？",
+            "setup_adapters_title": "Z-Wave を追加",
+            "setup_adapters_intro": "Home Assistant Connect アダプターをプロキシの USB ポートに差し込むと、ワイヤレス無線を追加できます：",
+            "setup_adapter_zwa2": "Connect ZWA-2",
+            "setup_adapter_zwa2_description": "Z-Wave 無線を追加します。",
+            "setup_serial_configured": "設定済み",
+            "setup_serial_port_ttl": "TTL",
+            "setup_serial_port_rs232": "RS-232",
+            "setup_serial_port_rs485": "RS-485",
+            "setup_serial_port_usb_serial": "USB シリアル"
+          },
+          "disabled_by": {
+            "user": "ユーザー",
+            "integration": "インテグレーション",
+            "config_entry": "コンフィグエントリー",
+            "device": "親デバイス"
+          },
+          "connected_devices": {
+            "heading": "接続済みデバイス",
+            "show_more": "+{count}個のデバイスは表示されていません"
+          },
+          "child_devices": {
+            "heading": "サブデバイス",
+            "show_more": "+{count}個のデバイスは表示されていません"
+          },
+          "type": {
+            "device_heading": "デバイス",
+            "device": "デバイス",
+            "service_heading": "サービス",
+            "service": "サービス"
+          },
+          "script": {
+            "scripts_heading": "スクリプト",
+            "scripts": "スクリプト",
+            "no_scripts": "スクリプトなし",
+            "create": "{type} でスクリプトを作成",
+            "create_disable": "無効な {type} ではスクリプトを作成できません",
+            "new": {
+              "title": "新しいスクリプトを作成",
+              "description": "空のスクリプトから一から始める"
+            }
+          },
+          "scene": {
+            "scenes_heading": "シーン",
+            "scenes": "シーン",
+            "no_scenes": "シーンなし",
+            "create": "{type} でシーンを作成",
+            "create_disable": "無効な {type} ではシーンを作成できません"
           }
         },
         "automation": {
@@ -6407,50 +7090,198 @@
             "password": "パスワード",
             "password_error_msg": "パスワードは最低 8 文字必要です",
             "start_trial": "トライアルを開始",
-            "sign_in_instead": "代わりにログイン"
+            "sign_in_instead": "代わりにログイン",
+            "check_your_email": "メールを確認してください",
+            "confirm_email_body": "先ほど {email} へ送信したメール内の確認リンクを開いてください。",
+            "waiting_for_confirmation": "確認待ちです。自動的にサインインします。",
+            "checking_confirmation": "確認内容を確認中…",
+            "auto_login_failed": "自動サインインできませんでした。メールを確認してからサインインしてください。",
+            "nothing_arrived": "届いていませんか？迷惑メールフォルダーを確認するか、{resend_link} をご確認ください。",
+            "resend_link": "確認メールを再送信する",
+            "clicked_confirm": "確認リンクを開きました",
+            "verification_email_sent": "検証メールを送信しました。アカウントを有効化する方法については、受信トレイで手順を確認してください。"
           },
           "account": {
+            "thank_you_title": "ありがとうございます！",
+            "getting_renewal_date": "更新日を取得中…",
+            "funding_note": "すべてのクラウドサブスクリプション料金は Open Home Foundation に充てられ、フルタイムの開発者が Home Assistant プロジェクトの独立性を維持しつつ開発を続けられるようになります。プライベートエクイティなし、広告なし、データ収集なし。",
             "email": "メール",
+            "show_email": "メールを表示",
+            "hide_email": "メールを非表示",
+            "renews": "{date} に更新されます",
+            "trial_ends": "試用期間終了日：{date}",
             "expired_label": "有効期限切れ",
+            "access_ends": "アクセス終了日：{date}",
+            "subscription": "サブスクリプション",
             "status_unknown": "不明",
+            "download_support_package": "サポートパッケージをダウンロード",
+            "support_package_generating_preview": "プレビューを生成中",
+            "support_package_privacy_warning": "このファイルにはご自宅に関する個人データが含まれる可能性があります。検証されていない相手や信頼できない相手と共有しないでください。",
+            "reset_cloud_data": "クラウドデータをリセット",
+            "reset_data_confirm_title": "クラウドデータをリセットしますか？",
+            "reset_data_confirm_text": "これにより、クラウド設定がすべてリセットされます。リモート接続、Google Assistant、Amazon Alexaの連携も含まれます。この操作は取り消せません。",
             "reset": "リセット",
+            "reset_data_failed": "クラウドデータのリセットに失敗しました",
+            "thank_you_note": "あなたのような方々のおかげで、皆さんに優れたホームオートメーション体験を提供できています。",
+            "nabu_casa_account": "Nabu Casaアカウント",
+            "connection_status": "クラウド接続ステータス",
+            "manage_account": "アカウント管理",
             "sign_out": "サインアウト",
+            "sign_out_confirm": "サインアウトしてもよろしいですか？",
             "integrations": "インテグレーション",
+            "integrations_introduction": "Home Assistant Cloud用の連携機能を使用すると、Home Assistantインスタンスをインターネット上に公開することなく、クラウド内のサービスに接続できます。",
+            "integrations_introduction2": "ウェブサイトで確認してください：",
+            "integrations_link_all_features": "利用可能なすべての機能",
+            "tip_moved_voice_assistants": "Google AssistantとAmazon Alexaの設定をお探しですか？それらは新しい音声アシスタントページに移動しました。",
             "connected": "接続済み",
             "connecting": "接続中…",
+            "fetching_subscription": "サブスクリプションを取得中…",
             "remote": {
+              "title": "リモートアクセス",
+              "card_title": "リモート接続",
               "connected": "接続済み",
-              "not_connected": "接続なし"
+              "not_connected": "接続なし",
+              "reconnecting": "接続されていません。再接続を試みています。",
+              "access_is_being_prepared": "リモートアクセスの準備中です。準備が整い次第、お知らせします。",
+              "cerificate_loading": "証明書を読み込み中です。",
+              "cerificate_loaded": "証明書を読み込みました。検証を待っています。",
+              "cerificate_error": "証明書の生成中にエラーが発生しました。ログを確認してください。",
+              "info": "Home Assistant Cloudは、外出中でもインスタンスへ安全にリモートアクセスできるようにします。リモートアクセスとこれらの設定の詳細については、セキュリティドキュメントをご覧ください。",
+              "info_instance_will_be_available": "インスタンスは、Nabu Casa URLで利用できるようになります。",
+              "link_learn_how_it_works": "仕組みを確認",
+              "security_options": "セキュリティオプション",
+              "external_activation": "リモートアクセスの外部からの有効化を許可する",
+              "external_activation_secondary": "このページでリモートアクセスを無効にしても、この設定が有効なら、Nabu Casaアカウント経由でリモートから再度有効化できます。",
+              "certificate_info": "証明書情報",
+              "certificate_expire": "証明書の更新は{date}に行われます",
+              "more_info": "詳細",
+              "tip_custom_domain": "独自のドメイン名を使いたいですか？",
+              "tip_custom_domain_link": "カスタムドメインの設定方法を確認"
             },
             "not_connected": "接続なし",
             "overview": {
+              "trial_title": "無料試用版",
+              "trial_text": "クラウド機能を維持するには、試用期間終了前に支払い方法を追加してください。",
+              "add_payment": "支払い方法を追加",
+              "expired_title": "サブスクリプション期限切れ",
+              "expired_text": "リモートアクセス、バックアップ、音声機能を復元するには、サブスクリプションを更新してください。",
+              "renew": "サブスクリプションを更新",
+              "canceled_title": "サブスクリプション解除済み",
+              "canceled_text": "サブスクリプションは解除されています。{date} までクラウド機能を利用できます。",
+              "resubscribe": "再登録",
+              "features_title": "クラウド機能",
+              "features_intro": "Home Assistant の魅力を最大限に活用できます。その開発資金にもなります。どこからでも自宅に安全にアクセスでき、音声アシスタントを追加でき、オフサイトバックアップを保持できます。Home Assistant を手がけたチームが構築しています。",
+              "feature_remote": "リモートアクセス",
+              "feature_backups": "クラウドバックアップ",
+              "feature_voice": "音声",
+              "feature_voice_sub": "テキスト読み上げと音声認識",
+              "feature_companion": "コンパニオンアプリ",
+              "feature_companion_sub": "位置情報とセンサー",
+              "feature_alexa_google": "Alexa と Google",
+              "alexa_google_both": "Alexa と Google が連携済み",
+              "alexa_google_alexa": "Alexa が連携済み",
+              "alexa_google_google": "Google が連携済み",
+              "alexa_google_none": "Amazon Alexa と Google Assistant で自宅を操作できます",
+              "feature_cameras": "カメラとストリーミング",
               "feature_webhooks": "Webhook",
               "webhooks_active": "{count}件が有効な状態です",
               "on": "オン",
               "off": "無効",
               "inactive": "非アクティブ",
               "preparing": "準備中",
-              "error": "エラー"
+              "error": "エラー",
+              "no_cloud_backup": "クラウドバックアップなし",
+              "backup_failed": "バックアップ失敗",
+              "last_backup": "最終バックアップ：{relative}"
             },
             "onboarding": {
+              "ready_title": "Home Assistant Cloud の準備完了",
+              "ready_text": "サブスクリプションにより、Home Assistant をより強力でプライバシー重視、接続性の高いものにする機能が利用できるようになります。今すぐ設定するか、いつでも戻ってきてください。",
+              "start_setup": "設定を開始",
               "review_later": "後で確認",
+              "chip_remote": "リモートアクセス",
+              "chip_backups": "クラウドバックアップ",
+              "chip_voice": "音声アシスタント",
+              "chip_streaming": "よりスムーズなストリーミング",
+              "dialog_title": "Home Assistant Cloud を最大限に活用しましょう",
+              "dialog_intro": "Home Assistant Cloud にはいくつかの機能があります。いつでもご自身のペースで設定でき、いつでもここに戻って来られます。",
               "done": "完了",
               "turn_on": "有効にする",
               "turn_off": "オフにする",
+              "remote_title": "リモートアクセス",
+              "remote_helper": "どこからでも自宅にアクセス",
+              "remote_body": "ポートフォワーディングや VPN なしで、あらゆるデバイスから Home Assistant に安全にアクセスできます。",
+              "backup_title": "クラウドバックアップ",
+              "backup_helper": "バックアップのオフサイトコピー",
+              "backup_none_body": "まだバックアップは設定されていません。まずバックアップを作成し、その後で暗号化されたコピーをクラウドに保存するために戻ってきてください。",
+              "backup_set_up": "バックアップを設定",
+              "backup_body": "最新のバックアップの暗号化されたオフサイトコピーを保持し、初回起動時に復元できるようにします。",
+              "voice_title": "音声アシスタント",
+              "voice_helper": "Alexa、Google、および Home Assistant 音声",
+              "voice_body": "お好みの方法でご自宅と会話できます。Home Assistant Cloud により、Assist 向けの高速でプライベートな音声機能がすぐに利用可能になり、Amazon Alexa または Google Assistant を追加することもできます。",
+              "streaming_title": "よりスムーズなストリーミング",
+              "streaming_helper": "より高速で信頼性の高いカメラ映像",
+              "streaming_body": "セキュアな接続を介して、カメラ映像と Music Assistant の再生をより高速かつ信頼性の高いものにします。",
+              "ha_cloud_title": "Home Assistant Cloud",
+              "ha_cloud_sub": "Assist 向けの高速で自然なテキスト読み上げおよび音声認識",
               "included": "含まれる",
+              "learn_more": "詳細",
               "active": "有効",
-              "manage": "管理"
+              "manage": "管理",
+              "set_up": "{name} を設定",
+              "alexa_name": "Amazon Alexa",
+              "alexa_tagline": "Echo デバイスによる音声操作",
+              "alexa_bullet1": "Echo から音声でデバイスを操作",
+              "alexa_bullet2": "Alexa ルーチンで Home Assistant を使用",
+              "google_name": "Google Assistant",
+              "google_tagline": "Nest デバイスによるハンズフリー操作",
+              "google_bullet1": "Nest スピーカーから音声でデバイスを操作",
+              "google_bullet2": "カメラ映像を Nest Hub ディスプレイにキャスト"
             },
             "backup": {
+              "title": "クラウドバックアップ",
+              "card_title": "クラウドバックアップについて",
+              "cloud_info": "暗号化された Home Assistant バックアップを Home Assistant Cloud に保存するオプションがあります。これはサブスクリプションに含まれており、追加料金はかかりません。",
+              "cloud_info_one_backup": "暗号化されたバックアップが1つクラウドに保存されます。新しいバックアップが作成されると、古いバージョンは自動的に削除されます。",
+              "cloud_info_size_limit": "バックアップの最大サイズは5 GBです。この上限を超えると通知が届きます。",
+              "cloud_info_encrypted": "クラウドに保存されるバックアップは常に暗号化されます。暗号化キーは緊急キットに含まれています。",
+              "cloud_info_no_access": "Nabu Casa はお客様のデータや暗号化キーにアクセスできません。",
+              "link_learn_more": "詳細",
               "configure": "設定",
-              "set_up": "設定"
+              "set_up": "設定",
+              "status_card_title": " my バックアップ",
+              "last_cloud_backup": "最終バックアップ {relative_time}",
+              "no_cloud_backups": "まだバックアップはアップロードされていません",
+              "backup_encrypted": "暗号化済み",
+              "backup_not_encrypted": "暗号化されていません",
+              "next_backup": "次回のバックアップ {relative_time}",
+              "no_next_backup": "自動バックアップは予定されていません",
+              "setup_card_title": "クラウドバックアップを設定",
+              "setup_info": "クラウドへの自動バックアップはまだ設定されていません。自動バックアップを設定して、Home Assistant を安全に保ちましょう。"
             },
             "assist": {
+              "card_title": "アシスト",
+              "description": "アシストを使用すると、自然言語でHome Assistantを操作できます。オープンな音声基盤の上に構築されており、コミュニティから提供される知識によって動作します。",
+              "link_learn_more": "詳細",
               "configure": "設定"
             },
             "tts": {
+              "title": "テキスト読み上げ",
+              "card_title": "テキスト読み上げ",
+              "link_learn_more": "詳細",
+              "tip": "\"tts.cloud_say\"アクションを使用すると、オートメーションやスクリプトでテキスト読み上げを利用できます。",
+              "description": "当社のテキスト読み上げサービスを使用して、家が話しかけてくるようにし、家に個性を与えられます。{service}アクションを使用すると、オートメーションやスクリプトでこれを利用できます。",
+              "default_language": "使用するデフォルト言語",
+              "default_language_description": "テキスト読み上げ出力の言語を選択してください。",
+              "default_voice": "使用するデフォルトの音声",
+              "default_voice_description": "選択した言語の音声を選んでください。",
+              "try": "試す",
+              "unable_load_example": "例を読み込めません。{error}",
+              "error_playing_audio": "音声の再生中にエラーが発生しました。",
               "dialog": {
+                "header": "テキスト読み上げを試す",
                 "message": "メッセージ",
+                "example_message": "こんにちは、{name}！任意のテキストを、対応している任意のメディアプレーヤーで再生できます！",
                 "target": "対象",
                 "target_browser": "ブラウザ",
                 "play": "再生",
@@ -6459,25 +7290,145 @@
             },
             "webhooks": {
               "title": "Webhook",
+              "info": "Webhook でトリガーされるように設定されたものには、公開アクセス可能な URL を割り当てられます。これにより、インスタンスをインターネットに公開せずに、どこからでも Home Assistant へデータを送り返せます。",
+              "no_hooks_yet": "まだ Webhook がありません。次の項目を設定して始めましょう:",
+              "no_hooks_yet_link_integration": "Webhook ベースの連携",
+              "no_hooks_yet2": "または、次の項目を作成しましょう:",
+              "no_hooks_yet_link_automation": "Webhook オートメーション",
+              "link_learn_more": "Webhook 駆動のオートメーションの作成について詳しく",
               "loading": "読み込み中…",
-              "manage": "管理"
+              "manage": "管理",
+              "disable_hook_error_msg": "Webhook を無効にできませんでした:",
+              "companion_title": "コンパニオンアプリの Webhook",
+              "companion_info": "Home Assistant アプリは、接続する各デバイス用にこれらの Webhook を 1 つずつ自動的に作成します。クラウドサブスクリプションを利用すると、これらはクラウドフックになり、スマートフォンからどこからでも位置情報やセンサーの更新を自宅へ送信できるようになります。",
+              "about_title": "Webhook でできること",
+              "about_info": "外部サービスから Home Assistant へデータを送り、オートメーションをトリガーできます。各 Webhook には専用の秘密 URL があり、開放ポートはありません。",
+              "example_camera": "Netatmo カメラが動きを検知すると、Home Assistant が即座に反応します。連携によって Webhook が自動的に設定されます。",
+              "example_location": "OwnTracks のような位置情報アプリが自宅にいることを報告し、到着時のオートメーションを実行します。",
+              "example_ifttt": "IFTTT アプレットまたは Node-RED フローがシーンやデバイスをトリガーします。",
+              "example_nfc": "NFCタグをタップするか、スマートフォンのショートカットを実行すると、オートメーションが起動します。",
+              "example_sms": "Twilio経由でSMSが受信されると、オートメーションが開始されます。",
+              "about_note": "Webhook URLはパスワードと同じように扱い、ドアの解錠など危険な操作に紐付けないでください。"
+            },
+            "companion": {
+              "title": "コンパニオンアプリ",
+              "connected_title": "自宅を離れても接続を維持",
+              "connected_intro": "Home Assistant Cloud を利用すると、Home Assistant アプリが外出中でもご自宅と通信を続けるため、自動化が依存するデータはどこにいても最新の状態に保たれます。",
+              "bullet_sensors": "自宅を離れていても、センサー情報と位置情報は最新のままです。",
+              "bullet_presence": "\"家を出たばかり\" などの在席状態の自動化は、外出中も実行され続けます。",
+              "bullet_alerts": "\"バッテリー残量低下\" など、スマートフォンに依存する通知は時間通りに発せられます。",
+              "bullet_secure": "すべての通信はセキュアな接続を介して行われ、ポートフォワーディングは不要で、ネットワーク上に公開されるものもありません。",
+              "bullet_push": "プッシュ通知は別途配信されます。Apple と Google によって配信され、この接続がなくてもスマートフォンに届きます。",
+              "learn_more": "詳細",
+              "webhook_title": "自動ウェブフック",
+              "webhook_info_one": "Home Assistant アプリを設定すると、ウェブフックが自動的に登録されます。クラウドサブスクリプションを利用している場合、それはクラウドフックとなり、Home Assistant Cloud 上でホストされる一意の秘密 URL になります。",
+              "webhook_info_two": "スマートフォンはこれを使って、ポートを開放したりインスタンスを公開したりすることなく、どこからでも位置情報とセンサー更新情報を自宅へ送信します。ウェブフックの一覧に表示されるので、自分で管理する必要はありません。"
+            },
+            "stt": {
+              "card_title": "音声認識",
+              "description": "当社の音声認識サービスを使用して、話された言葉をテキストに変換します。アシストが音声コマンドを理解するために使用します。",
+              "link_learn_more": "詳細"
+            },
+            "ice_servers": {
+              "title": "WebRTC接続",
+              "info": "セキュアな接続を介して、カメラ映像とMusic Assistantストリーミングをより高速かつ安定して行えるようにします。go2rtcでも使用されます。",
+              "link_learn_how_it_works": "仕組みを確認",
+              "link_learn_more": "詳細"
+            },
+            "alexa": {
+              "title": "Alexa",
+              "info": "Home Assistant Cloud 用の Alexa 連携を利用すると、任意の Alexa 対応デバイスからすべての Home Assistant デバイスを操作できます。",
+              "enable_ha_skill": "Home Assistant の Alexa スキルを有効にする",
+              "config_documentation": "設定ドキュメント",
+              "enable_state_reporting": "状態レポートを有効にする",
+              "info_state_reporting": "状態レポートを有効にすると、Home Assistant が公開エンティティのすべての状態変更を Amazon へ送信します。これにより、Alexa アプリで常に最新の状態を確認でき、状態変更を使ってルーチンを作成できます。",
+              "state_reporting_error": "状態レポートを {enable_disable} できません。",
+              "enable": "有効にする",
+              "disable": "無効にする",
+              "not_configured_title": "Alexa の設定を続ける",
+              "not_configured_text": "Alexa を使用する前に、Alexa アプリで Home Assistant の Alexa スキルを有効にする必要があります。",
+              "expose_new_entities_info": "新しいエンティティを自動的に Alexa へ公開しますか？ セキュリティデバイスとして分類されていない、サポート対象のデバイスを公開します。"
+            },
+            "google": {
+              "title": "Google アシスタント",
+              "info": "Home Assistant Cloud 用の Google アシスタント連携を利用すると、任意の Google アシスタント対応デバイスからすべての Home Assistant デバイスを操作できます。",
+              "http_use_ssl_warning_title": "ローカル通信利用不可",
+              "http_use_ssl_warning_text": "HTTP 連携用に SSL 証明書を設定しているため、Google デバイスは Home Assistant とローカルで通信できません。",
+              "config_documentation": "設定ドキュメント",
+              "enable_state_reporting": "状態レポートを有効にする",
+              "info_state_reporting": "状態レポートを有効にすると、Home Assistant が公開エンティティのすべての状態変更を Google へ送信します。これにより音声コマンドの応答が速くなり、Google アプリで常に最新の状態を確認できます。",
+              "security_devices": "セキュリティデバイス",
+              "enter_pin_info": "セキュリティデバイスを操作するには PIN を入力してください。セキュリティデバイスにはドア、ガレージドア、ロックがあります。Google アシスタント経由でセキュリティデバイスを操作するときは、この PIN を話すか入力するよう求められます。",
+              "devices_pin": "セキュリティデバイス用 PIN",
+              "enter_pin_hint": "セキュリティデバイスを使用するには PIN を入力してください",
+              "show_entities": "エンティティを表示",
+              "exposed_entities": "{number} {number,plural,other{エンティティ}} を公開",
+              "manual_config": "configuration.yaml でエンティティフィルターを設定しているため、UI から公開エンティティを編集することはできません。",
+              "enter_pin_error": "PIN を保存できません:",
+              "not_configured_title": "Google アシスタントの設定を続ける",
+              "not_configured_text": "Google アシスタントの使用を開始するには、スマートフォンの Google Home アプリで 'Home Assistant Cloud by Nabu Casa' サービスを追加してください。",
+              "expose_new_entities": "新しいエンティティを公開",
+              "expose_new_entities_info": "新しいエンティティを自動的に Google アシスタントへ公開しますか？ セキュリティデバイスとして分類されていない、サポート対象のデバイスを公開します。"
             }
           },
           "dialog_certificate": {
+            "alternative_names": "代替名:",
+            "certificate_information": "証明書情報",
+            "certificate_expiration_date": "証明書の有効期限:",
+            "will_be_auto_renewed": "自動的に更新されます",
+            "fingerprint": "証明書フィンガープリント:",
             "close": "閉じる"
           },
           "dialog_already_connected": {
-            "close": "閉じる"
+            "heading": "アカウントが他のHome Assistantにリンクされています",
+            "info_backups": {
+              "title": "Home Assistantクラウドバックアップ",
+              "description": "続行すると、クラウドバックアップが上書きされる可能性があります。続行する前に、Nabu Casaアカウントページから現在のバックアップをダウンロードすることを強く推奨します。"
+            },
+            "description": "別のインスタンスが現在、お客様のHome Assistantクラウドアカウントに接続されていることが確認されました。Home Assistantクラウドアカウントでは、一度に1つのHome Assistantインスタンスのみにサインインできます。ここでログインすると、もう一方のインスタンスはクラウドサービスごと切断され、再接続するには現地にいる必要があります。Nabu Casaサポートでは、切断されたHome Assistantインスタンスをリモートで再接続することはできません。",
+            "other_home_assistant": "その他のHome Assistant",
+            "instance_name": "インスタンス名",
+            "instance_version": "インスタンスバージョン",
+            "ip_address": "IPアドレス",
+            "connected_at": "接続時刻",
+            "close": "閉じる",
+            "login_here": "ここでログイン",
+            "obfuscated_ip": {
+              "show": "IPアドレスを表示",
+              "hide": "IPアドレスを非表示"
+            }
           },
           "dialog_cloudhook": {
-            "close": "閉じる"
+            "webhook_for": "{name}用のWebhook",
+            "managed_by_integration": "このWebhookはインテグレーションによって管理されており、無効にできません。",
+            "info_disable_webhook": "このWebhookを使わなくなった場合は、次の操作が可能です",
+            "link_disable_webhook": "無効にする",
+            "public_url": "公開アドレス",
+            "view_documentation": "ドキュメントを表示",
+            "close": "閉じる",
+            "confirm_disable_title": "Webhookを無効にする",
+            "confirm_disable_text": "{name}用のWebhookが無効になります。"
           }
         },
         "entities": {
+          "caption": "エンティティ",
+          "description": "既知のエンティティを管理",
           "picker": {
+            "header": "エンティティ",
+            "introduction": "Home Assistant は、一意に識別できるこれまでに見たすべてのエンティティのレジストリを保持します。これらの各エンティティにはエンティティ ID が割り当てられ、その ID はこのエンティティ専用に確保されます。",
+            "introduction2": "エンティティレジストリを使用して、名前を上書きしたり、エンティティ ID を変更したり、Home Assistant からエントリを削除したりできます。",
+            "search": "{number} の {number,plural,other{エンティティ}} を検索",
+            "unnamed_entity": "名前なしのエンティティ",
+            "filtering_by_config_entry": "設定エントリでフィルタリング中",
             "headers": {
+              "state_icon": "状態アイコン",
+              "entity": "エンティティ",
+              "device": "デバイス",
               "integration": "連携性",
+              "disabled_by": "無効化元",
               "status": "ステータス",
+              "domain": "ドメイン",
+              "availability": "利用可否",
               "visibility": "公開範囲",
               "enabled": "有効"
             },
@@ -6485,92 +7436,379 @@
               "available": "空きあり",
               "unavailable": "利用不可",
               "enabled": "有効",
-              "disabled": "無効"
+              "disabled": "無効",
+              "visible": "表示中",
+              "hidden": "非表示",
+              "not_provided": "提供されていません",
+              "unmanageable": "管理不可"
+            },
+            "selected": "{number} 選択済み",
+            "enable_selected": {
+              "button": "選択項目を有効化",
+              "confirm_title": "{number} {number,plural,other{エンティティ}} を有効にしますか？",
+              "confirm_text": "現在無効になっている場合、これによりエンティティが再び Home Assistant で利用可能になります。"
+            },
+            "disable_selected": {
+              "button": "選択項目を無効化",
+              "confirm_title": "{number} {number,plural,other{エンティティ}} を無効にしますか？",
+              "confirm_text": "無効化されたエンティティは Home Assistant に追加されません。"
+            },
+            "restore_entity_id_selected": {
+              "button": "選択項目のエンティティIDを再作成",
+              "confirm_title": "エンティティIDを再作成しますか？",
+              "confirm_text": "これらのエンティティのエンティティIDを変更してもよろしいですか？ダッシュボード、オートメーション、スクリプトで新しいエンティティIDを使用するように変更する必要があります。",
+              "changes": "次のエンティティIDが更新されます："
+            },
+            "delete_selected": {
+              "button": "選択項目を削除",
+              "confirm_title": "選択したエンティティを削除しますか？",
+              "confirm_text": "エンティティを削除してもよろしいですか？\n\nこれらのエンティティが含まれている場合は、ダッシュボードとオートメーションから削除してください。",
+              "confirm_partly_text": "{selected} 個のエンティティのうち、削除できるのは {deletable} のみです。残りのエンティティを削除するには、インテグレーションによる提供を停止する必要があります。また、Home Assistant の再起動が必要な場合もあります。削除可能なエンティティを削除してもよろしいですか？\n\nこれらのエンティティが含まれている場合は、ダッシュボードとオートメーションから削除してください。"
+            },
+            "hide_selected": {
+              "button": "選択項目を非表示",
+              "confirm_title": "{number} {number,plural,other{エンティティ}} を非表示にしますか？",
+              "confirm": "非表示のエンティティはダッシュボードに表示されません。履歴は引き続き記録され、アクションで引き続き操作できます。"
+            },
+            "unhide_selected": {
+              "button": "選択項目を表示"
             }
           }
         },
         "person": {
           "caption": "人員",
+          "introduction": "Home Assistant が認識する人物を管理し、そのアクセスを制御します。",
+          "note_about_persons_configured_in_yaml": "configuration.yaml 経由で設定された人物は、UIから編集できません。",
+          "learn_more": "人物について詳しく",
+          "no_persons_created_yet": "まだ人物を追加していないようです。",
+          "create_person": "人物を作成",
+          "add_person": "人物を追加",
           "confirm_delete_title": "{name} を削除しますか？",
+          "confirm_delete_text": "この人物は完全に削除され、この人物に属するすべてのデバイスは割り当て解除されます。",
+          "person_not_found_title": "人物が見つかりません",
+          "person_not_found": "編集しようとした人物を見つけられませんでした。",
           "detail": {
+            "new_person": "人物を追加",
             "name": "名前",
+            "name_error_msg": "名前は必須です",
+            "linked_user": "リンク先ユーザー",
+            "device_tracker_intro": "この人物に属するデバイスを選択してください",
+            "no_device_tracker_available_intro": "人物の存在を示すデバイスがある場合、ここでそのデバイスを人物に割り当てられるようになります。最初のデバイスは、統合ページから存在検出統合を追加することで追加できます。",
+            "link_presence_detection_integrations": "存在検出統合",
+            "link_integrations_page": "統合ページ",
+            "device_tracker_picked": "デバイスを追跡",
+            "device_tracker_pick": "追跡するデバイスを選択",
             "delete": "削除",
-            "update": "更新"
+            "update": "更新",
+            "confirm_delete_user_title": "ユーザーアカウントを削除",
+            "confirm_delete_user_text": "'‘{name}’' のユーザーアカウントは完全に削除されます。ユーザーを追跡することは引き続き可能ですが、この人物はログインできなくなります。",
+            "allow_login": "ログインを許可",
+            "allow_login_description": "ユーザー名とパスワードを使ったアクセスを許可します。",
+            "select_user": "ユーザーアカウントを選択",
+            "create_new_user": "新しいユーザー名を作成"
           }
         },
         "zone": {
           "caption": "ゾーン",
+          "description": "人物を追跡したいゾーンを管理します",
+          "introduction": "ゾーンを使うと、地球上の特定の地域を指定できます。人物がゾーン内にいるとき、状態はゾーンの名前になります。ゾーンはオートメーション設定内でトリガーや条件としても使用できます。",
+          "no_zones_created_yet": "ゾーンはまだ作成されていないようです。",
+          "create_zone": "ゾーンを作成",
+          "confirm_delete": "このゾーンを削除してもよろしいですか？",
+          "can_not_edit": "ゾーンを編集できません",
+          "configured_in_yaml": "configuration.yaml 経由で設定されたゾーンは、UI から編集できません。",
           "detail": {
+            "new_zone": "新規ゾーン",
             "name": "名前",
+            "icon": "アイコン",
+            "icon_error_msg": "アイコンは ''prefix:iconname'' 形式である必要があります。例: ''mdi:home''",
+            "location": "地図上の位置",
+            "radius": "半径",
+            "latitude": "緯度",
+            "longitude": "経度",
+            "passive": "パッシブ",
+            "passive_note": "パッシブゾーンはフロントエンドでは非表示で、人やデバイストラッカーの位置として表示されません。自動化にのみ使用したい場合に便利です。",
+            "required_error_msg": "この項目は必須です",
             "delete": "削除",
             "create": "作成",
             "update": "更新"
-          }
+          },
+          "core_location_dialog": "Home Assistant の位置"
         },
         "integrations": {
           "caption": "インテグレーション",
+          "description": "サービスまたはデバイスとの連携を管理します",
+          "integration": "連携",
+          "discovered": "検出済み",
+          "discovered_devices": "{count,plural,other{# 検出済みデバイス}}",
+          "manage_discovered": "検出済みデバイスを管理",
+          "manage_discovered_description": "以前に検出されたデバイスを無視するか設定します",
           "disabled": "無効",
+          "available_integrations": "利用可能な連携",
+          "new_flow": "{integration} の別のインスタンスを設定",
+          "attention": "注意が必要",
           "configured": "設定済み",
+          "new": "ブランドを選択",
+          "confirm_new": "{integration} を設定しますか？",
+          "add_integration": "連携を追加",
+          "no_integrations": "連携はまだ設定されていないようです。下のボタンを押して最初の連携を追加しましょう！",
+          "no_disabled_integrations": "無効な連携はありません",
+          "no_ignored_integrations": "無視した連携はありません",
+          "note_about_integrations": "検索条件に一致する連携はありません。設定したい連携は、まだ UI から設定できない可能性があります。",
+          "note_about_website_reference": "さらに多くの連携は ",
+          "home_assistant_website": "Home Assistant のウェブサイト",
+          "reconfigure": "再設定",
+          "none": "まだ何も設定されていません",
+          "none_found": "連携が見つかりません",
+          "none_found_detail": "検索条件を調整してください。",
+          "integration_not_found": "連携が見つかりません。",
+          "details": "連携の詳細",
+          "rename_dialog": "この設定エントリの名前を編集",
+          "rename_input_label": "エントリ名",
+          "search": "連携を検索",
+          "search_brand": "ブランド名を検索",
+          "search_helper": "ヘルパーを検索",
+          "add_zwave_js_device": "Z-Wave デバイスを追加",
+          "add_zha_device": "Zigbee デバイスを追加",
+          "add_matter_device": "Matter デバイスを追加",
+          "what_device_type": "デバイスの種類は何ですか？",
+          "what_to_add": "何を追加しますか？",
+          "confirm_add_discovered": "これらの検出済みデバイスを追加しますか？",
           "config_entry": {
+            "devices": "{count} {count,plural,other{デバイス}}",
+            "entities": "{count} {count,plural,other{エンティティ}}",
+            "services": "{count} {count,plural,other{サービス}}",
+            "entries": "{count} {count,plural,other{エントリ}}",
+            "no_devices_or_entities": "デバイスもエンティティもありません",
+            "devices_without_subentry": "サブエントリに属さないデバイス",
+            "copy": "エントリIDをコピー",
             "rename": "名前を変更",
+            "device": {
+              "enable": "デバイスを有効化",
+              "disable": "デバイスを無効化",
+              "confirm_disable_title": "デバイスを無効化しますか？",
+              "confirm_disable_message": "{name} とそのすべてのエンティティを無効化してもよろしいですか？",
+              "configure": "デバイスを設定",
+              "edit": "デバイスを編集",
+              "delete": "デバイスを削除"
+            },
             "configure": "設定",
+            "system_options": "システムオプション",
             "documentation": "ドキュメント",
+            "download_diagnostics": "診断情報をダウンロード",
+            "disable_debug_logging": "デバッグログを無効化",
+            "known_issues": "既知の問題",
             "delete": "削除",
+            "delete_confirm_title": "{title} を削除しますか？",
+            "delete_confirm_text": "そのデバイスとエンティティは永久に削除されます。",
+            "enable_debug_logging": "デバッグログを有効化",
+            "reconfigure": "再設定",
             "reload": "再読み込み",
+            "restart_confirm": "このインテグレーションの削除を完了するには、Home Assistant を再起動してください",
+            "reload_confirm": "インテグレーションは再読み込みされました",
+            "reload_restart_confirm": "このインテグレーションの再読み込みを完了するには、Home Assistant を再起動してください",
+            "disable_restart_confirm": "このインテグレーションの無効化を完了するには、Home Assistant を再起動してください",
+            "enable_restart_confirm": "このインテグレーションの有効化を完了するには、Home Assistant を再起動してください",
+            "disable_confirm_title": "{title} を無効化しますか？",
+            "disable_confirm_text": "そのデバイスとエンティティは無効化されます。",
+            "disable_error": "インテグレーションの有効化または無効化に失敗しました",
+            "manuf": "{manufacturer} 製",
+            "via": "接続方法:",
+            "part_of": "一部:",
+            "firmware": "ファームウェア: {version}",
+            "hardware": "ハードウェア: {version}",
             "version": "バージョン {version}",
+            "serial_number": "シリアル番号: {serial_number}",
+            "unnamed_entry": "名前なしエントリ",
+            "unknown_via_device": "不明なデバイス",
+            "area": "{area} 内",
+            "no_area": "エリアなし",
+            "check_the_logs": "ログを確認してください",
+            "custom_integration": "カスタムインテグレーション",
+            "helper": "ヘルパー",
+            "legacy_integration": "レガシーインテグレーション",
+            "custom_overwrites_core": "コアコンポーネントを置き換えるカスタムインテグレーション",
+            "depends_on_cloud": "インターネットが必要",
+            "yaml_only": "このインテグレーションはUIから設定できません",
+            "no_config_flow": "このインテグレーションはUIから設定されませんでした",
+            "disabled_polling": "更新データの自動ポーリングを無効化",
+            "debug_logging_enabled": "デバッグログ有効",
+            "debug_logging_enabled_description": "このインテグレーションからの追加詳細がログに書き込まれています。問題を再現してから無効にしてください。ログファイルのダウンロードが利用可能な場合、Home Assistant が問題報告用にログをダウンロードします。有効のままにすると Home Assistant の動作が遅くなったり、ログがいっぱいになったりする可能性があります。",
+            "show_logs": "ログを表示",
             "state": {
               "loaded": "読み込み済み",
+              "setup_error": "設定失敗",
+              "migration_error": "移行エラー",
+              "setup_retry": "設定失敗、再試行します",
               "not_loaded": "未読み込み",
-              "setup_in_progress": "初期化中"
+              "failed_unload": "アンロード失敗",
+              "setup_in_progress": "初期化中",
+              "unload_in_progress": "アンロード中"
             },
             "not_loaded": "未読み込み",
             "setup_in_progress": "初期化中",
             "disable": {
-              "disabled": "無効"
+              "disabled": "無効",
+              "disabled_cause": "{cause} によって無効化されています",
+              "disabled_by": {
+                "user": "ユーザー",
+                "integration": "インテグレーション",
+                "device": "デバイス"
+              }
+            },
+            "open_configuration_url": "デバイスにアクセス",
+            "bronze_quality": "ブロンズ品質",
+            "silver_quality": "シルバー品質",
+            "gold_quality": "ゴールド品質",
+            "platinum_quality": "プラチナ品質",
+            "application_credentials": {
+              "delete_title": "アプリケーション認証情報",
+              "delete_prompt": "このインテグレーションのアプリケーション認証情報も削除しますか？",
+              "delete_detail": "削除すると、インテグレーションを再設定するときに認証情報を入力する必要があります。保持すると、インテグレーションを再設定するときに自動的に使用されるか、アプリケーション認証情報メニューからアクセスできる場合があります。",
+              "delete_error_title": "アプリケーション認証情報の削除に失敗しました",
+              "dismiss": "保持",
+              "learn_more": "アプリケーション認証情報について詳しく"
+            },
+            "marketplace_uninstall": {
+              "title": "{name} もアンインストールしますか？",
+              "text": "{name} はマーケットプレイスから提供されたものです。ファイルはシステム上に残り、アンインストールするまでマーケットプレイスが更新をチェックし続けます。",
+              "confirm": "アンインストール",
+              "dismiss": "保持",
+              "failed": "アンインストールに失敗しました。詳細は Home Assistant のログを確認してください。"
+            },
+            "live_log": {
+              "title": "ライブログ",
+              "waiting": "{integration} からのログメッセージを待っています…",
+              "unsupported": "Home Assistant のこのバージョンではログをストリーミングできません",
+              "no_matches": "検索条件に一致するログ行はありません"
             }
           },
           "configure": "設定",
           "disable": {
+            "show_disabled": "無効な連携を表示",
+            "disabled_integrations": "{number} は無効",
             "show": "表示"
           },
           "integration_page": {
+            "entries": "連携エントリ",
+            "entries_device": "デバイス",
+            "entries_hub": "ハブ",
             "entries_service": "サービス",
+            "entries_helper": "ヘルパー",
+            "entries_hardware": "ハードウェア",
+            "no_entries": "エントリなし",
+            "yaml_entry": "このインテグレーションはUI経由で設定されていません。YAMLで設定したか、別のインテグレーションによって設定された依存関係です。設定する場合は、configuration.yaml ファイルで行う必要があります。",
             "attention_entries": "対応が必要",
-            "add_entry": "エントリを追加"
+            "add_entry": "エントリを追加",
+            "add_device": "デバイスを追加",
+            "add_hub": "ハブを追加",
+            "add_service": "サービスを追加",
+            "add_helper": "ヘルパーを追加",
+            "add_hardware": "ハードウェアを追加"
           },
           "config_flow": {
             "success": "成功",
+            "device_created": "名前を付けて割り当てる",
+            "device_name": "デバイス名",
+            "aborted": "中止",
             "close": "閉じる",
+            "finish": "完了",
+            "finish_skip": "スキップして完了",
+            "submit": "送信",
             "next": "次へ",
             "preview": "プレビュー",
+            "yaml_only_title": "このインテグレーションはUIから追加できません",
+            "yaml_only": "''configuration.yaml'' に追加することで、このインテグレーションを追加できます。詳細はドキュメントを参照してください。",
+            "open_documentation": "ドキュメントを開く",
+            "no_config_flow": "このインテグレーションはUI経由の設定をサポートしていません。Home Assistant のウェブサイトからこのリンクをたどった場合は、Home Assistant の最新バージョンを実行していることを確認してください。",
+            "not_all_required_fields": "必須フィールドがすべて入力されていません",
+            "error_saving_device": "デバイス更新エラー: {error}",
+            "error_saving_entity": "エンティティ更新エラー: {error}",
+            "created_config": "{name} の設定を作成しました。",
             "error": "エラー",
-            "proceed": "続行"
+            "could_not_load": "設定フローを読み込めませんでした",
+            "not_loaded": "インテグレーションを読み込めませんでした。Home Assistant を再起動してみてください。",
+            "supported_brand_flow": "{supported_brand} デバイスのサポートは {flow_domain_name} によって提供されます。続行しますか？",
+            "missing_zwave_zigbee_title": "{integration} は設定されていません",
+            "missing_zwave_zigbee": "{brand} デバイスを追加するには、まず {supported_hardware_link} と {integration} インテグレーションを設定する必要があります。すでにハードウェアを用意している場合は、{integration} の設定を進められます。",
+            "missing_matter": "{brand} デバイスを追加するには、まず {integration} インテグレーションと {supported_hardware_link} が必要です。{integration} の設定を進めますか？",
+            "supported_hardware": "サポート対象ハードウェア",
+            "proceed": "続行",
+            "single_config_entry_title": "このインテグレーションでは設定を1つだけ許可します",
+            "show_integration": "インテグレーションを表示",
+            "single_config_entry": "{integration_name} は設定を1つだけサポートしています。追加の設定を加える必要はありません。",
+            "external_step": {
+              "description": "このステップを完了するには、外部ウェブサイトにアクセスする必要があります。",
+              "open_site": "ウェブサイトを開く"
+            },
+            "loading": {
+              "loading_flow": "お待ちください。{integration} の設定ウィザードを開始しています",
+              "loading_step": "{integration} の次のステップを読み込んでいます",
+              "fallback_title": "インテグレーション"
+            }
+          },
+          "ignore": {
+            "ignore": "無視",
+            "confirm_ignore_title": "{name} の検出を無視しますか？",
+            "confirm_ignore": "この連携を設定しないのは本当によろしいですか？右上のオーバーフローメニューで「無視した連携を表示」を選ぶと、この操作を取り消せます。",
+            "show_ignored": "無視した連携を表示",
+            "ignored": "無視済み",
+            "confirm_delete_ignore_title": "{name} の無視を解除しますか？",
+            "confirm_delete_ignore": "これにより、検出されたときにこの連携が検出済み連携一覧に再び表示されるようになります。再起動が必要になる場合や、時間がかかる場合があります。",
+            "stop_ignore": "無視を解除"
           }
         },
         "users": {
+          "caption": "ユーザー",
+          "description": "Home Assistant ユーザーアカウントを管理します",
+          "users_privileges_note": "ユーザーグループ機能は開発中です。ユーザーはUI経由でインスタンスを管理できません。管理APIエンドポイント全体をまだ監査中で、管理者へのアクセスが正しく制限されていることを確認しています。",
           "is_not_active": "無効",
+          "is_system": "システムユーザー",
+          "is_local": "ローカルユーザー",
           "is_owner": "オーナー",
           "picker": {
             "headers": {
+              "name": "表示名",
               "username": "ユーザー名",
               "group": "グループ",
               "system": "システム",
-              "is_active": "有効"
-            }
+              "is_active": "有効",
+              "local": "ローカル",
+              "icon": "アイコン"
+            },
+            "add_user": "ユーザーを追加",
+            "load_failed": "ユーザーの読み込み中に不明なエラーが発生しました。"
           },
           "editor": {
+            "caption": "ユーザーを表示",
+            "name": "表示名",
             "username": "ユーザー名",
             "password": "パスワード",
             "change_password": "パスワードを変更",
+            "change_username": "ユーザー名を変更",
+            "activate_user": "ユーザーを有効化",
+            "deactivate_user": "ユーザーを無効化",
+            "delete_user": "ユーザーを削除",
             "update_user": "更新",
             "id": "ID",
             "owner": "オーナー",
+            "admin": "管理者",
+            "admin_description": "管理者はユーザー、デバイス、オートメーション、ダッシュボードを管理できます。",
             "group": "グループ",
             "active": "有効",
-            "confirm_user_deletion_title": "{name} を削除しますか？"
+            "active_description": "ユーザーがログインできるかどうかを制御します",
+            "local_access_only": "ローカルアクセスのみ",
+            "local_access_only_description": "ローカルネットワークからのみログインできます",
+            "system_generated": "システムユーザー",
+            "system_generated_read_only_users": "システムユーザーは更新できません。",
+            "unnamed_user": "名前なしのユーザー",
+            "confirm_user_deletion_title": "{name} を削除しますか？",
+            "confirm_user_deletion_text": "このユーザーは完全に削除されます。"
           },
           "add_user": {
+            "caption": "ユーザーを追加",
             "password": "パスワード",
+            "password_confirm": "パスワードを確認",
             "password_not_match": "パスワードが一致しません",
             "local_only": "ローカル専用",
             "create": "作成"
@@ -6578,142 +7816,609 @@
           "change_password": {
             "caption": "パスワードを変更",
             "new_password": "新しいパスワード",
+            "password_confirm": "パスワードを確認",
             "change": "変更",
-            "password_no_match": "パスワードが一致しません"
+            "password_no_match": "パスワードが一致しません",
+            "password_changed": "パスワードの変更に成功しました。"
           },
           "change_username": {
-            "change": "変更"
+            "caption": "ユーザー名を変更",
+            "new_username": "新しいユーザー名",
+            "change": "変更",
+            "username_changed": "ユーザー名の変更に成功しました。",
+            "failed": "ユーザー名の変更に失敗しました"
           }
         },
         "application_credentials": {
+          "caption": "アプリケーション認証情報",
+          "description": "統合で使用されるOAuthアプリケーション認証情報を管理します",
           "editor": {
+            "caption": "アプリケーション認証情報を追加",
+            "description": "OAuthは、個人の認証情報を明かすことなく、他のウェブサイト上の情報へHome Assistantが安全に委任アクセスできるようにするために使用されます。",
+            "missing_credentials": "{integration}の設定には、アプリケーション認証情報の構成が必要です。",
+            "missing_credentials_domain_link": "{integration}のドキュメントを表示",
+            "view_documentation": "アプリケーション認証情報のドキュメントを表示",
             "add": "追加",
             "domain": "連携性",
             "name": "名前",
-            "client_id": "OAuthクライアントID"
+            "client_id": "OAuthクライアントID",
+            "client_id_helper": "OAuthアプリケーションの公開識別子",
+            "client_secret": "OAuthクライアントシークレット",
+            "client_secret_helper": "OAuthアプリケーションのシークレット"
           },
           "picker": {
+            "add_application_credential": "アプリケーション認証情報を追加",
             "headers": {
               "name": "名前",
               "client_id": "OAuthクライアントID",
               "application": "連携性"
+            },
+            "selected": "{number} 選択済み",
+            "load_failed": "アプリケーション認証情報の読み込み中に不明なエラーが発生しました。",
+            "remove": {
+              "button": "アプリケーション認証情報を削除",
+              "confirm_title": "アプリケーション認証情報を削除しますか？"
+            },
+            "remove_selected": {
+              "button": "選択項目を削除",
+              "confirm_title": "{number} {number,plural,other{認証情報}}を削除しますか？",
+              "confirm_text": "統合で使用されているアプリケーション認証情報は削除できない場合があります。",
+              "error_title": "アプリケーション認証情報の削除に失敗しました"
             }
           }
         },
         "mqtt": {
-          "publish": "公開"
+          "title": "MQTT",
+          "option_flow": "MQTT オプション",
+          "option_flow_description": "検出オプションを設定",
+          "config_flow": "接続",
+          "config_flow_description": "ブローカー接続設定",
+          "not_configured_title": "MQTT は設定されていません",
+          "not_configured_description": "メッセージを公開および受信するには、Home Assistant を MQTT ブローカーに接続してください。",
+          "set_up": "MQTT を設定",
+          "status_online": "オンライン",
+          "status_offline": "オフライン",
+          "my_network_title": "マイネットワーク",
+          "devices": "{count,plural,other{# デバイス}}",
+          "device_count": "{count,plural,other{# デバイス}}",
+          "entity_count": "{count,plural,other{# エンティティ}}",
+          "description_publish": "パケットを公開",
+          "topic": "トピック",
+          "payload": "ペイロード（テンプレート可）",
+          "publish": "公開",
+          "description_listen": "トピックを監視",
+          "json_formatting": "JSONコンテンツのフォーマット",
+          "listening_to": "監視中:",
+          "subscribe_to": "購読するトピック",
+          "start_listening": "監視開始",
+          "stop_listening": "監視停止",
+          "message_received": "メッセージ {id} を {topic} で {time} に受信:",
+          "qos": "QoS",
+          "retain": "保持"
         },
         "infrared": {
+          "title": "赤外線",
+          "status_online": "オンライン",
           "status_warning": "警告",
+          "status_offline": "オフライン",
+          "devices_online_summary": "{online}/{total} デバイスがオンライン",
+          "my_devices": "自分のデバイス",
+          "devices_count": "{count} {count,plural,other{デバイス}}",
+          "devices_navigation": "デバイス",
           "name": "名前",
           "type": "タイプ",
-          "last_used": "最終使用日"
+          "last_used": "最終使用日",
+          "no_devices": "赤外線プロキシが見つかりません"
         },
         "bluetooth": {
+          "title": "Bluetooth",
+          "adapters_count": "{count} {count,plural,other{アダプタ}}",
+          "connections_count": "{count} {count,plural,other{接続}}",
+          "advertisements_count": "{count} {count,plural,other{広告}}",
+          "status_online": "オンライン",
           "status_warning": "警告",
+          "status_offline": "オフライン",
+          "connections_summary": "{used}/{total} 接続がアクティブ",
+          "adapter_info_title": "Bluetooth アダプタ",
+          "my_network": "自分のネットワーク",
+          "show_map": "マップを表示",
+          "disabled_by_user": "ユーザーにより無効化",
+          "manage_integration": "統合を管理",
+          "option_flow": "Bluetooth オプションを設定",
+          "no_connections": "アクティブな接続なし",
+          "active_connections": "接続",
+          "no_advertisements_found": "一致する Bluetooth 広告が見つかりません",
+          "no_connection_slot_allocations": "Bluetooth ブロードキャストを聞くことはできますが、デバイスには接続できません",
+          "no_connection_slots": "接続スロットなし",
+          "no_scanner_state_available": "スキャナーの状態がありません",
+          "scanner_state_unknown": "状態不明",
           "scanning_mode_none": "なし",
+          "scanning_mode_active": "アクティブ",
+          "scanning_mode_passive": "パッシブ",
+          "scanning_mode_active_label": "アクティブスキャン",
+          "scanning_mode_passive_label": "パッシブスキャン",
+          "scanning_mode_auto_with_current": "自動 ({current})",
+          "scanning_mode_none_label": "スキャンなし",
+          "scanner_mode_mismatch": "{name} が {requested} モードを要求したが、{current} モードで動作している。スキャナーの状態が悪いため、電源を入れ直す必要がある。",
+          "scanner_mode_mismatch_remote": "プロキシの場合: デバイスを再起動してください",
+          "scanner_mode_mismatch_usb": "USBアダプタの場合: 抜いてから再度差し込んでください",
+          "scanner_mode_mismatch_uart": "UART/オンボードアダプタの場合: システムの電源を完全に切ってから再投入してください",
           "address": "アドレス",
           "name": "名前",
           "source": "ソース",
+          "rssi": "RSSI",
+          "source_address": "送信元アドレス",
           "updated": "更新日時",
+          "device": "デバイス",
+          "device_information": "デバイス情報",
+          "open_device": "デバイスを開く",
+          "advertisement_data": "広告データ",
+          "manufacturer_data": "メーカーデータ",
+          "service_data": "サービスデータ",
+          "service_uuids": "サービスUUID",
+          "raw_advertisement": "生の広告",
           "area": "地域",
           "scanners": "スキャナー",
           "navigation": {
-            "connections": "接続"
-          }
+            "adapter_info": "アダプタ",
+            "adapter_info_description": "スキャンモード、接続割り当て、アダプタ設定を表示",
+            "advertisements": "広告",
+            "advertisements_description": "検出された Bluetooth 低消費電力デバイスを監視",
+            "connections": "接続",
+            "connections_description": "スキャナーごとのアクティブな Bluetooth 接続を表示",
+            "visualization": "可視化"
+          },
+          "known_devices": "既知のデバイス",
+          "unknown_devices": "未知のデバイス"
         },
         "radio_frequency": {
+          "title": "無線周波数",
+          "status_online": "オンライン",
+          "status_offline": "オフライン",
+          "devices_online_summary": "{online}/{total} デバイスがオンライン",
+          "devices_count": "{count} {count,plural,other{デバイス}}",
+          "no_devices": "無線周波数デバイスが見つかりません",
+          "loading_error": "無線周波数デバイスの読み込みに失敗しました",
           "name": "名前",
           "type": "タイプ",
-          "last_used": "最終使用日"
+          "frequencies": "周波数",
+          "last_used": "最終使用日",
+          "devices_navigation": "デバイス"
         },
         "serial": {
+          "title": "シリアル",
+          "status_ok": "すべてのポートが接続されています",
+          "status_disconnected": "ポートが切断されています",
+          "status_summary": "{in_use}/{total} 接続済みポート使用中",
+          "status_summary_disconnected": "{count} 切断",
           "connected": "接続済み",
+          "connected_description": "これらのポートは、少なくとも1つの統合またはアプリで使用されています。",
           "available": "空きあり",
+          "available_description": "これらのポートは接続されていますが、どの統合やアプリでも使用されていません。",
           "disconnected": "接続が切断されました",
+          "disconnected_description": "これらのポートは統合またはアプリで使用されていますが、現在は接続されていません。",
+          "no_ports": "シリアルポートが見つかりません",
+          "loading_error": "シリアルポートの読み込みに失敗しました",
+          "serial_number": "S/N: {serial_number}",
+          "consumer_not_running": "{name}（実行中ではありません）",
+          "can_be_used_with": "{integrations} と併用可能",
+          "discovered_by": "{integration} によって検出されました。設定してください",
+          "used_by_modbus": "Modbus で使用",
+          "port_information": "ポート情報",
           "fields": {
-            "description": "説明"
+            "device": "デバイス",
+            "resolved_device": "解決済みデバイス",
+            "description": "説明",
+            "manufacturer": "メーカー",
+            "interface_description": "インターフェース説明",
+            "interface_number": "インターフェース番号",
+            "serial_number": "シリアル番号",
+            "vid": "ベンダーID",
+            "pid": "製品ID",
+            "bcd_device": "デバイスリビジョン"
           }
         },
         "modbus": {
+          "title": "Modbus",
+          "status_summary": "{units,plural,other{# ユニット}}、{total,plural,other{# 接続}}",
           "connections": "接続",
+          "connections_description": "Modbus デバイスと通信する各統合は、そのデバイスへの1つの接続を共有します。YAML で設定されたハブは、独自の接続を維持します。",
+          "configured_in_yaml": "YAML で設定済み",
           "state_connected": "接続済み",
           "state_not_connected": "接続なし",
           "state_open": "未処理",
-          "state_closed": "終了"
+          "state_closed": "終了",
+          "no_connections": "Modbus 接続なし",
+          "no_connections_description": "統合が Modbus デバイスとの通信を開始するとすぐに、接続が確立されます。",
+          "loading_error": "Modbus 接続の読み込みに失敗しました",
+          "units": "{count,plural,other{ユニット {ids}}}",
+          "view_serial_port": "シリアルの下でこのポートを表示",
+          "transport": {
+            "tcp": "TCP",
+            "udp": "UDP",
+            "serial": "シリアル"
+          }
         },
         "thread": {
-          "more_info": "詳細情報"
+          "other_networks": "その他のネットワーク",
+          "my_network": "優先ネットワーク",
+          "no_preferred_network": "まだ優先ネットワークがありません。",
+          "more_info": "詳細情報",
+          "add_open_thread_border_router": "OpenThread ボーダールーターを追加",
+          "reset_border_router": "ボーダールーターをリセット",
+          "add_to_my_network": "優先ネットワークに追加",
+          "default_router_not_found": "このネットワークの Android + iOS 認証情報に使用されるボーダールーターが見つかりませんでした。",
+          "default_router": "Android + iOS 認証情報に使用",
+          "set_default_router": "Android + iOS 認証情報にルーターを使用",
+          "no_routers_otbr_network": "ボーダールーターが見つかりませんでした。ボーダールーターが正しく設定されているか確認するか、工場出荷時設定にリセットしてください。",
+          "add_dataset_from_tlv": "TLV からデータセットを追加",
+          "add_dataset": "Thread データセットを追加",
+          "add_dataset_label": "運用データセット TLV",
+          "add_dataset_button": "データセットを追加",
+          "confirm_reset_border_router": "ボーダールーターをリセットしますか？",
+          "confirm_reset_border_router_text": "Home Assistant が新しい Thread ネットワークを作成します。現在この Home Assistant Thread ネットワークに参加しているすべてのデバイスは、再参加する必要があります。",
+          "confirm_set_dataset_border_router": "ボーダールーターを再設定しますか？",
+          "confirm_set_dataset_border_router_text": "Home Assistant が既存の Thread ネットワークに参加します。現在この Home Assistant Thread ネットワークに参加しているすべてのデバイスは、再参加する必要があります。",
+          "otbr_config_failed": "ボーダールーターの設定に失敗しました",
+          "confirm_delete_dataset": "{name} データセットを削除しますか？",
+          "confirm_delete_dataset_text": "このネットワークは Home Assistant から削除されます。",
+          "no_border_routers": "ボーダールーターが見つかりません",
+          "no_preferred_router": "優先ボーダールーターが定義されていません",
+          "border_routers": "{count} ボーダー{count,plural,other{ルーター}}",
+          "managed_by_home_assistant": "Home Assistant によって管理",
+          "operational_dataset": "運用データセット",
+          "change_channel": "チャネルを変更",
+          "change_channel_initiated_title": "チャネル変更中",
+          "change_channel_initiated_text": "チャンネル変更が開始され、{delay} {delay,plural,other{分}}で完了します。",
+          "change_channel_invalid": "無効なチャンネル",
+          "change_channel_label": "チャンネル",
+          "change_channel_multiprotocol_enabled_title": "Threadアダプターではマルチプロトコルが有効です",
+          "change_channel_multiprotocol_enabled_text": "Threadアダプターでマルチプロトコルが有効な場合は、ハードウェア設定メニューを使用してチャンネルを変更してください。",
+          "change_channel_range": "チャンネルは11から26の範囲内である必要があります",
+          "change_channel_text": "Home Assistant Threadネットワークのチャンネル変更の開始は慎重に行う必要があります。一部のThreadデバイスは新しいチャンネルへ自動的に移行しない場合があり、新しいチャンネルが混雑している場合は、Threadデバイスが断続的に利用できなくなることがあります。一部のデバイスは、再びHome Assistantに表示される前に、Threadネットワークへ手動で再参加する必要がある場合があります。この操作は（別のチャンネル変更を行わない限り）元に戻せません。",
+          "thread_network_delete_credentials": "Threadネットワークの認証情報を削除",
+          "thread_network_send_credentials_ha": "Home Assistantに認証情報を送信",
+          "thread_network_send_credentials_ha_description": "携帯電話からHome AssistantへThreadネットワークの認証情報をインポートします。Apple HomeやGoogle Homeなど、別のプラットフォームですでにThreadネットワークを設定済みの場合に使用してください。",
+          "thread_network_send_credentials_phone": "携帯電話に認証情報を送信",
+          "thread_network_send_credentials_phone_description": "Threadネットワークの認証情報を携帯電話と共有することで、携帯電話が新しいThreadデバイスを直接ネットワークにコミッショニングできるようになります。",
+          "thread_network_make_preferred": "優先ネットワークにする",
+          "network_info": {
+            "title": "ネットワーク情報",
+            "description": "チャンネルとデータセットの詳細を表示",
+            "nav_label": "{name}のネットワーク情報",
+            "network_name": "ネットワーク名",
+            "channel": "チャンネル",
+            "pan_id": "PAN ID",
+            "extended_pan_id": "拡張PAN ID",
+            "dataset_id": "データセットID",
+            "otbr_url": "OpenThreadボーダールーターURL",
+            "active_dataset_tlvs": "アクティブデータセットTLV",
+            "loading_otbr": "ボーダールーターの詳細を読み込み中…",
+            "not_found": "ネットワークが見つかりません"
+          }
         },
         "ssdp": {
-          "name": "名前"
+          "name": "名前",
+          "ssdp_st": "検索ターゲット（ST）",
+          "ssdp_location": "デバイス記述URL",
+          "ssdp_headers": "SSDPヘッダー",
+          "upnp": "ユニバーサルプラグアンドプレイ（UPnP）",
+          "discovery_information": "検出情報",
+          "copy_to_clipboard": "クリップボードにコピー",
+          "no_devices_found": "一致するSSDP/UPnP検出結果は見つかりません",
+          "show_raw_data": "生データを表示",
+          "raw_data_title": "生データ"
         },
         "zeroconf": {
           "name": "名前",
-          "type": "タイプ"
+          "type": "タイプ",
+          "port": "ポート",
+          "ip_addresses": "IPアドレス",
+          "properties": "プロパティ",
+          "discovery_information": "検出情報",
+          "copy_to_clipboard": "クリップボードにコピー",
+          "no_devices_found": "一致するZeroconf検出結果は見つかりません"
         },
         "zha": {
           "common": {
+            "clusters": "クラスター",
+            "manufacturer_code_override": "メーカーコード上書き",
             "value": "値"
           },
           "configuration_page": {
+            "status_title": "ステータス",
+            "status_online": "オンライン",
+            "status_offline": "オフライン",
+            "devices": "{count} {count,plural,other{デバイス}}",
+            "devices_offline": "{count} オフライン",
+            "device_count": "{count} {count,plural,other{デバイス}}",
+            "entity_count": "{count} {count,plural,other{エンティティ}}",
+            "group_count": "{count} {count,plural,other{グループ}}",
+            "show_map": "マップを表示",
+            "update_button": "設定を更新",
+            "download_backup": "バックアップをダウンロード",
+            "download_backup_description": "Zigbeeネットワーク設定をファイルに保存します",
             "download_backup_action": "ダウンロード",
+            "backup_failed": "バックアップの作成に失敗しました",
+            "backup_incomplete_title": "バックアップが不完全です",
+            "backup_incomplete_text": "バックアップは作成されましたが、不完全なため復元できません。これはアダプターのファームウェアの制限によるものです。",
+            "migrate_radio": "アダプターを移行",
+            "migrate_radio_description": "Zigbeeネットワークを別のアダプターへ移動します",
+            "migrate_radio_action": "移行",
+            "group_members_assume_state_label": "グループの状態を想定",
+            "enable_identify_on_join_label": "参加時に識別",
+            "default_light_transition_label": "照明遷移時間",
+            "enhanced_light_transition_label": "スムーズな電源オン遷移",
+            "light_transitioning_flag_label": "遷移中はスライダーが飛ぶのを防ぐ",
+            "consider_unavailable_mains_label": "以降、主電源駆動デバイスを利用不可とみなす",
+            "consider_unavailable_battery_label": "以降、電池駆動デバイスを利用不可とみなす",
+            "enable_mains_startup_polling_label": "起動時に主電源駆動デバイスの状態を更新",
+            "my_network_title": "私のネットワーク",
             "options_title": "オプション",
+            "options_description": "デバイスの動作とネットワークタイムアウトを設定",
+            "network_info_title": "ネットワーク情報",
+            "network_info_description": "チャンネルとコーディネータの詳細を表示",
+            "backup_restore_title": "バックアップと復元",
+            "backup_restore_description_short": "Zigbee ネットワークバックアップをダウンロードまたは移行",
+            "backup_restore_description": "Zigbee アダプタをバックアップまたは復元します。バックアップにはネットワーク情報のみが含まれます。",
+            "group_members_assume_state_description": "グループエンティティの状態は、メンバーの状態に基づいて楽観的に決定されます",
+            "enable_identify_on_join_description": "デバイスがネットワークに参加したときに識別効果を表示",
+            "channel_description": "ネットワークで使用される Zigbee チャンネル",
+            "default_light_transition_description": "照明変更時の既定の遷移時間（秒）",
+            "enhanced_light_transition_description": "照明は選択した色または色温度に直接フェードインし、以前の設定を一瞬点滅させません",
+            "light_transitioning_flag_description": "照明フェード中は明るさスライダーを選択したレベルに保ち、スライダーが飛び回らないようにします",
+            "consider_unavailable_mains_description": "応答がなくなったときに、主電源駆動デバイスを利用不可として表示するまでの待機時間",
+            "consider_unavailable_battery_description": "応答がなくなったときに、電池駆動デバイスを利用不可として表示するまでの待機時間",
+            "enable_mains_startup_polling_description": "Home Assistant の起動時に主電源駆動デバイスの現在の状態を取得",
+            "channel_label": "チャンネル",
+            "radio_type": "無線タイプ",
+            "serial_port": "シリアルポート",
+            "baudrate": "ボーレート",
             "custom_seconds": "カスタム",
-            "timeout_custom": "カスタム"
-          },
-          "device_page": {
-            "tabs": {
-              "signature": "署名"
+            "timeout_30_min": "30分{default}",
+            "timeout_1_hour": "1時間{default}",
+            "timeout_2_hours": "2時間{default}",
+            "timeout_6_hours": "6時間{default}",
+            "timeout_12_hours": "12時間{default}",
+            "timeout_24_hours": "24時間{default}",
+            "timeout_default": "既定",
+            "timeout_custom": "カスタム",
+            "change_channel": "チャンネルを変更",
+            "channel_dialog": {
+              "title": "マルチプロトコルアプリを使用中",
+              "text": "Zigbee と Thread は同じアダプタを共有しており、同じチャンネルを使用する必要があります。ハードウェアメニューからマルチプロトコルを再設定して、両方のネットワークのチャンネルを変更してください。"
             }
           },
-          "clusters": {
+          "device_page": {
+            "heading": "Zigbee デバイスを管理",
+            "information": "デバイス情報",
+            "ieee": "IEEE",
+            "nwk": "NWK",
+            "bindings_error": "バインディングオプションの読み込みに失敗しました",
+            "no_bindings": "バインド可能なデバイスまたはグループが見つかりません",
+            "not_found": "Zigbee デバイスが見つかりません",
             "tabs": {
+              "clusters": "クラスタ",
+              "bindings": "バインディング",
+              "signature": "署名",
+              "neighbors": "隣接デバイス"
+            },
+            "tab_descriptions": {
+              "signature": "このデバイスの生の Zigbee シグネチャを表示します。",
+              "neighbors": "このデバイスが報告する隣接する Zigbee デバイスを表示します。"
+            }
+          },
+          "add_device": "デバイスを追加",
+          "clusters": {
+            "header": "クラスタ",
+            "change_cluster": "クラスタを変更",
+            "cluster_description": "エンドポイント ID: {endpoint} · ID: {id} · タイプ: {type}",
+            "load_failed": "クラスタの読み込みに失敗しました",
+            "no_clusters": "クラスタが見つかりません",
+            "tabs": {
+              "attributes": "属性",
               "commands": "コマンド"
             }
           },
           "device_pairing_card": {
-            "CONFIGURED_status_text": "初期化中"
+            "PAIRED": "デバイスが見つかりました",
+            "PAIRED_status_text": "インタビュー開始中",
+            "INTERVIEW_COMPLETE": "インタビュー完了",
+            "INTERVIEW_COMPLETE_status_text": "設定中",
+            "CONFIGURED": "設定完了",
+            "CONFIGURED_status_text": "初期化中",
+            "INITIALIZED": "初期化完了",
+            "INITIALIZED_status_text": "デバイスは使用可能です"
           },
           "groups": {
-            "endpoint": "エンドポイント"
+            "add_group": "グループ作成",
+            "caption": "グループ",
+            "groups": "グループ",
+            "group_id": "グループID",
+            "members": "デバイス",
+            "group_info": "グループ情報",
+            "group_details": "選択した Zigbee グループの詳細は以下のとおりです。",
+            "group_not_found": "グループが見つかりません！",
+            "add_members": "デバイスを追加",
+            "remove_members": "デバイスを削除",
+            "removing_members": "デバイスを削除中",
+            "no_members": "このグループにはデバイスがありません",
+            "no_devices_found": "デバイスが見つかりません",
+            "no_devices_to_add": "追加するデバイスがありません",
+            "no_entities": "エンティティなし",
+            "entity_count": "{count} エンティティ",
+            "entity_count_plural": "{count} エンティティ",
+            "open_device": "デバイスを開く",
+            "create_group_details": "新しい Zigbee グループを作成するための必要な詳細を入力してください",
+            "group_name_placeholder": "グループ名",
+            "group_id_placeholder": "グループID（任意）",
+            "create_group": "グループ作成",
+            "create": "グループ作成",
+            "creating_group": "グループ作成中",
+            "delete": "グループ削除",
+            "endpoint": "エンドポイント",
+            "associated_entities": "関連エンティティ",
+            "no_associated_entities": "このエンドポイントには関連エンティティがありません",
+            "load_failed": "グループの読み込み中に不明なエラーが発生しました。"
           },
           "visualization": {
+            "header": "Zigbee 可視化",
+            "caption": "可視化",
+            "refresh_topology": "トポロジーを更新",
+            "device": "デバイス",
+            "device_type": "デバイスタイプ",
+            "device_not_in_db": "デバイスは 'zigbee.db' にありません",
             "area": "地域",
-            "coordinator": "コーディネーター"
+            "coordinator": "コーディネーター",
+            "router": "ルーター",
+            "end_device": "エンドデバイス",
+            "offline": "オフライン"
           },
           "neighbors": {
             "name": "名前",
-            "depth": "深さ"
+            "lqi": "LQI",
+            "relationship": "関係",
+            "depth": "深さ",
+            "load_failed": "隣接デバイスの読み込みに失敗しました",
+            "no_neighbors": "隣接デバイスが見つかりません"
+          },
+          "add_device_page": {
+            "spinner": "Zigbee デバイスを検索中…",
+            "pairing_mode": "デバイスがペアリングモードになっていることを確認してください。方法については、デバイスの説明書または {documentation_link} を確認してください。",
+            "pairing_mode_link": "ドキュメント",
+            "discovered_text": "デバイスが検出されると、ここに表示されます。",
+            "no_devices_found": "デバイスが見つかりませんでした。デバイスがペアリングモードになっていることを確認し、Home Assistant が検索している間はデバイスを起きている状態に保ってください。",
+            "search_again": "再検索"
+          },
+          "cluster_attributes": {
+            "header": "クラスタ属性",
+            "introduction": "クラスタ属性を表示および編集します。",
+            "attributes_of_cluster": "選択したクラスタの属性",
+            "read_zigbee_attribute": "属性を読み取る",
+            "write_zigbee_attribute": "属性を書き込む"
+          },
+          "cluster_commands": {
+            "header": "クラスタコマンド",
+            "introduction": "クラスタコマンドを表示および発行します。",
+            "commands_of_cluster": "選択したクラスタのコマンド",
+            "issue_zigbee_command": "Zigbee コマンドを発行",
+            "help_command_dropdown": "操作するコマンドを選択してください。"
+          },
+          "network": {
+            "caption": "Zigbee"
+          },
+          "device_binding": {
+            "header": "デバイスバインディング",
+            "introduction": "このデバイスを別の Zigbee デバイスにバインドするか、バインドを解除します。",
+            "bind": "バインド",
+            "unbind": "バインド解除",
+            "picker_label": "バインド可能なデバイス"
+          },
+          "group_binding": {
+            "header": "グループバインディング",
+            "introduction": "グループのバインドとバインド解除を行います。",
+            "group_picker_label": "バインド可能なグループ",
+            "group_picker_help": "バインドコマンドを発行するグループを選択してください。",
+            "cluster_selection_help": "選択したグループにバインドするクラスタを選択してください。",
+            "bind_button_label": "グループをバインド",
+            "unbind_button_label": "グループのバインドを解除",
+            "bind_button_help": "選択したグループを選択したデバイスクラスタにバインドします。",
+            "unbind_button_help": "選択したグループの、選択したデバイスクラスタとのバインドを解除します。"
+          },
+          "change_channel_dialog": {
+            "title": "Zigbee チャンネルを変更",
+            "new_channel": "新しいチャンネル",
+            "change_channel": "チャンネルを変更",
+            "migration_warning_title": "実験機能",
+            "migration_warning": "Zigbee チャンネル移行は実験的で、デバイスの対応状況に依存します。一部のデバイスは移行されない場合があります。対応デバイス全体が更新されるまで最大1時間かかることがあります。",
+            "description": "他の2.4 GHz干渉を減らした後でのみ、Zigbee チャンネルを変更してください。たとえば、USB延長ケーブルを使用し、コーディネーターをUSB 3.0デバイス、SSD、および近くのWi-Fiから離しておくことで干渉を減らせます。",
+            "smart_explanation": "セットアップが最適化されたら、スマートオプションを推奨します。すべてのZigbeeチャンネルをスキャンして最適なチャンネルを選択しますが、チャンネルは一度だけ変更され、後で自動的に切り替わることはありません。",
+            "channel_has_been_changed": "ネットワークチャンネルを変更しました",
+            "devices_will_rejoin": "デバイスは時間をかけてネットワークに再参加します。数分かかる場合があります。",
+            "channel_auto": "スマート"
           }
         },
         "matter": {
           "panel": {
+            "thread_panel": "Thread設定",
+            "thread_panel_description": "Threadネットワーク設定を管理します",
+            "add_device": "デバイスを追加",
+            "status_online": "オンライン",
+            "status_offline": "オフライン",
+            "devices_offline": "{count} オフライン",
+            "my_network_title": "マイネットワーク",
+            "devices": "{count,plural,other{# デバイス}}",
+            "device_count": "{count,plural,other{# デバイス}}",
+            "entity_count": "{count,plural,other{# エンティティ}}",
             "options_title": "オプション",
+            "options_description": "デバイスの追加とネットワーク設定",
+            "mobile_app_commisioning": "Companionアプリで追加",
+            "mobile_app_commisioning_description": "セットアップコードをスキャンしてデバイスを追加します",
             "mobile_app_commisioning_action": "開始",
+            "commission_device": "手動で追加",
+            "commission_device_description": "セットアップコードを入力してデバイスを追加します",
             "commission_device_action": "追加",
+            "add_shared_device": "共有デバイスを追加",
+            "add_shared_device_description": "別のコントローラーから共有されたデバイスを受け入れます",
             "add_shared_device_action": "追加",
+            "set_wifi_credentials": "Wi-Fi の認証情報を設定",
+            "set_wifi_credentials_description": "Matter デバイス用の Wi-Fi 認証情報を設定します",
+            "set_wifi_credentials_action": "設定",
+            "set_thread_credentials": "Thread認証情報を設定",
+            "set_thread_credentials_description": "Matter デバイス用のThread運用データセットを設定します",
+            "set_thread_credentials_action": "設定",
             "prompts": {
               "network_name": {
+                "title": "ネットワーク名",
+                "input_label": "ネットワーク名",
                 "confirm": "続行"
               },
               "passcode": {
-                "input_label": "コード"
+                "title": "パスコード",
+                "input_label": "コード",
+                "confirm": "Wi-Fi を設定"
               },
               "commission_device": {
+                "title": "デバイスを追加",
                 "input_label": "コード",
                 "confirm": "追加"
+              },
+              "add_shared_device": {
+                "title": "共有デバイスを追加",
+                "input_label": "PIN",
+                "confirm": "デバイスを受け入れる"
+              },
+              "set_thread": {
+                "title": "Thread運用を設定",
+                "input_label": "データセット",
+                "confirm": "Threadを設定"
               }
             }
           },
           "visualization": {
+            "header": "ネットワーク可視化",
+            "refresh_topology": "トポロジーを更新",
+            "border_router": "ボーダールーター",
+            "router": "ルーター",
+            "end_device": "エンドデバイス",
+            "wifi_ap": "Wi-Fi アクセスポイント",
+            "offline": "オフライン",
+            "online": "オンライン",
+            "unknown_device": "不明なデバイス",
+            "unknown_devices": "不明なデバイス",
+            "node": "ノード {node_id}",
             "node_id": "ノードID",
             "network": "ネットワーク",
             "role": "役割",
             "status": "ステータス",
+            "manufacturer": "メーカー",
             "model": "モデル",
             "area": "地域",
             "last_seen": "最終確認日時",
+            "via_route_table": "ルーティングテーブルから学習",
+            "empty": "ネットワークトポロジーデータはまだ利用できません。",
+            "not_supported": "接続されている Matter サーバーはネットワークトポロジーに対応していません。この機能を使用するには、Matter サーバーを更新してください。",
+            "error_loading": "ネットワークトポロジーの読み込みに失敗しました: {error}",
             "strength": {
               "strong": "強い",
               "medium": "中",
@@ -6722,308 +8427,1258 @@
               "unknown": "不明"
             },
             "roles": {
-              "unassigned": "未割り当て"
+              "leader": "リーダー",
+              "router": "ルーター",
+              "reed": "ルーター適格エンドデバイス",
+              "end_device": "エンドデバイス",
+              "sleepy_end_device": "スリーピーエンドデバイス",
+              "unassigned": "未割り当て",
+              "station": "ステーション",
+              "ap": "アクセスポイント"
             }
           },
           "device_info": {
-            "node_id": "ノードID"
+            "matter_info": "Matter情報",
+            "node_id": "ノードID",
+            "network_type": "ネットワークタイプ",
+            "node_type": "デバイスタイプ",
+            "network_name": "ネットワーク名",
+            "ip_adresses": "IPアドレス",
+            "mac_address": "MACアドレス",
+            "available": "利用可能？"
           },
           "network_type": {
+            "thread": "Thread",
+            "wifi": "Wi-Fi",
+            "ethernet": "Ethernet",
             "unknown": "不明"
           },
           "node_type": {
+            "end_device": "エンドデバイス",
+            "sleepy_end_device": "スリーピーエンドデバイス",
+            "routing_end_device": "ルーティングエンドデバイス",
+            "bridge": "ブリッジ",
             "unknown": "不明"
           },
+          "device_actions": {
+            "reinterview_device": "デバイスを再インタビュー",
+            "ping_device": "デバイスにping",
+            "open_commissioning_window": "デバイスを共有",
+            "manage_fabrics": "ファブリックを管理",
+            "manage_lock": "アクセスを管理",
+            "view_thread_network": "Threadネットワークを表示"
+          },
           "open_commissioning_window": {
+            "title": "デバイスを共有",
+            "description": "続行するには、{startCommissioning}を選択してください。その後、Home Assistantがデバイスをコミッショニングモードに切り替え、別のMatterコントローラーとペアリングできるようにします。",
+            "prevent_misuse_description": "注意：デバイスの物理的なセットアップボタンを押さないでください。押すとデバイスがリセットされます。",
+            "start_commissioning": "デバイスを共有",
+            "in_progress": "デバイスと通信しています。時間がかかる場合があります。",
+            "failed": "コマンドが失敗しました。追加情報はログで確認できる場合があります。",
+            "success": "デバイスは、別のMatterプラットフォームに追加できる状態になりました。",
+            "scan_code": "相手方のアプリでQRコードをスキャンするか、以下の共有コードを入力して設定を完了してください。",
             "copy_code": "コードをコピー"
           },
           "lock": {
+            "manage": "アクセスを管理",
+            "dialog_title": "アクセスを管理",
             "users": {
+              "title": "ユーザー",
+              "add": "ユーザーを追加",
+              "edit": "ユーザーを編集",
+              "delete": "ユーザーを削除",
               "name": "名前",
               "status": "ステータス",
               "type": "タイプ",
+              "credential_rule": "資格情報ルール",
               "credentials": "認証情報",
+              "no_users": "ユーザーは設定されていません",
               "user_status": {
                 "available": "空きあり",
                 "occupied_enabled": "有効",
                 "occupied_disabled": "無効"
+              },
+              "user_type": {
+                "unrestricted_user": "無制限",
+                "year_day_schedule_user": "年間スケジュール",
+                "week_day_schedule_user": "曜日スケジュール",
+                "programming_user": "プログラミング",
+                "non_access_user": "アクセス不可",
+                "forced_user": "強制",
+                "disposable_user": "使い捨て",
+                "expiring_user": "有効期限付き",
+                "schedule_restricted_user": "スケジュール制限あり",
+                "remote_only_user": "リモートのみ"
+              },
+              "credential_rules": {
+                "single": "単一認証情報",
+                "dual": "2つの認証情報",
+                "tri": "3つの認証情報"
+              },
+              "user_types": {
+                "unrestricted_user": {
+                  "label": "フルアクセス",
+                  "description": "いつでも、24時間365日ロックの施錠・解錠が可能"
+                },
+                "disposable_user": {
+                  "label": "1回限りのアクセス",
+                  "description": "コードは1回だけ有効で、その後削除されます"
+                }
               }
             },
             "credentials": {
+              "add": "認証情報を追加",
+              "edit": "認証情報を編集",
+              "delete": "認証情報を削除",
               "type": "タイプ",
               "data": "PINコード",
+              "pin": "PIN",
               "types": {
-                "pin": "PINコード"
+                "pin": "PINコード",
+                "rfid": "RFID",
+                "fingerprint": "指紋",
+                "finger_vein": "指静脈",
+                "face": "顔",
+                "aliro_credential": "Aliro認証情報",
+                "aliro_evictable": "Aliro エビクト可能",
+                "aliro_non_evictable": "Aliro 非エビクト可能"
               }
             },
             "events": {
+              "title": "最近のロックイベント",
               "sources": {
                 "manual": "手動",
+                "pin": "PIN",
+                "remote": "リモート",
                 "auto": "自動"
+              },
+              "no_events": "最近のイベントはありません",
+              "types": {
+                "lock": "施錠",
+                "unlock": "解錠",
+                "lock_jammed": "ロック詰まり",
+                "lock_failure": "ロック失敗",
+                "invalid_pin": "無効なPIN"
               }
+            },
+            "confirm_delete_user": "ユーザー{name}を削除してもよろしいですか？このユーザーの認証情報もすべて削除されます。",
+            "confirm_delete_credential": "この認証情報を削除してもよろしいですか？",
+            "errors": {
+              "load_failed": "ロック情報の読み込みに失敗しました",
+              "save_failed": "変更の保存に失敗しました",
+              "not_supported": "この機能はお使いのロックではサポートされていません",
+              "no_user_management": "このロックはユーザー管理に対応していません。ここではユーザーや認証情報を管理できません。",
+              "pin_not_supported": "このロックはPINコードに対応していません。それでも既存のユーザーは表示および管理できます。",
+              "no_credential_types_supported": "このロックは、ここで管理できる認証情報タイプを一切サポートしていません。それでも既存のユーザーは表示できます。",
+              "learn_more": "ロック管理について詳しく",
+              "user_not_found": "ユーザーが見つかりません",
+              "name_required": "このユーザーの名前を入力してください。",
+              "pin_required": "PINコードを入力してください。",
+              "pin_length": "PINコードは{min}～{max}桁である必要があります。",
+              "pin_digits_only": "PINコードには数字のみを含めてください。",
+              "pin_placeholder": "{min}～{max}桁"
             }
+          },
+          "manage_fabrics": {
+            "title": "接続済みファブリック",
+            "fabrics": "このデバイスにアクセスできるファブリックを管理します。",
+            "remove_fabric_confirm_header": "{fabric}ファブリックをデバイスから削除しますか？",
+            "remove_fabric_confirm_text": "{fabric}をデバイスから削除してもよろしいですか？この操作後は、そのエコシステム/ファブリックからデバイスを制御したりアクセスしたりできなくなります！",
+            "remove_fabric_failed_header": "{fabric}ファブリックの削除に失敗しました",
+            "remove_fabric_failed_text": "操作は成功しませんでした。詳細はログを確認してください。"
+          },
+          "reinterview_node": {
+            "title": "Matterデバイスを再インタビュー",
+            "introduction": "Matterデバイスの完全な再インタビューを実行します。デバイスに機能が欠けている場合、または機能が正しくない場合にのみ、この機能を使用してください。",
+            "battery_device_warning": "再インタビューを開始する前に、電池駆動デバイスを起動する必要があります。デバイスの起動方法については、デバイスのマニュアルを参照してください。",
+            "run_in_background": "このダイアログを閉じても、インタビューはバックグラウンドで続行されます。",
+            "start_reinterview": "再インタビューを開始",
+            "in_progress": "デバイスのインタビュー中です。時間がかかる場合があります。",
+            "interview_failed": "デバイスのインタビューに失敗しました。追加情報はログで確認できる場合があります。",
+            "interview_complete": "デバイスのインタビューが完了しました。"
+          },
+          "ping_node": {
+            "title": "Matterデバイスにping",
+            "introduction": "これにより、Matterデバイスのすべての（既知の）IPアドレスに対して、（サーバー側の）pingが実行されます。",
+            "battery_device_warning": "特に電池駆動デバイスの場合、時間がかかることがあります。処理を早めるために、pingを開始する前に電池駆動デバイスを起動する必要がある場合があります。デバイスの起動方法については、デバイスのマニュアルを参照してください。",
+            "start_ping": "pingを開始",
+            "in_progress": "デバイスにping中です。時間がかかる場合があります。",
+            "ping_failed": "デバイスのpingに失敗しました。追加情報はログで確認できる場合があります。",
+            "ping_complete": "デバイスへのpingが完了しました。",
+            "no_ip_found": "デバイスのpingに失敗しました。このデバイスのIPアドレスが見つかりません。"
           }
         },
         "tips": {
+          "tip": "ヒント！",
+          "join": "当社の{forums}、{social_media}、{discord}、{blog}、または{newsletter}でコミュニティに参加しましょう",
+          "social_media": "ソーシャルメディア",
+          "join_forums": "フォーラム",
           "join_chat": "チャット",
-          "join_blog": "ブログ"
+          "join_blog": "ブログ",
+          "join_newsletter": "ニュースレター",
+          "media_storage": "Home Assistantインスタンスには、{storage}パネルで追加ストレージを追加できます。"
         },
         "analytics": {
           "caption": "分析",
+          "header": "Home Assistant",
+          "description": "Home Assistantを改善するためのデータ共有方法を確認しましょう",
           "preferences": {
             "base": {
-              "title": "基本分析"
+              "title": "基本分析",
+              "description": "これにはシステムに関する情報が含まれます"
             },
             "usage": {
-              "title": "使用量"
+              "title": "使用量",
+              "description": "Home Assistantで利用している内容の詳細"
             },
             "snapshots": {
+              "title": "デバイス",
+              "description": "デバイスに関する一般的な情報",
+              "header": "デバイスデータベース",
+              "info": "デバイスに関するデータを匿名で共有し、Open Home Foundation のデバイスデータベース構築にご協力ください。この無料のオープンソースリソースにより、ユーザーはスマートホームデバイスに関する有用な情報を見つけられます。共有されるのはモデルやメーカーなどデバイス固有の詳細のみで、お客様が付けた名前など個人を特定できる情報は一切共有されません。デバイスデータベースと当社によるデータ処理方法の詳細については、オプトインによって同意した {data_use_statement} をご確認ください。",
+              "data_use_statement": "データ利用声明",
               "alert": {
-                "title": "重要"
+                "title": "重要",
+                "content": "デバイス情報が共有されることを理解している場合にのみ、このオプションを有効にしてください。"
               }
+            },
+            "statistics": {
+              "title": "統計データ",
+              "description": "データポイントの総数を含むカウント"
+            },
+            "diagnostics": {
+              "title": "診断",
+              "description": "予期しないエラーが発生したときにクラッシュレポートを共有します"
             }
-          }
+          },
+          "need_base_enabled": "このオプションを利用可能にするには、基本分析を有効にする必要があります",
+          "learn_more": "当社によるデータ処理方法を確認する",
+          "intro": "設置環境から匿名化された情報を共有して、Home Assistant をより良くするとともに、メーカーにローカル制御およびプライバシー重視の機能を追加するよう働きかけるための支援をしてください。",
+          "download_device_info": "デバイス分析のプレビュー"
         },
         "entity_id_format": {
+          "caption": "エンティティ ID 形式",
+          "description": "新しく作成されるエンティティ ID の形式を管理します",
           "card": {
+            "header": "新規エンティティのエンティティ ID 形式",
+            "description": "エンティティ ID は、オートメーション、スクリプト、ダッシュボード内でエンティティを参照するために使用されます。この形式は、新しいエンティティが作成されるときにのみ適用されます。使用は任意であり、その後でも各エンティティ ID の設定で名前を変更できます。値のない部分はエンティティ ID から省略されます。",
+            "learn_more": "詳細",
             "preview": "例",
+            "preview_error": "プレビューの生成に失敗しました",
+            "unused_part": "{name}（形式では使用されていません）",
+            "reset": "デフォルトにリセット",
             "examples": {
               "thermostat": {
+                "name": "サーモスタット",
+                "floor": "1階",
+                "area": "リビングルーム",
+                "device": "サーモスタット",
                 "entity": "温度"
+              },
+              "power_strip": {
+                "name": "電源タップ",
+                "floor": "2階",
+                "area": "オフィス",
+                "parent_device": "電源タップ",
+                "device": "コンセント 1",
+                "entity": "電源"
               }
             },
             "editor": {
               "label": "形式",
-              "add": "追加"
+              "add": "追加",
+              "search": "部分を検索"
             }
           }
         },
         "labs": {
+          "caption": "Labs",
+          "custom_integration": "カスタム統合",
+          "empty": {
+            "title": "プレビュー機能は利用できません",
+            "description": "現在、試せるプレビュー機能はありません。今後のリリースで新機能を確認してください！"
+          },
+          "description": "新機能をプレビュー",
+          "description_enabled": "プレビュー機能は有効です",
+          "intro_title": "Home Assistant Labs",
+          "intro_subtitle": "今後の機能をプレビュー",
+          "intro_description": "Home Assistant Labs では、現在開発中の新機能をプレビューできます。これらの機能は安定しており完全に機能しますが、当社が想定している全機能セットがまだ含まれていない場合があります。当社は引き続き、皆様からのフィードバックに基づいて設計とアプローチを洗練させています。",
+          "intro_warning": "プレビュー機能は、今後のリリースで変更されたり、別のソリューションに置き換えられたりする可能性があります。",
+          "learn_more": "詳細",
+          "provide_feedback": "フィードバックを送る",
+          "report_issue": "問題を報告",
           "enable": "有効にする",
-          "disable": "無効にする"
+          "disable": "無効にする",
+          "enable_title": "プレビュー機能を有効にしますか？",
+          "enable_confirmation": "このプレビュー機能は安定していますが、フィードバックに基づいて進化する可能性があります。有効にすると設定に影響が出る場合があり、無効にした後も変更が残ることがあります。",
+          "disable_title": "プレビュー機能を無効にしますか？",
+          "disable_confirmation": "これによりプレビュー機能が無効になりますが、有効だった間に加えられた変更が設定に引き続き影響する場合があります。",
+          "enabled_success": "プレビュー機能を有効にしました",
+          "disabled_success": "プレビュー機能を無効にしました",
+          "enable_failed": "プレビュー機能の有効化に失敗しました: {error}",
+          "disable_failed": "プレビュー機能の無効化に失敗しました: {error}",
+          "progress": {
+            "creating_backup": "バックアップを作成中",
+            "backing_up_before_enabling": "Home Assistant Labs のプレビュー機能を有効にする前に、Home Assistant のバックアップを作成しています",
+            "backing_up_before_disabling": "Home Assistant Labs のプレビュー機能を無効にする前に、Home Assistant のバックアップを作成しています"
+          },
+          "create_backup": {
+            "automatic": "有効化前の自動バックアップ",
+            "automatic_description_last": "最後の自動バックアップ: {relative_time}",
+            "automatic_description_none": "自動バックアップはまだありません。",
+            "manual": "有効化前に手動でバックアップを作成",
+            "manual_description": "Home Assistant 設定と履歴を含みます。"
+          }
         },
         "network": {
           "caption": "ネットワーク",
+          "discovery": {
+            "title": "ネットワーク検出",
+            "description": "Home Assistant がネットワーク上で確認できるデータを調べます。",
+            "dhcp": "DHCP ブラウザー",
+            "dhcp_info": "DHCP、ARP+PTR ルックアップ、ルーターベースのデバイストラッカーなどの方法で検出されたデバイスを表示します。",
+            "ssdp": "SSDP ブラウザー",
+            "ssdp_info": "SSDP/UPnP を使用して発見されたデバイスを表示します。",
+            "zeroconf": "Zeroconf ブラウザー",
+            "zeroconf_info": "mDNS を使用して発見されたサービスを表示します。Home Assistant が認識していないサービスは含まれません。"
+          },
+          "description": "外部アクセス {state}",
+          "enabled": "有効",
+          "disabled": "無効",
           "supervisor": {
+            "title": "ネットワークインターフェースの設定",
+            "connected_to": "{ssid} に接続済み",
+            "scan_ap": "ネットワークを検索",
+            "reset": "設定をリセット",
+            "signal_strength": "信号強度",
             "open": "未処理",
+            "wep": "WEP",
+            "wpa": "WPA-PSK",
+            "wifi": "Wi-Fi",
+            "wifi_password": "Wi-Fi パスワード",
+            "warning": "Wi-Fi、IP アドレス、またはゲートウェイアドレスを変更すると、接続が失われる可能性があります！",
             "static": "静的",
             "auto": "自動",
             "disabled": "無効",
-            "custom_dns": "カスタム"
+            "ip": "IP アドレス",
+            "netmask": "ネットマスク",
+            "prefix": "サブネットプレフィックス",
+            "add_address": "アドレスを追加",
+            "gateway": "ゲートウェイアドレス",
+            "dns_server": "DNS サーバー",
+            "add_dns_server": "DNS サーバーを追加",
+            "custom_dns": "カスタム",
+            "unsaved": "未保存の変更があります。タブを切り替えるとこれらの変更は失われます。続行しますか？",
+            "failed_to_change": "ネットワーク設定の変更に失敗しました",
+            "hostname": {
+              "title": "ホスト名",
+              "description": "ネットワーク上でこのインスタンスが持つ名前",
+              "failed_to_set_hostname": "ホスト名の設定に失敗しました"
+            }
           },
           "http": {
+            "caption": "HTTP サーバー",
+            "description": "Home Assistant が Web インターフェースを提供する方法を設定します。保存すると Home Assistant が再起動します。",
             "save": "保存",
+            "save_no_changes": "変更なし — 再起動は不要です。",
+            "save_error": "HTTP 設定の保存に失敗しました。",
+            "port_warning": "Home Assistant モバイルアプリなどのクライアントは、設定内の URL を更新するまで接続を失います。新しいポートで Home Assistant に到達可能であることが確認されない場合、変更は 5 分後に自動的にロールバックされます。",
+            "server_host_warning": "すべてのインターフェースで待ち受けるには、この項目を空のままにします。特定のアドレスを設定した場合、Home Assistant はそれらのアドレス経由でのみ到達可能です。他のデバイスから到達できないアドレス（例: localhost）のみにバインドすると、それらのデバイスからは到達できなくなります。",
+            "invalid_host": "有効な IP アドレスまたはホスト名を入力してください。",
+            "invalid_network": "有効な IP アドレスまたはネットワークを入力してください。",
+            "invalid_port": "1 から 65535 までのポート番号を入力してください。",
+            "invalid_login_attempts_threshold": "1 から 1000 までの数値を入力してください。",
+            "running_default": "保存した HTTP 設定を適用できなかったため、Home Assistant は組み込みの既定設定で実行されています。",
+            "running_default_legacy_port": "保存した HTTP 設定を適用できず、既定ポートも利用できなかったため、Home Assistant は前回の既定ポートで組み込みの既定設定により実行されています。",
+            "reverted_not_confirmed": "最後の HTTP 設定変更は時間内に確認されなかったためロールバックされました。Home Assistant は前回の設定で実行されています。",
+            "reverted_failed": "最後の HTTP 設定変更を適用できなかったためロールバックされました。Home Assistant は前回の設定で実行されています。理由: {error}",
             "reverted_action": "変更をレビュー",
+            "ssl_profile_modern_v6": "Modern v6",
+            "ssl_profile_modern_v6_description": "TLS 1.3 のみ。ほとんどの構成で推奨されます。ブラウザーとアプリは 2018 年頃からこれをサポートしています。",
+            "ssl_profile_intermediate_v6": "Intermediate v6",
+            "ssl_profile_intermediate_v6_description": "TLS 1.2 以降で、現在の暗号スイートを使用します。古いデバイスやアプリが接続できない場合は、こちらを選択してください。",
+            "ssl_profile_modern_v4": "モダン v4（廃止予定）",
+            "ssl_profile_modern_v4_description": "TLS 1.2 以降で、古い暗号スイートを使用し、2016年のMozillaガイドラインに準拠します。既存の設定のために保持しています。",
+            "ssl_profile_intermediate_v4": "中間 v4（廃止予定）",
+            "ssl_profile_intermediate_v4_description": "TLS 1.2 以降で、レガシー暗号スイートを使用し、2016年のMozillaガイドラインに準拠します。既存の設定のために保持しています。",
             "sections": {
+              "ssl": "SSL/TLS",
+              "reverse_proxy": "リバースプロキシ",
+              "ip_banning": "IP禁止",
               "advanced": "その他のオプション"
+            },
+            "save_confirm": {
+              "title": "再起動が必要です",
+              "text": "保存すると、新しい HTTP 設定を適用するために Home Assistant が再起動されます。",
+              "confirm": "保存して再起動"
+            },
+            "restart_address": {
+              "title": "Home Assistant が再起動中です",
+              "text": "アドレスが変更されました。Home Assistant の再起動後、次のアドレスでアクセスできます:",
+              "note": "ネットワーク構成によっては、このアドレスからこのデバイスでは到達できない場合があります。"
+            },
+            "fields": {
+              "server_port": "サーバーポート",
+              "server_host": "リスンアドレス",
+              "ssl_certificate": "SSL証明書パス",
+              "ssl_key": "SSLキーパス",
+              "ssl_peer_certificate": "SSLピア証明書パス",
+              "ssl_profile": "SSLプロファイル",
+              "cors_allowed_origins": "CORS許可オリジン",
+              "use_x_forwarded_for": "X-Forwarded-For を信頼",
+              "trusted_proxies": "信頼できるプロキシ",
+              "use_x_frame_options": "X-Frame-Options を送信",
+              "ip_ban_enabled": "IP禁止を有効化",
+              "login_attempts_unlimited": "ログイン試行回数無制限",
+              "login_attempts_threshold": "禁止までのログイン試行回数"
+            },
+            "helpers": {
+              "server_port": "Home Assistant がリスンするポートです。既定値は {port} です。",
+              "server_host": "バインドするIPアドレスまたはホスト名です。空のままにすると、すべてのインターフェースでリスンします。",
+              "ssl_certificate": "TLS証明書への絶対パスです（例: /ssl/fullchain.pem）。",
+              "ssl_key": "TLS秘密鍵への絶対パスです（例: /ssl/privkey.pem）。",
+              "ssl_peer_certificate": "セキュア接続に際して Home Assistant が要求するクライアント証明書への絶対パスです。",
+              "ssl_profile": "Mozillaサーバー側TLSプロファイルで、準拠するガイドラインのバージョンにちなんで名付けられています。",
+              "cors_allowed_origins": "クロスオリジンリクエストを行えるオリジンです。スキームを含めて指定してください。例: https://example.com.",
+              "use_x_forwarded_for": "リバースプロキシの背後で X-Forwarded-For ヘッダーを信頼します。下記の信頼できるプロキシ一覧が必要です。",
+              "trusted_proxies": "X-Forwarded-For を設定できるリバースプロキシのIPアドレスまたはCIDRネットワークです。ホストではなくネットワークアドレスを使用してください。",
+              "use_x_frame_options": "クリックジャッキング防止に役立つよう、X-Frame-Options ヘッダーを送信します。",
+              "ip_ban_enabled": "ログイン失敗が繰り返された後にIPアドレスを自動的に禁止します。IP禁止は自動的には期限切れになりません。禁止を解除するには、設定ディレクトリ内の ip_bans.yaml からIPアドレスを削除し、Home Assistant を再起動してください。",
+              "login_attempts_unlimited": "ログイン試行が何回失敗しても、IPアドレスを禁止しません。",
+              "login_attempts_threshold": "IPアドレスが禁止されるまでのログイン失敗回数です。"
             }
+          },
+          "network_adapter": "ネットワークアダプター",
+          "network_adapter_info": "統合機能で使用するネットワークアダプターを設定します。この設定を適用するには再起動が必要です。",
+          "ip_information": "IP情報",
+          "adapter": {
+            "auto_configure": "自動設定",
+            "auto_configure_manual_hint": "手動でネットワークアダプターを選択するには、チェックを外してください",
+            "detected": "検出済み",
+            "adapter": "アダプター"
           }
         },
         "storage": {
           "caption": "ストレージ容量",
-          "used_space": "ストレージ容量",
-          "segments": {
-            "system": "システム",
-            "share": "共有"
+          "datadisk": {
+            "title": "データディスクを移動",
+            "description": "現在、'‘{current_path}’' をデータディスクとして使用しています。データディスクを移動するとデバイスが再起動し、所要時間は約 {time} 分と見込まれます。この間、Home Assistant のインストールにはアクセスできません。移動中は電源を切断しないでください！",
+            "extra_information": "サイズ: {size}, S/N: {serial}",
+            "select_device": "新しいデータディスクを選択",
+            "no_devices_title": "適切なストレージが見つかりません",
+            "no_devices_text": "適切な外部デバイスが見つかりません。外部データディスクのストレージ容量は、既存のディスクのストレージ容量より大きくする必要があります。",
+            "moving_desc": "再起動してデータディスクを移動します。しばらくお待ちください。",
+            "moving": "データディスクを移動中",
+            "loading_devices": "デバイスを読み込み中",
+            "failed_to_move": "データディスクの移動に失敗しました",
+            "move": "移動"
           },
+          "description": "{percent_used} 使用 - {free_space} 空き",
+          "used_space": "ストレージ容量",
+          "detailed_description": "{used} / {total} 使用",
+          "loading_detailed": "詳細なストレージ情報を読み込み中...",
+          "segments": {
+            "used": "使用済み容量",
+            "free": "空き容量",
+            "system": "システム",
+            "addons_data": "アプリデータ",
+            "addons_config": "アプリ設定",
+            "media": "メディア",
+            "share": "共有",
+            "backup": "バックアップ",
+            "homeassistant": "Home Assistant",
+            "ssl": "SSL"
+          },
+          "lifetime": "寿命",
+          "lifetime_description": "{lifetime} 使用",
+          "lifetime_used_description": "ドライブの摩耗度はパーセンテージで表示され、NVMe SMART または eMMC 寿命推定フィールドを通じてデバイスが報告する耐久指標に基づいています。",
+          "disk_metrics": "ディスクメトリクス",
+          "change_chart_type": "グラフタイプを変更",
           "network_mounts": {
+            "title": "追加ストレージ",
+            "add_title": "ストレージを追加",
+            "update_title": "ストレージを更新",
+            "no_mounts": "追加ストレージは設定されていません",
+            "no_disks": "適切なディスクが見つかりませんでした。対応するファイルシステムを持つディスクを接続してから、このダイアログを再度開いてください。",
             "documentation": "ドキュメント",
             "connect": "接続",
             "update": "更新",
             "mount_usage": {
+              "backup": "バックアップ",
+              "media": "メディア",
               "share": "共有"
             },
             "options": {
               "name": {
-                "title": "名前"
+                "title": "名前",
+                "description": "この名前はUIに表示され、システム上に作成されるフォルダーの名前にもなります"
               },
               "type": {
-                "title": "タイプ"
+                "title": "タイプ",
+                "description": "これにより、追加するストレージの種類が決まります"
               },
               "usage": {
-                "title": "使用量"
+                "title": "使用量",
+                "description": "これにより、共有の利用目的が決まります"
               },
               "read_only": {
-                "title": "読み取り専用"
+                "title": "読み取り専用",
+                "description": "Home Assistant はこのストレージに書き込むことができません。バックアップストレージは読み取り専用にできません"
               },
               "username": {
-                "title": "ユーザー名"
+                "title": "ユーザー名",
+                "description": "これは、Samba共有用のユーザー名です"
               },
               "password": {
-                "title": "パスワード"
+                "title": "パスワード",
+                "description": "これは、Samba共有用のパスワードです"
+              },
+              "share": {
+                "title": "リモート共有",
+                "description": "これは、ストレージサーバー上で作成した共有の名前です"
+              },
+              "server": {
+                "title": "サーバー",
+                "description": "これは、接続先のストレージサーバーのドメイン名 (FQDN) またはIPアドレスです"
+              },
+              "default_backup_mount": {
+                "title": "デフォルトのバックアップ場所",
+                "description": "これがバックアップのデフォルトの場所になります"
+              },
+              "path": {
+                "title": "リモート共有パス",
+                "description": "これは、ストレージサーバー上のリモート共有のパスです"
+              },
+              "device": {
+                "title": "ディスク",
+                "description": "これは、使用するシステムに接続されているディスクです"
+              },
+              "device_identity": {
+                "title": "ディスク",
+                "description": "これは、このストレージが設定されたときのディスクであり、変更できません"
+              },
+              "version": {
+                "title": "Samba/Windows (CIFS) バージョン",
+                "description": "使用するプロトコルのバージョンを選択します"
               }
+            },
+            "not_supported": {
+              "title": "オペレーティングシステムは追加ストレージをサポートしていません",
+              "supervised": "このホストでは追加ストレージはサポートされていません",
+              "os": "追加ストレージを使用するには、少なくとも Home Assistant OS {version} を実行する必要があります",
+              "navigate_to_updates": "更新に移動"
+            },
+            "mount_type": {
+              "nfs": "ネットワークファイルシステム (NFS)",
+              "cifs": "Samba/Windows (CIFS)",
+              "disk": "ローカルディスク"
+            },
+            "cifs_versions": {
+              "auto": "自動 (2.1+)",
+              "legacy": "レガシー ({version})"
+            },
+            "errors": {
+              "reload": "マウント {mount} を再読み込みできませんでした",
+              "invalid_name": "無効な名前です。英数字とアンダースコアのみ使用できます"
+            },
+            "warnings": {
+              "not_recomeded_cifs_version": "選択したCIFSバージョンは推奨されません。自動モードで問題があり、サーバーがバージョン2.1以降をサポートしていない場合にのみ、このバージョンを使用してください"
             }
           }
         },
         "lorawan": {
+          "devices": "デバイス",
+          "all_connections": "すべての接続",
+          "title": "LoRaWAN",
+          "rssi": "RSSI",
+          "snr": "SNR",
+          "add_device": "デバイスを追加",
+          "caption": "LoRaWAN",
+          "description": "LoRaWAN接続全体のデバイス",
+          "topology": {
+            "title": "LoRaWANネットワーク",
+            "connection": "接続",
+            "gateway": "ゲートウェイ",
+            "device": "デバイス",
+            "unobserved": "観測されたゲートウェイなし",
+            "no_connections": "利用可能なLoRaWAN接続はありません。",
+            "load_error": "LoRaWANネットワークを読み込めませんでした。",
+            "search": "デバイスまたはゲートウェイを検索"
+          },
+          "device": "デバイス",
+          "connection": "接続",
+          "dev_eui": "DevEUI",
           "application": "アプリケーション",
           "overview": {
-            "connections": "接続"
+            "network": " my ネットワーク",
+            "show_map": "地図を表示",
+            "connections": "接続",
+            "total_connections": "{count} {count,plural,other{接続}}",
+            "devices_count": "{count} {count,plural,other{デバイス}}",
+            "view_devices": "デバイスを表示",
+            "no_connections": "利用可能なLoRaWAN接続はありません。",
+            "load_error": "LoRaWAN接続を読み込めませんでした。"
+          },
+          "last_uplink": "最終アップリンク",
+          "last_join": "最終参加",
+          "last_status": "最終ステータスレポート",
+          "battery": "バッテリー",
+          "external_power": "外部電源",
+          "downlink_margin": "ダウンリンクマージン",
+          "gateways": "最終アップリンク時のゲートウェイ",
+          "gateway": "ゲートウェイ",
+          "not_observed": "観測されていません",
+          "no_devices": "LoRaWANデバイスが見つかりません",
+          "search": "デバイスまたは接続を検索",
+          "device_info": "LoRaWAN情報",
+          "add_device_dialog": {
+            "choose_connection": "接続を選択",
+            "instructions": "この接続にデバイスを追加するには、管理コンソールにアクセスしてください。",
+            "no_console": "この接続では管理コンソールのURLが提供されていません。",
+            "open_console": "管理コンソールを開く"
+          },
+          "support": {
+            "missing_identity": "デバイスタイプを特定できませんでした。",
+            "integration_not_configured": "このデバイスをHome Assistantに追加するには、デバイス統合を設定してください。",
+            "unsupported_model": "このデバイスモデルは、設定済みの統合ではサポートされていません。"
           }
+        },
+        "domains": {
+          "caption": "ドメイン"
+        },
+        "dhcp": {
+          "title": "DHCP 検出",
+          "mac_address": "MAC アドレス",
+          "hostname": "ホスト名",
+          "ip_address": "IP アドレス",
+          "no_devices_found": "最近の DHCP 要求が見つかりません。一致する検出も検出されませんでした"
+        },
+        "ai": {
+          "caption": "AI",
+          "description": "AI 提案、タスク設定、Model Context Protocol サーバーを設定します"
+        },
+        "system_health": {
+          "caption": "システムヘルス",
+          "description": "ステータス、メトリクス、統合の起動時間",
+          "cpu_usage": "プロセッサ使用率",
+          "ram_usage": "メモリ使用率",
+          "core_stats": "コアメトリクス",
+          "supervisor_stats": "スーパーバイザーメトリクス",
+          "integration_start_time": "統合の起動時間"
+        },
+        "system_dashboard": {
+          "restart_homeassistant": "Home Assistant を再起動"
         }
       },
       "lovelace": {
         "strategy": {
           "areas": {
+            "sensors": "センサー",
+            "sensors_description": "概要画面とエリアビューに温度・湿度センサーを表示するには、そのエリアにセンサーを追加し、{edit_the_area}で関連センサーを設定してください。",
+            "edit_the_area": "エリアを編集",
             "groups": {
+              "lights": "照明",
+              "covers": "カバー",
+              "climate": "空調",
+              "media_players": "メディアプレーヤー",
               "security": "セキュリティ",
-              "actions": "操作"
-            }
+              "actions": "操作",
+              "others": "その他"
+            },
+            "other_areas": "その他のエリア",
+            "areas": "エリア"
           },
           "home": {
             "summary_list": {
-              "alerts": "アラート"
+              "alerts": "アラート",
+              "media_players": "メディアプレーヤー",
+              "other_devices": "その他のデバイス",
+              "weather": "天気",
+              "maintenance": "メンテナンス",
+              "energy": "今日のエネルギー",
+              "persons": "在宅状況"
             },
-            "automations": "自動化"
+            "welcome_user": "{user}さん、ようこそ",
+            "summaries": "サマリー",
+            "areas": "エリア",
+            "other_areas": "その他のエリア",
+            "devices": "デバイス",
+            "unnamed_device": "名前なしのデバイス",
+            "others": "その他",
+            "scenes": "シーン",
+            "automations": "自動化",
+            "favorites": "お気に入り",
+            "welcome_title": "まだここにはデバイスがありません",
+            "welcome_content": "始めるには、照明、スイッチ、センサー、その他のスマートホームデバイスを追加してください。",
+            "welcome_add_device": "新しいデバイスを追加",
+            "welcome_edit_areas": "エリアを編集"
           },
           "light": {
+            "lights": "照明",
+            "other_lights": "その他の照明",
             "on": "オン",
             "off": "無効"
           },
           "security": {
+            "devices": "デバイス",
+            "other_devices": "その他のデバイス",
+            "active_alerts": "アクティブなアラート",
             "activity": "アクティビティ"
+          },
+          "original-states": {
+            "empty_state_title": "ようこそ、ホームへ",
+            "empty_state_content": "このページではデバイスを操作できますが、まだデバイスが設定されていないようです。",
+            "empty_state_action": "統合ページへ移動"
+          },
+          "common_controls": {
+            "not_loaded": "使用予測統合が読み込まれていません。",
+            "no_data": "この場所には、あなたの活動に基づいて、最もよく使うエンティティがまもなく表示されます。"
+          },
+          "climate": {
+            "devices": "デバイス",
+            "other_devices": "その他のデバイス"
+          },
+          "maintenance": {
+            "devices": "デバイス",
+            "other_devices": "その他のデバイス"
+          },
+          "home_media_players": {
+            "media_players": "メディアプレーヤー",
+            "other_media_players": "その他のメディアプレーヤー"
+          },
+          "home-other-devices": {
+            "helpers": "ヘルパー",
+            "entities": "エンティティ",
+            "assign_area": "エリアを割り当てる",
+            "all_organized_title": "すべてのデバイスが整理されています",
+            "all_organized_content": "未割り当てのデバイスは残っていません。すべてのデバイスがエリアに整理されています。"
+          },
+          "home-area": {
+            "no_devices_title": "これは空のキャンバスです",
+            "no_devices_content": "始めるには、このエリアにスマートライト、スイッチ、センサーを追加してください。",
+            "no_devices_add_device": "新しいデバイスを追加",
+            "no_devices_assign_device": "既存のデバイスを割り当てる"
           }
         },
         "cards": {
+          "confirm_delete": "このカードを削除してもよろしいですか？",
+          "show_more_info": "詳細を表示",
           "todo-list": {
             "unchecked_items": "有効",
+            "no_unchecked_items": "ToDo項目がありません！",
             "checked_items": "完了",
+            "no_status_items": "ステータスなし",
+            "clear_items": "完了済み項目を削除",
             "add_item": "項目を追加",
-            "today": "今日"
+            "today": "今日",
+            "reorder_items": "項目を並べ替える",
+            "exit_reorder_items": "並べ替えモードを終了",
+            "drag_and_drop": "ドラッグ＆ドロップ",
+            "delete_item": "項目を削除",
+            "delete_confirm_title": "完了済み項目を削除しますか？",
+            "delete_confirm_text": "{number} {number,plural,other{項目}} がToDoリストから完全に削除されます。"
           },
           "picture-elements": {
-            "url": "Open window to {url_path}"
+            "hold": "長押し:",
+            "tap": "タップ:",
+            "navigate_to": "{location} へ移動",
+            "url": "Open window to {url_path}",
+            "toggle": "{name} を切り替え",
+            "perform_action": "アクション {name} を実行",
+            "more_info": "詳細を表示: {name}"
           },
           "map": {
+            "reset_focus": "フォーカスをリセット",
+            "toggle_grouping": "グループ化を切り替え",
             "overview": {
+              "label": "マップ概要",
               "people": "人員",
+              "devices": "デバイス",
               "zones": "ゾーン",
+              "me": "自分",
               "activity": "アクティビティ",
               "show_more": "さらに表示",
-              "no_activity": "最近の活動はありません"
+              "no_activity": "最近の活動はありません",
+              "activity_unavailable": "アクティビティを読み込めませんでした",
+              "entered": "入場",
+              "left": "退場",
+              "people_in_zone": "{count,plural,=0{ここに誰もいません} other{{count} 人}}"
             }
           },
           "energy": {
             "loading": "読み込み中…",
+            "no_data": "表示するデータがありません。エネルギーダッシュボードを設定した後、新しいデータが届くまで最大2時間かかる場合があります。",
+            "no_data_period": "この期間のデータはありません。",
             "energy_sources_table": {
+              "grid_total": "グリッド合計",
+              "gas_total": "ガス合計",
+              "solar_total": "太陽光合計",
+              "water_total": "水合計",
               "source": "ソース",
-              "cost": "コスト"
+              "energy": "エネルギー",
+              "cost": "コスト",
+              "previous_energy": "前回のエネルギー",
+              "previous_cost": "前回のコスト",
+              "battery_total": "バッテリー合計",
+              "total_costs": "総コスト",
+              "named_battery_charged": "{name} 充電済み",
+              "named_battery_discharged": "{name} 放電済み",
+              "named_grid_imported": "{name} 受電",
+              "named_grid_exported": "{name} 送電"
             },
             "energy_devices_graph": {
-              "total_energy_usage": "合計"
+              "energy_usage": "エネルギー",
+              "previous_energy_usage": "前回のエネルギー",
+              "total_energy_usage": "合計",
+              "change_chart_type": "グラフタイプを変更",
+              "untracked_consumption": "追跡対象外の消費量",
+              "untracked": "追跡対象外"
             },
             "energy_devices_detail_graph": {
+              "untracked_consumption": "追跡対象外の消費量",
+              "over_reported_consumption": "過大報告された消費量",
+              "untracked": "追跡対象外",
               "other": "その他"
+            },
+            "power_total_title": "電力使用量",
+            "energy_usage_graph": {
+              "total_consumed": "合計 {num} kWh",
+              "total_usage": "{num} kWh",
+              "combined_from_grid": "グリッド",
+              "consumed_solar": "太陽光",
+              "consumed_battery": "バッテリー",
+              "named_grid_consumed": "{name} 消費量"
+            },
+            "energy_solar_graph": {
+              "production": "発電量 {name}",
+              "forecast": "予測 {name}",
+              "total_produced": "合計発電量 {num} kWh"
+            },
+            "energy_gas_graph": {
+              "total_consumed": "合計 {num} {unit}"
+            },
+            "solar_consumed_gauge": {
+              "card_indicates_solar_energy_used": "このカードは、ご自宅で使用された太陽光発電エネルギーのうち、系統へ送電されずに利用された量を示します。",
+              "card_indicates_solar_energy_used_charge_home_bat": "この数値が通常非常に低く、太陽光発電の余剰があることを示している場合は、太陽光パネルから家庭用バッテリーや電気自動車を、発電量が多い時間帯に充電することを検討するとよいでしょう。",
+              "self_consumed_solar_energy": "自家消費太陽光エネルギー",
+              "not_produced_solar_energy": "太陽光発電エネルギーは一切発生していません",
+              "self_consumed_solar_could_not_calc": "自家消費太陽光エネルギーを計算できませんでした"
+            },
+            "self_sufficiency_gauge": {
+              "card_indicates_self_sufficiency_quota": "このカードは、ご自宅で消費した電力のうち、太陽光パネルやバッテリーなど敷地内の電源から供給された割合を示します。",
+              "self_sufficiency_quota": "自立率",
+              "self_sufficiency_could_not_calc": "自立率を計算できませんでした"
+            },
+            "grid_neutrality_gauge": {
+              "energy_dependency": "このカードは、系統からのエネルギー使用量を示します。",
+              "color_explain": "針が紫色の範囲にある場合は、系統へ送電したエネルギー量が系統から受電した量を上回っています。青色の範囲にある場合は、系統から受電したエネルギー量が系統へ送電した量を上回っています。",
+              "net_returned_grid": "系統への純送電量",
+              "net_consumed_grid": "系統からの純受電量",
+              "grid_neutrality_not_calculated": "系統中立性を計算できませんでした"
+            },
+            "grid_balance": {
+              "title": "系統エネルギーバランス",
+              "imported": "合計受電量: {value} kWh",
+              "exported": "合計送電量: {value} kWh",
+              "net_import": "純受電量: {value} kWh",
+              "net_export": "純送電量: {value} kWh"
+            },
+            "energy_distribution": {
+              "title_today": "本日のエネルギー配分",
+              "grid": "系統",
+              "gas": "ガス",
+              "water": "水",
+              "solar": "太陽光",
+              "low_carbon": "低炭素",
+              "battery": "バッテリー",
+              "go_to_energy_dashboard": "エネルギーダッシュボードへ移動"
+            },
+            "carbon_consumed_gauge": {
+              "card_indicates_energy_used": "このカードは、ご自宅で消費した電力のうち、太陽光、風力、原子力などの非化石燃料を使って発電された電力の割合を示します。高いほど良いです！",
+              "low_carbon_energy_consumed": "低炭素電力の消費量",
+              "low_carbon_energy_not_calculated": "消費した低炭素電力を計算できませんでした"
+            },
+            "power_graph": {
+              "grid": "系統",
+              "solar": "太陽光",
+              "battery": "バッテリー",
+              "usage": "消費量"
+            },
+            "energy_compare": {
+              "info": "{start} 期間と {end} 期間を比較しています",
+              "compare_previous_year": "前年と比較",
+              "compare_previous_period": "前の期間と比較",
+              "compare_preview": "カードプレビュー"
             }
+          },
+          "actions": {
+            "action_confirmation": "アクション '‘{action}’' を実行してもよろしいですか？",
+            "no_entity_more_info": "詳細情報ダイアログ用のエンティティが指定されていません",
+            "no_entity_toggle": "切り替え用のエンティティが指定されていません",
+            "no_navigation_path": "ナビゲーションパスが指定されていません",
+            "no_url": "開くURLが指定されていません",
+            "no_action": "実行するアクションが指定されていません"
+          },
+          "entities": {
+            "never_triggered": "トリガーされたことがありません"
+          },
+          "iframe": {
+            "error_secure_context": "Home Assistant が {context_protocol} 上で配信されている場合、{target_protocol} を使用するウェブサイトを指す iframe は読み込めません。"
+          },
+          "recovery-mode": {
+            "header": "復旧モードが有効になりました",
+            "description": "Home Assistant は設定の読み込み中に問題が発生したため、現在復旧モードで実行されています。何が原因だったのか確認するには、エラーログを参照してください。"
+          },
+          "starting": {
+            "description": "Home Assistant が起動中です。しばらくお待ちください…"
+          },
+          "distribution": {
+            "no_entities": "エンティティが指定されていません",
+            "domain_mismatch": "すべてのエンティティは同じドメインである必要があります。検出されたドメイン: {domains}",
+            "device_class_mismatch": "すべてのエンティティは同じデバイスクラスである必要があります。検出されたデバイスクラス: {classes}",
+            "no_data": "表示するデータがありません。すべてのエンティティが非表示、または値がゼロです。",
+            "add_entities": "分布グラフに表示するエンティティを追加"
+          },
+          "heading": {
+            "default_heading": "キッチン"
           }
         },
         "unused_entities": {
-          "state_icon": "状態"
+          "title": "未使用のエンティティ",
+          "available_entities": "これらは利用可能なエンティティですが、まだダッシュボードには含まれていません。",
+          "select_to_add": "カードに追加するエンティティを選択してから、カード追加ボタンを押してください。",
+          "state_icon": "状態",
+          "entity": "エンティティ",
+          "entity_id": "エンティティID",
+          "domain": "ドメイン",
+          "last_changed": "最終変更",
+          "search": "エンティティを検索",
+          "no_data": "未使用のエンティティは見つかりませんでした"
         },
         "menu": {
+          "configure_ui": "ダッシュボードを編集",
           "help": "ヘルプ",
+          "search_entities": "エンティティを検索",
+          "assist": "アシスト",
+          "assist_tooltip": "アシスト",
+          "search_home_assistant": "Home Assistant を検索",
+          "reload_resources": "リソースを再読み込み",
           "exit_edit_mode": "完了",
           "close": "閉じる",
-          "create_automation": "自動化処理を作成"
+          "add": "Home Assistant に追加",
+          "add_device": "デバイスを追加",
+          "create_automation": "自動化処理を作成",
+          "create_area": "エリアを作成",
+          "create_area_success": "エリアを作成しました",
+          "create_area_action": "エリアを表示",
+          "add_person_success": "人物を追加しました",
+          "add_person_action": "人物を表示",
+          "add_person": "人物を追加",
+          "edit_overview": "概要を編集",
+          "edit_area": "エリアを編集"
         },
         "editor": {
+          "select_dashboard": {
+            "error_title": "ダッシュボードの取得中にエラーが発生しました",
+            "error_text": "ダッシュボードの取得に失敗しました。もう一度お試しください。",
+            "header": "ダッシュボードを選択",
+            "cannot_move_to_strategy": "選択したダッシュボードが自動生成されているため、ビューを移動できません。",
+            "get_config_failed": "選択したダッシュボードの設定の読み込みに失敗しました。",
+            "move_failed": "ビューを新しいダッシュボードへ移動できませんでした。もう一度お試しください。",
+            "revert_failed": "ビューを新しいダッシュボードへ移動できませんでした。ダッシュボードの状態が不明です。ページを再読み込みして、すべてが正しい状態になっているか確認してください。",
+            "success": "ビューを正常に移動しました"
+          },
+          "header": "UIを編集",
+          "yaml_unsupported": "YAMLモードではUI編集は利用できません。",
+          "undo_redo_failed_to_apply_changes": "変更を適用できません: {error}",
           "common": {
             "edit": "編集",
             "clear": "クリア",
             "add": "追加",
             "none": "なし"
           },
+          "menu": {
+            "open": "ダッシュボードメニューを開く",
+            "raw_editor": "生設定エディター",
+            "manage_dashboards": "ダッシュボードを管理",
+            "manage_resources": "リソースを管理"
+          },
           "raw_editor": {
+            "header": "設定を編集",
             "save": "保存",
             "unsaved_changes": "未保存の変更",
             "saved": "保存済み",
-            "reload": "再読み込み"
+            "reload": "再読み込み",
+            "confirm_reset_config_title": "ダッシュボード設定をリセットしますか？",
+            "confirm_reset_config_text": "ダッシュボードは空の状態にリセットされます。一からやり直して、ダッシュボードをゼロから構築できます。",
+            "confirm_unsaved_changes": "未保存の変更があります。本当に終了しますか？",
+            "confirm_unsaved_comments": "設定にコメントが含まれている可能性がありますが、コメントは保存されません。続行しますか？",
+            "error_invalid_config": "設定が無効です: {error}",
+            "error_save_yaml": "YAMLの保存に失敗しました: {error}",
+            "resources_moved": "リソースはもうダッシュボード設定には追加しないでください。ダッシュボード設定パネルで追加できます。"
           },
           "edit_lovelace": {
+            "header": "ダッシュボードのタイトル",
+            "explanation": "このタイトルは、ダッシュボード内のすべてのビューの上に表示されます。",
+            "edit_title": "タイトルを編集",
             "title": "タイトル"
           },
           "edit_view": {
+            "header": "ビュー設定",
+            "header_name": "{name} ビュー設定",
+            "add": "ビューを追加",
+            "edit": "ビューを編集",
+            "delete": "ビューを削除",
+            "move_left": "ビューを左へ移動",
+            "move_right": "ビューを右へ移動",
             "tab_settings": "設定",
+            "tab_background": "背景",
             "tab_visibility": "公開範囲",
             "type": "レイアウト",
+            "convert_view": "変換",
+            "convert_view_title": "ビューレイアウトを変換",
+            "convert_view_text": "セクションを使用して新しいビューが作成されます。現在のビューはそのまま残ります。すべてのカードがインポートされるので、自由に並べ替えられます。",
             "convert_view_action": "作成",
             "background": {
+              "settings": "背景設定",
+              "image": "背景画像",
               "size": {
+                "name": "背景サイズ",
                 "options": {
-                  "auto": "元のバージョン"
+                  "auto": "元のバージョン",
+                  "cover": "ビューを埋め尽くす",
+                  "contain": "ビューに収める"
                 }
               },
+              "opacity": "背景の不透明度",
               "attachment": {
+                "name": "背景の固定方法",
                 "options": {
+                  "scroll": "スクロール",
                   "fixed": "修正済み"
                 }
+              },
+              "alignment": {
+                "name": "背景配置",
+                "options": {
+                  "top left": "左上",
+                  "top center": "上中央",
+                  "top right": "右上",
+                  "center left": "中央左",
+                  "center": "中央",
+                  "center right": "中央右",
+                  "bottom left": "左下",
+                  "bottom center": "中央下",
+                  "bottom right": "右下"
+                }
+              },
+              "repeat": {
+                "name": "背景の繰り返し",
+                "options": {
+                  "repeat": "繰り返し（タイル状）",
+                  "no-repeat": "繰り返さない"
+                }
               }
+            },
+            "card_to_section_convert": "ビューをセクションビューに変換します。",
+            "section_to_card_not_supported": "セクションビューを別の種類に変更することはできません。別のビュー種類を使いたい場合は、新しいビューから一から始めてください。",
+            "show_icon_and_title": "アイコンとタイトルを表示",
+            "subview": "サブビュー",
+            "max_columns": "最大セクション幅（列数）",
+            "section_specifics": "セクションビュー固有の設定",
+            "dense_section_placement": "密なセクション配置",
+            "dense_section_placement_helper": "隙間には、その隙間に収まるセクションを入れて埋めようとします。これにより、セクションの配置が予測しにくくなる場合があります。",
+            "top_margin": "上に余白を追加",
+            "top_margin_helper": "背景をより多く見せるのに役立ちます",
+            "show_icon_and_title_helper": "アイコンとテキストタイトルの両方を表示します。",
+            "subview_helper": "サブビューはタブには表示されず、戻るボタンがあります。",
+            "path_helper": "この値は、このビューを開くためのURLパスの一部になります。",
+            "edit_ui": "ビジュアルエディターで編集",
+            "edit_yaml": "YAMLで編集",
+            "saving_failed": "保存に失敗しました",
+            "error_same_url": "他の既存ビューと同じURLのビューは保存できません。",
+            "error_invalid_path": "URLに無効または予約済みの文字が含まれています。このビューのパスには、単純な文字列のみを入力してください。",
+            "error_number": "URLは数値にできません。",
+            "move_to_dashboard": "ダッシュボードへ移動",
+            "move_to_view": "ビューへ移動",
+            "visibility": {
+              "select_users": "ナビゲーションでこのビューを表示するユーザーを選択してください"
+            },
+            "types": {
+              "sections": "セクション（デフォルト）",
+              "masonry": "マソンリー",
+              "sidebar": "サイドバー",
+              "panel": "パネル（単一カード）"
             }
           },
           "edit_view_header": {
+            "add_title": "タイトルを追加",
+            "header": "ヘッダー設定",
+            "default_title": "# こんにちは {user}\nここにテキストを追加してください。テンプレート変数に対応しています ✨",
             "settings": {
               "layout": "レイアウト",
+              "badges_position": "バッジの位置",
               "badges_position_options": {
-                "top": "上面"
+                "top": "上面",
+                "bottom": "下部"
+              },
+              "badges_wrap": "バッジの動作",
+              "layout_options": {
+                "responsive": "レスポンシブ",
+                "responsive_description": "モバイルでは積み重ね",
+                "start": "左揃え",
+                "start_description": "常に積み重ね",
+                "start_rtl": "右揃え",
+                "center": "中央揃え",
+                "center_description": "常に積み重ね"
+              },
+              "badges_wrap_options": {
+                "wrap": "折り返す",
+                "scroll": "スクロール",
+                "scroll_description": "タッチスクリーン向け"
               }
             }
           },
           "edit_card": {
+            "header": "カード設定",
+            "typed_header": "{type} カード設定",
+            "pick_card": "ダッシュボードに追加",
+            "pick_card_title": "{name} に追加するカードを選択してください",
+            "toggle_editor": "エディターの切り替え",
             "unsaved_changes": "未保存の変更があります",
+            "confirm_cancel": "キャンセルしてもよろしいですか？",
+            "show_visual_editor": "ビジュアルエディターを表示",
+            "show_code_editor": "コードエディターを表示",
+            "add": "カードを追加",
             "edit": "編集",
+            "edit_label": "カードを編集",
             "clear": "クリア",
             "delete": "削除",
             "copy": "コピー",
+            "cut": "切り取り",
             "duplicate": "重複",
+            "move": "ビューへ移動",
+            "move_before": "カードを前に移動",
+            "move_after": "カードを後ろに移動",
+            "change_position": "カードの位置を変更",
+            "decrease_position": "カードの位置を下げる",
+            "increase_position": "カードの位置を上げる",
             "options": "その他のオプション",
+            "search_cards": "カードを検索",
             "tab_config": "設定",
             "tab_visibility": "公開範囲",
-            "tab_layout": "レイアウト"
+            "tab_layout": "レイアウト",
+            "paste_condition": "条件を貼り付け",
+            "layout": {
+              "full_width": "全幅",
+              "full_width_helper": "セクションのサイズに関係なく、セクションの全幅を占めます",
+              "auto_height": "自動高さ",
+              "auto_height_helper": "内容に基づいてカードの高さを調整します",
+              "precise_mode": "精密モード",
+              "precise_mode_helper": "カードの幅をより精密に変更できます",
+              "no_grid_support": "このカードはまだリサイズを完全にはサポートしておらず、カスタムサイズでは正しく表示されない場合があります。"
+            }
           },
           "select_view": {
+            "header": "ビューを選択",
             "dashboard_label": "ダッシュボード",
-            "views_label": "表示"
+            "views_label": "表示",
+            "no_config": "設定が見つかりません。",
+            "no_views": "このダッシュボードにはビューがありません。",
+            "strategy_type": "戦略"
           },
           "error_section": {
             "title": "エラー"
           },
           "edit_section": {
+            "header": "セクションを編集",
             "tab_strategy": "設定",
+            "tab_appearance": "外観",
             "settings": {
+              "column_span": "幅",
+              "column_span_helper": "表示領域に収まるよう、大きなセクションは小さくなります。（たとえば、モバイル端末では）",
+              "background": "背景オプション",
+              "background_enabled": "背景",
+              "background_enabled_helper": "セクションの後ろに色付きの背景を表示します",
+              "background_color": "色",
               "background_color_default": "デフォルト",
-              "theme": "テーマ"
+              "background_opacity": "不透明度",
+              "theme": "テーマ",
+              "theme_helper": "このセクションに特定のテーマを適用し、ビューのテーマを上書きします"
             }
           },
           "save_config": {
-            "close": "閉じる"
+            "header": "ダッシュボードを自分で管理しましょう",
+            "para": "このダッシュボードは現在、Home Assistantによって保守されています。新しいエンティティやダッシュボードコンポーネントが利用可能になると、自動的に更新されます。自分で管理する場合、このダッシュボードは自動更新されなくなります。いつでも設定で新しいダッシュボードを作成して試すことができます。",
+            "para_sure": "ユーザーインターフェースを自分で管理しますか？",
+            "yaml_mode": "このダッシュボードではYAMLモードを使用しているため、UIからダッシュボード設定を変更できません。UIからこのダッシュボードを管理したい場合は、'mode: yaml' を 'configuration.yaml' 内のダッシュボード設定から削除してください。",
+            "yaml_control": "YAMLモードで管理するには、このダッシュボードの設定で指定した名前、または既定の 'ui-lovelace.yaml' を持つYAMLファイルを作成してください。",
+            "yaml_config": "開始に役立つように、このダッシュボードの現在の設定を以下に示します：",
+            "empty_config": "空のダッシュボードから始める",
+            "close": "閉じる",
+            "save": "管理する"
           },
           "action-editor": {
+            "navigation_path": "ナビゲーションパス",
+            "url_path": "URLパス",
+            "start_listening": "リスニングを開始",
             "pipeline_id": "アシスタント",
             "actions": {
               "default_action": "デフォルト",
+              "perform-action": "アクションを実行",
+              "more-info": "詳細",
+              "toggle": "切り替え",
               "navigate": "ナビゲート",
+              "assist": "アシスト",
               "url": "URL",
               "none": "なし"
             }
           },
           "condition-editor": {
+            "add": "条件を追加",
             "condition": {
               "view_columns": {
-                "max": "最大"
+                "label": "列数",
+                "min": "最小",
+                "max": "最大",
+                "unit": "列"
               },
               "screen": {
+                "label": "画面",
+                "breakpoints": "画面サイズ",
                 "breakpoints_list": {
                   "mobile": "モバイル",
                   "tablet": "タブレット",
-                  "desktop": "デスクトップ"
-                }
+                  "desktop": "デスクトップ",
+                  "wide": "ワイド"
+                },
+                "min": "最小: {size}px"
               },
               "time": {
-                "label": "時間"
+                "label": "時間",
+                "after": "以降",
+                "before": "以前",
+                "weekdays": "平日"
               },
               "location": {
                 "label": "場所",
-                "target": "ゾーン"
+                "migrated": "この条件ではゾーン名を使用していましたが、現在はゾーンで表示されます。一致の仕方は以前と同じです。見つからなかったゾーンは保持され、見つからないとマークされます。この条件を変更すると、新しい形式が保存されます。",
+                "target": "ゾーン",
+                "target_helper": "このダッシュボードを閲覧しているユーザーの人物エンティティが選択したゾーンのいずれかにいる場合、または選択したラベル、エリア、フロアを持つゾーンにいる場合、この条件は真になります。どのゾーンをカウントするかは一致セットによって決まります。",
+                "match_mode": "一致",
+                "passive_zones": "{zones} {count,plural,other{はパッシブゾーンなので、決して一致しません}}。パッシブゾーンは決してその人の状態にはなりません。",
+                "away": "不在",
+                "away_helper": "このダッシュボードを閲覧しているユーザーの人物エンティティが不在の場合も、この条件は真になります。パッシブゾーンはこれを変えないため、パッシブゾーンにしかいない人は不在となります。",
+                "match_mode_options": {
+                  "any_zone": {
+                    "label": "本人がいる任意のゾーン",
+                    "description": "人物がこれらのゾーンのいずれかにいる場合に真になります。たとえ別のゾーンがその人の状態として表示されていても同様です。パッシブゾーンも含みます。"
+                  },
+                  "active_zone": {
+                    "label": "その人の状態として表示されるゾーン",
+                    "description": "これらのゾーンのいずれかがその人の状態として表示されている場合にのみ真になります。パッシブゾーンは決して一致しません。"
+                  }
+                }
               },
               "user": {
                 "label": "ユーザー"
@@ -7033,100 +9688,259 @@
               },
               "zone": {
                 "label": "ゾーン"
+              },
+              "numeric_state": {
+                "label": "エンティティの数値状態",
+                "above": "以上",
+                "below": "以下"
+              },
+              "state": {
+                "label": "エンティティの状態",
+                "attribute": "属性（任意）",
+                "current_entity": "現在のエンティティ",
+                "state_equal": "状態が等しい",
+                "state_not_equal": "状態が等しくない"
+              },
+              "or": {
+                "label": "または"
+              },
+              "not": {
+                "label": "否定"
+              },
+              "and": {
+                "label": "かつ"
+              },
+              "sun": {
+                "label": "太陽"
+              },
+              "device": {
+                "label": "デバイス"
+              }
+            },
+            "visibility_status": {
+              "visible": {
+                "headline": "現在の表示状態: 表示中",
+                "supporting": "表示条件をすべて満たしています",
+                "supporting_empty": "表示条件は設定されていません"
+              },
+              "hidden": {
+                "headline": "現在の表示状態: 非表示",
+                "supporting": "表示条件をすべて満たしていません"
+              },
+              "unknown": {
+                "headline": "現在の表示状態: 不明",
+                "supporting": "1つ以上の条件の結果を待っています"
+              },
+              "invalid": {
+                "headline": "設定が無効です",
+                "supporting": "1つ以上の条件の設定が無効です"
               }
             }
           },
           "card": {
             "entities": {
+              "name": "エンティティ",
+              "show_header_toggle": "ヘッダートグルを表示",
+              "toggle": "エンティティを切り替える。",
+              "description": "このカードは最も一般的なカードタイプです。項目をリストにまとめます。",
+              "special_row": "特殊行",
+              "edit_special_row": "編集ボタンを押すと、この行の詳細を表示できます",
+              "entity_row_editor": "エンティティ行エディター",
               "secondary_info_values": {
+                "none": "二次情報なし",
+                "entity-id": "エンティティID",
+                "last-changed": "最終変更",
+                "last-triggered": "最終トリガー",
+                "position": "位置",
+                "tilt-position": "傾き位置",
+                "brightness": "明るさ",
                 "last-updated": "最終更新日時",
                 "state": "状態",
                 "area": "地域"
               },
               "entity_row": {
+                "divider": "区切り線",
+                "call-service": "アクションを実行",
+                "perform-action": "アクションを実行",
+                "section": "セクション",
+                "weblink": "ウェブリンク",
+                "attribute": "属性",
+                "buttons": "ボタン",
+                "conditional": "条件付き",
+                "cast": "キャスト",
                 "button": "ボタン"
               }
             },
             "area": {
-              "name": "地域"
+              "name": "地域",
+              "alert_classes": "アラートクラス",
+              "alert_classes_helper": "コンパクトスタイルでは、最初の1つだけが表示されます。アラートを優先度順に並べてください。",
+              "sensor_classes": "センサークラス",
+              "sum": "合計",
+              "median": "中央値",
+              "description": "このカードは、特定のエリアのエンティティを自動的に表示します。",
+              "display_type": "表示タイプ",
+              "image_tap_action": "画像タップ時の動作",
+              "display_type_options": {
+                "compact": "コンパクト",
+                "icon": "エリアアイコン",
+                "picture": "エリア画像",
+                "camera": "カメラ映像"
+              }
             },
             "calendar": {
               "name": "カレンダー",
+              "description": "このカードは、日表示、週表示、リスト表示を含むカレンダーを表示します。",
+              "initial_view": "初期表示",
+              "calendar_entities": "カレンダーエンティティ",
               "views": {
+                "dayGridMonth": "月",
                 "dayGridWeek": "週",
-                "dayGridDay": "日"
+                "dayGridDay": "日",
+                "listWeek": "リスト（7日間）"
               },
+              "show_add_event": "イベント追加ボタンを表示",
+              "add_event_style": "イベント追加ボタンのスタイル",
+              "add_event_size": "イベント追加ボタンのサイズ",
               "add_event": {
                 "size": {
                   "s": "小規模",
                   "m": "中",
                   "l": "大規模"
+                },
+                "style": {
+                  "header": "ヘッダー",
+                  "below": "下",
+                  "on_top": "上"
                 }
               }
             },
             "conditional": {
-              "card": "カード"
+              "name": "条件付き",
+              "description": "このカードは、エンティティの状態に基づいて別のカードを表示します。",
+              "conditions": "条件",
+              "card": "カード",
+              "change_type": "変更タイプ"
             },
             "config": {
+              "required": "必須",
               "optional": "任意"
             },
             "empty_state": {
+              "name": "空の状態",
+              "description": "このカードには、オプションのアイコンとアクションボタンを含む中央揃えのメッセージが表示されます。",
               "style": "スタイル",
               "content": "コンテンツ",
               "style_options": {
-                "card": "カード"
-              }
+                "card": "カード",
+                "content-only": "コンテンツのみ"
+              },
+              "buttons": "ボタン"
             },
             "button": {
-              "name": "ボタン"
+              "name": "ボタン",
+              "description": "このカードでは、タスクを実行するボタンを追加できます。",
+              "default_action_help": "デフォルトの動作はエンティティの機能によって異なり、切り替えられるか、詳細情報ダイアログが表示されます。"
             },
             "glance": {
-              "columns": "列"
+              "name": "グランス",
+              "columns": "列",
+              "description": "このカードは、複数のセンサーをコンパクトな概要でまとめるのに役立ちます。"
             },
             "grid": {
+              "name": "グリッド",
+              "description": "このカードでは、複数のカードをグリッド形式で表示できます。",
               "title": "タイトル",
-              "columns": "列"
+              "columns": "列",
+              "square": "カードを正方形として描画"
             },
             "logbook": {
               "name": "アクティビティ",
+              "description": "このカードには、エンティティのイベント一覧が表示されます。",
+              "state_filter": "状態フィルター",
+              "name_detail": "名前の詳細",
               "name_detail_options": {
                 "auto": "自動",
-                "none": "なし"
+                "none": "なし",
+                "entity": "エンティティ",
+                "device": "デバイス ▸ エンティティ",
+                "area": "エリア ▸ デバイス ▸ エンティティ"
               }
             },
             "energy-date-selection": {
+              "name": "エネルギー日付選択",
+              "description": "このカードでは、リンク先の統計グラフやその他のエネルギーカードに表示するデータを選択できます。",
+              "disable_compare": "データ比較を無効化",
+              "vertical_opening_direction": "垂直方向の開く向き",
               "vertical_opening_directions": {
                 "auto": "自動",
                 "up": "稼働中",
                 "down": "停止中"
               },
+              "opening_direction": "水平方向の開く向き",
               "opening_directions": {
-                "auto": "自動"
+                "auto": "自動",
+                "right": "右",
+                "left": "左",
+                "center": "中央"
               }
             },
             "energy-sankey": {
+              "name": "電力エネルギーSankeyグラフ",
+              "description": "このカードでは、Sankeyグラフでご自宅内のエネルギー分布を表示します。",
+              "group_by_floor": "階ごとにグループ化",
+              "group_by_area": "エリアごとにグループ化",
+              "max_devices": "親ごとの最大デバイス数",
+              "max_devices_description": "この上限を超えるデバイスは「その他」ノードにまとめられ、小さいものから順に配置されます。上限は階やエリアごとではなく、上位デバイスごとに適用されます。既定値は20です。",
+              "show_values": "値を表示",
+              "layout": "グラフ方向",
               "layout_directions": {
-                "auto": "自動"
+                "auto": "自動",
+                "vertical": "縦",
+                "horizontal": "横"
               }
             },
             "statistics-graph": {
+              "name": "統計グラフ",
+              "description": "このカードでは、一覧表示された各エンティティの統計値のグラフを表示できます。",
               "period": "期間",
               "unit": "単体テスト",
+              "stat_types": "統計種類を表示",
               "stat_type_labels": {
+                "mean": "平均",
+                "min": "最小",
+                "max": "最大",
                 "state": "状態",
+                "sum": "合計",
                 "change": "変更"
               },
+              "chart_type": "チャート種類",
               "chart_type_labels": {
-                "line": "行"
+                "line": "行",
+                "line-stack": "積み重ね折れ線",
+                "bar": "棒グラフ",
+                "bar-stack": "積み重ね棒グラフ"
               },
               "periods": {
                 "auto": "自動",
+                "5minute": "5分",
                 "hour": "時間",
                 "day": "日",
-                "week": "週"
-              }
+                "week": "週",
+                "month": "月",
+                "year": "年"
+              },
+              "pick_statistic": "統計を追加",
+              "picked_statistic": "統計",
+              "hide_legend": "凡例を非表示",
+              "expand_legend": "凡例を展開",
+              "logarithmic_scale": "対数スケール",
+              "min_y_axis": "Y軸の最小値",
+              "max_y_axis": "Y軸の最大値",
+              "fit_y_data": "データに合わせてY軸の範囲を拡張"
             },
             "statistic": {
+              "name": "統計",
               "period": "期間",
               "stat_type_labels": {
                 "change": "変更"
@@ -7245,6 +10059,133 @@
             "weather-forecast": {
               "daily": "毎日",
               "hourly": "毎時"
+            },
+            "alarm-panel": {
+              "name": "警報パネル",
+              "available_states": "利用可能な状態",
+              "description": "このカードでは、警報制御パネルの統合機能を武装および解除できます。"
+            },
+            "entity": {
+              "name": "エンティティ",
+              "description": "このカードでは、エンティティの状態をすばやく確認できます。"
+            },
+            "entity-filter": {
+              "name": "エンティティフィルター",
+              "description": "このカードでは、特定の状態にあるときにのみ追跡したいエンティティのリストを定義できます。"
+            },
+            "entity-row": {
+              "secondary_info": "補足情報"
+            },
+            "gauge": {
+              "name": "ゲージ",
+              "needle_gauge": "針式ゲージとして表示",
+              "description": "このカードは基本カードで、センサーデータを視覚的に確認できます。",
+              "severity": {
+                "define": "重大度を定義",
+                "green": "緑",
+                "red": "赤",
+                "yellow": "黄"
+              }
+            },
+            "history-graph": {
+              "name": "履歴グラフ",
+              "description": "このカードでは、一覧表示された各エンティティのグラフを表示できます。",
+              "show_names": "エンティティ名を表示",
+              "logarithmic_scale": "対数スケール",
+              "expand_legend": "凡例を展開",
+              "min_y_axis": "Y軸の最小値",
+              "max_y_axis": "Y軸の最大値",
+              "fit_y_data": "データに合わせてY軸の範囲を拡張"
+            },
+            "energy-distribution": {
+              "name": "エネルギー分布",
+              "description": "このカードでは、エネルギー源から住宅へ流れたエネルギーの様子を確認できます。",
+              "link_dashboard": "エネルギーダッシュボードにリンク"
+            },
+            "energy-usage-graph": {
+              "name": "エネルギー使用量グラフ",
+              "description": "このカードでは、住宅で消費したエネルギー量と、そのエネルギーがどの供給源から来たのかを確認できます。"
+            },
+            "energy-solar-graph": {
+              "name": "太陽光発電量グラフ",
+              "description": "このカードでは、ソーラーパネルが発電したエネルギー量を確認できます。"
+            },
+            "energy-gas-graph": {
+              "name": "ガス消費量グラフ",
+              "description": "このカードでは、供給元ごとのガス消費量を表示します。"
+            },
+            "energy-water-graph": {
+              "name": "水消費量グラフ",
+              "description": "このカードでは、供給元ごとの水消費量を表示します。"
+            },
+            "power-sources-graph": {
+              "name": "電力供給源グラフ",
+              "description": "このカードでは、過去の電力データを表示します。",
+              "show_legend": "凡例を表示"
+            },
+            "energy-devices-graph": {
+              "name": "デバイスエネルギーグラフ",
+              "description": "このカードでは、デバイスごとのエネルギー使用量を表示します。使用量順に並べ替えられます。",
+              "max_devices": "許可される最大デバイス数",
+              "hide_compound_stats": "上位デバイスを非表示",
+              "modes": "チャート種類",
+              "mode_options": {
+                "bar": "棒グラフ",
+                "pie": "円グラフ"
+              }
+            },
+            "energy-sources-table": {
+              "name": "エネルギー供給源テーブル",
+              "description": "このカードでは、すべてのエネルギー供給源と、それぞれに対応するエネルギー量を表示します。",
+              "show_only_totals": "合計のみを表示",
+              "types": "種類",
+              "type_options": {
+                "grid": "系統電力",
+                "solar": "太陽光",
+                "battery": "バッテリー",
+                "gas": "ガス",
+                "water": "水"
+              }
+            },
+            "energy-compare": {
+              "name": "エネルギー比較アラート",
+              "description": "このカードでは、比較対象の日付範囲を表示します。比較が無効の場合は非表示になります。"
+            },
+            "energy-devices-detail-graph": {
+              "name": "デバイスエネルギー詳細グラフ",
+              "description": "このカードでは、時間経過に伴うデバイスごとのエネルギー使用量を表示します。"
+            },
+            "power-sankey": {
+              "name": "電力Sankeyグラフ",
+              "description": "このカードでは、ご自宅内の電力のリアルタイムの流れを表示します。"
+            },
+            "water-sankey": {
+              "name": "水Sankeyグラフ",
+              "description": "このカードでは、Sankeyグラフでご自宅内の水消費量の分布を表示します。"
+            },
+            "water-flow-sankey": {
+              "name": "水流量Sankeyグラフ",
+              "description": "このカードでは、ご自宅内の水のリアルタイムの流れを表示します。"
+            },
+            "energy-solar-consumed-gauge": {
+              "name": "太陽光消費量ゲージ",
+              "description": "このカードでは、ご自宅で使用され、系統電力網へ出力されなかった太陽光エネルギーの量を表示します。"
+            },
+            "energy-self-sufficiency-gauge": {
+              "name": "自立率ゲージ",
+              "description": "このカードでは、ご自宅の系統電力網への依存度を示す自立率を表示します。"
+            },
+            "energy-grid-balance": {
+              "name": "系統電力バランス",
+              "description": "このカードでは、系統電力網から受け入れた電力と系統電力網へ出力した電力のバランスを表示します。"
+            },
+            "energy-grid-neutrality-gauge": {
+              "name": "系統電力中立性ゲージ",
+              "description": "このカードでは、系統電力網へのエネルギー依存度を表示します。"
+            },
+            "energy-carbon-consumed-gauge": {
+              "name": "炭素消費量ゲージ",
+              "description": "このカードでは、ご自宅で消費されたエネルギーのうち、非化石燃料を使用して生成されたエネルギーの割合を表示します。"
             }
           },
           "elements": {
@@ -7342,6 +10283,77 @@
           "badge_picker": {
             "no_description": "説明はありません。",
             "custom_badge": "コミュニティ"
+          },
+          "edit_view_footer": {
+            "header": "フッター設定",
+            "add": "フッターを追加",
+            "settings": {
+              "max_width": "最大幅"
+            }
+          },
+          "edit_badges": {
+            "view_no_badges": "現在のビュータイプではバッジはサポートされていません。"
+          },
+          "edit_badge": {
+            "header": "バッジ設定",
+            "typed_header": "{type} バッジ設定",
+            "pick_badge": "追加するバッジを選択してください",
+            "pick_badge_title": "\"{name}\" に追加するバッジを選択してください",
+            "add": "バッジを追加",
+            "edit_label": "バッジを編集"
+          },
+          "move_section": {
+            "header": "セクションを移動する先のビューを選択してください",
+            "error_title": "セクションを移動できません",
+            "error_text": "セクションをセクション以外のビューへ移動することはサポートされていません。",
+            "success": "セクションを正常に移動しました",
+            "error": "セクションの移動中にエラーが発生しました"
+          },
+          "move_card": {
+            "header": "カードを移動する先のビューを選択してください",
+            "strategy_error_title": "カードを移動できません",
+            "strategy_error_text_strategy": "カードを自動生成ビューへ移動することはサポートされていません。",
+            "success": "カードを正常に移動しました",
+            "error": "カードの移動中にエラーが発生しました"
+          },
+          "change_position": {
+            "title": "カードの位置を変更",
+            "text": "カードをどの位置に移動しますか？"
+          },
+          "section": {
+            "automatic": "自動セクション",
+            "edit_automatic": "自動セクションを編集",
+            "paste_above": "上に貼り付け",
+            "paste_below": "下に貼り付け",
+            "copied_to_clipboard": "セクションをクリップボードにコピーしました",
+            "cut_to_clipboard": "セクションをクリップボードに切り取りました",
+            "cut_error": "セクションの切り取り中にエラーが発生しました",
+            "paste_error": "セクションの貼り付け中にエラーが発生しました",
+            "add_badge": "バッジを追加",
+            "drop_card_create_section": "カードをここにドロップして新しいセクションを作成",
+            "create_section": "セクションを作成",
+            "default_section_title": "新しいセクション",
+            "imported_cards_title": "インポートされたカード",
+            "imported_cards_description": "これらのカードは別のビューからインポートされたものです。編集モードでのみ表示されます。ビューに表示するには、セクション内に移動してください。"
+          },
+          "delete_section": {
+            "title": "セクションを削除",
+            "text": "このセクションとその内容全体が削除されます。"
+          },
+          "suggest_card": {
+            "header": "おすすめを作成しました",
+            "create_own": "別のカードを選ぶ",
+            "add": "ダッシュボードに追加"
+          },
+          "migrate": {
+            "header": "設定が互換性がありません",
+            "para_no_id": "この要素にはIDがありません。'ui-lovelace.yaml' でこの要素にIDを追加してください。",
+            "para_migrate": "Home Assistant を使えば、「設定を移行」ボタンを押すだけで、すべてのカードとビューに自動的にIDを追加できます。",
+            "migrate": "設定を移行"
+          },
+          "strategy-editor": {
+            "header": "ダッシュボードを編集",
+            "take_control": "操作を引き継ぐ"
           }
         },
         "components": {
@@ -7350,6 +10362,25 @@
             "previous": "前へ",
             "next": "次へ"
           }
+        },
+        "add_entities": {
+          "yaml_unsupported": "YAMLモードでダッシュボードを使用している場合、この機能は使用できません。",
+          "generated_unsupported": "この機能は、ダッシュボードの管理権限を取得している場合にのみ使用できます。",
+          "saving_failed": "ダッシュボード設定の保存に失敗しました。"
+        },
+        "views": {
+          "unnamed_view": "名前なしビュー",
+          "delete_title": "ビューを削除",
+          "delete_named_view_only": "'‘{name}’' ビューが削除されます。",
+          "delete_unnamed_view_only": "このビューが削除されます。",
+          "delete_named_view_cards": "'‘{name}’' ビューとそのすべてのカードが削除されます。",
+          "delete_unnamed_view_cards": "このビューとそのすべてのカードが削除されます。",
+          "delete_named_view_sections": "'‘{name}’' ビューとそのすべてのセクションが削除されます。",
+          "delete_unnamed_view_sections": "このビューとそのすべてのセクションが削除されます。"
+        },
+        "reload_resources": {
+          "refresh_header": "更新しますか？",
+          "refresh_body": "再読み込みを完了するにはページを更新する必要があります。今すぐ更新しますか？"
         }
       },
       "profile": {
