@@ -10224,73 +10224,245 @@
         }
       },
       "page-onboarding": {
+        "integration": {
+          "header": "我们找到了兼容设备！",
+          "intro": "这些设备是在您的本地网络中找到的。有些已经添加，另一些可能需要额外配置。",
+          "more_integrations": "+{count} 更多",
+          "finish": "完成",
+          "all_set": "一切就绪！",
+          "lets_start": "让我们开启您的私密智能家居之旅吧。"
+        },
         "intro": "您准备好唤醒您的家、重获隐私并加入全球动手爱好者社区了吗？",
         "back": "返回",
         "next": "下一步",
+        "finish": "完成",
         "help": "帮助",
         "user": {
+          "header": "创建用户",
+          "intro": "我们先来创建一个用户账户，以此开始吧。",
           "required_field": "必填",
           "create_account": "创建账户",
           "data": {
             "name": "名称",
             "username": "用户名",
-            "password": "密码"
+            "password": "密码",
+            "password_confirm": "确认密码"
           },
           "error": {
+            "username_not_normalized": "用户名只能包含小写字母，且不能包含空白字符。",
             "password_not_match": "两次输入的密码不一致"
+          },
+          "helper": {
+            "password": "请选择一个强且唯一的密码。务必保存好，以免忘记。"
           }
         },
         "core-config": {
+          "location_header": "家庭位置",
+          "intro_location": "此数据存储在您的 Home Assistant 系统上，不过某些基于云的集成可能需要使用此数据才能运行。",
+          "location_address": "由 {openstreetmap} ({osm_privacy_policy}) 提供支持。",
           "osm_privacy_policy": "隐私政策",
+          "title_location_detect": "您希望我们检测您的位置吗？",
+          "intro_location_detect": "我们可以向外部服务发起一次请求，从而检测您的位置。",
+          "country_intro": "我们想了解您家所在的国家，以便使用正确的单位。",
+          "location_name": "您的 Home Assistant 安装名称",
           "location_name_default": "首页",
+          "address_label": "搜索地址",
+          "button_detect": "检测",
           "finish": "下一步"
         },
         "analytics": {
-          "finish": "下一步"
+          "header": "帮助我们帮助您",
+          "finish": "下一步",
+          "waiting": "正在等待 Home Assistant 启动完成…"
         },
         "restore": {
+          "header": "恢复备份",
+          "upload_backup_subtitle": "从您的设备上传备份文件",
+          "restore_no_home_assistant": "备份不含 Home Assistant 数据。要恢复 Home Assistant，需要 Home Assistant Core 的备份。",
+          "in_progress": "正在恢复",
+          "in_progress_description": "恢复过程正在后台运行。恢复完成后，Home Assistant 将自动重新启动。请耐心等待，这可能需要一些时间。请勿关闭或刷新此页面。",
+          "failed": "恢复失败",
+          "failed_status_description": "无法恢复备份。请重试。",
+          "failed_description": "上次恢复尝试失败。请再试一次。",
+          "failed_wrong_password_description": "上次恢复尝试失败，因为加密密钥不正确。请再试一次。",
+          "upload_supports": "支持 .TAR 文件",
+          "show_log": "显示完整日志",
+          "hide_log": "隐藏完整日志",
+          "full_backup": "完整备份",
+          "partial_backup": "部分备份",
+          "name": "备份名称",
+          "select_type": "选择要恢复的内容",
           "folders": "文件夹",
+          "apps": "应用",
+          "password_protection": "密码保护",
+          "password": "备份加密密钥",
+          "confirm_password": "确认加密密钥",
+          "confirm_restore_partial_backup_title": "恢复部分备份",
+          "confirm_restore_partial_backup_text": "将恢复备份。根据备份大小，这最多可能需要 45 分钟。Home Assistant 需要关闭，恢复进度在后台运行。如果成功，Home Assistant 将自动重新启动，您会看到登录界面。如果失败，您将返回到引导流程。",
+          "confirm_restore_full_backup_title": "恢复完整备份",
+          "confirm_restore_full_backup_text": "根据备份大小，这最多可能需要 45 分钟。Home Assistant 将重新启动，恢复完成后您会看到登录界面。",
           "restore": "恢复",
           "retry": "重试",
           "details": {
+            "home_assistant_missing": "此备份不包含您的 Home Assistant 配置，无法用它来恢复您的实例。",
+            "apps_unsupported": "您的安装方式不支持应用。如果要恢复这些应用，必须安装 Home Assistant OS",
             "summary": {
               "content": "内容"
+            },
+            "restore": {
+              "action": "恢复备份",
+              "encryption": {
+                "label": "加密",
+                "description_cloud": "Home Assistant Cloud 是注重隐私的云服务。我们不会存储您的加密密钥。请输入您保存的加密密钥，或使用您已下载的应急套件。"
+              }
             }
+          },
+          "restore_start_failed": "无法开始恢复。未知错误。",
+          "no_backup_found": "未找到备份。",
+          "unnamed_backup": "未命名备份",
+          "cancel_restore": {
+            "title": "取消恢复过程？",
+            "text": "您确定要取消恢复过程并返回到引导流程吗？"
+          },
+          "ha-cloud": {
+            "description": "从您的 Home Assistant Cloud 备份恢复。",
+            "no_cloud_backup": "无可用备份",
+            "no_cloud_backup_description": "此 Home Assistant Cloud 账户中没有存储备份。您可以在 Nabu Casa 网站上了解更多关于 Cloud 备份的信息。",
+            "sign_out_progress": "Home Assistant Cloud 正在退出登录...",
+            "sign_out_success": "Home Assistant Cloud 已退出登录",
+            "sign_out_error": "无法从 Home Assistant Cloud 退出登录",
+            "learn_more": "了解更多",
+            "sign_in_description": "登录您的 Nabu Casa 账户并恢复您的 Home Assistant Cloud 备份。"
+          },
+          "options": {
+            "title": "如何恢复？",
+            "upload_description": "上传并恢复 Home Assistant 备份到本系统"
           }
+        },
+        "welcome": {
+          "header": "欢迎！",
+          "start": "创建我的智能家居",
+          "or_restore": "或恢复",
+          "vision": "阅读我们的愿景",
+          "community": "加入我们的社区",
+          "download_app": "下载我们的应用",
+          "forums": "Home Assistant 论坛",
+          "open_home_newsletter": "构建 Open Home 通讯简报",
+          "discord": "Discord 聊天",
+          "social_media": "社交媒体",
+          "playstore": "在 Google Play 获取",
+          "appstore": "在 App Store 下载"
         }
       },
       "energy": {
+        "error_loading_preferences": "加载能源偏好设置时发生错误：{error}",
         "title": {
           "overview": "摘要",
+          "electricity": "电力",
+          "gas": "燃气",
+          "water": "水",
           "now": "当前"
         },
         "setup": {
           "next": "下一步",
-          "back": "返回"
+          "back": "返回",
+          "done": "给我看看我的能源仪表板！",
+          "step": "第 {step} 步，共 {steps} 步",
+          "no_statistics_selected_title": "未选择统计数据",
+          "no_statistics_selected_description": "您必须至少选择一个统计数据，才能完成能源仪表板的设置。"
+        },
+        "charts": {
+          "stat_house_energy_meter": "总能耗",
+          "solar": "太阳能",
+          "by_device": "按设备统计的能耗"
+        },
+        "cards": {
+          "energy_usage_graph_title": "电力",
+          "energy_solar_graph_title": "太阳能发电量",
+          "energy_gas_graph_title": "燃气消耗",
+          "energy_water_graph_title": "用水量",
+          "energy_distribution_title": "能源分配",
+          "energy_sources_table_title": "总计",
+          "energy_devices_graph_title": "单个设备",
+          "energy_devices_detail_graph_title": "单个设备详情",
+          "energy_sankey_title": "能量流",
+          "water_sankey_title": "水流",
+          "energy_top_consumers_title": "能耗最高的设备",
+          "power_sankey_title": "当前功率流",
+          "water_flow_sankey_title": "当前水流",
+          "power_sources_graph_title": "电源",
+          "energy_grid_balance_title": "电网能量平衡",
+          "energy_grid_neutrality_gauge_title": "电网中性度仪表",
+          "energy_solar_consumed_gauge_title": "太阳能自耗仪表",
+          "energy_self_sufficiency_gauge_title": "自给自足度仪表",
+          "energy_carbon_consumed_gauge_title": "碳排放量仪表"
         }
       },
       "history": {
-        "sources": "来源"
+        "sources": "来源",
+        "sources_count": "来源: {count}",
+        "change_sources": "更改来源",
+        "no_targets": "未选择目标",
+        "start_search_title": "暂时没有内容可显示",
+        "start_search": "选择区域、设备、实体或标签以查看其历史记录",
+        "no_results_title": "未找到结果",
+        "no_results": "当前选择下无历史记录。请尝试更改目标、筛选条件或时间范围。",
+        "add_all": "添加所有实体",
+        "download_data": "下载数据",
+        "download_data_error": "无法下载数据",
+        "add_card": "将当前视图添加为卡片",
+        "add_card_error": "无法添加卡片",
+        "error_no_data": "您需要先选择一些数据源。"
       },
       "marketplace": {
+        "title": "应用市场",
+        "not_loaded": "应用市场不可用。在恢复模式下或启动失败时，该市场无法加载，请查看 Home Assistant 日志以获取更多信息。",
+        "load_failed": "应用市场无法加载其数据: {error}",
         "filters": {
           "status": "状态",
           "type": "类型",
           "source": "来源"
         },
         "dialog_custom_repositories": {
-          "type": "类型"
+          "title": "通过 GitHub 链接添加",
+          "intro": "直接从其在 GitHub 上的页面，添加应用市场中尚未收录的内容。与应用市场中的所有内容一样，该内容由社区制作，未经 Home Assistant 项目测试或审核。",
+          "link": "GitHub 链接",
+          "link_helper": "其在 GitHub 上的页面地址，例如 https://github.com/owner/name",
+          "type": "类型",
+          "type_helper": "它为 Home Assistant 添加的内容。其文档通常会说明属于哪一类。",
+          "type_unknown": "无法判断此内容为 Home Assistant 添加了什么。请选择其类型。",
+          "type_several": "此内容包含不止一种类型。请选择要添加的那一项。",
+          "no_repository": "缺少仓库",
+          "github_needed": "添加仓库需要连接 GitHub。选择“添加”后，系统会先要求你连接 GitHub。"
         },
         "warning": {
+          "title": "从应用市场安装前",
+          "intro": "应用市场中的项目由社区贡献者制作，未经过 Home Assistant 项目审核。请将其视为任何其他软件的插件。",
+          "risks_title": "您安装的任何内容都可能",
+          "mindful_title": "因此请多加留意",
+          "understand": "我理解相关风险并同意",
           "go_back": "返回",
-          "continue": "继续"
+          "continue": "继续",
+          "risks": {
+            "internet": "连接互联网",
+            "data": "与他人共享您的数据",
+            "stability": "导致 Home Assistant 变慢或崩溃"
+          },
+          "mindful": {
+            "read": "阅读文档并了解该项目会带来哪些变更。",
+            "monitor": "安装后请留意您的系统状态。",
+            "uninstall": "如果出现问题，请立即卸载。"
+          }
         },
         "common": {
           "install": "安装",
+          "learn_more": "了解更多",
           "reload": "重新加载",
           "repository": "代码仓库",
           "retry": "重试",
           "show": "显示详情",
+          "unknown_error": "未知错误，请查看 Home Assistant 日志",
+          "uninstall": "卸载",
           "type": {
             "integration": "集成",
             "plugin": "仪表盘",
@@ -10299,14 +10471,33 @@
           }
         },
         "dashboard": {
+          "search": "搜索 {number} {number,plural,other{代码仓库}}",
+          "empty_header": "应用市场中暂时还没有内容",
+          "empty_text": "应用市场的列表来自社区目录，目前尚无法访问该目录。列表加载完成后会显示在这里。",
+          "no_data": "没有符合搜索条件和筛选条件的代码仓库",
           "repository_not_found": "未找到代码仓库"
         },
+        "custom_repositories": {
+          "title": "自定义仓库",
+          "github": "GitHub 仓库",
+          "no_repositories": "你尚未通过链接添加过任何仓库。",
+          "remove_title": "要从列表中移除 {name} 吗？",
+          "remove_text": "它将不再显示在应用市场中。之后你可以再次添加。",
+          "remove_installed": "请先卸载"
+        },
         "github": {
-          "connect": "连接GitHub"
+          "connect": "连接GitHub",
+          "add_repository_needs_github": "连接 GitHub 以添加自定义代码仓库 {repository}，然后再次打开链接。",
+          "rate_limited_title": "已达到 GitHub 限制",
+          "rate_limited": "在没有 GitHub 连接的情况下，GitHub 会限制应用市场访问它的频率。请稍后再试，或连接 GitHub 以提高限制。"
         },
         "column": {
           "name": "仓库名称",
+          "downloads": "下载量",
+          "stars": "星标数",
+          "icon": "图标",
           "installed_version": "已安装的版本",
+          "available_version": "可用版本",
           "status": "状态",
           "type": "类型",
           "source": "来源",
@@ -10314,36 +10505,153 @@
           "actions": "操作"
         },
         "dialog_install": {
-          "release": "版本"
+          "loading": "正在加载仓库",
+          "already_installing": "此项已在安装中，请稍候。",
+          "install_failed": "安装失败。请查看 Home Assistant 日志以了解详情。",
+          "pre_release": "预发布版",
+          "install_intro": "此操作将在 Home Assistant 中安装 {name} 版本 {version}。",
+          "update_intro": "此操作将把 {name} 从版本 {installed} 更新到版本 {version}。",
+          "reinstall_intro": "此操作将重新安装 {name} 的版本 {version}。",
+          "fetching_releases": "正在加载版本…",
+          "no_releases": "没有其他版本可供选择。",
+          "release": "版本",
+          "release_warning": "要回退到较早版本，恢复备份是更安全的方式。",
+          "older_version_hint": "较早的版本可能仍可用，请在下方选择一个。",
+          "restart": "Home Assistant 需要重启才能开始使用新版本。",
+          "lovelace_instruction": "你的仪表板资源通过 YAML 管理，因此安装后请将此资源添加到配置中：",
+          "releases_failed": "无法加载版本。",
+          "new_install_title": "安装此内容，风险自负",
+          "new_install_warning": "{repository} 由 {authors} 制作。该内容未经 Home Assistant 项目审核，也不受其支持。",
+          "replaces_built_in_title": "此内容将替换内置的 {domain} 集成",
+          "replaces_built_in_warning": "{repository} 使用 {domain} 域，该域属于随 Home Assistant 附带的一个集成。重启后，Home Assistant 会加载此集成，而不是内置集成，适用于你用该集成设置的所有内容。你已设置好的设备和服务可能会停止工作。通过 Home Assistant 更新，你将不再获得对内置集成的修复和改进，且 Home Assistant 项目无法协助解决该集成引发的问题。要回退到内置集成，请卸载此集成并重启 Home Assistant。",
+          "replaces_built_in_confirm": "我明白此内容将替换内置集成",
+          "installed_title": "{name} 已安装",
+          "installed_without_set_up": "{name} 尚未通过用户界面完成设置。其文档说明了如何设置和使用它。重启后，Home Assistant 会加载它。",
+          "view_documentation": "查看文档"
         },
         "discover": {
-          "popular": "热门"
+          "title": "让 Home Assistant 成为你的专属系统",
+          "intro": "由社区成员制作并分享给所有人。这里有一些可先尝试的内容，也可以浏览全部内容。",
+          "popular": "热门",
+          "updated": "最近更新",
+          "see_all": "查看全部"
         },
         "tabs": {
           "discover": "发现",
           "browse": "浏览",
-          "installed": "已安装"
+          "installed": "已安装",
+          "updates": "{count,plural,other{# 次更新}}",
+          "add_from_link": "通过链接添加"
         },
         "repository": {
           "status": {
-            "not_installed": "未安装"
+            "not_installed": "未安装",
+            "available": "版本 {version} 可供安装。",
+            "update_available": "有可用更新",
+            "pending_restart": "需要重启"
           },
           "next_step": {
-            "set_up": "设置"
+            "restart": "Home Assistant 需要重启才能开始使用 {name}。",
+            "restart_button": "重启 Home Assistant",
+            "integration_set_up": "{name} 已安装并设置完毕。",
+            "open_integration": "打开集成",
+            "integration_to_set_up": "{name} 已安装。请将其设置好才能开始使用。",
+            "set_up": "设置",
+            "integration_without_set_up": "{name} 已安装。未在用户界面中设置；其文档说明了如何设置和使用它。",
+            "plugin": "{name} 已安装并添加到仪表板资源中。请从仪表板编辑器将其添加到仪表板。",
+            "theme": "{name} 已安装。请在个人资料中选择它以使用。",
+            "open_profile": "打开个人资料",
+            "template": "{name} 已安装。其文档说明了如何在模板中使用它。"
+          },
+          "version_installed": "已安装版本 {version}",
+          "version_update": "已安装版本 {installed}，有 {version} 可用",
+          "requires_homeassistant": "最新版本需要 Home Assistant {version} 或更高版本。",
+          "requires_newer_homeassistant": "最新版本需要更新版本的 Home Assistant。",
+          "earlier_version_hint": "更新 Home Assistant，或在菜单中选择“安装其他版本”来选取较早版本。",
+          "community": {
+            "title": "由社区制作",
+            "made_by": "由 {authors} 制作，{count,plural,other{众多人员中的一部分}}与 Home Assistant 社区分享其工作成果。该内容未经 Home Assistant 项目测试或审核。",
+            "made_by_community": "由与 Home Assistant 社区分享其工作成果的众多人员之一制作。该内容未经 Home Assistant 项目测试或审核。",
+            "last_change": "在 GitHub 上的最后更改：{time}",
+            "downloads": "{number,plural,other{已下载 {count} 次}}",
+            "stars": "{number,plural,other{GitHub 上的 {count} 颗星}}",
+            "open_issues": "{number,plural,other{GitHub 上的 {count} 个未关闭问题}}",
+            "no_open_issues": "GitHub 上无未关闭问题"
+          },
+          "details": {
+            "requires": "需要 Home Assistant {version} 或更高版本",
+            "source_code": "查看源代码",
+            "issue_tracker": "问题追踪器"
           }
         },
         "repository_status": {
+          "pending-restart": "需要重启",
+          "pending-upgrade": "有更新可用",
           "installed": "已安装",
           "new": "新建",
           "default": "可用"
         },
         "menu": {
+          "custom_repositories": "自定义仓库",
+          "dismiss": "忽略新仓库",
           "documentation": "文档"
         },
         "dialog": {
           "error": {
             "title": "错误"
+          },
+          "reload": {
+            "description": "需要重新加载浏览器，才能使用更新后的资源。",
+            "confirm": "现在要执行此操作吗？"
+          },
+          "uninstall": {
+            "title": "要卸载 {name} 吗？",
+            "message": "这将移除应用商店为其安装的文件。"
+          },
+          "disabled": {
+            "title": "应用商店已禁用",
+            "reason": {
+              "invalid_token": "GitHub 连接不再有效。请重新配置应用商店集成，以便再次连接 GitHub。",
+              "rate_limit": "已达到 GitHub API 速率限制。速率限制重置后，应用商店将恢复运行。",
+              "removed": "应用商店集成已被移除。",
+              "unknown": "应用商店不可用，请查看 Home Assistant 日志以获取更多信息。"
+            }
+          },
+          "in_use": {
+            "title": "{name} 正在使用中",
+            "message": "{name} 仍已设置，且该设置依赖于应用商店所安装的文件。如果没有这些文件，它将无法加载，并会留下其设备和实体。请先删除它，或让应用商店删除它并为您卸载 {name}。",
+            "ignored": "已忽略",
+            "view_integration": "查看集成",
+            "delete_and_uninstall": "删除并卸载",
+            "confirm_title": "要删除并卸载 {name} 吗？",
+            "confirm_message": "这将删除 {count,plural,other{其 # 条条目}}及其设备和实体，并卸载 {name}。此操作不可撤销。"
           }
+        },
+        "entry": {
+          "disabled": "应用市场已禁用。请在集成页面中启用它才能使用。",
+          "open_integration": "打开集成页面",
+          "failed": "应用市场无法加载，请查看 Home Assistant 日志以获取更多信息。",
+          "failed_reason": "应用市场无法加载: {reason}",
+          "retrying": "应用市场目前还无法启动，稍后重试"
+        },
+        "my": {
+          "not_supported": "此重定向不支持。请查看 {link}，了解支持的重定向及其引入版本。",
+          "faq_link": "我的 Home Assistant 常见问题解答",
+          "error": "发生未知错误",
+          "repository_not_found": "未找到仓库 {repository}",
+          "add_repository_title": "添加自定义仓库",
+          "add_repository_description": "要将自定义仓库 {repository} 添加到应用市场吗？"
+        },
+        "repository_menu": {
+          "dismiss_new": "忽略新项",
+          "issue_tracker": "问题追踪器",
+          "install_other_version": "安装其他版本",
+          "reinstall": "重新安装",
+          "update_information": "刷新信息"
+        },
+        "repository_source": {
+          "catalog": "社区目录",
+          "custom": "自定义仓库"
         }
       },
       "app": {
@@ -10592,6 +10900,18 @@
         "no_access_title": "无访问权限",
         "no_access_content": "您无权访问此页面。请联系管理员，或在个人资料设置中更改默认仪表板。",
         "no_access_go_to_profile": "前往个人资料"
+      },
+      "custom": {
+        "external_panel": {
+          "question_trust": "您信任位于 {link} 的外部面板 {name} 吗？",
+          "complete_access": "它将可以访问 Home Assistant 中的所有数据。",
+          "hide_message": "查看“自定义面板”集成的文档以隐藏此消息"
+        }
+      },
+      "logbook": {
+        "no_targets": "显示所有活动。添加目标以缩小范围。",
+        "no_results": "当前选择范围内无活动。尝试更改目标、筛选条件或时间范围。",
+        "error_no_data": "在所选时间范围内，所选目标无活动。"
       }
     },
     "dialogs": {
@@ -11629,17 +11949,39 @@
       "default": "默认",
       "reset_to_defaults": "重置为默认值",
       "reset_confirmation": "您确定要将侧边栏重置为默认配置吗？这将恢复所有面板的原始顺序和可见性。"
+    },
+    "tips": {
+      "keyboard_shortcut": "键盘快捷键",
+      "key_c_tip": "在任何页面上按 {keyboard_shortcut} 'c' 即可打开命令对话框",
+      "key_e_tip": "在任何页面上按 {keyboard_shortcut} 'e' 即可打开实体搜索对话框",
+      "key_m_tip": "在任何页面上按 {keyboard_shortcut} 'm' 即可获取我的 Home Assistant 链接",
+      "key_a_tip": "在任何页面上按 {keyboard_shortcut} 'a' 即可打开 Assist 对话框",
+      "key_shortcut_quick_search": "在任何页面上按 {keyboard_shortcut} '‘{modifier}+k'' 即可打开快速搜索"
     }
   },
   "landing-page": {
+    "header": "正在准备 Home Assistant",
+    "subheader": "正在下载 Home Assistant 的最新版本。这可能需要 20 分钟或更长时间。",
     "show_details": "显示详情",
     "hide_details": "隐藏详情",
     "logs": {
+      "scroll_down_button": "新日志 - 点击滚动",
+      "fetch_error": "获取日志失败",
       "retry": "重试"
     },
     "network_issue": {
+      "title": "检测到网络问题",
+      "error_get_network_info": "无法获取网络信息",
+      "description": "Home Assistant OS 检测到您的设置中存在网络问题。作为初始设置的一部分，Home Assistant OS 会下载 Home Assistant Core 的最新版本。此网络问题导致无法完成该下载。该网络问题可能与 DNS 有关。当前使用的 DNS 服务为：{dns}。",
+      "resolve_different": "要解决此问题，您可以尝试使用不同的 DNS 服务器。从以下选项中选择一个。或者，更改路由器配置，以使用您自己的自定义 DNS 服务器。",
+      "use_cloudflare": "使用 Cloudflare DNS",
+      "use_google": "使用 Google DNS",
+      "no_primary_interface": "Home Assistant OS 未能检测到主网络接口，因此您无法定义 DNS 服务器！",
       "failed": "失败",
+      "set_dns_failed": "设置 DNS 服务器时发生错误。请查看日志以获取更多信息，然后重试。",
       "error": "错误"
-    }
+    },
+    "error_title": "安装 Home Assistant 时出错",
+    "error_description": "安装 Home Assistant 时发生错误。请查看日志以获取更多信息。"
   }
 }
