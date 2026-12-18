@@ -1,14 +1,22 @@
 {
   "panel": {
+    "demo": "데모",
+    "apps": "앱",
+    "energy": "에너지",
     "calendar": "캘린더",
     "config": "설정",
     "states": "개요",
     "map": "매핑",
     "logbook": "활동 내역",
     "history": "이력",
+    "todo": "할 일 목록",
+    "media_browser": "미디어",
     "profile": "프로필",
+    "light": "조명",
     "security": "보안",
+    "climate": "기후",
     "home": "개요",
+    "maintenance": "유지보수",
     "notfound": "페이지를 찾을 수 없습니다."
   },
   "state": {
@@ -19,99 +27,191 @@
   },
   "state_badge": {
     "default": {
-      "error": "오류"
+      "unknown": "알 수 없음",
+      "unavailable": "사용 불가",
+      "error": "오류",
+      "entity_not_found": "엔티티를 찾을 수 없습니다"
     },
     "person": {
-      "home": "홈"
+      "home": "홈",
+      "not_home": "외출 중"
+    },
+    "alarm_control_panel": {
+      "armed": "무장됨",
+      "disarmed": "해제",
+      "pending": "대기 중",
+      "arming": "무장 중",
+      "disarming": "해제 중",
+      "triggered": "작동됨"
     }
   },
   "groups": {
-    "owner": "소유자"
+    "owner": "소유자",
+    "system-admin": "관리자",
+    "system-users": "사용자",
+    "system-read-only": "읽기 전용 사용자"
   },
   "config_entry": {
     "disabled_by": {
       "user": "사용자",
-      "integration": "통합"
+      "integration": "통합",
+      "config_entry": "설정 항목",
+      "device": "장치"
     },
     "hidden_by": {
       "user": "사용자",
-      "integration": "통합"
+      "integration": "통합",
+      "device": "장치"
     }
   },
   "ui": {
     "init": {
       "loading": "로딩 중...",
+      "migration": "데이터베이스 업그레이드가 진행 중입니다. 업그레이드가 완료될 때까지 Home Assistant는 시작되지 않습니다.\n\n업그레이드가 완료되는 데 오랜 시간이 걸릴 수 있으니 기다려 주십시오.",
+      "project_from": "에서 가져온 프로젝트",
       "error": {
-        "retry_now": "지금 다시 시도하기"
+        "title": "Home Assistant에 연결할 수 없습니다.",
+        "retrying": "{seconds,plural,other{#초}} 후 다시 시도합니다...",
+        "retry_now": "지금 다시 시도하기",
+        "nabu_casa": "현재 Home Assistant가 연결되어 있지 않아 이 화면이 표시되고 있을 수 있습니다. {account_link}에서 Home Assistant를 온라인 상태로 전환하도록 요청할 수 있습니다.",
+        "nabu_casa_account": "Nabu Casa 계정 페이지"
       }
     },
     "card": {
       "common": {
         "turn_on": "켜기",
-        "turn_off": "끄기"
+        "turn_off": "끄기",
+        "toggle": "전환",
+        "entity_not_found": "엔티티를 찾을 수 없습니다"
       },
       "alarm_control_panel": {
         "code": "코드",
         "clear_code": "지우기",
+        "disarm": "해제",
+        "arm": "무장",
+        "arm_home": "집 내부 무장",
+        "arm_away": "외출 무장",
+        "arm_night": "야간 무장",
+        "arm_vacation": "휴가 무장",
+        "arm_custom_bypass": "사용자 지정 우회",
+        "modes_label": "모드",
         "modes": {
+          "armed_away": "외출",
           "armed_home": "홈",
           "armed_night": "나이트색",
-          "armed_custom_bypass": "사용자 정의"
+          "armed_vacation": "휴가",
+          "armed_custom_bypass": "사용자 정의",
+          "disarmed": "해제됨"
         }
       },
       "button": {
         "press": "언론 보도"
       },
       "climate": {
+        "currently": "현재",
+        "on_off": "켜기 / 끄기",
+        "target_temperature_entity": "{name} 목표 온도",
+        "target_temperature_mode": "{name} 목표 온도 {mode}",
+        "current_temperature": "{name} 현재 온도",
+        "heating": "{name} 난방",
+        "cooling": "{name} 냉방",
+        "drying": "{name} 제습",
+        "fan": "{name} 송풍만",
         "high": "높음",
         "low": "낮음",
         "mode": "모드",
-        "target": "대상"
+        "preset": "프리셋",
+        "target_label": "{action} 목표값",
+        "target": "대상",
+        "humidity_target": "습도 목표값"
       },
       "counter": {
         "actions": {
+          "increment": "증가",
+          "decrement": "감소",
           "reset": "초기화"
         }
       },
       "fan": {
+        "preset_mode": "프리셋 모드",
+        "oscillate": "진동",
+        "direction": "방향",
+        "forward": "전방",
+        "reverse": "역방향",
         "speed": {
           "low": "낮음",
           "medium": "보통",
-          "high": "높음"
+          "high": "높음",
+          "numbered": "속도 {speed}"
         }
       },
       "humidifier": {
+        "humidity": "목표 습도",
         "state": "상태",
-        "mode": "모드"
+        "mode": "모드",
+        "target_humidity_entity": "{name} 목표 습도",
+        "current_humidity_entity": "{name} 현재 습도",
+        "humidifying": "{name} 가습 중",
+        "drying": "{name} 제습 중",
+        "on_entity": "{name} 켜짐"
       },
       "lawn_mower": {
         "actions": {
-          "pause": "일시 중지"
+          "resume_mowing": "잔디 깎기 재개",
+          "start_mowing": "잔디 깎기 시작",
+          "pause": "일시 중지",
+          "dock": "독으로 복귀"
         }
       },
       "lock": {
+        "lock": "잠금",
+        "unlock": "잠금 해제",
         "open": "미결제",
+        "open_door": "문 열기",
+        "open_door_confirm": "정말 열까요?",
         "open_door_done": "완료"
       },
       "repairs": {
         "title": "복구 작업",
+        "count_issues": "{count} {count,plural,other{문제}}",
         "no_issues": "문제 없음"
       },
       "updates": {
         "title": "업데이트 정보",
+        "count_updates": "{count} {count,plural,other{사용 가능한 업데이트}}",
         "no_updates": "최신 상태"
       },
       "media_player": {
         "source": "출처",
+        "sound_mode": "소리 모드",
+        "browse_media": "미디어 탐색",
         "turn_on": "켜기",
         "turn_off": "끄기",
+        "power": "전원",
         "media_play": "재생",
+        "media_play_pause": "재생/일시정지",
         "media_pause": "일시 중지",
         "media_stop": "중지",
+        "media_next_track": "다음 트랙",
+        "media_previous_track": "이전 트랙",
+        "volume_up": "볼륨 올리기",
+        "volume_down": "볼륨 내리기",
         "volume_mute": "음소거",
+        "shuffle": "셔플",
         "repeat": "반복",
+        "media_volume_up": "볼륨 올리기",
+        "media_volume_down": "볼륨 내리기",
+        "media_volume_mute": "볼륨 음소거",
+        "media_volume_unmute": "볼륨 음소거 해제",
+        "repeat_set": "반복 모드",
+        "shuffle_set": "셔플",
+        "text_to_speak": "텍스트 음성 변환",
+        "nothing_playing": "재생 중인 항목 없음",
+        "join": "참여",
+        "media_players": "미디어 플레이어",
         "select_all": "모두 선택",
-        "idle": "유휴 상태"
+        "idle": "유휴 상태",
+        "track_position": "트랙 위치"
       },
       "persistent_notification": {
         "dismiss": "닫기"
@@ -121,8 +221,13 @@
       },
       "script": {
         "running_single": "실행 중…",
+        "running_queued": "{queued} 대기 중",
+        "running_parallel": "{active} 실행 중…",
         "cancel": "취소",
-        "idle": "유휴 상태"
+        "cancel_multiple": "{number} 취소",
+        "cancel_all": "모두 취소",
+        "idle": "유휴 상태",
+        "run_script": "스크립트 실행"
       },
       "service": {
         "run": "실행"
@@ -131,29 +236,146 @@
         "actions": {
           "start": "시작",
           "pause": "일시 중지",
-          "cancel": "취소"
-        }
+          "cancel": "취소",
+          "finish": "완료",
+          "restart": "다시 시작",
+          "set": "설정"
+        },
+        "presets": "프리셋"
       },
       "vacuum": {
         "actions": {
+          "resume_cleaning": "청소 재개",
+          "return_to_base": "독으로 복귀",
+          "start_cleaning": "청소 시작",
           "turn_on": "켜기",
           "turn_off": "끄기"
         }
       },
       "water_heater": {
+        "on_off": "켜기 / 끄기",
+        "target_temperature": "목표 온도",
+        "away_mode": "외출 모드",
         "mode": "모드"
       },
       "weather": {
         "attributes": {
+          "dew_point": "이슬점",
+          "air_pressure": "기압",
+          "humidity": "습도",
           "temperature": "온도",
-          "visibility": "공개 범위"
+          "visibility": "공개 범위",
+          "wind_speed": "풍속",
+          "wind_gust_speed": "돌풍 풍속",
+          "precipitation": "강수량"
         },
         "day": "일",
         "night": "나이트색",
+        "forecast": "예보",
+        "forecast_daily": "일별 예보",
+        "forecast_hourly": "시간별 예보",
+        "forecast_twice_daily": "하루 두 번 예보",
         "daily": "매일",
         "hourly": "매시간",
+        "twice_daily": "하루 두 번",
         "high": "높음",
-        "low": "낮음"
+        "low": "낮음",
+        "cardinal_direction": {
+          "e": "동",
+          "ene": "동북동",
+          "ese": "동남동",
+          "n": "북",
+          "ne": "북동",
+          "nne": "북북동",
+          "nw": "북서",
+          "nnw": "북북서",
+          "s": "남",
+          "se": "남동",
+          "sse": "남남동",
+          "ssw": "남남서",
+          "sw": "남서",
+          "w": "서",
+          "wnw": "서북서",
+          "wsw": "서남서"
+        }
+      },
+      "area": {
+        "area_not_found": "영역을 찾을 수 없습니다."
+      },
+      "automation": {
+        "last_triggered": "마지막 실행 시점",
+        "trigger": "동작 실행"
+      },
+      "camera": {
+        "not_available": "이미지 사용 불가"
+      },
+      "cover": {
+        "position": "위치",
+        "tilt_position": "틸트 위치",
+        "open_cover": "커버 열기",
+        "close_cover": "커버 닫기",
+        "open_tilt_cover": "커버 틸트 열기",
+        "close_tilt_cover": "커버 틸트 닫기",
+        "stop_cover": "커버 정지"
+      },
+      "date": {
+        "set_date": "날짜 설정"
+      },
+      "light": {
+        "brightness": "밝기",
+        "color_temperature": "색온도",
+        "hue": "색상",
+        "saturation": "채도",
+        "white_value": "흰색 밝기",
+        "color_brightness": "색상 밝기",
+        "cold_white_value": "차가운 흰색 밝기",
+        "warm_white_value": "따뜻한 흰색 밝기",
+        "effect": "효과"
+      },
+      "logbook": {
+        "device_not_found": "{count,plural,other{이 카드에서 사용된 기기 #개가 더 이상 존재하지 않습니다.}}"
+      },
+      "home-summary": {
+        "all_lights_off": "모두 꺼짐",
+        "count_active_alerts": "{count} {count,plural,other{활성 알림}}",
+        "count_lights_on": "{count} {count,plural,other{켜짐}}",
+        "count_locks_unlocked": "{count} {count,plural,other{잠금 해제}}",
+        "count_alarms_disarmed": "{count} {count,plural,other{해제됨}}",
+        "count_warnings": "{count} {count,plural,other{경고}}",
+        "all_secure": "모두 안전",
+        "no_media_playing": "재생 중인 미디어 없음",
+        "count_media_playing": "{count} {count,plural,other{재생 중}}",
+        "count_maintenance_low_battery_issues": "{count} {count,plural,other{배터리 부족}}",
+        "count_maintenance_issues_unavailable_battery_entities": "{count} {count,plural,other{사용할 수 없는 기기}}",
+        "all_maintenance_good": "모두 정상",
+        "count_persons_home": "{count} {count,plural,other{집에 있음}}",
+        "nobody_home": "아무도 없음"
+      },
+      "toggle-group": {
+        "all_off": "모두 꺼짐",
+        "all_on": "모두 켜짐",
+        "some_on": "{on_count} / {total_count} {on_count,plural,other{켜짐}}"
+      },
+      "discovered-devices": {
+        "title": "발견된 기기",
+        "count_devices": "{count} {count,plural,other{추가할 기기}}",
+        "no_devices": "추가할 기기 없음"
+      },
+      "select": {
+        "option": "옵션"
+      },
+      "update": {
+        "installing": "설치 중",
+        "installing_with_progress": "설치 중 ({progress}%)",
+        "up_to_date": "최신 상태"
+      },
+      "text": {
+        "empty_value": "(빈 값)"
+      },
+      "valve": {
+        "open_valve": "밸브 열기",
+        "close_valve": "밸브 닫기",
+        "stop_valve": "밸브 정지"
       }
     },
     "common": {
@@ -163,7 +385,11 @@
       "loading": "로딩 중",
       "refresh": "새로 고침",
       "cancel": "취소",
+      "upload_file_too_large": "업로드한 파일 {name}이(가) 너무 큽니다",
+      "upload_image_too_large": "업로드한 이미지 {name}이(가) 너무 큽니다",
+      "unknown_error": "알 수 없는 오류",
       "delete": "삭제",
+      "delete_all": "모두 삭제",
       "download": "다운로드",
       "duplicate": "중복",
       "remove": "삭제",
@@ -172,17 +398,23 @@
       "update": "업데이트",
       "hide": "숨기기",
       "close": "닫기",
+      "dismiss_alert": "경고 닫기",
       "clear": "지우기",
+      "leave": "떠나기",
+      "stay": "머물기",
       "next": "다음",
       "back": "뒤로",
       "undo": "실행 취소",
       "redo": "다시 시도",
+      "move": "이동",
       "save": "저장",
       "apply": "적용하기",
       "add": "추가",
       "auto": "자동",
       "create": "생성",
       "edit": "편집",
+      "edit_item": "{name} 편집",
+      "submit": "제출",
       "rename": "이름 변경",
       "reset": "초기화",
       "ok": "확인",
@@ -191,28 +423,41 @@
       "not_now": "지금은 안 함",
       "skip": "건너뛰기",
       "menu": "메뉴",
+      "overflow_menu": "오버플로 메뉴",
       "help": "도움말",
+      "successfully_saved": "저장되었습니다",
+      "successfully_deleted": "삭제되었습니다",
+      "deleting_failed": "삭제 실패",
       "error_required": "필수",
       "copied": "복사됨",
       "copied_clipboard": "클립보드에 복사됨",
       "name": "이름",
       "optional": "선택 사항",
       "default": "기본",
+      "dont_save": "저장하지 않기",
       "copy": "복사",
       "show": "보기",
       "replace": "교체",
+      "append": "추가",
+      "supports_markdown": "{markdown_help_link} 지원",
+      "markdown": "마크다운",
       "none": "없음",
       "first": "첫 페이지",
       "last": "마지막 페이지"
     },
     "components": {
       "safe_area_tool": {
+        "title": "안전 영역",
         "top": "위쪽",
         "presets": {
           "none": "없음",
           "portrait": "세로",
           "landscape": "가로"
-        }
+        },
+        "bottom": "아래",
+        "left": "왼쪽",
+        "right": "오른쪽",
+        "highlight": "강조"
       },
       "input": {
         "clear": "지우기",
@@ -221,8 +466,17 @@
       },
       "selectors": {
         "serial_port": {
+          "enter_manually": "직접 입력",
+          "device_in_area": "{device}, {area}",
+          "used_by": "{integrations}에서 사용 중",
           "type": {
-            "unnamed": "기타"
+            "recommended": "{integration}에 권장",
+            "serial_proxy": "직렬 프록시",
+            "integration": "통합 제공",
+            "usb": "USB",
+            "embedded": "내장형",
+            "unnamed": "기타",
+            "not_recommended": "권장하지 않음"
           }
         },
         "duration": {
@@ -283,6 +537,27 @@
               }
             }
           }
+        },
+        "media": {
+          "pick_media_player": "미디어 플레이어 선택",
+          "browse_not_supported": "미디어 플레이어가 미디어 탐색을 지원하지 않습니다.",
+          "pick_media": "미디어 선택",
+          "browse_media": "미디어 탐색",
+          "manual": "미디어 ID 수동 입력",
+          "media_content_id": "미디어 콘텐츠 ID",
+          "media_content_type": "미디어 콘텐츠 유형",
+          "media_content_id_detail": "재생할 콘텐츠의 ID입니다. 플랫폼에 따라 다릅니다.",
+          "media_content_type_detail": "재생할 콘텐츠의 유형으로, 이미지, 음악, TV 프로그램, 비디오, 에피소드, 채널 또는 재생목록 등이 있습니다."
+        },
+        "file": {
+          "upload_failed": "업로드 실패",
+          "unknown_file": "알 수 없는 파일"
+        },
+        "image": {
+          "image": "이미지",
+          "select_image_with_label": "{label} 선택",
+          "upload": "사진 업로드",
+          "url": "Local path or web URL"
         }
       },
       "logbook": {
@@ -480,6 +755,7 @@
         "class": {
           "app": "앱",
           "directory": "라이브러리",
+          "url": "URL",
           "video": "동영상"
         }
       },
@@ -544,6 +820,9 @@
       "suggest_with_ai": {
         "label": "제안",
         "suggesting_2": "제안 중…"
+      },
+      "form": {
+        "validation_failed": "양식 검증 실패."
       }
     },
     "panel": {
@@ -553,7 +832,8 @@
           "documentation": "문서",
           "configure": "구성",
           "system_hardware": {
-            "name": "이름"
+            "name": "이름",
+            "id": "ID"
           }
         },
         "info": {
@@ -712,6 +992,7 @@
             },
             "detail": {
               "title": "제목",
+              "url": "URL",
               "delete": "삭제",
               "update": "업데이트",
               "create": "생성"
@@ -721,11 +1002,13 @@
             "caption": "리소스",
             "picker": {
               "headers": {
+                "url": "URL",
                 "type": "유형",
                 "delete": "삭제"
               }
             },
             "detail": {
+              "url": "URL",
               "delete": "삭제",
               "update": "업데이트",
               "create": "생성"
@@ -884,6 +1167,7 @@
             "triggers": {
               "header": "실행 시점",
               "add": "트리거 추가",
+              "id": "Trigger ID",
               "optional": "선택 사항",
               "rename": "이름 변경",
               "copy": "복사",
@@ -1244,6 +1528,7 @@
             "repositories": "저장소"
           },
           "repositories": {
+            "url": "URL",
             "add_title": "저장소 추가",
             "add": "추가",
             "remove": "삭제"
@@ -1392,6 +1677,9 @@
             "retention_presets": {
               "custom": "사용자 정의"
             }
+          },
+          "emergency_kit_file": {
+            "url": "URL:"
           },
           "encryption_key": {
             "download_emergency_kit_action": "다운로드",
@@ -1577,6 +1865,7 @@
             }
           },
           "add": {
+            "url": "Blueprint address",
             "import_btn": "미리보기"
           }
         },
@@ -1670,6 +1959,7 @@
             "password": "비밀번호",
             "change_password": "비밀번호 변경",
             "update_user": "업데이트",
+            "id": "ID",
             "owner": "소유자",
             "group": "그룹",
             "active": "활성",
@@ -2014,6 +2304,9 @@
             "energy_devices_detail_graph": {
               "other": "기타"
             }
+          },
+          "picture-elements": {
+            "url": "Open window to {url_path}"
           }
         },
         "unused_entities": {
@@ -2101,6 +2394,7 @@
             "actions": {
               "default_action": "기본",
               "navigate": "이동",
+              "url": "URL",
               "none": "없음"
             }
           },
@@ -2247,6 +2541,7 @@
               "title": "제목",
               "theme": "테마",
               "unit": "단위 테스트",
+              "url": "URL",
               "state": "상태",
               "search": "검색",
               "features": "기능",
@@ -2434,6 +2729,11 @@
           "badge_picker": {
             "no_description": "설명이 제공되지 않았습니다.",
             "custom_badge": "커뮤니티"
+          },
+          "strategy": {
+            "iframe": {
+              "url": "URL"
+            }
           }
         },
         "components": {
@@ -2932,6 +3232,65 @@
     },
     "notification_toast": {
       "dismiss": "닫기"
+    },
+    "backup": {
+      "upload_backup": "백업 업로드"
+    },
+    "card_features": {
+      "area_controls": {
+        "light": {
+          "on": "구역 조명 켜기",
+          "off": "구역 조명 끄기"
+        },
+        "fan": {
+          "on": "구역 팬 켜기",
+          "off": "구역 팬 끄기"
+        },
+        "switch": {
+          "on": "구역 스위치 켜기",
+          "off": "구역 스위치 끄기"
+        },
+        "cover-awning": {
+          "on": "구역 어닝 열기",
+          "off": "구역 어닝 닫기"
+        },
+        "cover-blind": {
+          "on": "구역 블라인드 열기",
+          "off": "구역 블라인드 닫기"
+        },
+        "cover-curtain": {
+          "on": "구역 커튼 열기",
+          "off": "구역 커튼 닫기"
+        },
+        "cover-damper": {
+          "on": "구역 댐퍼 열기",
+          "off": "구역 댐퍼 닫기"
+        },
+        "cover-door": {
+          "on": "구역 문 열기",
+          "off": "구역 문 닫기"
+        },
+        "cover-garage": {
+          "on": "차고 문 열기",
+          "off": "차고 문 닫기"
+        },
+        "cover-gate": {
+          "on": "구역 게이트 열기",
+          "off": "구역 게이트 닫기"
+        },
+        "cover-shade": {
+          "on": "구역 쉐이드 열기",
+          "off": "구역 쉐이드 닫기"
+        },
+        "cover-shutter": {
+          "on": "구역 셔터 열기",
+          "off": "구역 셔터 닫기"
+        },
+        "cover-window": {
+          "on": "구역 창문 열기",
+          "off": "구역 창문 닫기"
+        }
+      }
     }
   },
   "landing-page": {
