@@ -9679,12 +9679,16 @@
             "title": "오류"
           },
           "edit_section": {
-            "header": "섹션 편집",
+            "header": "섹션 구성",
+            "typed_header": "{type} 섹션 구성",
+            "preview": "미리보기",
+            "preview_desktop": "데스크톱 미리보기",
+            "preview_mobile": "모바일 미리보기",
             "tab_strategy": "구성",
             "tab_appearance": "모양",
             "settings": {
               "column_span": "너비",
-              "column_span_helper": "더 큰 섹션은 화면에 맞게 축소됩니다. (예: 모바일 기기에서)",
+              "column_span_helper": "화면이 더 작은 경우 더 좁게 표시될 수 있으며, 휴대폰에서는 섹션이 위아래로 쌓입니다.",
               "background": "배경 옵션",
               "background_enabled": "배경",
               "background_enabled_helper": "섹션 뒤에 색상 배경을 표시합니다",
@@ -9692,7 +9696,13 @@
               "background_color_default": "기본",
               "background_opacity": "불투명도",
               "theme": "테마",
-              "theme_helper": "이 섹션에 특정 테마를 적용하여 보기 테마를 재정의합니다"
+              "theme_helper": "이 섹션에 특정 테마를 적용하여 보기 테마를 재정의합니다",
+              "column_span_options": {
+                "single": "단일",
+                "double": "두 배",
+                "triple": "세 배",
+                "full": "전체 너비"
+              }
             }
           },
           "save_config": {
@@ -9959,6 +9969,7 @@
               "name": "에너지 날짜 선택기",
               "description": "이 카드를 사용하면 연결된 통계 그래프 및 기타 에너지 카드에 표시할 데이터를 선택할 수 있습니다.",
               "disable_compare": "데이터 비교 비활성화",
+              "show_combine_sources": "소스 결합 옵션 표시",
               "vertical_opening_direction": "세로 열림 방향",
               "vertical_opening_directions": {
                 "auto": "자동",
@@ -10066,6 +10077,7 @@
               "energy_date_selection": "에너지 카드 컬렉션으로 연결",
               "collection_key": "에너지 카드 컬렉션 키",
               "collection_key_description": "일치하는 날짜 선택기에 에너지 카드 컬렉션을 연결하기 위한 선택적 키입니다. 이 대시보드의 키가 없는 에너지 카드는 자동으로 서로 연결됩니다.",
+              "combine_sources": "소스 결합",
               "double_tap_action": "더블 탭 동작",
               "entities": "엔티티",
               "entity": "엔티티",
@@ -10165,7 +10177,7 @@
               "appearance": "모양",
               "theme_mode": "테마 모드",
               "map_style": "지도 스타일",
-              "map_style_helper": "각 스타일에는 밝은 버전과 어두운 버전이 있습니다. 테마 모드에 따라 표시할 버전이 선택됩니다.",
+              "map_style_helper": "대부분의 스타일에는 밝은 버전과 어두운 버전이 있습니다. 테마 모드에 따라 표시되는 버전이 정해집니다.",
               "scale_ruler": "축척 자",
               "scale_ruler_helper": "지도 모서리에 거리 축척을 표시합니다",
               "default_zoom": "기본 확대/축소",
@@ -10187,6 +10199,7 @@
               },
               "map_styles": {
                 "default": "기본",
+                "neon": "네온",
                 "colorful": "다채로운",
                 "natural": "자연스러운",
                 "muted": "차분한",
@@ -10265,7 +10278,16 @@
                   "separator-dash": "대시",
                   "separator-slash": "슬래시",
                   "separator-dot": "점",
+                  "separator-comma": "쉼표",
                   "separator-new-line": "새 줄"
+                },
+                "presets": {
+                  "short": "짧음",
+                  "medium": "보통",
+                  "long": "길음",
+                  "full": "전체",
+                  "iso": "ISO 8601",
+                  "custom": "사용자 정의"
                 }
               },
               "no_background": "배경 없음",
@@ -10386,23 +10408,41 @@
             "gauge": {
               "name": "게이지",
               "needle_gauge": "바늘형 게이지로 표시",
+              "color_mode": "색상 모드",
+              "color_default": "정보 색상",
+              "color_mode_options": {
+                "color": "단일 색상",
+                "severity": "심각도",
+                "segments": "세그먼트"
+              },
+              "segments": "세그먼트",
               "description": "이 카드는 센서 데이터를 시각적으로 확인할 수 있게 해 주는 기본 카드입니다.",
               "severity": {
                 "define": "심각도 정의",
                 "green": "녹색",
                 "red": "빨간색",
                 "yellow": "노란색"
+              },
+              "segment": {
+                "from": "시작",
+                "label": "레이블"
               }
             },
             "history-graph": {
               "name": "기록 그래프",
               "description": "이 카드를 사용하면 나열된 각 엔티티에 대한 그래프를 표시할 수 있습니다.",
               "show_names": "엔티티 이름 표시",
+              "label_position": "레이블 위치",
+              "label_position_helper": "막대 형태로 표시되는 엔티티에만 적용됩니다.",
               "logarithmic_scale": "로그 스케일",
               "expand_legend": "범례 확장",
               "min_y_axis": "Y축 최소값",
               "max_y_axis": "Y축 최대값",
-              "fit_y_data": "데이터에 맞게 Y축 범위 확장"
+              "fit_y_data": "데이터에 맞게 Y축 범위 확장",
+              "label_position_options": {
+                "side": "그래프 옆",
+                "below": "각 막대 아래"
+              }
             },
             "energy-distribution": {
               "name": "에너지 분배",
@@ -10426,7 +10466,7 @@
               "description": "이 카드는 출처별 물 소비량을 표시합니다."
             },
             "power-sources-graph": {
-              "name": "전원 출처 그래프",
+              "name": "전력 프로파일 그래프",
               "description": "이 카드는 과거 전력 데이터를 표시합니다.",
               "show_legend": "범례 표시"
             },
@@ -10451,7 +10491,8 @@
                 "solar": "태양광",
                 "battery": "배터리",
                 "gas": "가스",
-                "water": "물"
+                "water": "물",
+                "home": "홈"
               }
             },
             "energy-compare": {
@@ -10533,6 +10574,8 @@
               "state_filter": "상태 필터",
               "dark_mode_filter": "다크 모드 상태 필터",
               "position_hint": "이미지 미리보기를 클릭하여 이 요소의 위치를 지정하세요",
+              "move_hint": "이미지 미리보기에서 이 요소를 끌어다 놓거나, 들어갈 위치를 선택하세요.",
+              "select_hint": "편집하려면 이미지 미리보기에서 요소를 선택하거나, 끌어서 이동하세요.",
               "element_types": {
                 "state-badge": "상태 배지",
                 "state-icon": "상태 아이콘",
@@ -10590,6 +10633,36 @@
             "vertical-stack": {
               "name": "세로 스택",
               "description": "이 카드를 사용하면 여러 카드를 그룹화하여 항상 같은 열에 배치할 수 있습니다."
+            },
+            "alert": {
+              "name": "경고",
+              "description": "이 카드는 주의가 필요한 엔티티를 강조 표시하며, 선택적 색상과 깜박이는 배경을 제공합니다.",
+              "alert_color": "경고 색상",
+              "alert_color_helper": "엔티티가 경고 상태일 때 사용됩니다. 예를 들어 켜져 있는 이진 센서나 잠금 해제된 자물쇠입니다.",
+              "clear_color": "정상 색상",
+              "clear_color_helper": "엔티티가 경고 상태가 아닐 때 사용됩니다. 배경은 깜박이지 않습니다.",
+              "pulse": "깜박임",
+              "pulse_helper": "엔티티가 경고 상태일 때 색상 배경을 애니메이션으로 움직입니다. 감소된 움직임 모드가 켜져 있으면 배경은 색조만 띤 채로 유지됩니다.",
+              "alert_section": "경고"
+            },
+            "gas-sankey": {
+              "name": "가스 Sankey 그래프",
+              "description": "이 카드는 Sankey 그래프로 가정 내 가스 소비 분포를 보여줍니다."
+            },
+            "gas-flow-sankey": {
+              "name": "가스 흐름 Sankey 그래프",
+              "description": "이 카드는 가정 내 가스의 실시간 흐름을 보여줍니다."
+            },
+            "date": {
+              "name": "날짜",
+              "description": "이 카드는 원하는 크기와 형식으로 현재 날짜를 표시합니다.",
+              "date_size": "날짜 크기",
+              "date_format": "날짜 형식",
+              "date_sizes": {
+                "small": "소규모",
+                "medium": "보통",
+                "large": "대규모"
+              }
             }
           },
           "elements": {
@@ -10624,6 +10697,10 @@
             "shortcut": {
               "name": "바로가기",
               "description": "페이지로 이동하거나 URL을 열거나 작업을 수행하는 배지입니다."
+            },
+            "alert": {
+              "name": "경고",
+              "description": "주의가 필요한 엔티티를 강조 표시하는 배지로, 선택적 색상과 깜박이는 배경을 제공합니다."
             }
           },
           "features": {
@@ -10777,7 +10854,13 @@
                 "label": "선풍기 방향"
               },
               "fan-speed": {
-                "label": "선풍기 속도"
+                "label": "선풍기 속도",
+                "style_helper": "카드가 버튼들을 다 담을 만큼 넓지 않으면 버튼이 슬라이더로 전환됩니다.",
+                "style_unavailable": "이 팬은 버튼으로 표시하기에는 속도가 너무 많습니다.",
+                "style_list": {
+                  "buttons_description": "버튼 행에서 속도를 선택하세요",
+                  "slider_description": "끌어서 속도를 설정하세요"
+                }
               },
               "alarm-modes": {
                 "label": "경보 모드",
@@ -10944,6 +11027,7 @@
             "suggestions_title": "제안 사항",
             "community_title": "커뮤니티",
             "not_found": "원하는 카드를 찾을 수 없나요?",
+            "paste_card": "카드 붙여넣기",
             "suggestions": {
               "periods": {
                 "last_24h": "최근 24시간",
@@ -10963,7 +11047,8 @@
             "with_name": "이름 포함",
             "content_empty_description": "또는 모든 배지 유형을 찾아보세요.",
             "browse_badges": "모든 배지 보기",
-            "not_found": "원하는 배지를 찾을 수 없나요?"
+            "not_found": "원하는 배지를 찾을 수 없나요?",
+            "paste_badge": "배지 붙여넣기"
           },
           "strategy": {
             "iframe": {
@@ -10993,6 +11078,43 @@
             "home": {
               "favorite_entities": "즐겨찾는 엔티티",
               "add_favorite_entity": "즐겨찾기 추가"
+            },
+            "device": {
+              "device_id": "장치",
+              "categories": "카테고리",
+              "display": "표시",
+              "group_by_category": "카테고리별 그룹화",
+              "group_by_category_helper": "각 카테고리 위에 부제목을 추가합니다.",
+              "heading": "제목",
+              "heading_helper": "표시되는 경우 제목에 배터리 수준이 포함됩니다.",
+              "entities": "엔티티들",
+              "exclude_entities": "제외할 엔티티",
+              "exclude_entities_helper": "해당 범주가 선택되어 있어도 이 섹션에는 표시되지 않습니다",
+              "display_options": {
+                "tiles": "타일",
+                "tiles_description": "엔티티당 카드 하나",
+                "list": "목록",
+                "list_description": "모든 엔티티를 단일 카드에 표시"
+              },
+              "heading_options": {
+                "none": "제목 없음",
+                "device": "기기 이름",
+                "area": "영역 및 장치 이름"
+              }
+            },
+            "entities": {
+              "title": "제목",
+              "entity_types": "표시할 유형",
+              "group_by": "그룹 기준",
+              "name": "표시 이름",
+              "include_config_and_diagnostic": "구성 및 진단 엔티티 포함",
+              "include_config_and_diagnostic_helper": "기본적으로 이 엔티티들은 엔티티로 추가하거나 레이블을 통해서만 표시됩니다",
+              "group_by_options": {
+                "none": "그룹화 없음",
+                "area": "지역",
+                "floor": "층",
+                "type": "유형"
+              }
             }
           },
           "edit_view_footer": {
@@ -11129,8 +11251,25 @@
               "description": "장치의 제어 항목과 센서를 표시합니다."
             },
             "entities": {
-              "name": "엔티티"
+              "name": "엔티티",
+              "description": "선택한 유형의 엔티티를 표시합니다. 예를 들어 방 안의 모든 조명입니다."
             }
+          },
+          "create_section": {
+            "header": "섹션 만들기",
+            "manual": "수동 섹션",
+            "manual_description": "빈 상태로 시작하고 직접 카드를 추가하세요.",
+            "automatic_description": "카드로 자동 채워지며 최신 상태로 유지됩니다.",
+            "paste": "섹션 붙여넣기",
+            "paste_description": "복사한 섹션을 추가합니다."
+          },
+          "select_section_strategy": {
+            "header": "자동 섹션 선택",
+            "built_in": "내장 섹션",
+            "custom": "커뮤니티 섹션"
+          },
+          "add_device_card": {
+            "header": "{device} 대시보드에 추가"
           }
         },
         "components": {
@@ -11138,7 +11277,8 @@
             "now": "현재",
             "previous": "이전",
             "next": "다음",
-            "compare": "데이터 비교"
+            "compare": "데이터 비교",
+            "combine_sources": "소스 결합"
           },
           "timestamp-display": {
             "invalid": "잘못된 타임스탬프",
@@ -11530,6 +11670,7 @@
           "location_name": "Home Assistant 설치의 이름",
           "location_name_default": "홈",
           "address_label": "주소 검색",
+          "search_results": "검색 결과",
           "button_detect": "감지",
           "finish": "다음"
         },
@@ -11650,10 +11791,12 @@
           "energy_devices_detail_graph_title": "개별 기기 상세",
           "energy_sankey_title": "에너지 흐름",
           "water_sankey_title": "물 흐름",
+          "gas_sankey_title": "가스 흐름",
           "energy_top_consumers_title": "최대 소비 기기",
           "power_sankey_title": "현재 전력 흐름",
           "water_flow_sankey_title": "현재 물 흐름",
-          "power_sources_graph_title": "전원",
+          "gas_flow_sankey_title": "현재 가스 흐름",
+          "power_sources_graph_title": "전력 프로파일",
           "energy_grid_balance_title": "그리드 에너지 균형",
           "energy_grid_neutrality_gauge_title": "그리드 중립성 게이지",
           "energy_solar_consumed_gauge_title": "소비 태양광 게이지",
@@ -11780,6 +11923,7 @@
           "go_back": "돌아가기",
           "continue": "계속하기",
           "risks": {
+            "access": "Home Assistant의 모든 항목에 접근하고 제어합니다",
             "internet": "인터넷에 연결",
             "data": "데이터를 다른 사람과 공유",
             "stability": "Home Assistant 속도 저하 또는 충돌"
@@ -11819,7 +11963,11 @@
           "no_repositories": "아직 링크에서 저장소를 추가하지 않았습니다.",
           "remove_title": "{name}를 목록에서 제거하시겠습니까?",
           "remove_text": "마켓플레이스에 더 이상 표시되지 않습니다. 나중에 다시 추가할 수 있습니다.",
-          "remove_installed": "먼저 제거하세요"
+          "remove_installed": "먼저 제거하세요",
+          "remove_selected_title": "선택한 저장소를 제거하시겠습니까?",
+          "remove_selected_text": "{count,plural,other{선택한 {count}개 저장소는 더 이상 마켓플레이스에 표시되지 않습니다. 나중에 다시 추가할 수 있습니다.}}",
+          "remove_failed_title": "제거 실패",
+          "remove_failed": "일부 저장소를 제거할 수 없습니다."
         },
         "github": {
           "connect": "GitHub 연결",
@@ -11862,6 +12010,8 @@
           "already_installing": "이미 설치 중입니다. 잠시 기다려 주세요.",
           "install_failed": "설치에 실패했습니다. 자세한 내용은 Home Assistant 로그를 확인하세요.",
           "pre_release": "프리릴리스",
+          "release_installed": "설치됨",
+          "release_latest": "최신",
           "install_intro": "이 작업은 Home Assistant에 {name} 버전 {version}을(를) 설치합니다.",
           "update_intro": "이 작업은 {name}을(를) 버전 {installed}에서 {version}로 업데이트합니다.",
           "reinstall_intro": "이 작업은 {name}의 버전 {version}을(를) 다시 설치합니다.",
@@ -11918,6 +12068,7 @@
           },
           "version_installed": "버전 {version} 설치됨",
           "version_update": "버전 {installed} 설치됨, {version} 사용 가능",
+          "version_skipped": "버전 {installed} 설치됨, {version} 건너뜀",
           "requires_homeassistant": "최신 버전에는 Home Assistant {version} 이상이 필요합니다.",
           "requires_newer_homeassistant": "최신 버전에는 더 새로운 버전의 Home Assistant가 필요합니다.",
           "earlier_version_hint": "Home Assistant를 업데이트하거나, 메뉴에서 '다른 버전 설치'를 선택해 이전 버전을 선택하세요.",
@@ -11929,10 +12080,13 @@
             "downloads": "{number,plural,other{다운로드 횟수: {count}회}}",
             "stars": "{number,plural,other{GitHub 별점: {count}개}}",
             "open_issues": "{number,plural,other{GitHub 열린 이슈: {count}개}}",
-            "no_open_issues": "GitHub에 열린 이슈 없음"
+            "no_open_issues": "GitHub에 열린 이슈 없음",
+            "open_issues_and_prs": "{number,plural,other{GitHub의 {count}개 열린 이슈 및 풀 요청}}",
+            "no_open_issues_and_prs": "GitHub에 열린 이슈 또는 풀 요청이 없습니다"
           },
           "details": {
             "requires": "Home Assistant {version} 이상 필요",
+            "pre_releases_included": "프리릴리스 포함",
             "source_code": "소스 코드 보기",
             "issue_tracker": "이슈 트래커"
           }
@@ -11942,12 +12096,14 @@
           "pending-upgrade": "업데이트 가능",
           "installed": "설치됨",
           "new": "신규",
-          "default": "사용 가능"
+          "default": "사용 가능",
+          "update_skipped": "업데이트 건너뜀"
         },
         "menu": {
           "custom_repositories": "사용자 정의 저장소",
           "dismiss": "새 저장소 닫기",
-          "documentation": "문서"
+          "documentation": "문서",
+          "download_source": "소스 다운로드"
         },
         "dialog": {
           "error": {
@@ -11959,7 +12115,14 @@
           },
           "uninstall": {
             "title": "{name}를 제거하시겠습니까?",
-            "message": "마켓플레이스가 이 항목을 위해 설치한 파일이 제거됩니다."
+            "message": "마켓플레이스가 이 항목을 위해 설치한 파일이 제거됩니다.",
+            "selected_title": "선택한 저장소를 제거하시겠습니까?",
+            "selected": "{count,plural,other{선택한 {count}개 저장소가 제거됩니다. 이 작업은 마켓플레이스가 해당 저장소를 위해 설치한 파일을 제거합니다.}}",
+            "selected_in_use": "{count,plural,other{선택한 {count}개 저장소}}가 제거됩니다. {in_use,plural,other{#개의 설정}}은 장치 및 엔티티와 함께 삭제됩니다. 이 작업은 취소할 수 없습니다.",
+            "check_failed_title": "저장소 확인 불가",
+            "check_failed": "일부 선택한 저장소의 설정을 확인할 수 없습니다.",
+            "failed_title": "제거 실패",
+            "failed": "일부 저장소를 제거할 수 없습니다."
           },
           "disabled": {
             "title": "마켓플레이스 비활성화됨",
@@ -11978,6 +12141,16 @@
             "delete_and_uninstall": "삭제 및 제거",
             "confirm_title": "{name}를 삭제하고 제거하시겠습니까?",
             "confirm_message": "이 작업은 {count,plural,other{해당 항목의 # 항목}}과 장치 및 엔티티를 삭제하고 {name}를 제거합니다. 취소할 수 없습니다."
+          },
+          "dismiss_new": {
+            "title": "새 저장소 숨기시겠습니까?",
+            "text": "{count,plural,other{선택한 {count}개 새 저장소는 더 이상 새 저장소로 표시되지 않습니다.}}",
+            "confirm": "닫기"
+          },
+          "include_pre_releases": {
+            "title": "{name}의 프리릴리스를 포함하시겠습니까?",
+            "text": "업데이트에는 베타 및 릴리스 후보와 같이 GitHub에서 프리릴리스로 표시된 버전이 포함됩니다. 이 버전들은 테스터용이며 불안정한 변경 사항을 포함할 수 있습니다. 나중에 다시 제외하면 설치된 프리릴리스는 더 새로운 안정 버전이 출시될 때까지 유지됩니다.",
+            "confirm": "포함"
           }
         },
         "entry": {
@@ -11997,6 +12170,8 @@
         },
         "repository_menu": {
           "dismiss_new": "새 항목 닫기",
+          "exclude_pre_releases": "프리릴리스 제외",
+          "include_pre_releases": "프리릴리스 포함",
           "issue_tracker": "이슈 트래커",
           "install_other_version": "다른 버전 설치",
           "reinstall": "재설치",
