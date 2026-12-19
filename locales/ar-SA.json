@@ -8803,17 +8803,64 @@
         }
       },
       "energy": {
+        "error_loading_preferences": "حدث خطأ أثناء تحميل تفضيلات الطاقة: {error}",
         "title": {
           "overview": "ملخص",
+          "electricity": "الكهرباء",
+          "gas": "الغاز",
+          "water": "الماء",
           "now": "الآن"
         },
         "setup": {
           "next": "التالي",
-          "back": "العودة"
+          "back": "العودة",
+          "done": "أرني لوحة تحكم الطاقة الخاصة بي!",
+          "step": "الخطوة {step} من {steps}",
+          "no_statistics_selected_title": "لم يتم اختيار أي إحصاءات",
+          "no_statistics_selected_description": "يجب عليك اختيار إحصاءة واحدة على الأقل لإكمال إعداد لوحة تحكم الطاقة الخاصة بك."
+        },
+        "charts": {
+          "stat_house_energy_meter": "إجمالي استهلاك الطاقة",
+          "solar": "طاقة شمسية",
+          "by_device": "الاستهلاك حسب الجهاز"
+        },
+        "cards": {
+          "energy_usage_graph_title": "الكهرباء",
+          "energy_solar_graph_title": "إنتاج الطاقة الشمسية",
+          "energy_gas_graph_title": "استهلاك الغاز",
+          "energy_water_graph_title": "استهلاك الماء",
+          "energy_distribution_title": "توزيع الطاقة",
+          "energy_sources_table_title": "المجاميع",
+          "energy_devices_graph_title": "الأجهزة الفردية",
+          "energy_devices_detail_graph_title": "تفاصيل الأجهزة الفردية",
+          "energy_sankey_title": "تدفق الطاقة",
+          "water_sankey_title": "تدفق الماء",
+          "energy_top_consumers_title": "أكبر المستهلكين",
+          "power_sankey_title": "تدفق الطاقة الحالي",
+          "water_flow_sankey_title": "تدفق الماء الحالي",
+          "power_sources_graph_title": "مصادر الطاقة",
+          "energy_grid_balance_title": "ميزان طاقة الشبكة",
+          "energy_grid_neutrality_gauge_title": "مقياس الحياد الشبكي",
+          "energy_solar_consumed_gauge_title": "مقياس الطاقة الشمسية المستهلكة",
+          "energy_self_sufficiency_gauge_title": "مقياس الاكتفاء الذاتي",
+          "energy_carbon_consumed_gauge_title": "مقياس الكربون المستهلك"
         }
       },
       "history": {
-        "sources": "المصادر"
+        "sources": "المصادر",
+        "sources_count": "المصادر: {count}",
+        "change_sources": "تغيير المصادر",
+        "no_targets": "لم يتم اختيار أهداف",
+        "start_search_title": "لا يوجد شيء لعرضه بعد",
+        "start_search": "اختر المناطق أو الأجهزة أو الكيانات أو التسميات لرؤية سجلها",
+        "no_results_title": "لم يتم العثور على نتائج",
+        "no_results": "لا يوجد سجل للاختيار الحالي. جرّب تغيير الأهداف أو عوامل التصفية أو النطاق الزمني.",
+        "add_all": "إضافة جميع الكيانات",
+        "download_data": "تنزيل البيانات",
+        "download_data_error": "تعذر تنزيل البيانات",
+        "add_card": "إضافة العرض الحالي كبطاقة",
+        "add_card_error": "تعذر إضافة البطاقة",
+        "error_no_data": "يجب عليك اختيار بعض مصادر البيانات أولاً."
       },
       "security": {
         "editor": {
@@ -10893,6 +10940,9 @@
                   },
                   "description": "يرجى اختيار المستخدم الذي تريد تسجيل الدخول به:"
                 }
+              },
+              "abort": {
+                "not_allowed": "جهاز الكمبيوتر الخاص بك غير مسموح به."
               }
             },
             "legacy_api_password": {
@@ -10917,70 +10967,230 @@
       "page-demo": {
         "cards": {
           "demo": {
-            "demo_by": "بواسطة {name}"
+            "demo_by": "بواسطة {name}",
+            "interactive_demo": "عرض توضيحي تفاعلي",
+            "next_demo": "العرض التوضيحي التالي",
+            "introduction": "مرحبًا بك في المنزل! لقد وصلت إلى عرض Home Assistant التوضيحي حيث نعرض أفضل واجهات المستخدم التي أنشأها مجتمعنا.",
+            "learn_more": "اعرف المزيد عن Home Assistant"
           }
         },
         "config": {
           "arsaboo": {
             "labels": {
+              "lights": "الإضاءة",
               "information": "معلومات",
+              "morning_commute": "التنقل الصباحي",
+              "commute_home": "التنقل إلى المنزل",
+              "entertainment": "الترفيه",
               "activity": "النشاط",
-              "volume": "الصوت"
+              "hdmi_input": "مدخل HDMI",
+              "hdmi_switcher": "مبدّل HDMI",
+              "volume": "الصوت",
+              "total_tv_time": "إجمالي وقت مشاهدة التلفاز",
+              "turn_tv_off": "أطفئ التلفاز",
+              "air": "الهواء"
+            },
+            "names": {
+              "upstairs": "الطابق العلوي",
+              "family_room": "غرفة العائلة",
+              "kitchen": "المطبخ",
+              "patio": "الفناء",
+              "hallway": "الممر",
+              "master_bedroom": "غرفة النوم الرئيسية",
+              "left": "يسار",
+              "right": "يمين",
+              "mirror": "مرآة",
+              "temperature_study": "دراسة درجة الحرارة"
+            },
+            "unit": {
+              "watching": "مشاهدة",
+              "minutes_abbr": "دقيقة"
             }
           },
           "sections": {
             "titles": {
+              "welcome": "مرحبًا",
+              "living_room": "غرفة المعيشة",
+              "study": "المكتبة",
+              "kitchen": "المطبخ",
+              "outdoor": "في الهواء الطلق",
+              "energy": "الطاقة",
+              "climate": "المناخ",
               "updates": "تحديثات"
+            },
+            "entities": {
+              "media_player": {
+                "living_room_nest_mini": "Nest mini",
+                "kitchen_nest_audio": "Nest Audio",
+                "study_nest_hub": "Nest Hub"
+              }
             }
           }
         }
       },
       "page-onboarding": {
+        "integration": {
+          "header": "لقد وجدنا أجهزة متوافقة!",
+          "intro": "تم العثور على هذه الأجهزة على شبكتك المحلية. بعضها مضاف بالفعل، وقد يحتاج بعضها الآخر إلى تكوين إضافي.",
+          "more_integrations": "+{count} إضافية",
+          "finish": "إنهاء",
+          "all_set": "كل شيء تم!",
+          "lets_start": "لنبدأ مغامرتك في المنزل الذكي الخاص بك والمحفوظ خصوصيًا."
+        },
+        "intro": "هل أنت مستعد لتنشيط منزلك واستعادة خصوصيتك والانضمام إلى مجتمع عالمي من المهتمين بالتجريب؟",
         "back": "العودة",
         "next": "التالي",
+        "finish": "إنهاء",
         "help": "مساعدة",
         "user": {
+          "header": "أنشئ مستخدمًا",
+          "intro": "لنبدأ بإنشاء حساب مستخدم.",
           "required_field": "مطلوب",
           "create_account": "إنشاء حساب",
           "data": {
             "name": "الاسم",
             "username": "اسم المستخدم",
-            "password": "كلمة المرور"
+            "password": "كلمة المرور",
+            "password_confirm": "تأكيد كلمة المرور"
           },
           "error": {
+            "username_not_normalized": "لا يمكن أن يحتوي اسم المستخدم إلا على أحرف صغيرة، ولا يمكن أن يحتوي على مسافات.",
             "password_not_match": "كلمتا المرور لا تتطابقان"
+          },
+          "helper": {
+            "password": "اختر كلمة مرور قوية وفريدة. احرص على حفظها حتى لا تنساها."
           }
         },
         "core-config": {
+          "location_header": "موقع المنزل",
+          "intro_location": "تُخزَّن هذه البيانات على نظام Home Assistant الخاص بك، رغم أن بعض التكاملات القائمة على السحابة قد تستخدم هذه البيانات للعمل.",
+          "location_address": "مدعوم بواسطة {openstreetmap} ({osm_privacy_policy}).",
           "osm_privacy_policy": "سياسة الخصوصية",
+          "title_location_detect": "هل تريد منا اكتشاف موقعك؟",
+          "intro_location_detect": "يمكننا اكتشاف موقعك عبر إرسال طلب لمرة واحدة إلى خدمة خارجية.",
+          "country_intro": "نود معرفة البلد الذي يقع فيه منزلك، حتى نتمكن من استخدام الوحدات الصحيحة.",
+          "location_name": "اسم تثبيت Home Assistant الخاص بك",
           "location_name_default": "الرئيسية",
+          "address_label": "ابحث عن العنوان",
+          "button_detect": "اكتشاف",
           "finish": "التالي"
         },
         "analytics": {
-          "finish": "التالي"
+          "header": "ساعدنا على مساعدتك",
+          "finish": "التالي",
+          "waiting": "في انتظار انتهاء بدء تشغيل Home Assistant…"
         },
         "restore": {
+          "header": "استعد نسخة احتياطية",
+          "upload_backup_subtitle": "ارفع ملف نسخة احتياطية من جهازك",
+          "restore_no_home_assistant": "النسخة الاحتياطية لا تحتوي على بيانات Home Assistant. لاستعادة Home Assistant، تحتاج إلى نسخة احتياطية من Home Assistant Core.",
+          "in_progress": "جارٍ الاستعادة",
+          "in_progress_description": "عملية الاستعادة تعمل في الخلفية. سيبدأ Home Assistant تلقائيًا مرة أخرى بمجرد اكتمال الاستعادة. يرجى التحلي بالصبر، فقد يستغرق الأمر بعض الوقت. لا تغلق هذه الصفحة ولا تجددها.",
+          "failed": "فشلت الاستعادة",
+          "failed_status_description": "تعذر استعادة النسخة الاحتياطية. يرجى المحاولة مرة أخرى.",
+          "failed_description": "فشلت آخر محاولة استعادة. يرجى المحاولة مرة أخرى.",
+          "failed_wrong_password_description": "فشلت آخر محاولة استعادة لأن مفتاح التشفير كان غير صحيح. يرجى المحاولة مرة أخرى.",
+          "upload_supports": "يدعم ملفات .TAR",
+          "show_log": "إظهار السجل الكامل",
+          "hide_log": "إخفاء السجل الكامل",
+          "full_backup": "نسخة احتياطية كاملة",
+          "partial_backup": "نسخة احتياطية جزئية",
+          "name": "اسم النسخة الاحتياطية",
+          "select_type": "اختر ما تريد استعادته",
           "folders": "المجلدات",
+          "apps": "التطبيقات",
+          "password_protection": "حماية بكلمة مرور",
+          "password": "مفتاح تشفير النسخة الاحتياطية",
+          "confirm_password": "تأكيد مفتاح التشفير",
+          "confirm_restore_partial_backup_title": "استعادة نسخة احتياطية جزئية",
+          "confirm_restore_partial_backup_text": "ستتم استعادة النسخة الاحتياطية. بناءً على حجم النسخة الاحتياطية، قد يستغرق الأمر حتى 45 دقيقة. يجب إيقاف Home Assistant، وتجري عملية الاستعادة في الخلفية. إذا نجحت العملية، سيعيد Home Assistant التشغيل تلقائيًا وسترى شاشة تسجيل الدخول. وإذا فشلت، فستعود إلى عملية الإعداد الأولي.",
+          "confirm_restore_full_backup_title": "استعادة نسخة احتياطية كاملة",
+          "confirm_restore_full_backup_text": "بناءً على حجم النسخة الاحتياطية، قد يستغرق الأمر حتى 45 دقيقة. سيعيد Home Assistant التشغيل، وسترى شاشة تسجيل الدخول عند اكتمال الاستعادة.",
           "restore": "استعادة",
           "retry": "إعادة المحاولة",
           "details": {
+            "home_assistant_missing": "هذه النسخة الاحتياطية لا تتضمن تكوين Home Assistant، ولا يمكنك استخدامها لاستعادة مثيلك.",
+            "apps_unsupported": "طريقة التثبيت لديك لا تدعم التطبيقات. إذا أردت استعادة هذه التطبيقات، فعليك تثبيت نظام تشغيل Home Assistant",
             "summary": {
               "content": "المحتوى"
+            },
+            "restore": {
+              "action": "استعادة النسخة الاحتياطية",
+              "encryption": {
+                "label": "التشفير",
+                "description_cloud": "Home Assistant Cloud هو السحابة التي تركز على الخصوصية. نحن لا نخزّن مفتاح التشفير الخاص بك. أدخل مفتاح التشفير الذي حفظته أو استخدم مجموعة الطوارئ التي نزّلتها."
+              }
             }
+          },
+          "restore_start_failed": "تعذر بدء الاستعادة. خطأ غير معروف.",
+          "no_backup_found": "لم يتم العثور على نسخة احتياطية.",
+          "unnamed_backup": "نسخة احتياطية بلا اسم",
+          "cancel_restore": {
+            "title": "هل تريد إلغاء عملية الاستعادة؟",
+            "text": "هل أنت متأكد أنك تريد إلغاء عملية الاستعادة والعودة إلى عملية الإعداد الأولي؟"
+          },
+          "ha-cloud": {
+            "description": "استعد من نسختك الاحتياطية في Home Assistant Cloud.",
+            "no_cloud_backup": "لا توجد نسخة احتياطية متاحة",
+            "no_cloud_backup_description": "حساب Home Assistant Cloud هذا لا يحتوي على نسخة احتياطية مخزنة. يمكنك معرفة المزيد عن طريقة عمل النسخ الاحتياطية السحابية على موقع Nabu Casa.",
+            "sign_out_progress": "جارٍ تسجيل الخروج من سحابة Home Assistant...",
+            "sign_out_success": "تم تسجيل الخروج من سحابة Home Assistant",
+            "sign_out_error": "تعذر تسجيل الخروج من سحابة Home Assistant",
+            "learn_more": "اعرف المزيد",
+            "sign_in_description": "سجّل الدخول إلى حساب Nabu Casa الخاص بك واستعد نسختك الاحتياطية في Home Assistant Cloud."
+          },
+          "options": {
+            "title": "كيف تستعيد؟",
+            "upload_description": "ارفع نسخة احتياطية من Home Assistant واستعدها على هذا النظام"
           }
+        },
+        "welcome": {
+          "header": "مرحبًا!",
+          "start": "أنشئ منزلي الذكي",
+          "or_restore": "أو استعد",
+          "vision": "اقرأ رؤيتنا",
+          "community": "انضم إلى مجتمعنا",
+          "download_app": "نزّل تطبيقنا",
+          "forums": "Home Assistant منتديات",
+          "open_home_newsletter": "نشرة Building the Open Home الإخبارية",
+          "discord": "دردشة Discord",
+          "social_media": "وسائل التواصل الاجتماعي",
+          "playstore": "احصل عليه على Google Play",
+          "appstore": "نزّله من App Store"
         }
       },
       "marketplace": {
+        "title": "السوق",
+        "not_loaded": "السوق غير متاح. لا يتم تحميله في وضع الاسترداد أو إذا فشل بدء التشغيل؛ راجع سجلات Home Assistant لمزيد من المعلومات.",
+        "load_failed": "تعذر على السوق تحميل بياناته: {error}",
         "warning": {
+          "title": "قبل أن تقوم بالتثبيت من السوق",
+          "intro": "عناصر السوق من إنشاء مساهمي المجتمع، ولا يراجعها مشروع Home Assistant. تعامل معها كما تتعامل مع الإضافات لأي برنامج آخر.",
+          "risks_title": "كل ما تثبته يمكن أن",
+          "mindful_title": "لذا كن منتبهًا",
+          "understand": "أفهم المخاطر وأوافق",
           "go_back": "العودة",
-          "continue": "متابعة"
+          "continue": "متابعة",
+          "risks": {
+            "internet": "يتصل بالإنترنت",
+            "data": "يشارك بياناتك مع الآخرين",
+            "stability": "يبطئ Home Assistant أو يتسبب في تعطله"
+          },
+          "mindful": {
+            "read": "اقرأ التوثيق وتفهم ما يغيره العنصر.",
+            "monitor": "راقب نظامك بعد التثبيت.",
+            "uninstall": "إذا حدث خطأ ما، فأزل التثبيت فورًا."
+          }
         },
         "common": {
           "install": "التثبيت",
+          "learn_more": "اعرف المزيد",
           "reload": "إعادة تحميل",
           "repository": "مستودع",
           "retry": "إعادة المحاولة",
           "show": "عرض التفاصيل",
+          "unknown_error": "خطأ غير معروف، راجع سجلات Home Assistant",
+          "uninstall": "إزالة التثبيت",
           "type": {
             "integration": "التكامل",
             "plugin": "لوحة التحكم",
@@ -10989,14 +11199,33 @@
           }
         },
         "dashboard": {
+          "search": "ابحث في {number} {number,plural,zero{مستودعات} one{مستودع} two{مستودعات} few{مستودعات} many{مستودعات} other{مستودعات}}",
+          "empty_header": "لا يوجد شيء في السوق بعد",
+          "empty_text": "يحصل السوق على قائمته من كتالوج المجتمع، الذي لم يتسنّ الوصول إليه بعد. ستظهر القائمة هنا بمجرد تحميلها.",
+          "no_data": "لا توجد مستودعات تطابق البحث وعوامل التصفية",
           "repository_not_found": "لم يتم العثور على المستودع"
         },
+        "custom_repositories": {
+          "title": "المستودعات المخصصة",
+          "github": "مستودع GitHub",
+          "no_repositories": "لم تضف أي مستودعات من رابط بعد.",
+          "remove_title": "هل تريد إزالة {name} من القائمة؟",
+          "remove_text": "لن يظهر بعد الآن في السوق. يمكنك إضافته مجددًا لاحقًا.",
+          "remove_installed": "أزل التثبيت أولًا"
+        },
         "github": {
-          "connect": "الاتصال بـ GitHub"
+          "connect": "الاتصال بـ GitHub",
+          "add_repository_needs_github": "وصّل GitHub لإضافة المستودع المخصص {repository}، ثم افتح الرابط مرة أخرى.",
+          "rate_limited_title": "تم بلوغ حد GitHub",
+          "rate_limited": "يحدد GitHub عدد المرات التي يمكن للسوق أن يصل إليه فيها دون اتصال بـ GitHub. جرّب مرة أخرى لاحقًا، أو وصّل GitHub للحصول على حد أعلى."
         },
         "column": {
           "name": "اسم المستودع",
+          "downloads": "التنزيلات",
+          "stars": "النجوم",
+          "icon": "الأيقونة",
           "installed_version": "الإصدار المثبت",
+          "available_version": "الإصدار المتاح",
           "status": "الحالة",
           "type": "نوع",
           "source": "المصدر",
@@ -11009,39 +11238,165 @@
           "source": "المصدر"
         },
         "dialog_custom_repositories": {
-          "type": "نوع"
+          "title": "إضافة من رابط GitHub",
+          "intro": "أضف شيئًا ليس في السوق بعد، مباشرةً من صفحته على GitHub. وكما هو الحال مع كل ما في السوق، فإنه من إنتاج المجتمع ولم يخضع للاختبار أو المراجعة من قبل مشروع Home Assistant.",
+          "link": "رابط GitHub",
+          "link_helper": "عنوان صفحته على GitHub، مثل https://github.com/owner/name",
+          "type": "نوع",
+          "type_helper": "ما يضيفه إلى Home Assistant. عادةً ما توضح وثائقه أي نوع هو.",
+          "type_unknown": "تعذر معرفة ما يضيفه هذا إلى Home Assistant. اختر ما هو عليه.",
+          "type_several": "يتضمن هذا أكثر من نوع واحد من الأشياء. اختر النوع الذي تريد إضافته.",
+          "no_repository": "مستودع مفقود",
+          "github_needed": "تتطلب إضافة مستودع اتصالًا بـ GitHub. عند تحديد إضافة، سيُطلب منك الاتصال بـ GitHub أولًا."
         },
         "dialog_install": {
-          "release": "الإصدار"
+          "loading": "جاري تحميل المستودع",
+          "already_installing": "هذا قيد التثبيت بالفعل، انتظر قليلًا.",
+          "install_failed": "فشل التثبيت. تحقق من سجلات Home Assistant للحصول على التفاصيل.",
+          "pre_release": "إصدار مبدئي",
+          "install_intro": "هذا يثبّت {name} الإصدار {version} في Home Assistant.",
+          "update_intro": "هذا يحدّث {name} من الإصدار {installed} إلى {version}.",
+          "reinstall_intro": "هذا يثبّت إصدار {version} من {name} مرة أخرى.",
+          "fetching_releases": "جاري تحميل الإصدارات…",
+          "no_releases": "لا توجد إصدارات أخرى للاختيار منها.",
+          "release": "الإصدار",
+          "release_warning": "للعودة إلى إصدار أقدم، فإن استعادة نسخة احتياطية هي الطريقة الأكثر أمانًا.",
+          "older_version_hint": "قد يعمل إصدار أقدم لا يزال، اختر واحدًا أدناه.",
+          "restart": "يتطلب Home Assistant إعادة تشغيل لبدء استخدام الإصدار الجديد.",
+          "lovelace_instruction": "تُدار موارد لوحة المعلومات الخاصة بك عبر YAML، لذا أضف هذا المورد إلى تكوينك بعد التثبيت:",
+          "releases_failed": "تعذر تحميل الإصدارات.",
+          "new_install_title": "أنت تثبّت هذا على مسؤوليتك الخاصة",
+          "new_install_warning": "{repository} من إنتاج {authors}. لم يخضع للمراجعة أو الدعم من قبل مشروع Home Assistant.",
+          "replaces_built_in_title": "هذا يحل محل تكامل {domain} المدمج",
+          "replaces_built_in_warning": "{repository} يستخدم نطاق {domain}، وهو ينتمي إلى تكامل يأتي مع Home Assistant. بعد إعادة التشغيل، سيحمّل Home Assistant هذا التكامل بدلًا من التكامل المدمج، بالنسبة لكل ما أعددته به. قد تتوقف الأجهزة والخدمات التي أعددتها بالفعل عن العمل. لن تصلك إصلاحات وتحسينات التكامل المدمج مع تحديثات Home Assistant، ولا يمكن لمشروع Home Assistant المساعدة في المشكلات التي يسببها. للعودة إلى التكامل المدمج، أزل التثبيت وأعد تشغيل Home Assistant.",
+          "replaces_built_in_confirm": "أفهم أن هذا يحل محل التكامل المدمج",
+          "installed_title": "{name} مثبت",
+          "installed_without_set_up": "{name} غير مهيأ من واجهة المستخدم. توضح وثائقه كيفية إعداده واستخدامه. سيحمّله Home Assistant بعد إعادة التشغيل.",
+          "view_documentation": "عرض الوثائق"
         },
         "discover": {
-          "popular": "شائع"
+          "title": "اجعل Home Assistant خاصًا بك",
+          "intro": "من إنتاج أفراد في المجتمع ويُشارك مع الجميع. إليك بعض الخيارات للبدء، أو تصفح كل شيء.",
+          "popular": "شائع",
+          "updated": "محدّث حديثًا",
+          "see_all": "عرض الكل"
         },
         "tabs": {
           "discover": "اكتشاف",
           "browse": "تصفح",
-          "installed": "مثبت"
+          "installed": "مثبت",
+          "updates": "{count,plural,zero{# تحديثات} one{# تحديث} two{# تحديثات} few{# تحديثات} many{# تحديثات} other{# تحديثات}}",
+          "add_from_link": "إضافة من رابط"
         },
         "repository": {
           "status": {
-            "not_installed": "غير مثبت"
+            "not_installed": "غير مثبت",
+            "available": "الإصدار {version} متاح للتثبيت.",
+            "update_available": "تحديث متاح",
+            "pending_restart": "يتطلب إعادة تشغيل"
           },
           "next_step": {
-            "set_up": "إعداد"
+            "restart": "يتطلب Home Assistant إعادة تشغيل لبدء استخدام {name}.",
+            "restart_button": "إعادة تشغيل Home Assistant",
+            "integration_set_up": "{name} مثبت ومُعدّ.",
+            "open_integration": "فتح التكامل",
+            "integration_to_set_up": "{name} مثبت. قم بإعداده لبدء استخدامه.",
+            "set_up": "إعداد",
+            "integration_without_set_up": "{name} مثبت. لم يتم إعداده من واجهة المستخدم؛ توثيقه يشرح كيفية إعداده واستخدامه.",
+            "plugin": "{name} مثبت ومضاف إلى موارد لوحة التحكم الخاصة بك. أضفه إلى لوحة تحكم من محرر لوحة التحكم.",
+            "theme": "{name} مثبت. اختره في ملفك الشخصي لاستخدامه.",
+            "open_profile": "فتح الملف الشخصي",
+            "template": "{name} مثبت. توثيقه يشرح كيفية استخدامه في القوالب الخاصة بك."
+          },
+          "version_installed": "الإصدار {version} مثبت",
+          "version_update": "الإصدار {installed} مثبت، الإصدار {version} متاح",
+          "requires_homeassistant": "يتطلب أحدث إصدار Home Assistant {version} أو أحدث.",
+          "requires_newer_homeassistant": "يتطلب أحدث إصدار نسخة أحدث من Home Assistant.",
+          "earlier_version_hint": "حدّث Home Assistant، أو اختر إصدارًا أقدم عبر تثبيت إصدار آخر في القائمة.",
+          "community": {
+            "title": "من إنتاج المجتمع",
+            "made_by": "من إنشاء {authors}، {count,plural,zero{بعض من الأشخاص الكثيرين} one{واحد من الأشخاص الكثيرين} two{بعض من الأشخاص الكثيرين} few{بعض من الأشخاص الكثيرين} many{بعض من الأشخاص الكثيرين} other{بعض من الأشخاص الكثيرين}} يشاركون عملهم مع مجتمع Home Assistant. لم يتم اختباره أو مراجعته من قبل مشروع Home Assistant.",
+            "made_by_community": "من إنشاء واحد من الأشخاص الكثيرين الذين يشاركون عملهم مع مجتمع Home Assistant. لم يتم اختباره أو مراجعته من قبل مشروع Home Assistant.",
+            "last_change": "آخر تغيير على GitHub {time}",
+            "downloads": "{number,plural,zero{تم التنزيل {count} مرة} one{تم التنزيل {count} مرة واحدة} two{تم التنزيل {count} مرات} few{تم التنزيل {count} مرات} many{تم التنزيل {count} مرات} other{تم التنزيل {count} مرات}}",
+            "stars": "{number,plural,zero{{count} نجوم على GitHub} one{{count} نجمة على GitHub} two{{count} نجوم على GitHub} few{{count} نجوم على GitHub} many{{count} نجوم على GitHub} other{{count} نجوم على GitHub}}",
+            "open_issues": "{number,plural,zero{{count} مشكلات مفتوحة على GitHub} one{{count} مشكلة مفتوحة على GitHub} two{{count} مشكلات مفتوحة على GitHub} few{{count} مشكلات مفتوحة على GitHub} many{{count} مشكلات مفتوحة على GitHub} other{{count} مشكلات مفتوحة على GitHub}}",
+            "no_open_issues": "لا توجد مشكلات مفتوحة على GitHub"
+          },
+          "details": {
+            "requires": "يتطلب Home Assistant {version} أو أحدث",
+            "source_code": "عرض الكود المصدري",
+            "issue_tracker": "متتبع المشكلات"
           }
         },
         "repository_status": {
+          "pending-restart": "تلزم إعادة التشغيل",
+          "pending-upgrade": "تحديث متاح",
           "installed": "مثبت",
           "new": "جديد",
           "default": "متاحة"
         },
         "menu": {
+          "custom_repositories": "مستودعات مخصصة",
+          "dismiss": "تجاهل المستودعات الجديدة",
           "documentation": "وثائق"
         },
         "dialog": {
           "error": {
             "title": "خطأ"
+          },
+          "reload": {
+            "description": "تحتاج إلى إعادة تحميل المتصفح لاستخدام الموارد المحدثة.",
+            "confirm": "هل تريد فعل ذلك الآن؟"
+          },
+          "uninstall": {
+            "title": "هل تريد إلغاء تثبيت {name}؟",
+            "message": "سيؤدي هذا إلى إزالة الملفات التي ثبتها السوق من أجله."
+          },
+          "disabled": {
+            "title": "السوق معطّل",
+            "reason": {
+              "invalid_token": "اتصال GitHub لم يعد يعمل. أعد تهيئة تكامل السوق لتوصيل GitHub مرة أخرى.",
+              "rate_limit": "تم بلوغ حد معدل واجهة برمجة تطبيقات GitHub. سيعمل السوق مرة أخرى بمجرد إعادة تعيين الحد.",
+              "removed": "تم إزالة تكامل السوق.",
+              "unknown": "السوق غير متاح؛ راجع سجلات Home Assistant لمزيد من المعلومات."
+            }
+          },
+          "in_use": {
+            "title": "{name} قيد الاستخدام",
+            "message": "{name} لا يزال مُعدًّا، وهذا الإعداد يعمل على الملفات التي ثبتها السوق. بدونها، سيفشل في التحميل وسيترك أجهزته وكياناته وراءه. احذفه أولًا، أو دع السوق يحذفه ويلغي تثبيت {name} نيابة عنك.",
+            "ignored": "تم تجاهله",
+            "view_integration": "عرض التكامل",
+            "delete_and_uninstall": "حذف وإلغاء التثبيت",
+            "confirm_title": "هل تريد حذف وإلغاء تثبيت {name}؟",
+            "confirm_message": "سيحذف هذا {count,plural,zero{# مدخلات له} one{مدخل له} two{# مدخلات له} few{# مدخلات له} many{# مدخلات له} other{# مدخلات له}} مع أجهزتها وكياناتها، وسيلغي تثبيت {name}. لا يمكن التراجع عن هذا."
           }
+        },
+        "entry": {
+          "disabled": "السوق معطّل. فعّله في صفحة التكامل لاستخدامه.",
+          "open_integration": "فتح صفحة التكامل",
+          "failed": "تعذر تحميل السوق، راجع سجلات Home Assistant لمزيد من المعلومات.",
+          "failed_reason": "تعذر تحميل السوق: {reason}",
+          "retrying": "لم يتمكن السوق من البدء بعد، جاري المحاولة مرة أخرى بعد قليل"
+        },
+        "my": {
+          "not_supported": "هذا إعادة التوجيه غير مدعوم. راجع {link} للاطلاع على إعادة التوجيهات المدعومة والإصدار الذي تم إدخالها فيه.",
+          "faq_link": "أسئلة متكررة حول My Home Assistant",
+          "error": "حدث خطأ غير معروف",
+          "repository_not_found": "لم يتم العثور على المستودع {repository}",
+          "add_repository_title": "إضافة مستودع مخصص",
+          "add_repository_description": "هل تريد إضافة المستودع المخصص {repository} إلى السوق؟"
+        },
+        "repository_menu": {
+          "dismiss_new": "تجاهل الجديد",
+          "issue_tracker": "متتبع المشكلات",
+          "install_other_version": "تثبيت إصدار آخر",
+          "reinstall": "إعادة التثبيت",
+          "update_information": "تحديث المعلومات"
+        },
+        "repository_source": {
+          "catalog": "كتالوج المجتمع",
+          "custom": "مستودعات مخصصة"
         }
       },
       "my": {
@@ -11067,6 +11422,18 @@
         "no_access_title": "لا يوجد وصول",
         "no_access_content": "ليس لديك وصول إلى هذه الصفحة. تواصل مع مسؤول أو غيّر لوحة التحكم الافتراضية في إعدادات ملفك الشخصي.",
         "no_access_go_to_profile": "انتقل إلى الملف الشخصي"
+      },
+      "custom": {
+        "external_panel": {
+          "question_trust": "هل تثق في اللوحة الخارجية {name} عند {link}؟",
+          "complete_access": "ستكون لديها صلاحية الوصول إلى جميع البيانات في Home Assistant.",
+          "hide_message": "راجع الوثائق الخاصة بتكامل 'اللوحة المخصصة' لإخفاء هذه الرسالة"
+        }
+      },
+      "logbook": {
+        "no_targets": "عرض كل النشاط. أضف أهدافًا لتضييق النطاق.",
+        "no_results": "لا يوجد نشاط للتحديد الحالي. جرّب تغيير الأهداف أو عوامل التصفية أو نطاق الوقت.",
+        "error_no_data": "لا يوجد نشاط للهدف المحدد ضمن نطاق الوقت المحدد."
       }
     },
     "init": {
@@ -11517,6 +11884,14 @@
       "default": "افتراضي",
       "reset_to_defaults": "إعادة الضبط إلى الإعدادات الافتراضية",
       "reset_confirmation": "هل أنت متأكد من أنك تريد إعادة تعيين الشريط الجانبي إلى تكوينه الافتراضي؟ سيؤدي هذا إلى استعادة الترتيب والظهور الأصليين لجميع اللوحات."
+    },
+    "tips": {
+      "keyboard_shortcut": "اختصار لوحة المفاتيح",
+      "key_c_tip": "اضغط {keyboard_shortcut} 'c' في أي صفحة لفتح مربع حوار الأوامر",
+      "key_e_tip": "اضغط {keyboard_shortcut} 'e' في أي صفحة لفتح مربع حوار بحث الكيانات",
+      "key_m_tip": "اضغط {keyboard_shortcut} 'm' في أي صفحة للحصول على رابط My Home Assistant",
+      "key_a_tip": "اضغط {keyboard_shortcut} 'a' في أي صفحة لفتح مربع حوار المساعدة",
+      "key_shortcut_quick_search": "اضغط {keyboard_shortcut} '‘{modifier}+k'' في أي صفحة لفتح البحث السريع"
     }
   },
   "panel": {
@@ -11585,14 +11960,28 @@
     }
   },
   "landing-page": {
+    "header": "جاري إعداد Home Assistant",
+    "subheader": "يتم تنزيل أحدث إصدار من Home Assistant. قد يستغرق ذلك 20 دقيقة أو أكثر.",
     "show_details": "عرض التفاصيل",
     "hide_details": "إخفاء التفاصيل",
     "network_issue": {
+      "title": "تم اكتشاف مشكلة في الشبكة",
+      "error_get_network_info": "تعذر الحصول على معلومات الشبكة",
+      "description": "اكتشف نظام تشغيل Home Assistant وجود مشكلة في الشبكة ضمن إعداداتك. كجزء من الإعداد الأولي، يقوم نظام تشغيل Home Assistant بتنزيل أحدث إصدار من Home Assistant Core. هذه المشكلة في الشبكة تمنع هذا التنزيل. قد تكون مشكلة الشبكة مرتبطة بـ DNS. خدمة DNS المستخدمة حاليًا هي: {dns}.",
+      "resolve_different": "لحل هذه المشكلة، يمكنك تجربة خادم DNS مختلف. اختر أحد الخيارات أدناه. بدلاً من ذلك، غيّر إعدادات جهاز التوجيه لديك لتستخدم خادم DNS مخصصًا خاصًا بك.",
+      "use_cloudflare": "استخدم DNS من Cloudflare",
+      "use_google": "استخدم DNS من Google",
+      "no_primary_interface": "لم يتمكن نظام تشغيل Home Assistant من اكتشاف واجهة شبكة أساسية، لذا لا يمكنك تحديد خادم DNS!",
       "failed": "فشل",
+      "set_dns_failed": "حدث خطأ أثناء تعيين خادم DNS. يرجى فحص السجلات لمزيد من المعلومات ثم المحاولة مرة أخرى.",
       "error": "خطأ"
     },
     "logs": {
+      "scroll_down_button": "سجلات جديدة - انقر للتمرير",
+      "fetch_error": "تعذر جلب السجلات",
       "retry": "إعادة المحاولة"
-    }
+    },
+    "error_title": "خطأ أثناء تثبيت Home Assistant",
+    "error_description": "حدث خطأ أثناء تثبيت Home Assistant. يرجى فحص السجلات لمزيد من المعلومات."
   }
 }
