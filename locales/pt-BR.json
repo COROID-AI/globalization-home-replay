@@ -2701,9 +2701,24 @@
             "setup_install_music_assistant": "Instalar o Music Assistant",
             "setup_installing_music_assistant": "Instalando o Music Assistant",
             "setup_starting_music_assistant": "Iniciando o Music Assistant",
+            "setup_discovering_music_assistant": "Aguardando a descoberta do Music Assistant",
+            "setup_error_music_assistant": "Não foi possível instalar o Music Assistant",
+            "setup_error_capabilities": "Não foi possível carregar as capacidades do dispositivo",
+            "setup_error_defer": "Não foi possível salvar a configuração para depois",
+            "setup_error_zwave": "A configuração do Z-Wave para este dispositivo não está disponível no momento. Tente novamente daqui a pouco.",
             "setup_status_completed": "Concluído",
+            "setup_zwave": "Configurar o Z-Wave",
             "setup_zwave_configured": "Configurado",
-            "setup_serial_configured": "Configurado"
+            "setup_what_are_adapters": "O que é este adaptador?",
+            "setup_adapters_title": "Adicionar Z-Wave",
+            "setup_adapters_intro": "Conecte um adaptador Connect Home Assistant à porta USB do seu proxy para adicionar um rádio sem fio:",
+            "setup_adapter_zwa2": "Connect ZWA-2",
+            "setup_adapter_zwa2_description": "Adiciona um rádio Z-Wave.",
+            "setup_serial_configured": "Configurado",
+            "setup_serial_port_ttl": "TTL",
+            "setup_serial_port_rs232": "RS-232",
+            "setup_serial_port_rs485": "RS-485",
+            "setup_serial_port_usb_serial": "Serial USB"
           },
           "disabled_by": {
             "user": "usuário",
@@ -3825,16 +3840,65 @@
           }
         },
         "bluetooth": {
+          "title": "Bluetooth",
+          "adapters_count": "{count} {count,plural,one{adaptador} many{adaptadores} other{adaptadores}}",
+          "connections_count": "{count} {count,plural,one{conexão} many{conexões} other{conexões}}",
+          "advertisements_count": "{count} {count,plural,one{anúncio} many{anúncios} other{anúncios}}",
+          "status_online": "Online",
           "status_warning": "Aviso",
+          "status_offline": "Offline",
+          "connections_summary": "{used}/{total} conexões ativas",
+          "adapter_info_title": "Adaptadores Bluetooth",
+          "my_network": "Minha rede",
+          "show_map": "Mostrar mapa",
+          "disabled_by_user": "Desativado pelo usuário",
+          "manage_integration": "Gerenciar integração",
+          "option_flow": "Configurar opções de Bluetooth",
+          "no_connections": "Nenhuma conexão ativa",
+          "active_connections": "conexões",
+          "no_advertisements_found": "Nenhum anúncio Bluetooth correspondente encontrado",
+          "no_connection_slot_allocations": "Pode escutar transmissões Bluetooth, mas não pode se conectar aos dispositivos",
+          "no_connection_slots": "Nenhum slot de conexão",
+          "no_scanner_state_available": "Nenhum estado do varredor disponível",
+          "scanner_state_unknown": "Estado desconhecido",
           "scanning_mode_none": "nenhum",
+          "scanning_mode_active": "ativo",
+          "scanning_mode_passive": "passivo",
+          "scanning_mode_active_label": "Varredura ativa",
+          "scanning_mode_passive_label": "Varredura passiva",
+          "scanning_mode_auto_with_current": "Automático ({current})",
+          "scanning_mode_none_label": "Sem varredura",
+          "scanner_mode_mismatch": "{name} solicitou o modo {requested}, mas está operando no modo {current}. O varredor está em um estado inválido e precisa ser reiniciado com desligamento e ligamento da alimentação.",
+          "scanner_mode_mismatch_remote": "Para proxies: reinicie o dispositivo",
+          "scanner_mode_mismatch_usb": "Para adaptadores USB: desconecte e conecte novamente",
+          "scanner_mode_mismatch_uart": "Para adaptadores UART/em placa: desligue completamente o sistema e ligue-o novamente",
           "address": "Endereço",
           "name": "Nome",
           "source": "Fonte",
+          "rssi": "RSSI",
+          "source_address": "Endereço de origem",
           "updated": "Atualizado",
           "navigation": {
-            "connections": "Conexões"
+            "adapter_info": "Adaptadores",
+            "adapter_info_description": "Visualizar modos de varredura, alocações de conexão e configurações do adaptador",
+            "advertisements": "Anúncios",
+            "advertisements_description": "Monitorar dispositivos Bluetooth Low Energy descobertos",
+            "connections": "Conexões",
+            "connections_description": "Visualizar conexões Bluetooth ativas por varredor",
+            "visualization": "Visualização"
           },
-          "area": "Área"
+          "device": "Dispositivo",
+          "device_information": "Informações do dispositivo",
+          "open_device": "Abrir dispositivo",
+          "advertisement_data": "Dados do anúncio",
+          "manufacturer_data": "Dados do fabricante",
+          "service_data": "Dados do serviço",
+          "service_uuids": "UUIDs de serviço",
+          "raw_advertisement": "Anúncio bruto",
+          "area": "Área",
+          "scanners": "Varredores",
+          "known_devices": "Dispositivos conhecidos",
+          "unknown_devices": "Dispositivos desconhecidos"
         },
         "dashboard": {
           "people": {
@@ -5170,99 +5234,477 @@
         },
         "zwave_js": {
           "navigation": {
-            "statistics": "Estatísticas"
+            "general": "Z-Wave",
+            "statistics": "Estatísticas",
+            "logs": "Registros",
+            "visualization": "Visualização do Z-Wave"
           },
           "common": {
             "network": "Rede",
+            "node_id": "ID do dispositivo",
+            "home_id": "ID da casa",
             "source": "Fonte",
-            "back": "Voltar"
+            "back": "Voltar",
+            "add_node": "Adicionar dispositivo",
+            "remove_node": "Remover dispositivo externo",
+            "remove_a_node": "Remover um dispositivo",
+            "rebuild_network_routes": "Descobrir e atribuir novas rotas",
+            "in_progress_inclusion_exclusion": "Z-Wave está procurando dispositivos",
+            "cancel_inclusion_exclusion": "Parar de procurar"
           },
           "dashboard": {
+            "network_card_title": "Minha rede",
+            "show_map": "Mostrar mapa",
             "options_title": "Opções",
+            "options_description": "Gerenciar rotas da rede e remover dispositivos",
+            "network_info_title": "Informações da rede",
+            "network_info_description": "Visualizar detalhes do driver, do servidor e do ID da casa",
+            "visualization_description": "Visualizar a topologia da rede e as conexões dos dispositivos",
+            "statistics_description": "Visualizar estatísticas de comunicação da rede e do adaptador",
+            "logs_description": "Visualizar e baixar registros do Z-Wave",
             "analytics_title": "Análises",
+            "analytics_description": "Compartilhar telemetria e estatísticas anonimizadas com o Z-Wave JS",
             "analytics_on": "Ativado",
             "analytics_off": "Desativado",
+            "driver_version": "Versão do driver",
+            "server_version": "Versão do servidor",
+            "home_id": "ID da casa",
             "server_url": "URL do servidor",
+            "devices": "{count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+            "device_count": "{count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+            "entity_count": "{count} {count,plural,one{entidade} many{entidades} other{entidades}}",
+            "provisioned_devices": "Dispositivos provisionados",
+            "provisioned_count": "{count} {count,plural,one{dispositivo provisionado} many{dispositivos provisionados} other{dispositivos provisionados}}",
+            "not_included": "{count} não incluído",
+            "not_ready": "{count} não pronto",
+            "devices_offline": "{count} off-line",
+            "rebuild_routes_description": "Reconstruir rotas gera tráfego intenso e pode degradar o desempenho por minutos ou horas.",
+            "rebuild_routes_action": "Reconstruir",
+            "remove_node_description": "Útil quando um dispositivo está preso em outra rede e precisa ser excluído antes de poder ser incluído novamente.",
             "remove_node_action": "Remover",
             "nvm_backup": {
+              "title": "Backup e restauração",
+              "download_backup": "Baixar backup",
+              "download_backup_description": "Criar e baixar um backup do seu adaptador Z-Wave",
               "download_action": "Baixar",
-              "restore_action": "Restaurar"
+              "restore_backup": "Restaurar a partir do backup",
+              "restore_backup_description": "Restaurar um backup baixado anteriormente no seu adaptador Z-Wave",
+              "restore_action": "Restaurar",
+              "backup_failed": "Falha ao baixar o backup",
+              "restore_complete": "Backup restaurado",
+              "restore_failed": "Falha ao restaurar o backup",
+              "creating": "Criando backup",
+              "restoring": "Restaurando backup",
+              "migrate": "Migrar adaptador",
+              "migrate_description": "Mover sua rede Z-Wave para outro adaptador",
+              "migrate_action": "Migrar"
+            },
+            "data_collection": {
+              "title": "Z-Wave JS analytics",
+              "info": "Ative o envio de telemetria e estatísticas anonimizadas para a organização Z-Wave JS. Esses dados serão usados para direcionar os esforços de desenvolvimento e melhorar a experiência do usuário. Informações sobre os dados coletados e como são usados, incluindo um exemplo dos dados coletados, podem ser encontradas em {documentation_link}.",
+              "documentation_link": "Z-Wave JS documentação de coleta de dados",
+              "toggle_title": "Relatório de dados",
+              "toggle_description": "Compartilhar telemetria e estatísticas anonimizadas com Z-Wave JS"
+            },
+            "statistics": {
+              "title": "Estatísticas do adaptador",
+              "messages_tx": {
+                "label": "Mensagens TX",
+                "tooltip": "Número de mensagens enviadas com sucesso ao adaptador"
+              },
+              "messages_rx": {
+                "label": "Mensagens RX",
+                "tooltip": "Número de mensagens recebidas com sucesso pelo adaptador"
+              },
+              "messages_dropped_tx": {
+                "label": "Mensagens TX descartadas",
+                "tooltip": "Número de mensagens do adaptador que foram descartadas pelo host"
+              },
+              "messages_dropped_rx": {
+                "label": "Mensagens RX descartadas",
+                "tooltip": "Número de mensagens de saída que foram descartadas por não terem sido enviadas"
+              },
+              "nak": {
+                "label": "NAK",
+                "tooltip": "Número de mensagens que o adaptador não aceitou"
+              },
+              "can": {
+                "label": "CAN",
+                "tooltip": "Número de colisões durante o envio de uma mensagem ao adaptador"
+              },
+              "timeout_ack": {
+                "label": "Timeout ACK",
+                "tooltip": "Número de tentativas de transmissão nas quais não houve ACK do adaptador"
+              },
+              "timeout_response": {
+                "label": "Timeout de resposta",
+                "tooltip": "Número de tentativas de transmissão nas quais a resposta do adaptador não chegou a tempo"
+              },
+              "timeout_callback": {
+                "label": "Timeout de callback",
+                "tooltip": "Número de tentativas de transmissão nas quais o callback do adaptador não chegou a tempo"
+              }
             }
           },
           "device_info": {
+            "zwave_info": "Informações de Z-Wave",
+            "node_id": "ID",
             "node_ready": "Pronto",
             "device_config": "Configurar",
+            "reinterview_device": "Reentrevistar",
+            "rebuild_routes": "Reconstruir rotas",
             "update_firmware": "Atualizar",
+            "highest_security": "Segurança máxima",
+            "hard_reset_controller": "Redefinição de fábrica",
             "unknown": "Desconhecido",
+            "zwave_plus": "Z-Wave Plus",
             "zwave_plus_version": "Versão {version}",
-            "node_statistics": "Estatísticas"
+            "node_statistics": "Estatísticas",
+            "custom_device_config": "Este dispositivo está usando um arquivo de configuração de dispositivo personalizado que não foi fornecido por Z-Wave JS. Se você quiser usar a configuração padrão do dispositivo fornecida por Z-Wave JS, será necessário remover o arquivo de configuração de dispositivo personalizado da pasta da qual o Z-Wave JS lê."
+          },
+          "node_statistics": {
+            "title": "Estatísticas do dispositivo",
+            "lwr": "Última rota funcional",
+            "nlwr": "Penúltima rota funcional",
+            "commands_tx": {
+              "label": "Comandos TX",
+              "tooltip": "Nº de comandos enviados com sucesso ao nó"
+            },
+            "commands_rx": {
+              "label": "Comandos RX",
+              "tooltip": "Nº de comandos recebidos do nó, incluindo respostas aos comandos enviados"
+            },
+            "commands_dropped_tx": {
+              "label": "Comandos TX descartados",
+              "tooltip": "Nº de comandos de saída que foram descartados por não terem sido enviados"
+            },
+            "commands_dropped_rx": {
+              "label": "Comandos RX descartados",
+              "tooltip": "Nº de comandos do nó que foram descartados pelo host"
+            },
+            "timeout_response": {
+              "label": "Timeout de resposta",
+              "tooltip": "Nº de comandos do tipo Get em que a resposta do nó não chegou a tempo"
+            },
+            "rtt": {
+              "label": "RTT",
+              "tooltip": "Tempo médio de ida e volta, em ms, dos comandos enviados a este nó"
+            },
+            "rssi": {
+              "label": "RSSI",
+              "tooltip": "RSSI médio, em dBm, dos quadros recebidos por este nó"
+            }
           },
           "rssi": {
+            "unit": "dBm",
             "rssi_error": {
-              "NotAvailable": "Não disponível"
+              "NotAvailable": "Não disponível",
+              "ReceiverSaturated": "Receptor saturado",
+              "NoSignalDetected": "Nenhum sinal detectado"
             }
           },
           "node_config": {
+            "header": "Z-Wave configuração do dispositivo",
+            "introduction": "Gerencie e ajuste os parâmetros de configuração específicos do dispositivo para o dispositivo selecionado",
+            "attribution": "Os parâmetros e as descrições da configuração do dispositivo são fornecidos pelo {device_database}",
+            "endpoint": "Ponto final {endpoint}",
+            "zwave_js_device_database": "Z-Wave banco de dados de dispositivos JS",
+            "battery_device_notice": "Dispositivos alimentados por bateria precisam estar acordados para atualizar sua configuração. Consulte o manual do seu dispositivo para saber como acordá-lo.",
+            "parameter_is_read_only": "Este parâmetro é somente leitura.",
+            "between_min_max": "Entre {min} e {max}",
+            "error_not_in_range": "O valor deve estar entre {min} e {max}",
+            "error_not_numeric": "O valor deve ser um número",
+            "error_required": "{entity} é obrigatório",
+            "error_device_not_found": "Dispositivo não encontrado",
+            "set_param_accepted": "O parâmetro foi atualizado.",
+            "set_param_queued": "A alteração do parâmetro foi enfileirada e será aplicada quando o dispositivo acordar.",
+            "set_param_error": "Ocorreu um erro.",
+            "parameter": "Parâmetro",
+            "bitmask": "Máscara de bits",
             "size": "Tamanho",
             "value": "Valor",
             "format": "Formato",
+            "custom_config": "Configuração personalizada",
+            "custom_config_description": "Você pode usar esta seção para obter/definir parâmetros de configuração personalizados para o seu dispositivo. Isso é útil ao trabalhar com dispositivos que não têm suporte completo.",
+            "get_value": "Obter valor",
+            "set_value": "Definir valor",
+            "signed": "Assinado",
+            "unsigned": "Não assinado",
+            "enumerated": "Enumerado",
+            "bitfield": "Campo de bits",
             "default": "Padrão",
             "reset_to_default": {
+              "button_label": "Redefinir para a configuração padrão",
               "dialog": {
+                "title": "Redefinir para o padrão",
+                "text": "Todos os parâmetros do dispositivo serão redefinidos aos valores padrão.",
+                "text_loading": "Redefinindo…",
+                "text_success": "A configuração do dispositivo foi redefinida aos valores padrão.",
+                "text_error": "Ocorreu um problema ao redefinir o dispositivo para os valores padrão. Verifique os registros!",
                 "reset": "Redefinir",
                 "cancel": "Cancelar"
               }
             }
           },
           "add_node": {
+            "title": "Adicionar um dispositivo Z-Wave",
+            "searching_devices": "Procurando dispositivos",
+            "follow_device_instructions": "Siga as instruções fornecidas com o seu dispositivo para colocá-lo no modo de emparelhamento (às vezes chamado de \"modo de inclusão\")",
+            "security_options": "Opções de segurança",
+            "choose_inclusion_strategy": "Como você quer adicionar o seu dispositivo?",
+            "add_device_failed": "Falha ao adicionar o dispositivo",
+            "inclusion_failed": "Não foi possível adicionar o dispositivo.",
+            "getting_device_information": "Obtendo informações do dispositivo",
+            "saving_device": "Salvando o dispositivo",
+            "check_logs": "Verifique os registros para obter mais informações.",
+            "timeout_error": "Nenhum dispositivo encontrado após {minutes} minutos. Verifique o dispositivo e tente novamente.",
             "qr": {
               "manual": {
+                "title": "Insira o código QR manualmente",
+                "text": "Você pode escanear o código QR com outro leitor de QR e colar o código aqui.",
                 "placeholder": "Código"
-              }
+              },
+              "scan_code": "Escanear código QR",
+              "other_add_options": "Outras opções de adição",
+              "invalid_code": "Código QR inválido ({code})",
+              "unsupported_code": "Este código QR não é suportado \"{code}\""
             },
             "configure_device": {
+              "title": "Adicionar dispositivo",
               "device_name": "Nome",
-              "device_area": "Área"
+              "device_area": "Área",
+              "choose_network_type": "Escolha o tipo de rede",
+              "long_range_description": "Conexão direta ao Home Assistant para cobertura estendida, sem rede malha.",
+              "mesh_label": "Rede malha",
+              "mesh_description": "Os dispositivos retransmitem sinais uns aos outros, melhorando a cobertura e a confiabilidade.",
+              "add_device": "Adicionar dispositivo",
+              "save_device_failed": "Falha ao salvar as informações do novo dispositivo"
+            },
+            "select_method": {
+              "qr_code_webcam": "Escaneie o código QR usando a webcam",
+              "qr_code_webcam_description": "Encontre e escaneie o código no seu dispositivo.",
+              "qr_code_manual": "Insira o código QR manualmente",
+              "qr_code_manual_description": "Você pode escanear o código QR com outro leitor de QR e colar o código.",
+              "search_device": "Procurar dispositivo",
+              "search_device_description": "Use esta opção para incluir manualmente um dispositivo que não tenha um código QR SmartStart."
+            },
+            "specific_device": {
+              "title": "Procurando dispositivo",
+              "turn_on_device": "Ligue o dispositivo",
+              "turn_on_device_description": "Se o seu dispositivo já estiver ligado, talvez seja necessário desligá-lo e ligá-lo novamente. Consulte o manual do dispositivo se não tiver certeza.",
+              "add_another_z_wave_device": "Adicionar outro dispositivo Z-Wave",
+              "close_description": "Sinta-se à vontade para fechar esta tela, pois este processo continuará em segundo plano."
+            },
+            "select_strategy": {
+              "title": "Escolha a estratégia de segurança",
+              "default_label": "Seguro, se possível",
+              "default_description": "Requer interação do usuário durante a inclusão. Rápido e seguro com S2 quando suportado. Permite selecionar manualmente quais chaves de segurança conceder. Volta para S0 legado ou sem criptografia, se necessário.",
+              "s0_label": "Seguro legado",
+              "s0_description": "Usa a segurança S0 mais antiga, que é segura, mas lenta devido à grande sobrecarga. Permite incluir com segurança dispositivos compatíveis com S2 que falham na inclusão com S2.",
+              "insecure_label": "Inseguro",
+              "insecure_description": "Não use criptografia.",
+              "inclusion_strategy": "Estratégia de inclusão: {strategy}"
+            },
+            "validate_dsk_pin": {
+              "title": "Verificar chave",
+              "text": "Encontre a chave no seu dispositivo ou no manual e insira o PIN de 5 dígitos.",
+              "placeholder": "PIN"
+            },
+            "added_insecure": {
+              "title": "Dispositivo adicionado de forma insegura",
+              "text": "O dispositivo {name} foi adicionado à sua rede Z-Wave.",
+              "added_insecurely_text": "{deviceName} foi adicionado sem inclusão segura. Você ainda pode usar o seu dispositivo.",
+              "try_again_text": "Você pode tentar novamente removendo o dispositivo e adicionando-o novamente.",
+              "view_device": "Visualizar dispositivo",
+              "low_security_reason": {
+                "0": "A inicialização da segurança foi cancelada pelo usuário.",
+                "1": "As chaves de segurança necessárias não foram configuradas no driver.",
+                "2": "Nenhum callback de usuário de segurança S2 (ou informações de provisionamento) foi fornecido para conceder classes de segurança e/ou validar o DSK.",
+                "3": "Uma mensagem esperada não foi recebida dentro do tempo limite correspondente.",
+                "4": "Não houve correspondência possível nos parâmetros de criptografia entre o controlador e o nó.",
+                "5": "O bootstrap de segurança foi cancelado pelo nó incluído.",
+                "6": "O PIN estava incorreto, então o nó incluído não pôde decodificar os comandos de troca de chaves.",
+                "7": "Houve uma incompatibilidade nas chaves de segurança entre o controlador e o nó.",
+                "8": "Ocorreu um erro desconhecido."
+              }
+            },
+            "grant_security_classes": {
+              "title": "Classes de segurança",
+              "description": "O dispositivo solicitou as seguintes classes de segurança"
             }
           },
           "provisioned": {
+            "caption": "Dispositivos provisionados",
             "name": "Nome",
+            "dsk": "DSK",
+            "security_classes": "Classes de segurança",
+            "unprovision": "Desprovisionar",
             "included": "Incluso",
-            "active": "Ativo"
+            "not_included": "Não incluído",
+            "confirm_unprovision_title": "Remover dispositivo?",
+            "confirm_unprovision_text": "Este dispositivo será removido permanentemente da sua rede Z-Wave.",
+            "confirm_unprovision_text_included": "Este dispositivo será removido permanentemente de Home Assistant e da sua rede Z-Wave.",
+            "active": "Ativo",
+            "load_failed": "Ocorreu um erro desconhecido ao carregar os dispositivos provisionados."
           },
           "security_classes": {
             "None": {
               "title": "Nenhum"
+            },
+            "S2_Unauthenticated": {
+              "title": "S2 Não autenticado",
+              "description": "Como S2 Autenticado, mas sem verificação de que o dispositivo correto está incluído"
+            },
+            "S2_Authenticated": {
+              "title": "S2 Autenticado",
+              "description": "Exemplo: iluminação, sensores e sistemas de segurança"
+            },
+            "S2_AccessControl": {
+              "title": "S2 Controle de Acesso",
+              "description": "Exemplo: fechaduras e portas de garagem"
+            },
+            "S0_Legacy": {
+              "title": "S0 Legado",
+              "description": "Exemplo: fechaduras legadas sem suporte a S2"
             }
           },
           "rebuild_network_routes": {
+            "title": "Reconstruir rotas para a sua rede Z-Wave",
+            "introduction": "Inicie a reconstrução de rotas na sua rede Z-Wave. A reconstrução de rotas fará com que todos os dispositivos recalculem suas rotas de volta ao controlador e é recomendada se você tiver movido dispositivos ou o seu controlador recentemente.",
+            "traffic_warning": "O processo de reconstrução gera uma grande quantidade de tráfego na rede Z-Wave. Isso pode fazer com que os dispositivos respondam lentamente (ou não respondam) enquanto a reconstrução estiver em andamento.",
+            "start_rebuilding_routes": "Iniciar reconstrução de rotas",
+            "in_progress": "A reconstrução das rotas de rede está em andamento. Isso levará algum tempo.",
+            "run_in_background": "Você pode fechar esta caixa de diálogo; a reconstrução das rotas de rede continuará em segundo plano.",
+            "stop_rebuilding_routes": "Parar reconstrução de rotas",
+            "rebuilding_routes_complete": "As rotas foram reconstruídas.",
+            "rebuilding_routes_failed": "A reconstrução das rotas falhou. Informações adicionais podem estar disponíveis nos logs.",
+            "rebuilding_routes_cancelled": "A reconstrução das rotas de rede foi cancelada.",
             "progress": {
+              "in_progress": "{count} em andamento",
               "completed": "{count} concluídas",
-              "failed": "{count} falhou"
+              "failed": "{count} falhou",
+              "skipped": "{count} ignorado"
+            },
+            "details": {
+              "pending": "{count} dispositivos pendentes",
+              "done": "{count} dispositivos concluídos",
+              "failed": "{count} dispositivos com falha",
+              "skipped": "{count} dispositivos ignorados",
+              "no_devices": "Nenhum dispositivo"
             }
           },
           "update_firmware": {
+            "title": "Atualizar firmware do dispositivo",
+            "warning": "AVISO: Atualizações de firmware podem tornar seu dispositivo inutilizável se você não seguir corretamente as orientações do fabricante. As equipes Home Assistant e Z-Wave JS não assumem qualquer responsabilidade por danos ao seu dispositivo resultantes da atualização de firmware e não poderão ajudá-lo se você tornar o dispositivo inutilizável. Ainda deseja continuar?",
+            "warning_controller": "AVISO: Atualizações de firmware podem tornar seu adaptador inutilizável se você não usar os arquivos de firmware corretos ou se tentar interromper a atualização de firmware antes de ela ser concluída. As equipes Home Assistant e Z-Wave JS não assumem qualquer responsabilidade por danos ao seu adaptador resultantes da atualização de firmware e não poderão ajudá-lo se você tornar o adaptador inutilizável. Ainda deseja continuar?",
+            "introduction": "Selecione o arquivo de firmware que deseja usar para atualizar {device}.",
+            "introduction_controller": "Selecione o arquivo de firmware que deseja usar para atualizar {device}. Observe que, depois de iniciar uma atualização de firmware, você DEVE aguardar a conclusão da atualização.",
+            "firmware_target_intro": "Selecione o destino do firmware (0 para o chip Z-Wave, ≥1 para outros chips, se existirem) para esta atualização.",
+            "firmware_target": "Destino do firmware (chip)",
+            "uploading": "Carregando {name}. Não feche esta caixa de diálogo.",
+            "device_asleep": "O dispositivo está em sono. Acorde o dispositivo para iniciar a atualização.",
+            "upload_firmware": "Carregar firmware",
+            "upload_failed": "Falha no carregamento",
+            "begin_update": "Iniciar atualização de firmware",
+            "queued": "A atualização de firmware está pronta para ser enviada a {device}, mas o dispositivo está em sono; acorde o dispositivo para iniciar a atualização.",
+            "close_queued": "Se você fechar esta caixa de diálogo, a atualização continuará na fila em segundo plano e começará automaticamente quando o dispositivo acordar.",
+            "awake": "A atualização de firmware deve começar a ser enviada a {device} em breve.",
+            "close": "Se você fechar esta caixa de diálogo, a atualização continuará em segundo plano.",
+            "in_progress": "A atualização de firmware em {device} está em andamento ({progress}%).",
+            "abort": "Cancel atualização de firmware",
+            "abort_failed": "Cancelamento falhou",
+            "confirm_abort": "Tem certeza de que deseja cancelar a atualização de firmware em {device}?",
             "finished_status": {
+              "success": "Atualização de firmware concluída com sucesso em {device}: {message}.",
+              "error": "Não foi possível atualizar o firmware em {device}: {message}.",
+              "try_again": "Para tentar atualizar o firmware novamente, selecione o novo arquivo de firmware que deseja usar.",
+              "done": "A atualização de firmware está concluída! Se quiser tentar outra atualização de firmware neste dispositivo, aguarde até que ele seja reentrevistado.",
+              "done_controller": "A atualização de firmware está concluída! O adaptador está sendo reiniciado e a rede ficará temporariamente indisponível.",
               "Error_Timeout": "Operação excedeu o tempo limite",
+              "Error_Checksum": "Erro de soma de verificação",
+              "Error_TransmissionFailed": "Transmissão falhou",
+              "Error_InvalidManufacturerID": "ID do fabricante inválido",
+              "Error_InvalidFirmwareID": "ID do firmware inválido",
+              "Error_InvalidFirmwareTarget": "Destino do firmware inválido",
+              "Error_InvalidHeaderInformation": "Informações do cabeçalho inválidas",
+              "Error_InvalidHeaderFormat": "Formato do cabeçalho inválido",
+              "Error_InsufficientMemory": "Memória insuficiente",
+              "Error_InvalidHardwareVersion": "Versão de hardware inválida",
+              "OK_WaitingForActivation": "Aguardando ativação",
+              "OK_NoRestart": "Sem reinicialização",
+              "OK_RestartPending": "Reinicialização pendente",
+              "Error_RetryLimitReached": "Limite de tentativas atingido",
+              "Error_Aborted": "Atualização abortada pelo bootloader",
+              "Error_NotSupported": "Atualizações de firmware não suportadas",
               "OK": "Sucesso"
             }
           },
           "visualization": {
+            "controller": "Controlador",
+            "node": "Nó",
+            "asleep_node": "Nó adormecido",
+            "dead_node": "Nó morto",
+            "toggle_live": "Alternar atualizações em tempo real",
             "node_id": "ID do nó",
+            "manufacturer": "Fabricante",
             "model": "Modelo",
+            "status": "Status",
             "version": "Versão",
-            "area": "Área"
+            "data_rate": "Taxa de dados",
+            "area": "Área",
+            "neighbor": "No alcance um do outro",
+            "toggle_neighbors": "Alternar conexões de vizinhança. Carregar os dados de vizinhança desativa temporariamente o adaptador Z-Wave.",
+            "neighbors_error": "Falha ao carregar as conexões de vizinhança"
           },
           "node_status": {
-            "0": "Desconhecido"
+            "0": "Desconhecido",
+            "1": "Adormecido",
+            "2": "Acordado",
+            "3": "Morto",
+            "4": "Vivo"
           },
           "credentials": {
+            "manage": "Gerenciar acesso",
+            "dialog_title": "Gerenciar acesso",
             "users": {
+              "title": "Usuários",
+              "add": "Adicionar usuário",
+              "edit": "Editar usuário",
+              "delete": "Excluir usuário",
+              "delete_all": "Excluir todos os usuários",
               "name": "Nome",
               "type": "Tipo",
+              "no_users": "Nenhum usuário configurado",
+              "unnamed_user": "Usuário {index}",
+              "credential_count": "{count,plural,one{# credencial} many{# credenciais} other{# credenciais}}",
               "user_types": {
                 "general": {
-                  "label": "Geral"
+                  "label": "Geral",
+                  "description": "Pode operar a fechadura"
+                },
+                "programming": {
+                  "label": "Programação",
+                  "description": "Pode programar o dispositivo, gerenciar usuários e operar a fechadura"
+                },
+                "non_access": {
+                  "label": "Sem acesso",
+                  "description": "É reconhecido, mas não pode abrir a fechadura (apenas envia eventos)"
+                },
+                "duress": {
+                  "label": "Coação",
+                  "description": "Pode abrir a fechadura, mas envia um alarme para o hub"
+                },
+                "disposable": {
+                  "label": "Descartável",
+                  "description": "Pode abrir a fechadura uma vez; é desativado após o primeiro uso"
+                },
+                "expiring": {
+                  "label": "Com vencimento",
+                  "description": "Pode operar a fechadura. O acesso é desativado após um certo período, quando usado pela primeira vez."
+                },
+                "remote_only": {
+                  "label": "Apenas remoto",
+                  "description": "Só pode operar a fechadura remotamente"
                 }
               }
             },
@@ -5271,9 +5713,142 @@
               "password": "Senha"
             },
             "credential_data": {
+              "type": "Tipo de credencial",
               "pin_code": "Código PIN",
-              "password": "Senha"
+              "password": "Senha",
+              "placeholder": "{min}-{max} caracteres",
+              "placeholder_pin": "{min}-{max} dígitos"
+            },
+            "confirm_delete_user": "Tem certeza de que deseja excluir o usuário {name}? Todas as credenciais deste usuário também serão excluídas.",
+            "confirm_delete_all_users": "Tem certeza de que deseja excluir todos os usuários? Todas as credenciais também serão excluídas. Esta ação não pode ser desfeita.",
+            "errors": {
+              "load_failed": "Falha ao carregar as informações da credencial",
+              "save_failed": "Falha ao salvar as alterações",
+              "empty_response": "O dispositivo não retornou resposta. Tente novamente.",
+              "no_user_management": "Este dispositivo não suporta gerenciamento de usuários. Usuários e credenciais não podem ser gerenciados aqui.",
+              "no_compatible_credential_types": "Este dispositivo não suporta nenhum tipo de credencial que possa ser gerenciado aqui.",
+              "no_compatible_user_types": "Este dispositivo não tem tipos de usuário que possam ser gerenciados aqui. Não é possível adicionar novos usuários.",
+              "name_required": "Informe um nome para este usuário.",
+              "credential_required": "Informe um valor de credencial.",
+              "credential_length": "A credencial deve ter {min}-{max} caracteres.",
+              "pin_digits_only": "O código PIN deve conter apenas números.",
+              "add_user_failed": "Não foi possível adicionar o usuário. {message}."
             }
+          },
+          "hard_reset_controller": {
+            "NotStarted": {
+              "title": "Redefinir adaptador para as configurações de fábrica",
+              "body": "Se você decidir prosseguir, seu adaptador será redefinido para as configurações de fábrica. Como resultado, o adaptador esquecerá todos os dispositivos com os quais está emparelhado, e todos os dispositivos Z-Wave dessa rede serão removidos de Home Assistant. Se houver algum dispositivo ainda emparelhado com o adaptador quando ele for redefinido, esses dispositivos terão de passar pelo processo de exclusão antes de poderem ser reemparelhados. Deseja continuar?"
+            },
+            "confirmation": "Essa ação não pode ser desfeita, a menos que você tenha um backup do seu adaptador.",
+            "InProgress": {
+              "title": "Redefinindo adaptador",
+              "body": "Seu adaptador está sendo redefinido e reiniciado. Aguarde até que o processo seja concluído antes de fechar esta caixa de diálogo."
+            },
+            "Done": {
+              "title": "Redefinição do adaptador concluída",
+              "body": "Seu adaptador foi redefinido para as configurações de fábrica e foi reiniciado! Agora você pode fechar esta caixa de diálogo."
+            }
+          },
+          "route_statistics": {
+            "protocol": {
+              "label": "Protocolo",
+              "tooltip": "O protocolo desta rota",
+              "protocol_data_rate": {
+                "ZWave_9k6": "Z-Wave",
+                "ZWave_40k": "Z-Wave",
+                "ZWave_100k": "Z-Wave",
+                "LongRange_100k": "Z-Wave long range"
+              }
+            },
+            "data_rate": {
+              "label": "Taxa de dados",
+              "tooltip": "A taxa de dados utilizada nesta rota",
+              "protocol_data_rate": {
+                "ZWave_9k6": "9,6 kbps",
+                "ZWave_40k": "40 kbps",
+                "ZWave_100k": "100 kbps",
+                "LongRange_100k": "100 kbps"
+              }
+            },
+            "repeaters": {
+              "label": "Repetidores + RSSI",
+              "tooltip": "Quais nós atuam como repetidores para esta rota e seus RSSI",
+              "repeaters": "Dispositivo repetidor",
+              "rssi": "RSSI",
+              "direct": "Nenhum, conexão direta"
+            },
+            "rssi": {
+              "label": "RSSI",
+              "tooltip": "O RSSI do quadro ACK recebido pelo adaptador"
+            },
+            "route_failed_between": {
+              "label": "Rota falhou entre",
+              "tooltip": "Os nós entre os quais a transmissão falhou mais recentemente",
+              "not_applicable": "N/A"
+            }
+          },
+          "network_status": {
+            "online": "Online",
+            "offline": "Offline",
+            "online_named": "{name} online",
+            "offline_named": "{name} offline"
+          },
+          "remove_node": {
+            "title": "Remover dispositivo",
+            "introduction": "Há duas maneiras de remover um dispositivo da sua rede Z-Wave, dependendo do estado do dispositivo. Se o dispositivo estiver funcionando, você pode removê-lo seguindo as instruções que vieram com ele para colocá-lo no modo de exclusão. Se o dispositivo não estiver disponível, você poderá forçar a remoção dele da rede.",
+            "exclusion_intro": "Útil quando um dispositivo está preso em outra rede e precisa ser excluído antes de poder ser incluído novamente.",
+            "failed_node_intro": "{name} não consegue se conectar à sua rede Z-Wave. Home Assistant pode forçar a remoção de um dispositivo para você. Após removê-lo, talvez seja necessário restaurar as configurações de fábrica do seu dispositivo.",
+            "menu_exclude_device": "Remover um dispositivo funcional",
+            "menu_remove_device": "Forçar a remoção de um dispositivo indisponível",
+            "start_exclusion": "Iniciar exclusão",
+            "cancel_exclusion": "Cancelar exclusão",
+            "ready_to_remove": "Pronto para remover o dispositivo.",
+            "follow_device_instructions": "Siga as orientações que vieram com o seu dispositivo.",
+            "trigger_device_exclusion": "Para acionar a exclusão no dispositivo:",
+            "removing_device": "Removendo o dispositivo",
+            "exclusion_failed": "Ocorreu um erro. Verifique os logs para obter mais informações.",
+            "exclusion_finished": "O dispositivo {id} foi removido da sua rede Z-Wave."
+          },
+          "reinterview_node": {
+            "title": "Reentrevistar um dispositivo Z-Wave",
+            "introduction": "Reentreviste um dispositivo na sua rede Z-Wave. Use este recurso se o seu dispositivo tiver funcionalidades ausentes ou incorretas.",
+            "battery_device_warning": "Você precisará acordar os dispositivos alimentados por bateria antes de iniciar a reentrevista. Consulte o manual do seu dispositivo para saber como acordá-lo.",
+            "run_in_background": "Você pode fechar esta caixa de diálogo; a entrevista continuará em segundo plano.",
+            "start_reinterview": "Iniciar reentrevista",
+            "in_progress": "O dispositivo está sendo entrevistado. Isso pode levar algum tempo.",
+            "interview_failed": "A entrevista do dispositivo falhou. Informações adicionais podem estar disponíveis nos logs.",
+            "interview_complete": "Entrevista do dispositivo concluída."
+          },
+          "rebuild_node_routes": {
+            "title": "Reconstruir rotas para um dispositivo Z-Wave",
+            "introduction": "Atribua novas rotas entre {device} e o adaptador. Isso pode ajudar com problemas de comunicação se você tiver movido o dispositivo ou o seu adaptador recentemente.",
+            "traffic_warning": "O processo de reconstrução de rotas gera uma grande quantidade de tráfego na rede Z-Wave. Isso pode fazer com que os dispositivos respondam lentamente (ou não respondam) enquanto a reconstrução estiver em andamento.",
+            "start_rebuilding_routes": "Reconstruir rotas para o dispositivo",
+            "rebuilding_routes_failed": "Não foi possível reconstruir as rotas de {device}.",
+            "rebuilding_routes_failed_check_logs": "Informações adicionais podem estar disponíveis nos logs.",
+            "rebuilding_routes_complete": "As rotas de {device} foram reconstruídas.",
+            "in_progress": "A reconstrução das rotas de {device} está em andamento.",
+            "routes_rebuild_in_progress": "Uma reconstrução das rotas de Z-Wave já está em andamento. Aguarde a conclusão antes de reconstruir rotas para um dispositivo individual."
+          },
+          "logs": {
+            "caption": "Registros",
+            "title": "Registros de Z-Wave",
+            "log_level": "Nível de registro",
+            "subscribed_to_logs": "Inscrito nos mensagens de registro de Z-Wave…",
+            "log_level_changed": "Nível de registro alterado para: {level}",
+            "download_logs": "Baixar registros"
+          },
+          "protocol_data_rate": {
+            "0": "Não especificado",
+            "1": "Z-Wave 9,6 kbps",
+            "2": "Z-Wave 40 kbps",
+            "3": "Z-Wave 100 kbps",
+            "4": "Long Range 100 kbps"
+          },
+          "picker": {
+            "title": "Selecionar rede Z-Wave",
+            "no_entries": "Nenhuma rede Z-Wave configurada. Configure primeiro a integração Z-Wave."
           }
         },
         "logs": {
@@ -6303,9 +6878,24 @@
           }
         },
         "entities": {
+          "caption": "Entidades",
+          "description": "Gerencie as entidades conhecidas",
           "picker": {
+            "header": "Entidades",
+            "introduction": "Home Assistant mantém um registro de todas as entidades que já viu e que podem ser identificadas de forma única. Cada uma dessas entidades receberá um ID de entidade reservado somente para ela.",
+            "introduction2": "Use o registro de entidades para substituir o nome, alterar o ID da entidade ou remover a entrada do Home Assistant.",
+            "search": "Pesquisar {number} {number,plural,one{entidade} many{entidades} other{entidades}}",
+            "unnamed_entity": "Entidade sem nome",
+            "filtering_by_config_entry": "Filtragem por entrada de configuração",
             "headers": {
+              "state_icon": "Ícone de estado",
+              "entity": "Entidade",
+              "device": "Dispositivo",
               "integration": "Integração",
+              "disabled_by": "Desativado por",
+              "status": "Status",
+              "domain": "Domínio",
+              "availability": "Disponibilidade",
               "visibility": "Visibilidade",
               "enabled": "Habilitado"
             },
@@ -6313,177 +6903,845 @@
               "available": "Disponível",
               "unavailable": "Indisponível",
               "enabled": "Habilitado",
-              "disabled": "Desabilitado"
+              "disabled": "Desabilitado",
+              "visible": "Visível",
+              "hidden": "Oculta",
+              "not_provided": "Não fornecido",
+              "unmanageable": "Não gerenciável"
+            },
+            "selected": "{number} selecionado",
+            "enable_selected": {
+              "button": "Ativar selecionados",
+              "confirm_title": "Quer ativar {number} {number,plural,one{entidade} many{entidades} other{entidades}}?",
+              "confirm_text": "Isso os tornará disponíveis no Home Assistant novamente, se estiverem desativados agora."
+            },
+            "disable_selected": {
+              "button": "Desativar selecionados",
+              "confirm_title": "Quer desativar {number} {number,plural,one{entidade} many{entidades} other{entidades}}?",
+              "confirm_text": "As entidades desativadas não serão adicionadas ao Home Assistant."
+            },
+            "restore_entity_id_selected": {
+              "button": "Recriar IDs de entidade dos selecionados",
+              "confirm_title": "Recriar IDs de entidade?",
+              "confirm_text": "Tem certeza de que quer alterar os IDs de entidade dessas entidades? Você terá de alterar seus painéis, automações e scripts para usar os novos IDs de entidade.",
+              "changes": "Os seguintes IDs de entidade serão atualizados:"
+            },
+            "delete_selected": {
+              "button": "Excluir selecionados",
+              "confirm_title": "Excluir as entidades selecionadas?",
+              "confirm_text": "Tem certeza de que quer excluir as entidades?\n\nRemova-as do seu painel e das suas automações, se elas incluírem essas entidades.",
+              "confirm_partly_text": "Você só pode excluir {deletable} das {selected} entidades. As outras exigem que a integração pare de fornecê-las e, às vezes, é necessário reiniciar o Home Assistant. Tem certeza de que quer excluir as entidades que podem ser excluídas?\n\nRemova-as do seu painel e das suas automações, se elas incluírem essas entidades."
+            },
+            "hide_selected": {
+              "button": "Ocultar selecionados",
+              "confirm_title": "Quer ocultar {number} {number,plural,one{entidade} many{entidades} other{entidades}}?",
+              "confirm": "As entidades ocultas não serão exibidas no seu painel. O histórico delas ainda será acompanhado, e você ainda poderá interagir com elas por meio de ações."
+            },
+            "unhide_selected": {
+              "button": "Exibir selecionados"
             }
           }
         },
         "person": {
           "caption": "Pessoas",
+          "introduction": "Gerencie as pessoas reconhecidas pelo Home Assistant e controle o acesso delas.",
+          "note_about_persons_configured_in_yaml": "As pessoas configuradas por meio do configuration.yaml não podem ser editadas pela interface.",
+          "learn_more": "Saiba mais sobre pessoas",
+          "no_persons_created_yet": "Parece que você ainda não adicionou nenhuma pessoa.",
+          "create_person": "Criar pessoa",
+          "add_person": "Adicionar pessoa",
           "confirm_delete_title": "Excluir {name}?",
+          "confirm_delete_text": "Essa pessoa será excluída permanentemente, e todos os dispositivos pertencentes a ela ficarão sem atribuição.",
+          "person_not_found_title": "Pessoa não encontrada",
+          "person_not_found": "Não conseguimos encontrar a pessoa que você estava tentando editar.",
           "detail": {
+            "new_person": "Adicionar pessoa",
             "name": "Nome",
+            "name_error_msg": "O nome é obrigatório",
+            "linked_user": "Usuário vinculado",
+            "device_tracker_intro": "Selecione os dispositivos que pertencem a essa pessoa",
+            "no_device_tracker_available_intro": "Quando você tiver dispositivos que indiquem a presença de uma pessoa, poderá atribuí-los a uma pessoa aqui. Você pode adicionar seu primeiro dispositivo incluindo uma integração de detecção de presença na página de integrações.",
+            "link_presence_detection_integrations": "Integrações de detecção de presença",
+            "link_integrations_page": "Página de integrações",
+            "device_tracker_picked": "Acompanhar dispositivo",
+            "device_tracker_pick": "Escolha o dispositivo a ser acompanhado",
             "delete": "Excluir",
-            "update": "Atualizar"
+            "update": "Atualizar",
+            "confirm_delete_user_title": "Excluir conta de usuário",
+            "confirm_delete_user_text": "A conta de usuário de '‘{name}’' será excluída permanentemente. Você ainda poderá acompanhar o usuário, mas a pessoa não conseguirá mais fazer login.",
+            "allow_login": "Permitir login",
+            "allow_login_description": "Permitir acesso com nome de usuário e senha.",
+            "select_user": "Selecionar conta de usuário",
+            "create_new_user": "Criar um novo nome de usuário"
           }
         },
         "zone": {
           "caption": "Zonas",
+          "description": "Gerencie as zonas nas quais deseja acompanhar pessoas",
+          "introduction": "As zonas permitem especificar determinadas regiões na Terra. Quando uma pessoa está dentro de uma zona, o estado receberá o nome da zona. As zonas também podem ser usadas como gatilho ou condição nas configurações de automação.",
+          "no_zones_created_yet": "Parece que você ainda não criou nenhuma zona.",
+          "create_zone": "Criar zona",
+          "confirm_delete": "Tem certeza de que deseja excluir esta zona?",
+          "can_not_edit": "Não foi possível editar a zona",
+          "configured_in_yaml": "Zonas configuradas por meio de configuration.yaml não podem ser editadas pela interface.",
           "detail": {
+            "new_zone": "Nova zona",
             "name": "Nome",
+            "icon": "Ícone",
+            "icon_error_msg": "O ícone deve estar no formato ''prefix:iconname'', por exemplo: ''mdi:home''",
+            "location": "Localização no mapa",
+            "radius": "Raio",
+            "latitude": "Latitude",
+            "longitude": "Longitude",
+            "passive": "Passiva",
+            "passive_note": "Zonas passivas ficam ocultas no frontend e não são exibidas como localização de pessoas ou rastreadores de dispositivos. Isso é útil se você quiser usá-las apenas para automações.",
+            "required_error_msg": "Este campo é obrigatório",
             "delete": "Excluir",
             "create": "Criar",
             "update": "Atualizar"
-          }
+          },
+          "core_location_dialog": "Localização de Home Assistant"
         },
         "integrations": {
           "caption": "Integrações",
+          "description": "Gerencie integrações com serviços ou dispositivos",
+          "integration": "integração",
+          "discovered": "Descoberta",
+          "discovered_devices": "{count,plural,one{# dispositivo descoberto} many{# dispositivos descobertos} other{# dispositivos descobertos}}",
+          "manage_discovered": "Gerenciar dispositivos descobertos",
+          "manage_discovered_description": "Ignorar ou configurar dispositivos descobertos anteriormente",
           "disabled": "Desabilitado",
+          "available_integrations": "Integrações disponíveis",
+          "new_flow": "Configurar outra instância de {integration}",
+          "attention": "Atenção necessária",
           "configured": "Configurado",
+          "new": "Selecionar marca",
+          "confirm_new": "Você quer configurar {integration}?",
+          "add_integration": "Adicionar integração",
+          "no_integrations": "Parece que você ainda não configurou nenhuma integração. Pressione o botão abaixo para adicionar sua primeira integração!",
+          "no_disabled_integrations": "Nenhuma integração desativada",
+          "no_ignored_integrations": "Nenhuma integração ignorada",
+          "note_about_integrations": "Nenhuma integração correspondeu à sua pesquisa; a integração que você quer configurar pode ainda não estar disponível para configuração pela interface.",
+          "note_about_website_reference": "Mais estão disponíveis no ",
+          "home_assistant_website": "site de Home Assistant",
+          "reconfigure": "Reconfigurar",
+          "none": "Nada configurado ainda",
+          "none_found": "Nenhuma integração encontrada",
+          "none_found_detail": "Ajuste seus critérios de pesquisa.",
+          "integration_not_found": "Integração não encontrada.",
+          "details": "Detalhes da integração",
+          "rename_dialog": "Edite o nome desta entrada de configuração",
+          "rename_input_label": "Nome da entrada",
+          "search": "Pesquisar integrações",
+          "search_brand": "Pesquisar um nome de marca",
+          "search_helper": "Pesquisar um assistente",
+          "add_zwave_js_device": "Adicionar dispositivo Z-Wave",
+          "add_zha_device": "Adicionar dispositivo Zigbee",
+          "add_matter_device": "Adicionar dispositivo Matter",
+          "what_device_type": "Que tipo de dispositivo é esse?",
+          "what_to_add": "O que você quer adicionar?",
+          "confirm_add_discovered": "Quer adicionar estes dispositivos descobertos?",
           "config_entry": {
+            "devices": "{count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+            "entities": "{count} {count,plural,one{entidade} many{entidades} other{entidades}}",
+            "services": "{count} {count,plural,one{serviço} many{serviços} other{serviços}}",
+            "entries": "{count} {count,plural,one{entrada} many{entradas} other{entradas}}",
+            "no_devices_or_entities": "Nenhum dispositivo ou entidade",
+            "devices_without_subentry": "Dispositivos que não pertencem a uma subentrada",
+            "copy": "Copiar ID da entrada",
             "rename": "Renomear",
+            "device": {
+              "enable": "Ativar dispositivo",
+              "disable": "Desativar dispositivo",
+              "confirm_disable_title": "Desativar dispositivo?",
+              "confirm_disable_message": "Tem certeza de que deseja desativar {name} e todas as suas entidades?",
+              "configure": "Configurar dispositivo",
+              "edit": "Editar dispositivo",
+              "delete": "Remover dispositivo"
+            },
             "configure": "Configurar",
+            "system_options": "Opções do sistema",
             "documentation": "Documentação",
+            "download_diagnostics": "Baixar diagnósticos",
+            "disable_debug_logging": "Desativar registro de depuração",
+            "known_issues": "Problemas conhecidos",
             "delete": "Excluir",
+            "delete_confirm_title": "Excluir {title}?",
+            "delete_confirm_text": "Seus dispositivos e entidades serão excluídos permanentemente.",
+            "enable_debug_logging": "Ativar registro de depuração",
+            "reconfigure": "Reconfigurar",
             "reload": "Recarregar",
+            "restart_confirm": "Reinicie Home Assistant para concluir a remoção desta integração",
+            "reload_confirm": "A integração foi recarregada",
+            "reload_restart_confirm": "Reinicie Home Assistant para concluir o recarregamento desta integração",
+            "disable_restart_confirm": "Reinicie Home Assistant para concluir a desativação desta integração",
+            "enable_restart_confirm": "Reinicie Home Assistant para concluir a ativação desta integração",
+            "disable_confirm_title": "Desativar {title}?",
+            "disable_confirm_text": "Seus dispositivos e entidades serão desativados.",
+            "disable_error": "Falha ao ativar ou desativar a integração",
+            "manuf": "por {manufacturer}",
+            "via": "Conectado por",
+            "part_of": "Parte de",
+            "firmware": "Firmware: {version}",
+            "hardware": "Hardware: {version}",
             "version": "Versão {version}",
+            "serial_number": "Número de série: {serial_number}",
+            "unnamed_entry": "Entrada sem nome",
+            "unknown_via_device": "Dispositivo desconhecido",
+            "area": "Em {area}",
+            "no_area": "Sem área",
+            "check_the_logs": "Verifique os logs",
+            "custom_integration": "Integração personalizada",
+            "helper": "Auxiliar",
+            "legacy_integration": "Integração legada",
+            "custom_overwrites_core": "Integração personalizada que substitui um componente do Core",
+            "depends_on_cloud": "Requer Internet",
+            "yaml_only": "Esta integração não pode ser configurada pela interface",
+            "no_config_flow": "Esta integração não foi configurada pela interface",
+            "disabled_polling": "Sondagem automática para dados atualizados desativada",
+            "debug_logging_enabled": "Registro de depuração ativado",
+            "debug_logging_enabled_description": "Detalhes adicionais desta integração estão sendo gravados nos logs. Reproduza o problema e depois desative isso. Se os downloads de arquivos de log estiverem disponíveis, Home Assistant baixará o log para o seu relatório de problema. Deixar ativado pode deixar o Home Assistant mais lento e encher os logs.",
+            "show_logs": "Mostrar logs",
             "state": {
               "loaded": "Carregado.",
+              "setup_error": "Falha na configuração",
+              "migration_error": "Erro de migração",
+              "setup_retry": "Configuração falhou; tentando novamente",
               "not_loaded": "Não carregado.",
-              "setup_in_progress": "Inicializando"
+              "failed_unload": "Falha ao descarregar",
+              "setup_in_progress": "Inicializando",
+              "unload_in_progress": "Descarregando"
             },
             "not_loaded": "Não carregado.",
             "setup_in_progress": "Inicializando",
             "disable": {
-              "disabled": "Desabilitado"
+              "disabled": "Desabilitado",
+              "disabled_cause": "Desativado por {cause}",
+              "disabled_by": {
+                "user": "usuário",
+                "integration": "integração",
+                "device": "dispositivo"
+              }
+            },
+            "open_configuration_url": "Acessar dispositivo",
+            "bronze_quality": "Qualidade bronze",
+            "silver_quality": "Qualidade prata",
+            "gold_quality": "Qualidade ouro",
+            "platinum_quality": "Qualidade platina",
+            "application_credentials": {
+              "delete_title": "Credenciais de aplicativo",
+              "delete_prompt": "Também deseja excluir as credenciais de aplicativo desta integração?",
+              "delete_detail": "Se as excluir, será necessário inserir as credenciais ao configurar a integração novamente. Se mantê-las, elas serão usadas automaticamente ao configurar a integração novamente ou poderão ser acessadas no menu Credenciais de aplicativo.",
+              "delete_error_title": "Falha ao excluir as credenciais de aplicativo",
+              "dismiss": "Manter",
+              "learn_more": "Saiba mais sobre as credenciais de aplicativo"
+            },
+            "marketplace_uninstall": {
+              "title": "Também deseja desinstalar {name}?",
+              "text": "{name} veio do Marketplace. Seus arquivos permanecerão no seu sistema, e o Marketplace continuará verificando atualizações até você desinstalá-lo.",
+              "confirm": "Desinstalar",
+              "dismiss": "Manter",
+              "failed": "Falha na desinstalação. Verifique os logs do Home Assistant para obter detalhes."
+            },
+            "live_log": {
+              "title": "Log ao vivo",
+              "waiting": "Aguardando mensagens de log de {integration}…",
+              "unsupported": "Esta versão do Home Assistant não consegue transmitir o log.",
+              "no_matches": "Nenhuma linha de log corresponde à pesquisa"
             }
           },
           "configure": "Configurar",
           "disable": {
+            "show_disabled": "Mostrar integrações desativadas",
+            "disabled_integrations": "{number} desativada",
             "show": "Mostrar"
           },
           "integration_page": {
+            "entries": "Entradas da integração",
+            "entries_device": "Dispositivos",
+            "entries_hub": "Hubs",
             "entries_service": "Serviços",
+            "entries_helper": "Auxiliares",
+            "entries_hardware": "Hardware",
+            "no_entries": "Nenhuma entrada",
+            "yaml_entry": "Esta integração não foi configurada pela interface, você a configurou no YAML ou ela é uma dependência configurada por outra integração. Se quiser configurá-la, será preciso fazer isso no seu arquivo configuration.yaml.",
             "attention_entries": "Precisa de atenção",
-            "add_entry": "Adicionar entrada"
+            "add_entry": "Adicionar entrada",
+            "add_device": "Adicionar dispositivo",
+            "add_hub": "Adicionar hub",
+            "add_service": "Adicionar serviço",
+            "add_helper": "Adicionar auxiliar",
+            "add_hardware": "Adicionar hardware"
           },
           "config_flow": {
             "success": "Sucesso",
+            "device_created": "Nomear e atribuir",
+            "device_name": "Nome do dispositivo",
+            "aborted": "Abortado",
             "close": "Fechar",
+            "finish": "Concluir",
+            "finish_skip": "Pular e concluir",
+            "submit": "Enviar",
             "next": "Próximo",
             "preview": "Visualizar",
+            "yaml_only_title": "Esta integração não pode ser adicionada pela interface",
+            "yaml_only": "Você pode adicionar esta integração incluindo-a no seu ''configuration.yaml''. Consulte a documentação para mais informações.",
+            "open_documentation": "Abrir documentação",
+            "no_config_flow": "Esta integração não oferece suporte a configuração pela interface. Se você seguiu este link do site do Home Assistant, certifique-se de estar executando a versão mais recente do Home Assistant.",
+            "not_all_required_fields": "Nem todos os campos obrigatórios foram preenchidos.",
+            "error_saving_device": "Erro ao atualizar o dispositivo: {error}",
+            "error_saving_entity": "Erro ao atualizar a entidade: {error}",
+            "created_config": "Configuração criada para {name}.",
             "error": "Erro",
-            "proceed": "Continuar"
+            "could_not_load": "Não foi possível carregar o fluxo de configuração",
+            "not_loaded": "Não foi possível carregar a integração; tente reiniciar o Home Assistant.",
+            "supported_brand_flow": "O suporte a dispositivos {supported_brand} é fornecido por {flow_domain_name}. Deseja continuar?",
+            "missing_zwave_zigbee_title": "{integration} não está configurado",
+            "missing_zwave_zigbee": "Para adicionar um dispositivo {brand}, primeiro você precisa de {supported_hardware_link} e da integração {integration} configurada. Se já tiver o hardware, pode prosseguir com a configuração de {integration}.",
+            "missing_matter": "Para adicionar um dispositivo {brand}, primeiro você precisa da integração {integration} e de {supported_hardware_link}. Quer prosseguir com a configuração de {integration}?",
+            "supported_hardware": "hardware compatível",
+            "proceed": "Continuar",
+            "single_config_entry_title": "Esta integração permite apenas uma configuração",
+            "show_integration": "Mostrar integração",
+            "single_config_entry": "{integration_name} suporta apenas uma configuração. Não é necessário adicionar outras.",
+            "external_step": {
+              "description": "Esta etapa exige que você acesse um site externo para ser concluída.",
+              "open_site": "Abrir site"
+            },
+            "loading": {
+              "loading_flow": "Aguarde, iniciando o assistente de configuração para {integration}",
+              "loading_step": "Carregando a próxima etapa para {integration}",
+              "fallback_title": "a integração"
+            }
+          },
+          "ignore": {
+            "ignore": "Ignorar",
+            "confirm_ignore_title": "Ignorar a descoberta de {name}?",
+            "confirm_ignore": "Tem certeza de que não quer configurar esta integração? Você pode desfazer isso selecionando 'Mostrar integrações ignoradas' no menu de opções adicionais no canto superior direito.",
+            "show_ignored": "Mostrar integrações ignoradas",
+            "ignored": "Ignorado",
+            "confirm_delete_ignore_title": "Parar de ignorar {name}?",
+            "confirm_delete_ignore": "Isso fará com que a integração apareça novamente nas suas integrações descobertas quando for descoberta. Pode ser necessário reiniciar ou pode levar algum tempo.",
+            "stop_ignore": "Parar de ignorar"
           }
         },
         "application_credentials": {
+          "caption": "Credenciais de aplicativo",
+          "description": "Gerencie as credenciais de aplicativo OAuth usadas pelas integrações",
           "editor": {
+            "caption": "Adicionar credenciais de aplicativo",
+            "description": "O OAuth é usado para conceder ao Home Assistant acesso delegado seguro a informações em outros sites, sem revelar suas credenciais pessoais.",
+            "missing_credentials": "A configuração de {integration} exige a configuração das credenciais de aplicativo.",
+            "missing_credentials_domain_link": "Ver documentação do {integration}",
+            "view_documentation": "Ver documentação das credenciais de aplicativo",
             "add": "Adicionar",
             "domain": "Integração",
             "name": "Nome",
-            "client_id": "ID do cliente OAuth"
+            "client_id": "ID do cliente OAuth",
+            "client_id_helper": "Identificador público do aplicativo OAuth",
+            "client_secret": "Segredo do cliente OAuth",
+            "client_secret_helper": "Segredo do aplicativo OAuth"
           },
           "picker": {
+            "add_application_credential": "Adicionar credencial de aplicativo",
             "headers": {
               "name": "Nome",
               "client_id": "ID do cliente OAuth",
               "application": "Integração"
+            },
+            "selected": "{number} selecionado",
+            "load_failed": "Ocorreu um erro desconhecido ao carregar as credenciais de aplicativo.",
+            "remove": {
+              "button": "Excluir credencial de aplicativo",
+              "confirm_title": "Excluir credencial de aplicativo?"
+            },
+            "remove_selected": {
+              "button": "Excluir selecionados",
+              "confirm_title": "Quer excluir {number} {number,plural,one{credencial} many{credenciais} other{credenciais}}?",
+              "confirm_text": "Credenciais de aplicativo em uso por uma integração podem não ser excluídas.",
+              "error_title": "Falha ao excluir credenciais de aplicativo"
             }
           }
         },
         "mqtt": {
-          "publish": "Publicar"
+          "title": "MQTT",
+          "option_flow": "Opções de MQTT",
+          "option_flow_description": "Definir opções de descoberta",
+          "config_flow": "Conexão",
+          "config_flow_description": "Configurações da conexão com o broker",
+          "not_configured_title": "MQTT não está configurado",
+          "not_configured_description": "Conecte Home Assistant a um broker MQTT para publicar e escutar mensagens.",
+          "set_up": "Configurar MQTT",
+          "status_online": "Online",
+          "status_offline": "Offline",
+          "my_network_title": "Minha rede",
+          "devices": "{count,plural,one{# dispositivo} many{# dispositivos} other{# dispositivos}}",
+          "device_count": "{count,plural,one{# dispositivo} many{# dispositivos} other{# dispositivos}}",
+          "entity_count": "{count,plural,one{# entidade} many{# entidades} other{# entidades}}",
+          "description_publish": "Publicar um pacote",
+          "topic": "Tópico",
+          "payload": "Carga útil (modelo permitido)",
+          "publish": "Publicar",
+          "description_listen": "Escutar um tópico",
+          "json_formatting": "Formatar conteúdo JSON",
+          "listening_to": "Escutando",
+          "subscribe_to": "Tópico para assinar",
+          "start_listening": "Iniciar escuta",
+          "stop_listening": "Parar escuta",
+          "message_received": "Mensagem {id} recebida em {topic} às {time}:",
+          "qos": "QoS",
+          "retain": "Reter"
         },
         "infrared": {
+          "title": "Infravermelho",
+          "status_online": "Online",
           "status_warning": "Aviso",
+          "status_offline": "Offline",
+          "devices_online_summary": "{online}/{total} dispositivos online",
+          "my_devices": "Meus dispositivos",
+          "devices_count": "{count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+          "devices_navigation": "Dispositivos",
           "name": "Nome",
           "type": "Tipo",
-          "last_used": "Último uso"
+          "last_used": "Último uso",
+          "no_devices": "Nenhum proxy de infravermelho encontrado"
         },
         "radio_frequency": {
+          "title": "Frequência de rádio",
+          "status_online": "Online",
+          "status_offline": "Offline",
+          "devices_online_summary": "{online}/{total} dispositivos online",
+          "devices_count": "{count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+          "no_devices": "Nenhum dispositivo de frequência de rádio encontrado",
+          "loading_error": "Falha ao carregar os dispositivos de frequência de rádio",
           "name": "Nome",
           "type": "Tipo",
-          "last_used": "Último uso"
+          "frequencies": "Frequências",
+          "last_used": "Último uso",
+          "devices_navigation": "Dispositivos"
         },
         "serial": {
+          "title": "Serial",
+          "status_ok": "Todas as portas conectadas",
+          "status_disconnected": "Portas desconectadas",
+          "status_summary": "{in_use}/{total} portas conectadas em uso",
+          "status_summary_disconnected": "{count} desconectado",
           "connected": "Conectado",
+          "connected_description": "Essas portas são usadas por pelo menos uma integração ou aplicativo.",
           "available": "Disponível",
+          "available_description": "Essas portas estão conectadas, mas não são usadas por nenhuma integração ou aplicativo.",
           "disconnected": "Desconectado",
+          "disconnected_description": "Essas portas são usadas por uma integração ou aplicativo, mas atualmente não estão conectadas.",
+          "no_ports": "Nenhuma porta serial encontrada",
+          "loading_error": "Falha ao carregar as portas serial",
+          "serial_number": "S/N: {serial_number}",
+          "consumer_not_running": "{name} (não está em execução)",
+          "can_be_used_with": "Pode ser usado com {integrations}",
+          "discovered_by": "Descoberto por {integration}; configure-o",
+          "used_by_modbus": "Usado pelo Modbus",
+          "port_information": "Informações da porta",
           "fields": {
-            "description": "Descrição"
+            "device": "Dispositivo",
+            "resolved_device": "Dispositivo resolvido",
+            "description": "Descrição",
+            "manufacturer": "Fabricante",
+            "interface_description": "Descrição da interface",
+            "interface_number": "Número da interface",
+            "serial_number": "Número de série",
+            "vid": "ID do fornecedor",
+            "pid": "ID do produto",
+            "bcd_device": "Revisão do dispositivo"
           }
         },
         "modbus": {
+          "title": "Modbus",
+          "status_summary": "{units,plural,one{# unidade} many{# unidades} other{# unidades}} em {total,plural,one{# conexão} many{# conexões} other{# conexões}}",
           "connections": "Conexões",
+          "connections_description": "Cada integração que se comunica com um dispositivo Modbus compartilha uma única conexão com ele. Um hub configurado em YAML mantém uma conexão própria.",
+          "configured_in_yaml": "Configurado em YAML",
           "state_connected": "Conectado",
           "state_not_connected": "Não conectado",
           "state_open": "Aberto",
-          "state_closed": "Fechado"
+          "state_closed": "Fechado",
+          "no_connections": "Nenhuma conexão Modbus",
+          "no_connections_description": "Uma conexão é aberta assim que uma integração começa a se comunicar com um dispositivo Modbus.",
+          "loading_error": "Falha ao carregar as conexões Modbus",
+          "units": "{count,plural,one{Unidade {ids}} many{Unidades {ids}} other{Unidades {ids}}}",
+          "view_serial_port": "Exibir esta porta em Serial",
+          "transport": {
+            "tcp": "TCP",
+            "udp": "UDP",
+            "serial": "Serial"
+          }
         },
         "thread": {
-          "more_info": "Mais informações"
+          "other_networks": "Outras redes",
+          "my_network": "Rede preferida",
+          "no_preferred_network": "Você ainda não tem uma rede preferida.",
+          "more_info": "Mais informações",
+          "add_open_thread_border_router": "Adicionar um roteador de borda OpenThread",
+          "reset_border_router": "Redefinir roteador de borda",
+          "add_to_my_network": "Adicionar à rede preferida",
+          "default_router_not_found": "Não foi possível encontrar o roteador de borda usado para as credenciais de Android + iOS desta rede.",
+          "default_router": "Usado para credenciais de Android + iOS",
+          "set_default_router": "Usar roteador para credenciais de Android + iOS",
+          "no_routers_otbr_network": "Nenhum roteador de borda encontrado. Verifique se o seu roteador de borda está configurado corretamente ou redefina-o para as configurações de fábrica.",
+          "add_dataset_from_tlv": "Adicionar conjunto de dados a partir de TLV",
+          "add_dataset": "Adicionar conjunto de dados Thread",
+          "add_dataset_label": "TLV do conjunto de dados operacional",
+          "add_dataset_button": "Adicionar conjunto de dados",
+          "confirm_reset_border_router": "Redefinir roteador de borda?",
+          "confirm_reset_border_router_text": "Home Assistant criará uma nova rede Thread. Todos os dispositivos que atualmente estão associados a esta rede Thread Home Assistant precisarão ser associados novamente.",
+          "confirm_set_dataset_border_router": "Reconfigurar roteador de borda?",
+          "confirm_set_dataset_border_router_text": "Home Assistant se associará a uma rede Thread existente. Todos os dispositivos que atualmente estão associados a esta rede Thread Home Assistant precisarão ser associados novamente.",
+          "otbr_config_failed": "Falha ao configurar o roteador de borda",
+          "confirm_delete_dataset": "Excluir conjunto de dados {name}?",
+          "confirm_delete_dataset_text": "Esta rede será removida de Home Assistant.",
+          "no_border_routers": "Nenhum roteador de borda encontrado",
+          "no_preferred_router": "Nenhum roteador de borda preferencial definido",
+          "border_routers": "{count} roteador {count,plural,one{de borda} many{de borda} other{de borda}} de Thread",
+          "managed_by_home_assistant": "Gerenciado por Home Assistant",
+          "operational_dataset": "Conjunto de dados operacional",
+          "change_channel": "Alterar canal",
+          "change_channel_initiated_title": "Alteração de canal em andamento",
+          "change_channel_initiated_text": "A alteração de canal foi iniciada e será concluída em {delay} {delay,plural,one{minuto} many{minutos} other{minutos}}.",
+          "change_channel_invalid": "Canal inválido",
+          "change_channel_label": "Canal",
+          "change_channel_multiprotocol_enabled_title": "O adaptador Thread tem multiprotocolo habilitado",
+          "change_channel_multiprotocol_enabled_text": "Para alterar o canal quando o adaptador Thread tiver multiprotocolo habilitado, use o menu de configurações de hardware.",
+          "change_channel_range": "O canal deve estar no intervalo de 11 a 26",
+          "change_channel_text": "Iniciar uma alteração de canal para sua rede Thread Home Assistant deve ser feito com cautela. Alguns dispositivos Thread podem não migrar automaticamente para o novo canal e, se o novo canal estiver congestionado, seus dispositivos Thread poderão ficar indisponíveis intermitentemente. Alguns dispositivos poderão precisar ser reintegrados manualmente à sua rede Thread antes de aparecerem novamente em Home Assistant. Esta ação não pode ser desfeita (sem realizar outra alteração de canal).",
+          "thread_network_delete_credentials": "Excluir credenciais da rede Thread",
+          "thread_network_send_credentials_ha": "Enviar credenciais para Home Assistant",
+          "thread_network_send_credentials_ha_description": "Importar credenciais da rede Thread do seu telefone para Home Assistant. Use esta opção se você já tiver uma rede Thread configurada por meio de outra plataforma, como Apple Home ou Google Home.",
+          "thread_network_send_credentials_phone": "Enviar credenciais para o telefone",
+          "thread_network_send_credentials_phone_description": "Compartilhar as credenciais da sua rede Thread com o seu telefone, permitindo que ele comissione diretamente novos dispositivos Thread na sua rede.",
+          "thread_network_make_preferred": "Tornar rede preferencial",
+          "network_info": {
+            "title": "Informações da rede",
+            "description": "Visualizar detalhes do canal e do conjunto de dados",
+            "nav_label": "Informações da rede para {name}",
+            "network_name": "Nome da rede",
+            "channel": "Canal",
+            "pan_id": "ID PAN",
+            "extended_pan_id": "ID PAN estendido",
+            "dataset_id": "ID do conjunto de dados",
+            "otbr_url": "URL do roteador de borda OpenThread",
+            "active_dataset_tlvs": "TLVs do conjunto de dados ativo",
+            "loading_otbr": "Carregando detalhes do roteador de borda…",
+            "not_found": "Rede não encontrada"
+          }
         },
         "zeroconf": {
           "name": "Nome",
-          "type": "Tipo"
+          "type": "Tipo",
+          "port": "Porta",
+          "ip_addresses": "Endereços IP",
+          "properties": "Propriedades",
+          "discovery_information": "Informações de descoberta",
+          "copy_to_clipboard": "Copiar para a área de transferência",
+          "no_devices_found": "Nenhuma descoberta Zeroconf correspondente encontrada"
         },
         "zha": {
+          "add_device": "Adicionar dispositivo",
           "clusters": {
+            "header": "Clusters",
+            "change_cluster": "Alterar cluster",
+            "cluster_description": "ID do ponto de extremidade: {endpoint} · ID: {id} · Tipo: {type}",
+            "load_failed": "Falha ao carregar clusters",
+            "no_clusters": "Nenhum cluster encontrado",
             "tabs": {
+              "attributes": "Atributos",
               "commands": "Comandos"
             }
           },
           "common": {
+            "clusters": "Clusters",
+            "manufacturer_code_override": "Substituição do código do fabricante",
             "value": "Valor"
           },
           "configuration_page": {
+            "status_title": "status",
+            "status_online": "Online",
+            "status_offline": "Offline",
+            "devices": "{count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+            "devices_offline": "{count} offline",
+            "device_count": "{count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+            "entity_count": "{count} {count,plural,one{entidade} many{entidades} other{entidades}}",
+            "group_count": "{count} {count,plural,one{grupo} many{grupos} other{grupos}}",
+            "show_map": "Mostrar mapa",
+            "update_button": "Atualizar configuração",
+            "download_backup": "Baixar backup",
+            "download_backup_description": "Salvar a configuração da rede Zigbee em um arquivo",
             "download_backup_action": "Baixar",
+            "backup_failed": "Falha ao criar o backup",
+            "backup_incomplete_title": "Backup incompleto",
+            "backup_incomplete_text": "Um backup foi criado, mas está incompleto e não pode ser restaurado. Essa é uma limitação do firmware do seu adaptador.",
+            "migrate_radio": "Migrar adaptador",
+            "migrate_radio_description": "Mover sua rede Zigbee para um adaptador diferente",
+            "migrate_radio_action": "Migrar",
+            "group_members_assume_state_label": "Assumir estado do grupo",
+            "enable_identify_on_join_label": "Identificar ao entrar",
+            "default_light_transition_label": "Tempo de transição da luz",
+            "enhanced_light_transition_label": "Transição suave na ligação",
+            "light_transitioning_flag_label": "Evitar salto do controle deslizante durante transições",
+            "consider_unavailable_mains_label": "Considerar dispositivos alimentados pela rede elétrica indisponíveis após",
+            "consider_unavailable_battery_label": "Considerar dispositivos alimentados por bateria indisponíveis após",
+            "enable_mains_startup_polling_label": "Atualizar o estado dos dispositivos alimentados pela rede elétrica na inicialização",
+            "my_network_title": "Minha rede",
             "options_title": "Opções",
+            "options_description": "Configurar o comportamento dos dispositivos e os tempos limite da rede",
+            "network_info_title": "Informações da rede",
+            "network_info_description": "Visualizar detalhes do canal e do coordenador",
+            "backup_restore_title": "Backup e restauração",
+            "backup_restore_description_short": "Baixar ou migrar o backup da sua rede Zigbee",
+            "backup_restore_description": "Fazer backup ou restaurar seu adaptador Zigbee. O backup contém apenas as informações da sua rede.",
+            "group_members_assume_state_description": "O estado da entidade do grupo é baseado de forma otimista nos estados dos membros.",
+            "enable_identify_on_join_description": "Exibir um efeito de identificação nos dispositivos quando eles entrarem na rede",
+            "channel_description": "O canal Zigbee usado pela rede",
+            "default_light_transition_description": "Tempo de transição padrão para alterações de luz em segundos",
+            "enhanced_light_transition_description": "As luzes acendem suavemente diretamente na cor ou temperatura escolhidas, sem piscar brevemente com a configuração anterior",
+            "light_transitioning_flag_description": "Mantém o controle deslizante de brilho no nível escolhido durante os desvanecimentos das luzes, para que ele não pule",
+            "consider_unavailable_mains_description": "Quanto tempo aguardar antes de mostrar um dispositivo alimentado pela rede elétrica como indisponível quando ele parar de responder",
+            "consider_unavailable_battery_description": "Quanto tempo aguardar antes de mostrar um dispositivo alimentado por bateria como indisponível quando ele parar de responder",
+            "enable_mains_startup_polling_description": "Obter o estado atual dos dispositivos alimentados pela rede elétrica quando Home Assistant iniciar",
+            "channel_label": "Canal",
+            "radio_type": "Tipo de rádio",
+            "serial_port": "Porta serial",
+            "baudrate": "Taxa de baud",
             "custom_seconds": "Personalizado",
-            "timeout_custom": "Personalizado"
+            "timeout_30_min": "30 minutos{default}",
+            "timeout_1_hour": "1 hora{default}",
+            "timeout_2_hours": "2 horas{default}",
+            "timeout_6_hours": "6 horas{default}",
+            "timeout_12_hours": "12 horas{default}",
+            "timeout_24_hours": "24 horas{default}",
+            "timeout_default": "padrão",
+            "timeout_custom": "Personalizado",
+            "change_channel": "Alterar canal",
+            "channel_dialog": {
+              "title": "Aplicativo multiprotocolo em uso",
+              "text": "Zigbee e Thread compartilham o mesmo adaptador e devem usar o mesmo canal. Altere o canal de ambas as redes reconfigurando o multiprotocolo no menu de hardware."
+            }
           },
           "device_page": {
+            "heading": "Gerenciar dispositivo Zigbee",
+            "information": "Informações do dispositivo",
+            "ieee": "IEEE",
+            "nwk": "NWK",
+            "bindings_error": "Falha ao carregar as opções de vinculação",
+            "no_bindings": "Nenhum dispositivo ou grupo vinculável foi encontrado",
+            "not_found": "Dispositivo Zigbee não encontrado",
             "tabs": {
-              "signature": "Assinatura"
+              "clusters": "Clusters",
+              "bindings": "Vinculações",
+              "signature": "Assinatura",
+              "neighbors": "Vizinhos"
+            },
+            "tab_descriptions": {
+              "signature": "Visualize a assinatura bruta de Zigbee para este dispositivo.",
+              "neighbors": "Visualize os dispositivos Zigbee vizinhos relatados por este dispositivo."
             }
           },
           "device_pairing_card": {
-            "CONFIGURED_status_text": "Inicializando"
+            "PAIRED": "Dispositivo encontrado",
+            "PAIRED_status_text": "Iniciando entrevista",
+            "INTERVIEW_COMPLETE": "Entrevista concluída",
+            "INTERVIEW_COMPLETE_status_text": "Configurando",
+            "CONFIGURED": "Configuração concluída",
+            "CONFIGURED_status_text": "Inicializando",
+            "INITIALIZED": "Inicialização concluída",
+            "INITIALIZED_status_text": "O dispositivo está pronto para uso"
           },
           "visualization": {
+            "header": "Visualização de Zigbee",
+            "caption": "Visualização",
+            "refresh_topology": "Atualizar topologia",
+            "device": "Dispositivo",
+            "device_type": "Tipo de dispositivo",
+            "device_not_in_db": "O dispositivo não está em 'zigbee.db'",
             "area": "Área",
-            "coordinator": "Coordenador"
+            "coordinator": "Coordenador",
+            "router": "Roteador",
+            "end_device": "Dispositivo final",
+            "offline": "Off-line"
           },
           "neighbors": {
             "name": "Nome",
-            "depth": "Profundidade"
+            "lqi": "LQI",
+            "relationship": "Relação",
+            "depth": "Profundidade",
+            "load_failed": "Falha ao carregar vizinhos",
+            "no_neighbors": "Nenhum vizinho encontrado"
+          },
+          "add_device_page": {
+            "spinner": "Procurando dispositivos Zigbee…",
+            "pairing_mode": "Certifique-se de que seus dispositivos estejam no modo de emparelhamento. Consulte as instruções do seu dispositivo ou de {documentation_link} sobre como fazer isso.",
+            "pairing_mode_link": "a documentação",
+            "discovered_text": "Os dispositivos aparecerão aqui assim que forem descobertos.",
+            "no_devices_found": "Nenhum dispositivo foi encontrado. Certifique-se de que eles estejam no modo de emparelhamento e mantenha-os acordados enquanto Home Assistant estiver procurando.",
+            "search_again": "Procurar novamente"
+          },
+          "cluster_attributes": {
+            "header": "Atributos do cluster",
+            "introduction": "Visualize e edite os atributos do cluster.",
+            "attributes_of_cluster": "Atributos do cluster selecionado",
+            "read_zigbee_attribute": "Ler atributo",
+            "write_zigbee_attribute": "Escrever atributo"
+          },
+          "cluster_commands": {
+            "header": "Comandos do cluster",
+            "introduction": "Visualize e envie comandos do cluster.",
+            "commands_of_cluster": "Comandos do cluster selecionado",
+            "issue_zigbee_command": "Enviar comando Zigbee",
+            "help_command_dropdown": "Selecione um comando para interagir."
+          },
+          "network": {
+            "caption": "Zigbee"
+          },
+          "groups": {
+            "add_group": "Criar grupo",
+            "caption": "Grupos",
+            "groups": "Grupos",
+            "group_id": "ID do grupo",
+            "members": "Dispositivos",
+            "group_info": "Informações do grupo",
+            "group_details": "Aqui estão todos os detalhes do grupo Zigbee selecionado.",
+            "group_not_found": "Grupo não encontrado!",
+            "add_members": "Adicionar dispositivos",
+            "remove_members": "Remover dispositivos",
+            "removing_members": "Removendo dispositivos",
+            "no_members": "Este grupo não tem dispositivos",
+            "no_devices_found": "Nenhum dispositivo encontrado",
+            "no_devices_to_add": "Nenhum dispositivo para adicionar",
+            "no_entities": "Nenhuma entidade",
+            "entity_count": "{count} entidade",
+            "entity_count_plural": "{count} entidades",
+            "open_device": "Abrir dispositivo",
+            "create_group_details": "Insira os detalhes necessários para criar um novo grupo Zigbee",
+            "group_name_placeholder": "Nome do grupo",
+            "group_id_placeholder": "ID do grupo (opcional)",
+            "create_group": "Criar grupo",
+            "create": "Criar grupo",
+            "creating_group": "Criando grupo",
+            "delete": "Excluir grupo",
+            "endpoint": "Ponto de extremidade",
+            "associated_entities": "Entidades associadas",
+            "no_associated_entities": "Este ponto de extremidade não tem entidades associadas",
+            "load_failed": "Ocorreu um erro desconhecido ao carregar grupos."
+          },
+          "device_binding": {
+            "header": "Vinculação de dispositivo",
+            "introduction": "Vincule este dispositivo a outro dispositivo Zigbee ou desvincule-o.",
+            "bind": "Vincular",
+            "unbind": "Desvincular",
+            "picker_label": "Dispositivos vinculáveis"
+          },
+          "group_binding": {
+            "header": "Vinculação de grupo",
+            "introduction": "Vincule e desvincule grupos.",
+            "group_picker_label": "Grupos vinculáveis",
+            "group_picker_help": "Selecione um grupo para enviar um comando de vinculação.",
+            "cluster_selection_help": "Selecione clusters para vincular ao grupo selecionado.",
+            "bind_button_label": "Vincular grupo",
+            "unbind_button_label": "Desvincular grupo",
+            "bind_button_help": "Vincule o grupo selecionado aos clusters do dispositivo selecionado.",
+            "unbind_button_help": "Desvincule o grupo selecionado dos clusters do dispositivo selecionado."
+          },
+          "change_channel_dialog": {
+            "title": "Alterar canal do Zigbee",
+            "new_channel": "Novo canal",
+            "change_channel": "Alterar canal",
+            "migration_warning_title": "Recurso experimental",
+            "migration_warning": "A migração do canal do Zigbee é experimental e depende do suporte do dispositivo. Alguns dispositivos podem não ser migrados. Pode levar até uma hora para que todos os dispositivos compatíveis sejam atualizados.",
+            "description": "Altere o canal do Zigbee somente após reduzir outras interferências de 2,4 GHz, por exemplo, usando um cabo de extensão USB e mantendo o coordenador longe de dispositivos USB 3.0, SSDs e do Wi-Fi próximo.",
+            "smart_explanation": "Depois que sua configuração estiver otimizada, recomenda-se a opção Inteligente. Ela varre todos os canais do Zigbee e seleciona o melhor, mas altera o canal apenas uma vez e não troca automaticamente depois.",
+            "channel_has_been_changed": "Canal da rede alterado",
+            "devices_will_rejoin": "Os dispositivos se reconectarão à rede com o tempo. Isso pode levar alguns minutos.",
+            "channel_auto": "Inteligente"
           }
         },
         "matter": {
           "panel": {
+            "thread_panel": "Configurações do Thread",
+            "thread_panel_description": "Gerencie as configurações da rede Thread",
+            "add_device": "Adicionar dispositivo",
+            "status_online": "Online",
+            "status_offline": "Offline",
+            "devices_offline": "{count} offline",
+            "my_network_title": "Minha rede",
+            "devices": "{count,plural,one{# dispositivo} many{# dispositivos} other{# dispositivos}}",
+            "device_count": "{count,plural,one{# dispositivo} many{# dispositivos} other{# dispositivos}}",
+            "entity_count": "{count,plural,one{# entidade} many{# entidades} other{# entidades}}",
             "options_title": "Opções",
+            "options_description": "Adição de dispositivos e configurações de rede",
+            "mobile_app_commisioning": "Adicionar com o aplicativo Companion",
+            "mobile_app_commisioning_description": "Adicione um dispositivo escaneando seu código de configuração",
             "mobile_app_commisioning_action": "Iniciar",
+            "commission_device": "Adicionar manualmente",
+            "commission_device_description": "Adicione um dispositivo informando seu código de configuração",
             "commission_device_action": "Adicionar",
+            "add_shared_device": "Adicionar dispositivo compartilhado",
+            "add_shared_device_description": "Aceite um dispositivo compartilhado por outro controlador",
             "add_shared_device_action": "Adicionar",
+            "set_wifi_credentials": "Definir credenciais de Wi-Fi",
+            "set_wifi_credentials_description": "Defina as credenciais de Wi-Fi para os dispositivos Matter",
+            "set_wifi_credentials_action": "Definir",
+            "set_thread_credentials": "Definir credenciais do Thread",
+            "set_thread_credentials_description": "Defina o conjunto de dados de operação do Thread para os dispositivos Matter",
+            "set_thread_credentials_action": "Definir",
             "prompts": {
               "network_name": {
+                "title": "Nome da rede",
+                "input_label": "Nome da rede",
                 "confirm": "Continuar"
               },
               "passcode": {
-                "input_label": "Código"
+                "title": "Código de acesso",
+                "input_label": "Código",
+                "confirm": "Definir Wi-Fi"
               },
               "commission_device": {
+                "title": "Adicionar dispositivo",
                 "input_label": "Código",
                 "confirm": "Adicionar"
+              },
+              "add_shared_device": {
+                "title": "Adicionar dispositivo compartilhado",
+                "input_label": "PIN",
+                "confirm": "Aceitar dispositivo"
+              },
+              "set_thread": {
+                "title": "Definir operação do Thread",
+                "input_label": "Conjunto de dados",
+                "confirm": "Definir Thread"
               }
             }
           },
           "visualization": {
+            "header": "Visualização da rede",
+            "refresh_topology": "Atualizar topologia",
+            "border_router": "Roteador de borda",
+            "router": "Roteador",
+            "end_device": "Dispositivo final",
+            "wifi_ap": "Ponto de acesso Wi-Fi",
+            "offline": "Offline",
+            "online": "Online",
+            "unknown_device": "Dispositivo desconhecido",
+            "unknown_devices": "Dispositivos desconhecidos",
+            "node": "Nó {node_id}",
             "node_id": "ID do nó",
             "network": "Rede",
             "role": "Função",
+            "status": "Status",
+            "manufacturer": "Fabricante",
             "model": "Modelo",
             "area": "Área",
             "last_seen": "Última ocorrência",
+            "via_route_table": "Aprendido na tabela de roteamento",
+            "empty": "Ainda não há dados da topologia de rede disponíveis.",
+            "not_supported": "O servidor Matter conectado não oferece suporte à topologia de rede. Atualize seu servidor Matter para usar este recurso.",
+            "error_loading": "Falha ao carregar a topologia de rede: {error}",
             "strength": {
               "strong": "Forte",
               "medium": "Médio",
@@ -6492,19 +7750,52 @@
               "unknown": "Desconhecido"
             },
             "roles": {
-              "unassigned": "Não atribuído"
+              "leader": "Líder",
+              "router": "Roteador",
+              "reed": "Dispositivo final elegível para roteador",
+              "end_device": "Dispositivo final",
+              "sleepy_end_device": "Dispositivo final adormecido",
+              "unassigned": "Não atribuído",
+              "station": "Estação",
+              "ap": "Ponto de acesso"
             }
           },
           "device_info": {
-            "node_id": "ID do nó"
+            "matter_info": "Info de Matter",
+            "node_id": "ID do nó",
+            "network_type": "Tipo de rede",
+            "node_type": "Tipo de dispositivo",
+            "network_name": "Nome da rede",
+            "ip_adresses": "Endereço(s) IP",
+            "mac_address": "Endereço MAC",
+            "available": "Disponível?"
           },
           "network_type": {
+            "thread": "Thread",
+            "wifi": "Wi-Fi",
+            "ethernet": "Ethernet",
             "unknown": "Desconhecido"
           },
           "node_type": {
+            "end_device": "Dispositivo final",
+            "sleepy_end_device": "Dispositivo final adormecido",
+            "routing_end_device": "Dispositivo final de roteamento",
+            "bridge": "Ponte",
             "unknown": "Desconhecido"
           },
+          "device_actions": {
+            "reinterview_device": "Reentrevistar dispositivo",
+            "ping_device": "Fazer ping no dispositivo",
+            "open_commissioning_window": "Compartilhar dispositivo",
+            "manage_fabrics": "Gerenciar malhas",
+            "manage_lock": "Gerenciar acesso",
+            "view_thread_network": "Visualizar rede Thread"
+          },
           "open_commissioning_window": {
+            "title": "Compartilhar dispositivo",
+            "description": "Para continuar, selecione {startCommissioning}. Em seguida, o Home Assistant colocará seu dispositivo no modo de comissionamento, permitindo que ele seja emparelhado com outro controlador Matter.",
+            "prevent_misuse_description": "Observação: não pressione o botão físico de configuração no dispositivo, pois isso o redefinirá.",
+            "start_commissioning": "Compartilhar dispositivo",
             "copy_code": "Copiar código"
           },
           "lock": {
@@ -6530,6 +7821,34 @@
                 "auto": "Automático"
               }
             }
+          },
+          "manage_fabrics": {
+            "title": "Malhas conectadas",
+            "fabrics": "Gerencie as malhas que têm acesso a este dispositivo.",
+            "remove_fabric_confirm_header": "Remover a malha {fabric} do dispositivo?",
+            "remove_fabric_confirm_text": "Tem certeza de que deseja remover {fabric} do dispositivo? Após esta ação, você não poderá controlar/acessar o dispositivo a partir desse ecossistema/malha!",
+            "remove_fabric_failed_header": "Falha ao remover a malha {fabric}",
+            "remove_fabric_failed_text": "A ação não foi bem-sucedida; verifique os logs para obter mais informações."
+          },
+          "reinterview_node": {
+            "title": "Reentrevistar um dispositivo Matter",
+            "introduction": "Execute uma reentrevista completa de um dispositivo Matter. Use este recurso somente se o seu dispositivo tiver funcionalidades ausentes ou incorretas.",
+            "battery_device_warning": "Você precisará acordar os dispositivos alimentados por bateria antes de iniciar a reentrevista. Consulte o manual do seu dispositivo para saber como acordá-lo.",
+            "run_in_background": "Você pode fechar esta caixa de diálogo; a entrevista continuará em segundo plano.",
+            "start_reinterview": "Iniciar reentrevista",
+            "in_progress": "O dispositivo está sendo entrevistado. Isso pode levar algum tempo.",
+            "interview_failed": "A entrevista do dispositivo falhou. Informações adicionais podem estar disponíveis nos logs.",
+            "interview_complete": "Entrevista do dispositivo concluída."
+          },
+          "ping_node": {
+            "title": "Fazer ping em um dispositivo Matter",
+            "introduction": "Isso executa um ping (no lado do servidor) do seu dispositivo Matter em todos os seus endereços IP (conhecidos).",
+            "battery_device_warning": "Observe que, especialmente para dispositivos alimentados por bateria, isso pode levar algum tempo. Pode ser necessário acordar os dispositivos alimentados por bateria antes de iniciar o ping para acelerar o processo. Consulte o manual do seu dispositivo para saber como acordá-lo.",
+            "start_ping": "Iniciar ping",
+            "in_progress": "O dispositivo está tendo ping feito nele. Isso pode levar algum tempo.",
+            "ping_failed": "O ping do dispositivo falhou. Informações adicionais podem estar disponíveis nos logs.",
+            "ping_complete": "Ping do dispositivo concluído.",
+            "no_ip_found": "O ping do dispositivo falhou. Nenhum endereço IP encontrado para este dispositivo."
           }
         },
         "tips": {
@@ -6638,29 +7957,56 @@
           "invalid_url": "URL inválida"
         },
         "users": {
+          "caption": "Usuários",
+          "description": "Gerencie as contas de usuário do Home Assistant",
+          "users_privileges_note": "O recurso de grupos de usuários ainda está em desenvolvimento. O usuário não poderá administrar a instância pela interface. Ainda estamos auditando todos os pontos de extremidade da API de gerenciamento para garantir que eles limitem corretamente o acesso aos administradores.",
           "is_not_active": "Desabilitado",
+          "is_system": "Usuário do sistema",
+          "is_local": "Usuário local",
           "is_owner": "Proprietário",
           "picker": {
             "headers": {
+              "name": "Nome de exibição",
               "username": "Nome de usuário",
               "group": "Grupo",
               "system": "Sistema",
-              "is_active": "Ativo"
-            }
+              "is_active": "Ativo",
+              "local": "Local",
+              "icon": "Ícone"
+            },
+            "add_user": "Adicionar usuário",
+            "load_failed": "Ocorreu um erro desconhecido ao carregar os usuários."
           },
           "editor": {
+            "caption": "Visualizar usuário",
+            "name": "Nome de exibição",
             "username": "Nome de usuário",
             "password": "Senha",
             "change_password": "Alterar senha",
+            "change_username": "Alterar nome de usuário",
+            "activate_user": "Ativar usuário",
+            "deactivate_user": "Desativar usuário",
+            "delete_user": "Excluir usuário",
             "update_user": "Atualizar",
             "id": "ID",
             "owner": "Proprietário",
+            "admin": "Administrador",
+            "admin_description": "Os administradores podem gerenciar usuários, dispositivos, automações e painéis.",
             "group": "Grupo",
             "active": "Ativo",
-            "confirm_user_deletion_title": "Excluir {name}?"
+            "active_description": "Controla se o usuário pode fazer login",
+            "local_access_only": "Acesso local apenas",
+            "local_access_only_description": "Só pode fazer login a partir da rede local",
+            "system_generated": "Usuário do sistema",
+            "system_generated_read_only_users": "Os usuários do sistema não podem ser atualizados.",
+            "unnamed_user": "Usuário sem nome",
+            "confirm_user_deletion_title": "Excluir {name}?",
+            "confirm_user_deletion_text": "Este usuário será excluído permanentemente."
           },
           "add_user": {
+            "caption": "Adicionar usuário",
             "password": "Senha",
+            "password_confirm": "Confirmar senha",
             "password_not_match": "As senhas não coincidem",
             "local_only": "Apenas local",
             "create": "Criar"
@@ -6668,15 +8014,30 @@
           "change_password": {
             "caption": "Alterar senha",
             "new_password": "Nova senha",
+            "password_confirm": "Confirmar senha",
             "change": "Alterar",
-            "password_no_match": "As senhas não coincidem"
+            "password_no_match": "As senhas não coincidem",
+            "password_changed": "A senha foi alterada com sucesso."
           },
           "change_username": {
-            "change": "Alterar"
+            "caption": "Alterar nome de usuário",
+            "new_username": "Novo nome de usuário",
+            "change": "Alterar",
+            "username_changed": "O nome de usuário foi alterado com sucesso.",
+            "failed": "Falha ao alterar o nome de usuário"
           }
         },
         "ssdp": {
-          "name": "Nome"
+          "name": "Nome",
+          "ssdp_st": "Alvo de pesquisa (ST)",
+          "ssdp_location": "URL da descrição do dispositivo",
+          "ssdp_headers": "Cabeçalhos SSDP",
+          "upnp": "Plug and Play Universal (UPnP)",
+          "discovery_information": "Informações de descoberta",
+          "copy_to_clipboard": "Copiar para a área de transferência",
+          "no_devices_found": "Nenhuma descoberta SSDP/UPnP correspondente encontrada",
+          "show_raw_data": "Mostrar dados brutos",
+          "raw_data_title": "Dados brutos"
         },
         "storage": {
           "caption": "Armazenamento",
@@ -6713,6 +8074,16 @@
               }
             }
           }
+        },
+        "domains": {
+          "caption": "Domínios"
+        },
+        "dhcp": {
+          "title": "Descoberta DHCP",
+          "mac_address": "Endereço MAC",
+          "hostname": "Nome do host",
+          "ip_address": "Endereço IP",
+          "no_devices_found": "Nenhuma solicitação DHCP recente encontrada; nenhuma descoberta correspondente detectada"
         }
       },
       "app": {
