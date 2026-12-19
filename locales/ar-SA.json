@@ -7,7 +7,11 @@
       "loading": "جاري التحميل",
       "refresh": "تحديث",
       "cancel": "إلغاء",
+      "upload_file_too_large": "الملف المحمّل {name} كبير جدًا",
+      "upload_image_too_large": "الصورة المحمّلة {name} كبيرة جدًا",
+      "unknown_error": "خطأ غير معروف",
       "delete": "حذف",
+      "delete_all": "حذف الكل",
       "download": "تنزيل",
       "duplicate": "تكرار",
       "remove": "إزالة",
@@ -16,17 +20,23 @@
       "update": "تحديث",
       "hide": "إخفاء",
       "close": "إغلاق",
+      "dismiss_alert": "إغلاق التنبيه",
       "clear": "مسح",
+      "leave": "مغادرة",
+      "stay": "البقاء",
       "next": "التالي",
       "back": "العودة",
       "undo": "تراجع",
       "redo": "أعد المحاولة",
+      "move": "نقل",
       "save": "حفظ",
       "apply": "تطبيق",
       "add": "إضافة",
       "auto": "تلقائي",
       "create": "إنشاء",
       "edit": "تحرير",
+      "edit_item": "تعديل {name}",
+      "submit": "إرسال",
       "rename": "إعادة تسمية",
       "reset": "إعادة ضبط",
       "ok": "موافق",
@@ -35,28 +45,41 @@
       "not_now": "ليس الآن",
       "skip": "تخطي",
       "menu": "القائمة",
+      "overflow_menu": "قائمة التوسيع",
       "help": "مساعدة",
+      "successfully_saved": "تم الحفظ بنجاح",
+      "successfully_deleted": "تم الحذف بنجاح",
+      "deleting_failed": "فشل الحذف",
       "error_required": "مطلوب",
       "copied": "تم نسخه",
       "copied_clipboard": "تم نسخه إلى الحافظة",
       "name": "الاسم",
       "optional": "اختياري",
       "default": "افتراضي",
+      "dont_save": "عدم الحفظ",
       "copy": "نسخ",
       "show": "عرض",
       "replace": "استبدل",
+      "append": "إلحاق",
+      "supports_markdown": "يدعم {markdown_help_link}",
+      "markdown": "ماركداون",
       "none": "لا يوجد",
       "first": "الأولى",
       "last": "الأخيرة"
     },
     "components": {
       "safe_area_tool": {
+        "title": "منطقة آمنة",
         "top": "الأعلى",
         "presets": {
           "none": "لا يوجد",
           "portrait": "باتجاه عمودي",
           "landscape": "باتجاه أفقي"
-        }
+        },
+        "bottom": "أسفل",
+        "left": "يسار",
+        "right": "يمين",
+        "highlight": "تمييز"
       },
       "input": {
         "clear": "مسح",
@@ -65,35 +88,81 @@
       },
       "selectors": {
         "serial_port": {
+          "enter_manually": "إدخال يدوي",
+          "device_in_area": "{device}، {area}",
+          "used_by": "يستخدمه {integrations}",
           "type": {
-            "unnamed": "أخرى"
+            "recommended": "موصى به لـ {integration}",
+            "serial_proxy": "وكلاء تسلسليون",
+            "integration": "مقدّم من التكامل",
+            "usb": "يو إس بي",
+            "embedded": "مدمج",
+            "unnamed": "أخرى",
+            "not_recommended": "غير موصى به"
           }
         },
         "duration": {
-          "duration": "المدة"
+          "duration": "المدة",
+          "offset": {
+            "none": "لا إزاحة",
+            "before": "قبل",
+            "after": "بعد"
+          },
+          "summary": {
+            "offset_negative": "{duration} قبل",
+            "offset_positive": "{duration} بعد",
+            "signed_negative": "-{duration}",
+            "signed_positive": "+{duration}"
+          }
         },
         "period": {
           "periods": {
-            "none": "لا يوجد"
+            "none": "لا يوجد",
+            "tomorrow": "غدًا",
+            "next_week": "الأسبوع القادم",
+            "next_month": "الشهر القادم",
+            "next_7d": "الـ7 أيام القادمة",
+            "next_30d": "الـ30 يومًا القادمة"
           }
         },
         "selector": {
+          "options": "خيارات المحدد",
           "type": "نوع",
+          "multiple": "متعدد",
           "mode": "وضع",
           "types": {
             "action": "الإجراء",
             "area": "منطقة",
+            "attribute": "سمة",
+            "boolean": "قيمة منطقية",
+            "color_temp": "درجة حرارة اللون",
+            "condition": "شرط",
             "date": "التاريخ",
+            "datetime": "التاريخ والوقت",
+            "device": "جهاز",
             "duration": "المدة",
+            "entity": "كيان",
+            "icon": "أيقونة",
             "location": "الموقع",
+            "media": "وسائط",
             "number": "رقم",
+            "object": "كائن",
+            "color_rgb": "لون RGB",
             "select": "تحديد",
             "state": "الحالة",
             "target": "الهدف",
             "template": "القالب",
             "text": "نص",
             "theme": "اللون",
-            "time": "الوقت"
+            "time": "الوقت",
+            "manual": "إدخال يدوي"
+          },
+          "duration_mode": {
+            "options": {
+              "positive": "موجب فقط",
+              "signed": "موجب أو سالب",
+              "offset": "قبل أو بعد"
+            }
           }
         },
         "text": {
@@ -103,260 +172,695 @@
         "numeric_threshold": {
           "unit": "وحدة",
           "number": "رقم",
+          "entity": "كيان",
           "from": "من",
-          "to": "إلى"
+          "to": "إلى",
+          "row_label": {
+            "above": "أعلى من {value}",
+            "below": "أدنى من {value}",
+            "between": "بين {from} و{to}",
+            "outside": "خارج {from} و{to}"
+          },
+          "crossed": {
+            "type": "يتم التفعيل عندما تمر القيمة",
+            "above": "أعلى",
+            "below": "أدنى",
+            "between": "ضمن النطاق",
+            "outside": "خارج النطاق"
+          },
+          "changed": {
+            "type": "يتم التفعيل عندما تتغير القيمة",
+            "any": "أي تغيير",
+            "above": "أعلى",
+            "below": "أدنى",
+            "between": "ضمن النطاق",
+            "outside": "خارج النطاق"
+          },
+          "is": {
+            "type": "تحقق مما إذا كانت القيمة",
+            "above": "أعلى",
+            "below": "أدنى",
+            "between": "ضمن النطاق",
+            "outside": "خارج النطاق"
+          }
         },
         "automation_behavior": {
           "trigger": {
             "options": {
               "first": {
-                "label": "الأولى"
+                "label": "الأولى",
+                "row_label": "الأول من",
+                "description": "يتم التفعيل في المرة الأولى التي يتغير فيها أي هدف"
               },
               "all": {
-                "label": "الكل"
+                "label": "الكل",
+                "row_label": "كل من",
+                "description": "يتم التفعيل مرة واحدة بعد أن تتغير جميع الأهداف"
+              },
+              "each": {
+                "label": "كل",
+                "row_label": "كل من",
+                "description": "يتم التفعيل مرة واحدة لكل هدف يتغير"
               }
             }
           },
           "condition": {
             "options": {
               "any": {
-                "label": "أي"
+                "label": "أي",
+                "row_label": "أي من",
+                "description": "تكون القيمة صحيحة إذا طابق أي هدف الحالة المطلوبة"
               },
               "all": {
-                "label": "الكل"
+                "label": "الكل",
+                "row_label": "كل من",
+                "description": "تكون القيمة صحيحة إذا طابق جميع الأهداف الحالة المطلوبة"
               }
             }
           }
+        },
+        "media": {
+          "pick_media_player": "اختيار مشغّل الوسائط",
+          "browse_not_supported": "مشغّل الوسائط لا يدعم تصفح الوسائط.",
+          "pick_media": "اختيار وسائط",
+          "browse_media": "تصفح الوسائط",
+          "manual": "إدخال معرّف الوسائط يدويًا",
+          "media_content_id": "معرّف محتوى الوسائط",
+          "media_content_type": "نوع محتوى الوسائط",
+          "media_content_id_detail": "معرّف المحتوى المراد تشغيله. يعتمد على المنصة.",
+          "media_content_type_detail": "نوع المحتوى المراد تشغيله، مثل الصورة أو الموسيقى أو البرنامج التلفزيوني أو الفيديو أو الحلقة أو القناة أو قائمة التشغيل."
+        },
+        "file": {
+          "upload_failed": "فشل الرفع",
+          "unknown_file": "ملف غير معروف"
+        },
+        "image": {
+          "image": "صورة",
+          "select_image_with_label": "اختيار {label}",
+          "upload": "رفع صورة",
+          "url": "مسار محلي أو URL ويب"
+        },
+        "background": {
+          "yaml_info": "يتم تعيين صورة الخلفية عبر محرر YAML."
+        },
+        "template": {
+          "yaml_warning": "يبدو أنك قد تكتب YAML في حقل القالب هذا (رُصد '‘{string}’')، وهو أمر غير صحيح على الأرجح. هذا الحقل مخصص للقالبات فقط (على سبيل المثال، '{{ states(sensor.test) > 0 }}’).",
+          "learn_more": "اعرف المزيد عن القوالبات"
         }
       },
       "logbook": {
+        "entries_not_found": "لم يتم العثور على نشاط.",
+        "automation_triggered": "تم التفعيل",
         "script_ran": "تم تشغيله",
+        "view_trace": "عرض التتبع",
+        "numeric_state_of": "الحالة الرقمية لـ",
+        "state_of": "حالة",
+        "event": "حدث",
+        "time": "وقت",
+        "time_pattern": "نمط الوقت",
+        "homeassistant_stopping": "Home Assistant يتوقف",
+        "homeassistant_starting": "Home Assistant يبدأ",
         "cause": {
-          "scheduled": "مجدول"
+          "by": "بواسطة {name}",
+          "by_automation": "بواسطة الأتمتة: {name}",
+          "by_script": "عبر السكريبت: {name}",
+          "by_state_change": "بسبب تغيير الحالة: {name}",
+          "scheduled": "مجدول",
+          "via": "عبر {name}"
         },
+        "retrieval_error": "تعذر تحميل النشاط",
         "messages": {
+          "detected_event_no_type": "تم اكتشاف حدث",
+          "pressed": "تم الضغط",
+          "activated": "تم تفعيله",
           "scanned": "تم فحصه",
           "updated": "تم التحديث",
-          "ran": "تم تشغيله"
+          "sent": "تم إرساله",
+          "detected": "تم اكتشافه",
+          "transcribed": "تم نسخه صوتيًا",
+          "spoke": "تحدث",
+          "responded": "ردّ",
+          "ran": "تم تشغيله",
+          "command_sent": "تم إرسال الأمر"
         }
       },
       "related-items": {
+        "no_related_found": "لم يتم العثور على عناصر ذات صلة.",
         "integration": "التكامل",
+        "device": "الجهاز",
         "area": "منطقة",
-        "automation": "عمليات الأتمتة"
+        "entity": "الكيانات",
+        "group": "المجموعات",
+        "scene": "المشاهد",
+        "script": "السكريبتات",
+        "automation": "عمليات الأتمتة",
+        "blueprint": "المخطط"
       },
       "entity": {
         "entity-picker": {
+          "choose_entity": "اختر الكيان",
+          "entity": "الكيان",
+          "add": "أضف كيانًا",
           "edit": "تحرير",
-          "clear": "مسح"
+          "clear": "مسح",
+          "no_entities": "لا توجد لديك أي كيانات",
+          "no_match": "لم يتم العثور على كيانات لـ {term}",
+          "show_entities": "اعرض الكيانات",
+          "new_entity": "ينشئ كيانًا جديدًا",
+          "placeholder": "اختر كيانًا",
+          "create_helper": "أنشئ {domain, select, \n undefined {} \n other {{domain} }\n }مساعدًا جديدًا",
+          "unknown": "تم اختيار كيان غير معروف"
         },
         "entity-name-picker": {
           "types": {
-            "area": "منطقة"
+            "floor": "الطابق",
+            "area": "منطقة",
+            "device": "الجهاز",
+            "entity": "الكيان",
+            "area_missing": "لا يوجد منطقة معينة",
+            "floor_missing": "لا يوجد طابق معين",
+            "device_missing": "لا يوجد جهاز مرتبط"
           },
+          "mode_composed": "مركب",
           "mode_custom": "مخصص",
-          "add": "إضافة"
+          "add": "إضافة",
+          "search": "ابحث عن الاسم",
+          "custom_name": "اسم مخصص",
+          "no_more_parts": "لم يعد هناك ما يمكن إضافته"
         },
         "entity-state-picker": {
-          "state": "الحالة"
+          "state": "الحالة",
+          "add_custom_state": "أضف حالة مخصصة"
         },
         "entity-state-content-picker": {
-          "add": "إضافة"
+          "add": "إضافة",
+          "custom_attribute": "سمة مخصصة"
+        },
+        "entity-attribute-picker": {
+          "attribute": "السمة",
+          "show_attributes": "اعرض السمات"
         }
       },
       "target-picker": {
+        "add_target": "أضف هدفًا",
         "remove": "إزالة",
+        "remove_floor_id": "أزل الطابق",
+        "remove_area_id": "أزل المنطقة",
+        "remove_device_id": "أزل الجهاز",
+        "remove_entity_id": "أزل الكيان",
+        "remove_label_id": "أزل التسمية",
+        "floor_not_found": "لم يتم العثور على الطابق",
+        "area_not_found": "لم يتم العثور على المنطقة",
+        "device_not_found": "لم يتم العثور على الجهاز",
+        "entity_not_found": "لم يتم العثور على الكيان",
+        "label_not_found": "لم يتم العثور على التسمية",
+        "device_replaced_headline": "تم استبدال الجهاز",
+        "device_replaced": "تم استبداله بـ {count} {count,plural,zero{أجهزة} one{جهاز} two{أجهزة} few{أجهزة} many{أجهزة} other{أجهزة}}",
+        "device_replaced_by_one": "تم استبداله بـ {device}",
         "replace_update": "تحديث",
+        "devices_count": "{count} {count,plural,zero{أجهزة} one{جهاز} two{أجهزة} few{أجهزة} many{أجهزة} other{أجهزة}}",
+        "entities_count": "{count} {count,plural,zero{كيانات} one{كيان} two{كيانات} few{كيانات} many{كيانات} other{كيانات}}",
+        "entities_count_filtered": "{count}/{total} {total,plural,zero{كيانات} one{كيان} two{كيانات} few{كيانات} many{كيانات} other{كيانات}}",
+        "target_details": "تفاصيل الهدف",
+        "no_targets": "لا توجد أهداف",
+        "no_target_found": "لم يتم العثور على هدف لـ {term}",
         "type": {
           "area": "منطقة",
-          "label": "التصنيف"
+          "areas": "المناطق",
+          "device": "الجهاز",
+          "devices": "الأجهزة",
+          "entity": "الكيان",
+          "entities": "الكيانات",
+          "label": "التصنيف",
+          "labels": "التسميات",
+          "floor": "الطابق"
         }
       },
       "time-format-picker": {
         "formats": {
+          "relative": "نسبي",
           "total": "المجموع",
+          "datetime": "التاريخ والوقت",
           "time": "الوقت",
           "date": "التاريخ"
+        },
+        "style": "أسلوب تنسيق الوقت",
+        "styles": {
+          "short": "قصير",
+          "long": "طويل"
         }
       },
       "filter-entity-types": {
         "caption": "نوع",
-        "expand": "توسيع"
+        "no_device_class": "لا يوجد نوع",
+        "expand": "توسيع",
+        "collapse": "اطوِ"
       },
       "subpage-data-table": {
+        "filters": "المرشحات",
+        "show_results": "اعرض {number} نتائج",
         "clear_filter": "مسح التصفية",
+        "close_filter": "أغلق المرشحات",
+        "exit_selection_mode": "اخرج من وضع الاختيار",
+        "enter_selection_mode": "ادخل في وضع الاختيار",
+        "sort_by": "رتّب حسب {sortColumn}",
+        "group_by": "جمّع حسب {groupColumn}",
+        "dont_group_by": "لا تجمّع",
+        "collapse_all_groups": "اطوِ الكل",
+        "expand_all_groups": "وسّع الكل",
         "select": "تحديد",
-        "select_all": "تحديد الكل"
+        "selected": "تم تحديد {selected}",
+        "select_all": "تحديد الكل",
+        "select_none": "لا تحديد",
+        "settings": "تخصيص الجدول"
       },
       "timezone-picker": {
-        "time_zone": "منطقة الزمنية"
+        "time_zone": "منطقة الزمنية",
+        "no_match": "لم يتم العثور على مناطق زمنية لـ {term}",
+        "no_timezones": "لا توجد مناطق زمنية متاحة"
       },
       "pipeline-picker": {
-        "pipeline": "مساعد"
+        "pipeline": "مساعد",
+        "preferred": "المساعد المفضل ({preferred})",
+        "last_used": "آخر مساعد مستخدم"
       },
       "theme-picker": {
-        "theme": "اللون"
+        "theme": "اللون",
+        "no_theme": "لا يوجد ثيم"
       },
       "language-picker": {
-        "language": "لغة البرمجة"
+        "language": "لغة البرمجة",
+        "no_match": "لم يتم العثور على لغات لـ {term}",
+        "no_languages": "لا توجد لغات متاحة"
       },
       "tts-picker": {
+        "tts": "تحويل النص إلى كلام",
         "none": "لا يوجد"
       },
       "tts-voice-picker": {
+        "voice": "الصوت",
         "none": "لا يوجد"
       },
       "user-picker": {
-        "user": "مستخدم"
+        "no_match": "لم يتم العثور على مستخدمين لـ {term}",
+        "user": "مستخدم",
+        "add_user": "إضافة مستخدم",
+        "unknown": "تم تحديد مستخدم غير معروف"
       },
       "label-picker": {
-        "label": "التصنيف"
+        "label": "التصنيف",
+        "labels": "التسميات",
+        "add_new_suggestion": "إضافة تسمية جديدة '‘{name}’'",
+        "add_new": "إضافة تسمية جديدة…",
+        "add": "إضافة تسمية",
+        "no_labels": "لا توجد تسميات متاحة",
+        "no_match": "لم يتم العثور على تسميات لـ {term}",
+        "failed_create_label": "تعذر إنشاء التسمية."
       },
       "floor-picker": {
-        "clear": "مسح"
+        "clear": "مسح",
+        "show_floors": "إظهار الطوابق",
+        "floor": "الطابق",
+        "add_new_suggestion": "إضافة طابق جديد '‘{name}’'",
+        "add_new": "إضافة طابق جديد…",
+        "no_floors": "لا توجد طوابق متاحة",
+        "no_match": "لم يتم العثور على طوابق لـ {term}",
+        "failed_create_floor": "تعذر إنشاء الطابق.",
+        "unknown": "تم تحديد طابق غير معروف"
       },
       "mount-picker": {
-        "mount": "الموقع"
+        "mount": "الموقع",
+        "use_datadisk": "استخدم قرص البيانات للنسخ الاحتياطي",
+        "error": {
+          "no_supervisor": "التخزين غير مدعوم في التثبيت الخاص بك.",
+          "fetch_mounts": "حدث خطأ أثناء تحميل المواقع."
+        }
       },
       "stt-picker": {
+        "stt": "تحويل الكلام إلى نص",
         "none": "لا يوجد"
       },
       "related-filter-menu": {
-        "filter": "تصفية"
+        "filter": "تصفية",
+        "filter_by_entity": "تصفية حسب الكيان",
+        "filter_by_device": "تصفية حسب الجهاز",
+        "filter_by_area": "تصفية حسب المنطقة",
+        "filtered_by_entity": "الكيان: {entity_name}",
+        "filtered_by_device": "الجهاز: {device_name}",
+        "filtered_by_area": "المنطقة: {area_name}"
       },
       "file-upload": {
-        "uploading": "جاري الرفع..."
+        "uploading": "جاري الرفع...",
+        "uploading_name": "جاري رفع {name}",
+        "label": "أضف ملفًا",
+        "secondary": "أو أسقط ملفك هنا",
+        "unsupported_format": "الصيغة غير مدعومة؛ يرجى اختيار صورة JPEG أو PNG أو GIF."
       },
       "relative_time": {
         "never": "لا يوجد"
       },
       "history_charts": {
+        "history_disabled": "تكامل السجلات معطل",
+        "loading_history": "جاري تحميل سجل الحالة…",
+        "no_history_found": "لم يتم العثور على سجل الحالة.",
+        "error": "تعذر تحميل السجل",
         "duration": "المدة",
+        "source_history": "المصدر: السجل",
+        "source_stats": "المصدر: الإحصائيات طويلة الأمد",
         "zoom_reset": "إعادة تعيين التكبير",
         "expand_legend": "المزيد",
+        "collapse_legend": "أقل",
+        "toggle_visibility": "تبديل الرؤية",
+        "chart": "مخطط",
         "time": "الوقت",
         "value": "قيمة",
         "category": "الفئة"
       },
       "map": {
-        "location": "الموقع"
+        "error": "تعذر تحميل الخريطة",
+        "editing_unavailable": "لا تتوفر إمكانية سحب العلامات وتغيير حجم المناطق على هذه الخريطة.",
+        "location": "الموقع",
+        "radius": "النصف القطري بالأمتار",
+        "radius_of": "نصف قطر {name} بالأمتار"
       },
       "service-picker": {
-        "action": "الإجراء"
+        "action": "الإجراء",
+        "no_match": "لم يتم العثور على إجراءات مطابقة",
+        "unknown": "تم تحديد إجراء غير معروف"
       },
       "siren": {
+        "more_controls": "المزيد من التحكمات",
+        "tone": "النغمة",
         "duration": "المدة",
         "volume": "الصوت"
       },
       "media-browser": {
         "tts": {
           "message": "الرسالة",
+          "example_message": "مرحبًا {name}، يمكنك تشغيل أي نص على أي مشغل وسائط مدعوم!",
           "language": "لغة البرمجة",
-          "action_pick": "تحديد"
+          "gender": "الجنس",
+          "gender_male": "ذكر",
+          "gender_female": "أنثى",
+          "action_play": "قل",
+          "action_pick": "تحديد",
+          "set_as_default": "تعيين كخيارات افتراضية",
+          "faild_to_store_defaults": "تعذر تخزين الإعدادات الافتراضية: {error}",
+          "selected_voice_id": "معرّف الصوت المحدد",
+          "copy_voice_id": "نسخ معرّف الصوت"
         },
+        "pick": "اختيار",
         "play": "تشغيل",
+        "play-media": "تشغيل الوسائط",
+        "pick-media": "اختيار الوسائط",
+        "filter_media_type": "تصفية حسب نوع الوسائط",
+        "no_items": "لا توجد عناصر",
+        "not_shown": "{count} {count,plural,zero{عناصر} one{عنصر} two{عناصر} few{عناصر} many{عناصر} other{عناصر}} غير متوافق مع المشغل المحدد حاليًا {count,plural,zero{هي} one{هو} two{هي} few{هي} many{هي} other{هي}} مخفي",
+        "choose_player": "اختيار المشغل",
+        "media-player-browser": "الوسائط",
+        "web-browser": "متصفح الويب",
+        "media_player": "مشغل الوسائط",
+        "audio_not_supported": "متصفحك لا يدعم عنصر الصوت.",
+        "video_not_supported": "متصفحك لا يدعم عنصر الفيديو.",
+        "media_not_supported": "مشغل الوسائط في متصفحك لا يدعم هذا النوع من الوسائط",
+        "media_browsing_error": "خطأ في تصفح الوسائط",
+        "learn_adding_local_media": "اعرف المزيد حول إضافة الوسائط في {documentation}.",
+        "local_media_files": "ضع ملفات الفيديو والصوت والصور في دليل الوسائط لتتمكن من تصفحها وتشغيلها في المتصفح أو على مشغلات الوسائط المدعومة.",
+        "documentation": "وثائق",
+        "no_local_media_found": "لم يتم العثور على وسائط محلية",
+        "no_media_folder": "يبدو أنك لم تنشئ بعد دليل الوسائط.",
+        "setup_local_help": "راجع {documentation} حول كيفية إعداد الوسائط المحلية.",
+        "media_player_unavailable": "المشغّل الإعلامي المحدد غير متاح.",
         "auto": "تلقائي",
+        "grid": "شبكة",
         "list": "قائمة",
         "file_management": {
+          "title": "إدارة الوسائط",
           "manage": "إدارة",
-          "deselect_all": "إلغاء تحديد الكل"
+          "no_items": "لم يتم العثور على عناصر وسائط",
+          "folders_not_supported": "لا يمكن إدارة المجلدات عبر واجهة المستخدم.",
+          "highlight_button": "انقر هنا لرفع أول وسائط لديك",
+          "upload_failed": "فشل الرفع: {reason}",
+          "add_media": "إضافة وسائط",
+          "uploading": "جارٍ رفع {count} {count,plural,zero{ملفات} one{ملف} two{ملفات} few{ملفات} many{ملفات} other{ملفات}}",
+          "confirm_delete": "هل تريد حذف {count} {count,plural,zero{ملفات} one{ملف} two{ملفات} few{ملفات} many{ملفات} other{ملفات}}؟",
+          "delete": "حذف {count}",
+          "deleting": "جارٍ حذف {count}",
+          "deselect_all": "إلغاء تحديد الكل",
+          "tip_storage_panel": "تخزين"
         },
         "class": {
+          "album": "ألبوم",
           "app": "تطبيق",
+          "artist": "فنان",
+          "channel": "قناة",
+          "composer": "ملحن",
+          "contributing_artist": "فنان مساهم",
           "directory": "المكتبة",
+          "episode": "حلقة",
+          "game": "لعبة",
+          "genre": "نوع",
+          "image": "صورة",
+          "movie": "فيلم",
+          "music": "موسيقى",
+          "playlist": "قائمة تشغيل",
+          "podcast": "بودكاست",
+          "season": "موسم",
+          "track": "مقطع",
+          "tv_show": "برنامج تلفزيوني",
           "url": "عنوان URL",
           "video": "فيديو"
+        },
+        "search": {
+          "search_placeholder": "بحث في {name}",
+          "no_results": "لم يتم العثور على نتائج"
         }
       },
       "todo": {
         "item": {
+          "summary": "اسم المهمة",
           "description": "وصف",
-          "add": "إضافة بند"
+          "add": "إضافة بند",
+          "delete": "حذف العنصر",
+          "edit": "تحرير العنصر",
+          "save": "حفظ العنصر",
+          "due": "تاريخ الاستحقاق",
+          "completed_time": "تم إكمال {datetime}",
+          "not_all_required_fields": "لم يتم ملء جميع الحقول المطلوبة",
+          "confirm_delete": {
+            "delete": "حذف العنصر",
+            "prompt": "هل تريد حذف هذا العنصر؟"
+          }
         }
       },
       "qr-scanner": {
+        "select_camera": "اختر الكاميرا",
+        "not_supported": "متصفحك لا يدعم مسح الرموز الثنائية الأبعاد.",
+        "manual_input": "يمكنك مسح الرمز الثنائي الأبعاد باستخدام أداة مسح رموز ثنائية أبعاد أخرى ولصق الرمز في الحقل أدناه",
+        "enter_qr_code": "أدخل قيمة الرمز الثنائي الأبعاد",
         "retry": "إعادة المحاولة",
+        "wrong_code": "تم مسح رمز شريطي غير صحيح! {format}: {rawValue}، نحتاج إلى رمز ثنائي الأبعاد.",
+        "no_camera_found": "لم يتم العثور على كاميرا",
         "app": {
+          "title": "امسح الرمز الثنائي الأبعاد",
+          "description": "اعثر على الرمز على جهازك",
           "alternativeOptionLabel": "خيارات إضافية"
         }
       },
       "state-content-picker": {
         "state": "الحالة",
         "name": "الاسم",
-        "last_updated": "آخر تحديث"
+        "last_changed": "آخر تغيير",
+        "last_updated": "آخر تحديث",
+        "remaining_time": "الوقت المتبقي",
+        "install_status": "حالة التثبيت",
+        "device_name": "اسم الجهاز",
+        "parent_device_name": "اسم الجهاز الأصل",
+        "area_name": "اسم المنطقة",
+        "floor_name": "اسم الطابق"
       },
       "suggest_with_ai": {
         "label": "اقتراح",
-        "suggesting_2": "جارٍ الاقتراح…"
+        "suggesting_1": "جاري التحليل…",
+        "suggesting_2": "جارٍ الاقتراح…",
+        "suggesting_3": "جاري الإبهار…",
+        "done": "تم!",
+        "error": "فشل!"
       },
       "config-entry-picker": {
         "config_entry": "التكامل"
       },
       "conversation-agent-picker": {
-        "none": "لا يوجد"
+        "conversation_agent": "وكيل المحادثة",
+        "none": "لا يوجد",
+        "settings": "إعدادات الوكيل"
       },
       "country-picker": {
-        "country": "البلد"
+        "country": "البلد",
+        "no_match": "لم يتم العثور على دول لـ {term}",
+        "no_countries": "لا توجد دول متاحة"
       },
       "device-picker": {
         "clear": "مسح",
+        "toggle": "تبديل",
+        "show_devices": "إظهار الأجهزة",
+        "no_devices": "لا توجد أجهزة متاحة",
+        "no_match": "لم يتم العثور على أجهزة لـ {term}",
+        "device": "الجهاز",
+        "parent_device": "الجهاز الأب",
+        "unnamed_device": "جهاز بلا اسم",
+        "no_area": "لا توجد منطقة",
+        "placeholder": "اختر جهازًا",
+        "unknown": "تم تحديد جهاز غير معروف",
+        "device_replaced": "جهاز تم استبداله",
+        "device_replaced_by_one": "هذا الجهاز لم يعد موجودًا. تم استبداله بـ {device}.",
+        "device_replaced_by_one_integration": "هذا الجهاز لم يعد موجودًا. تم استبداله بـ {device} من {integration}.",
+        "device_replaced_by_multiple": "هذا الجهاز لم يعد موجودًا. تم استبداله بـ {count} أجهزة، اختر هنا الجهاز الذي ستستخدمه.",
         "replace_update": "تحديث",
+        "replace_choose": "اختر",
         "replaced_dialog": {
+          "title": "استبدال الجهاز",
+          "description": "تم استبدال هذا الجهاز بعدة أجهزة. اختر الجهاز الذي ستستخدمه.",
           "recommended": "موصى به"
         }
       },
       "category-picker": {
         "clear": "مسح",
+        "show_categories": "إظهار الفئات",
         "categories": "فئات",
         "category": "الفئة",
+        "add_category": "إضافة فئة",
+        "add_new_suggestion": "إضافة فئة جديدة '‘{name}’'",
+        "add_new": "إضافة فئة جديدة…",
+        "no_categories": "لا توجد فئات متاحة",
+        "no_match": "لم يتم العثور على فئات لـ {term}",
+        "unknown": "تم تحديد فئة غير معروفة",
         "add_dialog": {
+          "title": "إضافة فئة جديدة",
+          "text": "أدخل اسم الفئة الجديدة.",
           "name": "الاسم",
-          "add": "إضافة"
+          "add": "إضافة",
+          "failed_create_category": "تعذر إنشاء الفئة."
         }
       },
       "area-picker": {
         "clear": "مسح",
-        "area": "منطقة"
+        "show_areas": "إظهار المناطق",
+        "area": "منطقة",
+        "add_new_suggestion": "إضافة منطقة جديدة '‘{name}’'",
+        "add_new": "إضافة منطقة جديدة…",
+        "no_areas": "لا توجد مناطق متاحة",
+        "no_match": "لم يتم العثور على مناطق لـ {term}",
+        "failed_create_area": "تعذر إنشاء المنطقة.",
+        "unknown": "تم تحديد منطقة غير معروفة"
       },
       "app-picker": {
-        "app": "تطبيق"
+        "app": "تطبيق",
+        "error": {
+          "no_supervisor": "التطبيقات غير مدعومة في التثبيت الخاص بك.",
+          "fetch_apps": "حدث خطأ أثناء تحميل التطبيقات."
+        }
       },
       "color-picker": {
+        "default": "افتراضي",
+        "state": "لون الحالة",
+        "none": "بدون لون",
+        "custom_color": "لون مخصص",
+        "no_colors_found": "لم يتم العثور على ألوان مطابقة",
         "colors": {
           "primary": "رئيسي",
+          "accent": "توكيدي",
+          "primary-text": "النص الرئيسي",
+          "secondary-text": "النص الثانوي",
           "disabled": "معطل",
           "inactive": "غير نشط",
-          "teal": "أزرق مائي"
+          "red": "أحمر",
+          "pink": "وردي",
+          "purple": "بنفسجي",
+          "deep-purple": "بنفسجي داكن",
+          "indigo": "إنديجو",
+          "blue": "أزرق",
+          "light-blue": "أزرق فاتح",
+          "cyan": "سماوي",
+          "teal": "أزرق مائي",
+          "green": "أخضر",
+          "light-green": "أخضر فاتح",
+          "lime": "ليموني",
+          "yellow": "أصفر",
+          "amber": "عنبري",
+          "orange": "برتقالي",
+          "deep-orange": "برتقالي داكن",
+          "brown": "بني",
+          "light-grey": "رمادي فاتح",
+          "grey": "رمادي",
+          "dark-grey": "رمادي داكن",
+          "blue-grey": "رمادي أزرق",
+          "black": "أسود",
+          "white": "أبيض"
         }
       },
       "date-range-picker": {
         "start_date": "تاريخ البدء",
         "end_date": "تاريخ الانتهاء",
         "select": "تحديد",
+        "select_date_range": "اختر الفترة الزمنية",
+        "time_from": "وقت البدء",
+        "time_to": "وقت الانتهاء",
         "ranges": {
           "today": "اليوم",
           "yesterday": "أمس",
+          "now-1h": "آخر ساعة",
+          "now-12h": "آخر 12 ساعة",
+          "now-24h": "آخر 24 ساعة",
           "this_week": "هذا الأسبوع",
+          "this_quarter": "هذا الربع",
+          "this_month": "هذا الشهر",
           "now-7d": "آخر 7 أيام",
-          "now-30d": "آخر 30 يومًا"
+          "now-30d": "آخر 30 يومًا",
+          "now-365d": "آخر 365 يومًا",
+          "this_year": "هذا العام",
+          "now-12m": "آخر 12 شهرًا"
         }
       },
       "data-table": {
         "search": "بحث",
+        "no-data": "لا توجد بيانات",
+        "no_match_filter": "لا توجد صفوف تطابق عوامل التصفية الحالية",
+        "filtering_by": "التصفية حسب",
+        "hidden": "{number} مخفي",
         "clear": "مسح",
+        "ungrouped": "غير مجمّع",
+        "collapse": "طي",
         "expand": "توسيع",
         "settings": {
-          "done": "مكتمل"
-        }
+          "header": "تخصيص",
+          "hide": "إخفاء العمود {title}",
+          "show": "إظهار العمود {title}",
+          "done": "مكتمل",
+          "restore": "استعادة الإعدادات الافتراضية"
+        },
+        "load_error": "تعذر تحميل البيانات"
       },
       "calendar": {
         "label": "التقويم",
+        "my_calendars": "التقاويم الخاصة بي",
+        "create_calendar": "إنشاء تقويم",
         "today": "اليوم",
+        "event_retrieval_error": "تعذر استرداد الأحداث للتقاويم",
         "event": {
+          "add": "إضافة حدث",
+          "delete": "حذف الحدث",
+          "edit": "تحرير الحدث",
+          "save": "حفظ الحدث",
+          "all_day": "طوال اليوم",
           "start": "بدء",
+          "invalid_duration": "مدة الحدث غير صالحة. يرجى التحقق من تاريخ البدء والانتهاء.",
+          "not_all_required_fields": "لم يتم ملء جميع الحقول المطلوبة",
+          "end_auto_adjusted": "تم تعديل نهاية الحدث لمنع مدة سالبة",
           "repeat": {
             "label": "التكرار",
             "freq": {
+              "none": "لا تكرار",
               "label": "التكرار",
               "yearly": "سنوي",
               "monthly": "شهري",
@@ -366,7 +870,35 @@
             "end": {
               "label": "إنهاء",
               "never": "لا يوجد",
+              "after": "بعد",
               "on": "مفعّل"
+            },
+            "interval": {
+              "label": "فاصل التكرار",
+              "monthly": "أشهر",
+              "weekly": "أسابيع",
+              "daily": "أيام"
+            },
+            "monthly": {
+              "label": "تكرار شهري"
+            },
+            "weekly": {
+              "weekday": {
+                "su": "أحد",
+                "mo": "اثنين",
+                "tu": "ثلاثاء",
+                "we": "أربعاء",
+                "th": "خميس",
+                "fr": "جمعة",
+                "sa": "سبت"
+              }
+            },
+            "end_on": {
+              "label": "انتهاء في"
+            },
+            "end_after": {
+              "label": "انتهاء بعد",
+              "ocurrences": "مرات"
             }
           },
           "end": "إنهاء",
@@ -374,217 +906,1041 @@
           "description": "وصف",
           "location": "الموقع",
           "rrule": {
+            "every": "كل",
+            "years": "سنوات",
             "year": "سنة",
+            "months": "أشهر",
             "month": "شهر",
+            "weeks": "أسابيع",
             "week": "أسبوع",
+            "weekdays": "أيام الأسبوع",
+            "weekday": "يوم من أيام الأسبوع",
+            "days": "أيام",
             "day": "يوم",
+            "until": "حتى",
+            "for": "لمدة",
+            "in": "في",
             "on": "في",
+            "on the": "في",
             "and": "و",
             "or": "أو",
-            "at": "في"
+            "at": "في",
+            "last": "الأخير",
+            "time": "وقت",
+            "times": "مرات"
+          },
+          "tentative": "مؤقت",
+          "recurrence_range": {
+            "this_event": "هذا الحدث فقط",
+            "this_and_future": "هذا وجميع الأحداث المستقبلية"
+          },
+          "confirm_delete": {
+            "delete": "حذف الحدث",
+            "prompt": "هل تريد حذف هذا الحدث؟",
+            "recurring_prompt": "أي الأحداث تريد حذفها؟"
+          },
+          "confirm_update": {
+            "update": "تحديث الحدث",
+            "recurring_prompt": "أي الأحداث تريد تحديثها؟"
           }
         }
       },
       "attributes": {
+        "expansion_header": "السمات",
         "names": {
-          "attribution": "النسبة"
+          "assumed_state": "حالة مفترضة",
+          "attribution": "النسبة",
+          "device_class": "فئة الجهاز",
+          "entity_picture": "صورة الكيان",
+          "friendly_name": "الاسم المألوف",
+          "icon": "الأيقونة",
+          "supported_features": "الميزات المدعومة",
+          "unit_of_measurement": "وحدة القياس"
         }
+      },
+      "form": {
+        "validation_failed": "فشل التحقق من النموذج."
+      },
+      "currency-picker": {
+        "currency": "العملة",
+        "no_match": "لم يتم العثور على عملات لـ {term}",
+        "no_currencies": "لا توجد عملات متاحة"
+      },
+      "blueprint-picker": {
+        "select_blueprint": "اختر مخططًا"
+      },
+      "device-class-picker": {
+        "device_class": "فئة الجهاز",
+        "add": "إضافة فئة جهاز",
+        "no_device_classes": "لا توجد فئات أجهزة متاحة",
+        "no_match": "لم يتم العثور على فئات أجهزة لـ {term}"
+      },
+      "area-filter": {
+        "title": "المناطق",
+        "no_areas": "لا توجد مناطق",
+        "area_count": "{count} {count,plural,zero{مناطق} one{منطقة} two{مناطق} few{مناطق} many{مناطق} other{مناطق}}",
+        "all_areas": "كل المناطق",
+        "show": "إظهار {area}",
+        "hide": "إخفاء {area}"
+      },
+      "statistic-picker": {
+        "statistic": "إحصائية",
+        "placeholder": "اختر إحصائية",
+        "no_statistics": "لا توجد إحصائيات متاحة",
+        "no_match": "لم يتم العثور على إحصائيات لـ {term}",
+        "no_state": "كيان بدون حالة",
+        "missing_entity": "لماذا لا يظهر كياني في القائمة؟",
+        "learn_more": "اعرف المزيد عن الإحصائيات",
+        "unknown": "تم اختيار إحصائية غير معروفة"
+      },
+      "picture-upload": {
+        "label": "أضف صورة",
+        "clear_picture": "امسح الصورة",
+        "current_image_alt": "الصورة الحالية",
+        "supported_formats": "يدعم صورة JPEG أو PNG أو GIF.",
+        "unsupported_format": "الصيغة غير مدعومة؛ يرجى اختيار صورة JPEG أو PNG أو GIF.",
+        "secondary": "أسقط ملفك هنا أو {select_media}",
+        "select_media": "اختر من الوسائط"
+      },
+      "grid-size-picker": {
+        "reset_default": "إعادة تعيين إلى الحجم الافتراضي",
+        "columns": "عدد الأعمدة",
+        "rows": "عدد الصفوف"
+      },
+      "statistics_charts": {
+        "loading_statistics": "جارٍ تحميل الإحصاءات…",
+        "no_statistics_found": "لم يتم العثور على إحصاءات.",
+        "statistic_types": {
+          "min": "الحد الأدنى",
+          "max": "الحد الأقصى",
+          "mean": "المتوسط",
+          "state": "الحالة",
+          "sum": "المجموع",
+          "change": "التغيير"
+        }
+      },
+      "service-control": {
+        "required": "هذا الحقل إلزامي",
+        "target": "الوجهات",
+        "action_data": "بيانات الإجراء",
+        "integration_doc": "وثائق التكامل",
+        "script_variables": "متغيرات السكريبت"
+      },
+      "web-rtc-player": {
+        "not_supported": "لا يدعم هذا المتصفح WebRTC.",
+        "start_failed": "تعذر بدء تدفق WebRTC: {message}",
+        "connect_failed": "تعذر توصيل تدفق WebRTC: {message}"
+      },
+      "secure_connection_required": {
+        "microphone": "متصفحك يحظر الميكروفون لأن اتصالك بـ Home Assistant غير مؤمّن باستخدام HTTPS.",
+        "camera": "متصفحك يحظر الكاميرا لأن اتصالك بـ Home Assistant غير مؤمّن باستخدام HTTPS.",
+        "push_notifications": "متصفحك يحظر الإشعارات الفورية لأن اتصالك بـ Home Assistant غير مؤمّن باستخدام HTTPS.",
+        "learn_more": "استخدم تطبيق Home Assistant، أو {documentation_link} لتعرف كيفية إعداد اتصال آمن.",
+        "documentation_link": "اقرأ التوثيق"
+      },
+      "climate-control": {
+        "temperature_up": "زِد درجة الحرارة",
+        "temperature_down": "خفّض درجة الحرارة"
+      },
+      "yaml-editor": {
+        "syntax_error": "خطأ في صياغة YAML",
+        "error": "خطأ في تحليل YAML: {reason}",
+        "error_location": "السطر: {line}، العمود: {column}",
+        "enter_fullscreen": "ادخل إلى وضع ملء الشاشة",
+        "exit_fullscreen": "اخرج من وضع ملء الشاشة",
+        "find_and_replace": "ابحث واستبدل",
+        "test_on": "فعّل الاختبار",
+        "test_off": "أوقف الاختبار"
+      },
+      "state-class-picker": {
+        "state_class": "فئة الحالة",
+        "add": "أضف فئة حالة",
+        "no_state_classes": "لا تتوفر فئات حالة",
+        "no_match": "لم يتم العثور على فئات حالة لـ {term}"
+      },
+      "unit-of-measurement-picker": {
+        "unit_of_measurement": "وحدة القياس",
+        "no_units": "لا تتوفر وحدات",
+        "no_match": "لم يتم العثور على وحدات لـ {term}",
+        "custom_unit": "استخدم وحدة مخصصة"
+      },
+      "multi-textfield": {
+        "add_item": "أضف {item}"
+      },
+      "items-display-editor": {
+        "show": "اعرض {label}",
+        "hide": "اخفِ {label}"
+      },
+      "form-optional-actions": {
+        "add": "أضف تفاعلًا"
+      },
+      "combo-box": {
+        "no_match": "لم يتم العثور على عناصر مطابقة",
+        "no_items": "لا تتوفر عناصر",
+        "unknown_item": "عنصر غير معروف",
+        "search_or_custom": "بحث | أضف عنصرًا مخصصًا",
+        "add_custom_item": "أضف عنصرًا مخصصًا"
+      },
+      "navigation-picker": {
+        "add_custom_path": "أضف مسارًا مخصصًا",
+        "related": "ذات صلة",
+        "views": "العروض",
+        "area_settings": "{area} - الإعدادات",
+        "other_routes": "مسارات أخرى"
       }
     },
     "dialogs": {
       "vacuum_segment_mapping": {
-        "area_label": "منطقة"
+        "title": "خصّص تعيين مقاطع المكنسة الكهربائية إلى المناطق",
+        "no_segments": "لا تتوفر مقاطع",
+        "area_label": "منطقة",
+        "description": "اضبط أي المناطق تتوافق مع كل مقطع من مقاطع المكنسة الكهربائية",
+        "orphaned_header": "مقاطع لم تعد موجودة على المكنسة الكهربائية",
+        "orphaned_description": "تم تعيين هذه المناطق لمقاطع لا تبلغ عنها المكنسة الكهربائية بعد الآن. أزلها للحفاظ على التخصيص محدثًا.",
+        "orphaned_remove": "أزل التعيين لـ {name}"
       },
       "http_pending_config": {
+        "title": "أكد إعداد خادم HTTP الجديد",
+        "description": "Home Assistant أعيد تشغيله بإعدادات خادم HTTP الجديدة. أكّد للاحتفاظ بها، أو تراجع لإلغاء التغيير.",
+        "auto_revert": "ستتراجع الإعدادات تلقائيًا بعد {time}.",
+        "reverted": "Home Assistant تراجع عن إعدادات خادم HTTP.",
+        "changes_label": "الإعدادات المغيّرة:",
         "not_set": "غير مضبوط",
         "confirm": "تأكيد",
-        "close": "إغلاق"
+        "revert": "تراجع",
+        "close": "إغلاق",
+        "confirm_error": "تعذر تأكيد التكوين الجديد: {error}",
+        "revert_error": "تعذر التراجع عن التكوين: {error}"
       },
       "quick-bar": {
+        "ask_assist": "اسأل Assist: {query}",
         "commands_title": "الأوامر",
         "navigate_title": "التنقل",
         "commands": {
           "types": {
             "reload": "إعادة تحميل",
-            "navigation": "التنقل"
+            "navigation": "التنقل",
+            "app_settings": "إعدادات التطبيق",
+            "home_assistant_control": "يوقف جميع الأتمتات والنصوص البرمجية الجارية"
+          },
+          "home_assistant_control": {
+            "perform_action": "{action} Home Assistant"
+          },
+          "navigation": {
+            "energy": "تكوين الطاقة",
+            "hardware": "العتاد",
+            "apps": "التطبيقات",
+            "app_store": "متجر التطبيقات",
+            "app_info": "معلومات {app}"
           }
-        }
+        },
+        "filter_placeholder": "ابحث عن الكيانات",
+        "filter_placeholder_devices": "ابحث عن الأجهزة",
+        "title": "ابحث في Home Assistant",
+        "nothing_found": "لم يتم العثور على شيء!"
       },
       "voice_command": {
+        "title": "Assist",
+        "did_not_hear": "Home Assistant لم يسمع شيئًا",
+        "did_not_understand": "لم أفهم ذلك تمامًا",
+        "found": "وجدت لك ما يلي:",
+        "error": "عذرًا، حدث خطأ",
+        "conversation_no_control": "هذا المساعد لا يمكنه التحكم في منزلك.",
+        "how_can_i_help": "كيف يمكنني المساعدة؟",
+        "input_label": "أدخل طلبًا",
+        "send_text": "أرسل النص",
+        "start_listening": "ابدأ الاستماع",
+        "manage_assistants": "إدارة المساعدين",
+        "microphone_permission_denied": "Home Assistant ليس لديه إذن لاستخدام الميكروفون الخاص بك. اسمح بالوصول إلى الميكروفون في إعدادات المتصفح وحاول مرة أخرى.",
+        "microphone_not_found": "لم يتم العثور على ميكروفون. وصّل ميكروفونًا وحاول مرة أخرى.",
+        "microphone_in_use": "تعذر بدء تشغيل الميكروفون الخاص بك. قد يكون قيد الاستخدام بواسطة تطبيق آخر.",
+        "microphone_unknown": "تعذر بدء تشغيل الميكروفون الخاص بك.",
+        "error_playing_audio": "تعذر تشغيل الرد",
+        "error_starting_pipeline": "تعذر بدء Assist",
+        "unknown_error_load_assist": "فشل تحميل خط أنابيب Assist",
+        "not_found_error_load_assist": "لا يمكن العثور على خط أنابيب Assist",
         "show_details": "عرض التفاصيل"
       },
       "date-picker": {
+        "title": "اختر التاريخ",
         "today": "اليوم",
         "clear": "مسح"
       },
       "more_info_control": {
         "settings": "إعدادات",
+        "edit": "عدّل الكيان",
         "details": "تفاصيل",
+        "entity": "الكيان",
         "state": "الحالة",
         "context": "سياق",
+        "floor": "الطابق",
+        "entity_id": "المعرّف",
+        "copy_value": "انسخ {label}: {value}",
+        "labels": "التسميات",
+        "toggle_yaml_mode": "بدّل وضع YAML",
+        "back_to_info": "ارجع إلى المعلومات",
         "info": "معلومات",
+        "related": "ذو صلة",
+        "attributes": "السمات",
         "history": "سجل العمليات",
+        "aggregate": "مجمّع كل 5 دقائق",
         "logbook": "النشاط",
+        "last_changed": "آخر تغيير",
         "last_updated": "آخر تحديث",
         "show_more": "عرض المزيد",
         "exit_edit_mode": "خروج من وضع التحرير",
         "add_to": {
-          "automations_heading": "عمليات الأتمتة"
+          "title": "أضف {target} إلى…",
+          "item": "أضف إلى…",
+          "automations_heading": "عمليات الأتمتة",
+          "scripts_heading": "النصوص البرمجية",
+          "app_actions": "إجراءات التطبيق",
+          "no_actions": "لا توجد إجراءات متاحة",
+          "action_failed": "تعذر تنفيذ الإجراء {error}",
+          "action_options": {
+            "automation_trigger": "أنشئ كمحفّز جديد",
+            "automation_condition": "أنشئ كشرط جديد",
+            "automation_action": "أنشئ كإجراء جديد",
+            "script_action": "أنشئ كإجراء جديد",
+            "scene": "أنشئ كمشهد جديد"
+          }
         },
         "sun": {
-          "rising": "في ارتفاع"
+          "azimuth": "السمت",
+          "elevation": "الارتفاع",
+          "rising": "في ارتفاع",
+          "setting": "الإعداد"
         },
         "update": {
+          "release_announcement": "اقرأ إعلان الإصدار",
           "skip": "تخطي",
+          "clear_skipped": "امسح المتخطّى",
           "install": "التثبيت",
-          "update": "تحديث"
+          "update": "تحديث",
+          "auto_update_enabled_title": "لا يمكن تخطي الإصدار",
+          "auto_update_enabled_text": "تم تمكين التحديثات التلقائية لهذا العنصر؛ لذلك لا يمكن تخطيه. يمكنك إما تثبيت هذا التحديث الآن أو الانتظار حتى يقوم Home Assistant بتثبيته تلقائيًا.",
+          "install_failed": "تعذر بدء التحديث: {error}",
+          "backup_in_progress": {
+            "create_backup": "Home Assistant يقوم بإنشاء نسخة احتياطية، لذا يتم تعليق التحديثات إلى أن ينتهي. يمكنك التحديث بمجرد انتهائه. {backups_link}",
+            "receive_backup": "Home Assistant يقوم برفع نسخة احتياطية، لذا يتم تعليق التحديثات إلى أن ينتهي. يمكنك التحديث بمجرد انتهائه. {backups_link}",
+            "restore_backup": "Home Assistant يقوم باستعادة نسخة احتياطية، لذا يتم تعليق التحديثات إلى أن ينتهي. يمكنك التحديث بمجرد انتهائه. {backups_link}",
+            "backups_link": "عرض النسخ الاحتياطية"
+          },
+          "create_backup": {
+            "automatic": "نسخة احتياطية تلقائية قبل التحديث",
+            "automatic_description_last": "آخر نسخة احتياطية تلقائية {relative_time}.",
+            "automatic_description_none": "لا توجد نسخة احتياطية تلقائية بعد.",
+            "manual": "إنشاء نسخة احتياطية يدوية قبل التحديث",
+            "manual_description": "تشمل إعدادات Home Assistant والسجل.",
+            "app": "الاحتفاظ بنسخة احتياطية من الإصدار الأخير",
+            "app_description": "للعودة بسهولة إلى الإصدار {version}",
+            "generic": "إنشاء نسخة احتياطية"
+          }
         },
         "vacuum": {
           "status": "الحالة",
+          "commands": "أوامر المكنسة الكهربائية:",
+          "fan_speed": "سرعة المروحة",
           "start": "بدء",
           "pause": "إيقاف مؤقت",
           "stop": "إيقاف",
+          "clean_spot": "تنظيف البقعة",
+          "locate": "تحديد الموقع",
           "return_home": "العودة إلى الصفحة الرئيسية",
-          "configure": "تهيئة"
+          "start_pause": "بدء/إيقاف مؤقت",
+          "clean_areas": "تنظيف المناطق",
+          "cleaning": "جاري التنظيف",
+          "by_area": "حسب المنطقة",
+          "start_cleaning_areas": "بدء التنظيف",
+          "no_areas_header": "لا توجد مناطق مُخططة",
+          "no_areas_text": "قم بتعيين أقسام المكنسة الكهربائية إلى المناطق في منزلك لتبدأ التنظيف حسب المنطقة.",
+          "no_areas_text_non_admin": "اطلب من مسؤول تعيين أقسام المكنسة الكهربائية إلى المناطق.",
+          "configure_area_mapping": "تكوين تعيين المناطق",
+          "configure": "تهيئة",
+          "clean_areas_order_hint": "قد لا تدعم المكنسة الكهربائية ترتيب تنظيف المناطق.",
+          "other_areas": "مناطق أخرى"
         },
         "cover": {
+          "edit_mode": "تحرير المفضلة",
+          "reset_favorites": "إعادة تعيين المفضلة",
+          "reset_favorites_text": "هل تريد إعادة تعيين جميع المفضلة لهذا الغطاء إلى الإعداد الافتراضي؟",
+          "copy_favorites": "نسخ المفضلة إلى...",
+          "copy_favorites_helper": "اختر غطاءً واحدًا أو أكثر لتلقي المفضلة المنسوخة من هذا الغطاء. يجب أن تدعم الأغطاء نفس عناصر التحكم في الوضع.",
           "favorite_position": {
-            "delete_confirm_action": "حذف"
+            "set": "ضبط الوضع على {value}",
+            "edit": "ضبط الوضع على {value}",
+            "delete": "حذف الوضع المفضل {number}",
+            "delete_confirm_title": "حذف الوضع المفضل؟",
+            "delete_confirm_text": "سيتم حذف هذا الوضع المفضل بشكل دائم.",
+            "delete_confirm_action": "حذف",
+            "add": "إضافة وضع مفضل جديد",
+            "edit_title": "تحرير الوضع المفضل",
+            "add_title": "إضافة وضع مفضل"
           },
           "favorite_tilt_position": {
-            "delete_confirm_action": "حذف"
+            "set": "ضبط وضع الإمالة على {value}",
+            "edit": "ضبط وضع الإمالة على {value}",
+            "delete": "حذف وضع الإمالة المفضل {number}",
+            "delete_confirm_title": "حذف وضع الإمالة المفضل؟",
+            "delete_confirm_text": "سيتم حذف وضع الإمالة المفضل هذا بشكل دائم.",
+            "delete_confirm_action": "حذف",
+            "add": "إضافة وضع إمالة مفضل جديد",
+            "edit_title": "تحرير وضع الإمالة المفضل",
+            "add_title": "إضافة وضع إمالة مفضل"
+          },
+          "switch_mode": {
+            "button": "تبديل إلى وضع الأزرار",
+            "position": "تبديل إلى وضع الوضع"
           }
         },
         "light": {
+          "edit_mode": "تحرير الألوان المفضلة",
+          "reset_favorites": "إعادة تعيين الألوان المفضلة",
+          "reset_favorites_text": "هل تريد إعادة تعيين جميع الألوان المفضلة لهذا الضوء إلى الإعداد الافتراضي؟",
+          "copy_favorites": "نسخ المفضلة إلى...",
+          "copy_favorites_helper": "اختر ضوءًا واحدًا أو أكثر لتلقي المفضلة المنسوخة من هذا الضوء (يجب أن يدعم أوضاع الألوان نفسها).",
+          "toggle": "تبديل",
+          "color": "اللون",
           "color_temp": "درجة الحرارة",
+          "set_white": "تعيين اللون الأبيض",
+          "select_effect": "اختر التأثير",
           "color_picker": {
+            "title": "تغيير اللون",
             "mode": {
+              "color": "اللون",
               "color_temp": "درجة الحرارة"
             }
           },
           "favorite_color": {
-            "delete_confirm_action": "حذف"
+            "set": "تعيين اللون المفضل {number}",
+            "edit": "تحرير اللون المفضل {number}",
+            "delete": "حذف اللون المفضل {number}",
+            "delete_confirm_title": "حذف اللون المفضل؟",
+            "delete_confirm_text": "سيتم حذف هذا اللون المفضل بشكل دائم.",
+            "delete_confirm_action": "حذف",
+            "add": "إضافة لون مفضل جديد",
+            "edit_title": "تحرير اللون المفضل",
+            "add_title": "إضافة لون مفضل"
           }
         },
         "climate": {
-          "temperature": "درجة الحرارة"
+          "temperature": "درجة الحرارة",
+          "humidity": "الرطوبة"
         },
         "lawn_mower": {
           "activity": "النشاط",
+          "commands": "أوامر جزازة العشب:",
+          "start_mowing": "بدء الجز",
           "pause": "إيقاف مؤقت",
-          "stop": "إيقاف"
+          "stop": "إيقاف",
+          "dock": "العودة إلى القاعدة"
+        },
+        "edit_domain": {
+          "automation": "عدّل الأتمتة",
+          "script": "عدّل النص البرمجي",
+          "scene": "عدّل المشهد",
+          "person": "عدّل الشخص"
+        },
+        "script": {
+          "last_action": "آخر إجراء",
+          "last_triggered": "آخر تشغيل"
+        },
+        "updater": {
+          "title": "تعليمات التحديث"
+        },
+        "remote": {
+          "activity": "النشاط الحالي"
+        },
+        "restored": {
+          "no_longer_provided": "لم يعد هذا الكيان مقدَّمًا بواسطة تكامل {integration}. إذا لم يعد الكيان مستخدمًا، فاحذفه في الإعدادات."
+        },
+        "person": {
+          "create_zone": "إنشاء منطقة من الموقع الحالي"
+        },
+        "zone": {
+          "graph_unit": "الأشخاص في المنطقة"
+        },
+        "fan": {
+          "set_forward_direction": "تعيين الاتجاه الأمامي",
+          "set_reverse_direction": "تعيين الاتجاه العكسي",
+          "turn_on_oscillating": "تشغيل التأرجح",
+          "turn_off_oscillating": "إيقاف التأرجح"
+        },
+        "valve": {
+          "reset_favorites_text": "هل تريد إعادة تعيين جميع المفضلة لهذا الصمام إلى الإعداد الافتراضي؟",
+          "copy_favorites_helper": "اختر صمامًا واحدًا أو أكثر لتلقي المفضلة المنسوخة من هذا الصمام."
+        },
+        "camera": {
+          "download_snapshot": "تنزيل لقطة",
+          "failed_to_download": "تعذر تنزيل اللقطة. يرجى مراجعة السجلات لمزيد من المعلومات."
+        },
+        "timer": {
+          "edit_mode": "تحرير الإعدادات المسبقة",
+          "reset_favorites": "إزالة جميع الإعدادات المسبقة",
+          "reset_favorites_text": "هل تريد إزالة جميع الإعدادات المسبقة لهذا المؤقت؟",
+          "copy_favorites": "نسخ الإعدادات المسبقة إلى...",
+          "copy_favorites_helper": "اختر مؤقتًا واحدًا أو أكثر لتلقي الإعدادات المسبقة المنسوخة من هذا المؤقت.",
+          "preset": {
+            "set": "بدء المؤقت لـ {value}",
+            "edit": "تحرير الإعداد المسبق {value}",
+            "delete": "حذف الإعداد المسبق {number}",
+            "delete_confirm_title": "حذف الإعداد المسبق؟",
+            "delete_confirm_text": "سيتم حذف هذا الإعداد المسبق بشكل دائم.",
+            "add": "إضافة إعداد مسبق جديد",
+            "edit_title": "تحرير الإعداد المسبق",
+            "add_title": "إضافة إعداد مسبق",
+            "duration_error": "يجب أن تكون المدة ثانية واحدة على الأقل."
+          }
         }
       },
       "entity_registry": {
         "settings": "إعدادات",
+        "control": "التحكم",
+        "related": "مرتبط",
+        "no_unique_id": "هذا الكيان (‘{entity_id}’) لا يحمل معرّفًا فريدًا، لذلك لا يمكن إدارة إعداداته من واجهة المستخدم. راجع {faq_link} لمزيد من التفاصيل.",
+        "faq": "التوثيق",
         "editor": {
           "name": "الاسم",
+          "use_device_name": "استخدام اسم الجهاز",
+          "change_device_name_link": "تغيير اسم الجهاز",
+          "restore_name": "استعادة الاسم الافتراضي",
+          "icon": "الأيقونة",
+          "icon_error": "يجب أن تكون الأيقونات بالصيغة 'prefix:iconname'، مثل 'mdi:home'",
+          "default_code": "الرمز الافتراضي",
+          "default_code_error": "الرمز لا يتطابق مع صيغة الرمز",
+          "calendar_color": "لون التقويم",
+          "associated_zone": "المنطقة المرتبطة",
+          "entity_id": "معرّف الكيان",
+          "copy_entity_id": "نسخ معرّف الكيان",
+          "restore_entity_id": "استعادة معرّف الكيان",
+          "unit_of_measurement": "وحدة القياس",
+          "precipitation_unit": "وحدة الترسيب",
+          "precision": "دقة العرض",
+          "precision_default": "الافتراضي ({value})",
+          "pressure_unit": "وحدة الضغط الجوي",
+          "temperature_unit": "وحدة درجة الحرارة",
+          "visibility_unit": "وحدة الرؤية",
+          "wind_speed_unit": "وحدة سرعة الرياح",
+          "device_class": "إظهار كـ",
+          "switch_as_x": "إظهار المفتاح كـ",
+          "unavailable": "هذا الكيان غير متاح.",
+          "entity_status": "حالة الكيان",
+          "change_area": "تغيير المنطقة",
           "enabled_label": "مفعّل",
           "disabled_label": "معطل",
+          "enabled_cause": "لا يمكن تغيير الحالة. معطّل بواسطة {cause}.",
+          "visible_label": "مرئي",
+          "hidden_cause": "مخفي بواسطة {cause}.",
+          "device_disabled": "جهاز هذا الكيان معطّل.",
+          "entity_disabled": "هذا الكيان معطّل.",
           "enable_entity": "تمكين",
+          "open_device_settings": "فتح إعدادات الجهاز",
+          "switch_as_x_confirm": "سيتم إخفاء هذا المفتاح وإضافة {domain} جديد. ستستمر التكوينات الحالية الخاصة بك التي تستخدم المفتاح في العمل.",
+          "switch_as_x_remove_confirm": "سيتم إزالة {domain} هذا وستصبح الإشارة الأصلية مرئية مرة أخرى. التكوينات الحالية الخاصة بك التي تستخدم {domain} لن تعمل بعد الآن!",
+          "switch_as_x_change_confirm": "سيتم إزالة {domain_1} هذا وسيتم استبداله بـ {domain_2} جديد. التكوينات الحالية الخاصة بك التي تستخدم {domain_1} لن تعمل بعد الآن!",
+          "enabled_description": "الكيانات المعطّلة لن تُضاف إلى Home Assistant.",
+          "enabled_delay_confirm": "ستُضاف الكيانات المفعّلة إلى Home Assistant بعد {delay} ثانية",
+          "enabled_restart_confirm": "أعد تشغيل Home Assistant لإكمال تفعيل الكيانات",
+          "hidden_explanation": "الكيانات المخفية لن تُدرج في لوحات المعلومات التي تُملأ تلقائيًا، ولا عند الإشارة إلى منطقتها أو جهازها أو تسميتها. لا يزال يتم تتبع سجلها، ويمكنك الاستمرار في التفاعل معها عبر الإجراءات.",
           "delete": "حذف",
           "device_classes": {
             "binary_sensor": {
+              "door": "باب",
+              "garage_door": "باب المرآب",
+              "window": "نافذة",
+              "opening": "فتح",
+              "battery": "بطارية",
+              "battery_charging": "شحن البطارية",
+              "carbon_monoxide": "أول أكسيد الكربون",
+              "cold": "برودة",
+              "connectivity": "اتصال",
+              "gas": "غاز",
+              "glass_break": "كسر الزجاج",
+              "heat": "حرارة",
               "light": "فاتح",
+              "lock": "قفل",
+              "moisture": "رطوبة",
+              "motion": "حركة",
+              "moving": "تحرك",
+              "occupancy": "وجود",
+              "plug": "قابس",
+              "power": "طاقة",
+              "presence": "حضور",
               "problem": "المشكلة",
               "running": "قيد التشغيل",
+              "safety": "سلامة",
               "smoke": "اختبار دخان",
               "sound": "صوت",
-              "update": "تحديث"
+              "tamper": "تلاعب",
+              "update": "تحديث",
+              "vibration": "اهتزاز"
             },
             "cover": {
-              "gate": "البوابة"
+              "door": "باب",
+              "garage": "باب المرآب",
+              "gate": "البوابة",
+              "window": "نافذة",
+              "shade": "ظلة",
+              "awning": "مظلة شمسية",
+              "blind": "ستارة",
+              "curtain": "ستارة",
+              "damper": "خامد",
+              "shutter": "مصراع"
+            },
+            "switch": {
+              "outlet": "مخرج"
             }
           },
-          "update": "تحديث"
+          "confirm_delete_title": "حذف الكيان",
+          "confirm_delete": "حذف \"{entity_name}\" إجراء لا رجعة فيه. هل أنت متأكد من أنك تريد المتابعة؟",
+          "confirm_delete_related": "هذا الكيان جزء من {items}. إذا حذفته، فستحتاج إلى تحديث تلك العناصر يدويًا.",
+          "update": "تحديث",
+          "note": "ملاحظة: قد لا يعمل هذا بعد مع جميع التكاملات.",
+          "use_device_area": "استخدام منطقة الجهاز",
+          "use_device_area_confirm_title": "هل تريد استخدام منطقة الجهاز؟",
+          "use_device_area_confirm_text": "هذا الكيان موجود في {area}. ولأنه لا يحمل اسمًا خاصًا به، فسيستخدم منطقة جهازه بدلًا من ذلك.",
+          "use_device_area_required": "الكيان الذي لا يحمل اسمًا خاصًا به يستخدم دائمًا منطقة جهازه. يمكنك {link} في إعدادات الجهاز.",
+          "change_device_settings": "يمكنك {link} في إعدادات الجهاز",
+          "change_device_area_link": "تغيير منطقة الجهاز",
+          "configure_state": "خيارات {integration}",
+          "configure_state_secondary": "إعدادات محددة لـ {integration}",
+          "no_aliases": "تهيئة الأسماء المستعارة وإظهار الإعدادات لمساعدي الصوت",
+          "invert": {
+            "label": "عكس الحالة",
+            "descriptions": {
+              "cover": "اعرضه مفتوحًا عندما يكون المفتاح مطفأً",
+              "lock": "اعرضه مقفلًا عندما يكون المفتاح مطفأً"
+            }
+          },
+          "confirm_delete_count": {
+            "automation": "{count} {count,plural,zero{أتمتات} one{أتمتة} two{أتمتات} few{أتمتات} many{أتمتات} other{أتمتات}}",
+            "script": "{count} {count,plural,zero{سكربتات} one{سكربت} two{سكربتات} few{سكربتات} many{سكربتات} other{سكربتات}}",
+            "group": "{count} {count,plural,zero{مجموعات} one{مجموعة} two{مجموعات} few{مجموعات} many{مجموعات} other{مجموعات}}",
+            "scene": "{count} {count,plural,zero{مشاهد} one{مشهد} two{مشاهد} few{مشاهد} many{مشاهد} other{مشاهد}}"
+          },
+          "stream": {
+            "preload_stream": "تحميل تدفق الكاميرا مسبقًا",
+            "preload_stream_description": "هذا يبقي تدفق الكاميرا مفتوحًا في الخلفية ليظهر بشكل أسرع. تحذير! هذا يستهلك موارد الجهاز بكثافة.",
+            "stream_orientation": "اتجاه تدفق الكاميرا",
+            "stream_orientation_description": "تحويل الاتجاه المستخدم لتدفق الكاميرا.\nتحذير: معالجة اتجاه التدفق تتم على جهاز Home Assistant وقد تؤثر على أداء النظام. عندما يكون ذلك ممكنًا، قم بتهيئة هذا الإعداد مباشرة على الكاميرا بدلًا من ذلك.",
+            "stream_orientation_1": "لا يوجد تحويل للاتجاه",
+            "stream_orientation_2": "مرآة",
+            "stream_orientation_3": "تدوير 180",
+            "stream_orientation_4": "قلب",
+            "stream_orientation_5": "تدوير لليسار وقلب",
+            "stream_orientation_6": "تدوير لليسار",
+            "stream_orientation_7": "تدوير لليمين وقلب",
+            "stream_orientation_8": "تدوير لليمين"
+          }
         }
       },
       "recreate_entity_ids": {
-        "new": "جديد"
+        "confirm_rename_title": "هل أنت متأكد من أنك تريد إعادة إنشاء معرفات الكيانات الخاصة بك؟",
+        "confirm_rename_warning": "هذا لن يغيّر أي تكوين (مثل الأتمتة والنصوص البرمجية والمشاهد ولوحات المعلومات) يستخدم هذه الكيانات حاليًا! سيتعين عليك تحريرها يدويًا بنفسك لاستخدام معرفات الكيانات الجديدة!",
+        "will_rename": "{count} {count,plural,zero{معرفات الكيانات} one{معرف الكيان} two{معرفات الكيانات} few{معرفات الكيانات} many{معرفات الكيانات} other{معرفات الكيانات}} سيتم إعادة تسميتها",
+        "new": "جديد",
+        "old": "قديم",
+        "cant_rename": "{count} {count,plural,zero{معرفات الكيانات} one{معرف الكيان} two{معرفات الكيانات} few{معرفات الكيانات} many{معرفات الكيانات} other{معرفات الكيانات}} لا يمكن إعادة إنشائها لأنها غير متاحة",
+        "wont_change": "{count} {count,plural,zero{معرفات الكيانات} one{معرف الكيان} two{معرفات الكيانات} few{معرفات الكيانات} many{معرفات الكيانات} other{معرفات الكيانات}} لن تتغير",
+        "update_entity_error": "فشل تحديث معرف الكيان لـ {entityId}",
+        "confirm_no_renamable_entity_ids": "لا توجد معرفات كيانات قابلة لإعادة التسمية"
       },
       "label-detail": {
+        "new_label": "تسمية جديدة",
         "name": "الاسم",
+        "icon": "أيقونة",
+        "color": "لون",
         "description": "وصف"
       },
       "logbook_detail": {
+        "title": "تفاصيل النشاط",
         "state": "الحالة",
         "event": "حدث",
         "time": "الوقت",
-        "what_happened": "ما حدث"
+        "what_happened": "ما حدث",
+        "no_known_cause": "لم يتم تسجيل سبب لهذا النشاط.",
+        "action_used": "الإجراء المستخدم: {name}"
       },
       "restart": {
+        "heading": "إعادة تشغيل Home Assistant",
         "more_options": "خيارات إضافية",
+        "backup_in_progress": "جاري إنشاء نسخة احتياطية حاليًا. ستستمر العملية تلقائيًا بمجرد اكتمال عملية النسخ الاحتياطي.",
+        "upload_in_progress": "جاري رفع نسخة احتياطية حاليًا. ستستمر العملية تلقائيًا بمجرد اكتمال عملية الرفع.",
+        "restore_in_progress": "جاري استعادة نسخة احتياطية حاليًا. ستستمر العملية تلقائيًا بمجرد اكتمال عملية الاستعادة.",
+        "wait_for_backup": "انتظر حتى ينتهي إنشاء النسخة الاحتياطية",
+        "error_backup_state": "حدث خطأ أثناء الحصول على حالة النسخة الاحتياطية الحالية. الخطأ: {error}",
+        "wait_for_upload": "انتظر حتى ينتهي رفع النسخة الاحتياطية",
+        "wait_for_restore": "انتظر حتى تنتهي استعادة النسخة الاحتياطية",
+        "interrupt_automations": "الأتمتة والنصوص البرمجية التالية تعمل حاليًا وسيتم مقاطعتها:",
+        "no_interrupt_automations": "لا توجد أتمتة أو نصوص برمجية تعمل حاليًا.",
         "stop": {
+          "confirm_title": "هل تريد إيقاف Home Assistant؟",
+          "confirm_description": "سيتم إيقاف Home Assistant.",
           "confirm_action": "إيقاف"
+        },
+        "reload": {
+          "title": "إعادة تحميل سريعة",
+          "description": "يحمّل تكوينات YAML الجديدة دون إعادة تشغيل.",
+          "reloading": "جاري إعادة تحميل التكوين",
+          "failed": "فشل إعادة تحميل التكوين"
+        },
+        "restart": {
+          "title": "أعد تشغيل Home Assistant",
+          "description": "يقاطع جميع عمليات الأتمتة والنصوص البرمجية الجارية.",
+          "confirm_title": "هل تريد إعادة تشغيل Home Assistant؟",
+          "confirm_description": "سيتم إعادة تحميل جميع التكاملات.",
+          "confirm_action": "أعد التشغيل",
+          "confirm_action_backup": "انتظر ثم أعد التشغيل",
+          "failed": "تعذر إعادة تشغيل Home Assistant"
+        },
+        "reboot": {
+          "title": "أعد تشغيل النظام",
+          "description": "يعيد تشغيل النظام الذي يعمل عليه Home Assistant وجميع التطبيقات.",
+          "confirm_title": "هل تريد إعادة تشغيل النظام؟",
+          "confirm_description": "سيؤدي هذا إلى إعادة تشغيل النظام بالكامل، بما في ذلك Home Assistant وجميع التطبيقات.",
+          "confirm_action": "أعد التشغيل",
+          "action_toast": "جاري إعادة تشغيل النظام",
+          "confirm_action_backup": "انتظر ثم أعد التشغيل",
+          "failed": "تعذر إعادة تشغيل النظام"
+        },
+        "shutdown": {
+          "title": "أوقف النظام",
+          "description": "يوقف النظام الذي يعمل عليه Home Assistant وجميع التطبيقات.",
+          "confirm_title": "هل تريد إيقاف النظام؟",
+          "confirm_description": "سيؤدي هذا إلى إيقاف النظام بالكامل، بما في ذلك Home Assistant وجميع التطبيقات.",
+          "confirm_action": "أوقف",
+          "confirm_action_backup": "انتظر ثم أوقف",
+          "action_toast": "جاري إيقاف النظام",
+          "failed": "تعذر إيقاف النظام"
+        },
+        "restart-safe-mode": {
+          "title": "أعد تشغيل Home Assistant في الوضع الآمن",
+          "description": "يعيد تشغيل Home Assistant دون تحميل أي تكاملات مخصصة ووحدات الواجهة الأمامية المجتمعية.",
+          "confirm_title": "هل تريد إعادة تشغيل Home Assistant في الوضع الآمن؟",
+          "confirm_description": "سيؤدي هذا إلى إعادة تشغيل Home Assistant دون تحميل أي تكاملات مخصصة ووحدات الواجهة الأمامية المجتمعية.",
+          "confirm_action": "أعد التشغيل",
+          "confirm_action_backup": "انتظر ثم أعد التشغيل",
+          "failed": "تعذر إعادة تشغيل Home Assistant"
         }
       },
       "aliases": {
+        "heading": "أسماء مستعارة لـ {name}",
         "label": "الاسم المستعار",
+        "remove": "أزل الاسم المستعار",
         "save": "حفظ",
-        "update": "تحديث"
+        "add": "أضف اسمًا مستعارًا",
+        "no_aliases": "لم يتم إضافة أي أسماء مستعارة بعد",
+        "update": "تحديث",
+        "unknown_error": "خطأ غير معروف"
       },
       "helper_settings": {
+        "platform_not_loaded": "التكامل {platform} غير محمّل. يرجى إضافته إلى تكوينك إما بإضافة 'default_config:' أو ‘{platform}:'.",
+        "yaml_not_editable": "لا يمكن تحرير إعدادات هذا الكيان من واجهة المستخدم. الكيانات التي تم إعدادها من واجهة المستخدم فقط هي التي يمكن تهيئتها من واجهة المستخدم.",
+        "required_error_msg": "هذا الحقل إلزامي",
         "generic": {
-          "name": "الاسم"
+          "name": "الاسم",
+          "icon": "أيقونة"
         },
         "input_boolean": {
+          "initial": "في كل مرة يبدأ فيها Home Assistant",
+          "initial_helper": "تغيير هذا لا يؤثر على المفتاح الحالي الآن.",
+          "restore": "استعد الحالة السابقة",
           "turn_on": "تفعيل",
           "turn_off": "إيقاف"
         },
         "input_datetime": {
           "date": "التاريخ",
-          "time": "الوقت"
+          "time": "الوقت",
+          "datetime": "التاريخ والوقت",
+          "mode": "ماذا تريد إدخاله؟"
         },
         "input_text": {
           "min": "الطول الأدنى",
+          "max": "الطول الأقصى",
+          "mode": "وضع العرض",
           "text": "نص",
-          "password": "كلمة المرور"
+          "password": "كلمة المرور",
+          "pattern_label": "نمط التعبير النمطي",
+          "pattern_helper": "يُستخدم للتحقق من الصحة على جانب العميل"
         },
         "input_select": {
           "options": "خيارات",
+          "no_options": "لا توجد خيارات بعد.",
           "add": "إضافة"
         },
         "timer": {
-          "duration": "المدة"
+          "duration": "المدة",
+          "restore": "استعد الحالة والوقت عند بدء تشغيل Home Assistant"
         },
         "schedule": {
+          "delete": "حذف العنصر؟",
+          "confirm_delete": "هل تريد حذف هذا العنصر؟",
+          "edit_schedule_block": "حرر كتلة الجدول الزمني",
           "start": "بدء",
-          "end": "إنهاء"
+          "end": "إنهاء",
+          "data": "بيانات إضافية"
+        },
+        "input_number": {
+          "min": "القيمة الدنيا",
+          "max": "القيمة القصوى",
+          "mode": "وضع العرض",
+          "box": "حقل الإدخال",
+          "slider": "منزلق",
+          "step": "حجم الخطوة",
+          "unit_of_measurement": "وحدة القياس"
+        },
+        "counter": {
+          "minimum": "القيمة الدنيا",
+          "maximum": "القيمة القصوى",
+          "initial": "القيمة الابتدائية",
+          "restore": "استعد آخر قيمة معروفة عند بدء تشغيل Home Assistant",
+          "step": "حجم الخطوة"
         }
       },
       "options_flow": {
         "form": {
           "header": "خيارات"
+        },
+        "loading": {
+          "loading_flow": "يرجى الانتظار بينما يتم تهيئة خيارات {integration}"
+        },
+        "success": {
+          "description": "تم حفظ الخيارات بنجاح."
         }
       },
       "config_entry_system_options": {
+        "title": "خيارات النظام لـ {integration}",
+        "enable_new_entities_label": "تمكين الكيانات المضافة حديثًا",
+        "enable_new_entities_description": "إذا كان يجب تمكين الكيانات المكتشفة حديثًا لـ {integration} تلقائيًا.",
+        "enable_polling_label": "تمكين الاستقصاء بحثًا عن التغييرات",
+        "enable_polling_description": "إذا كان يجب على Home Assistant استقصاء كيانات {integration} تلقائيًا بحثًا عن تغييرات الحالة.",
+        "restart_home_assistant": "يتعين عليك إعادة تشغيل Home Assistant حتى تؤثر تغييراتك.",
         "update": "تحديث"
       },
       "zha_reconfigure_device": {
+        "heading": "إعادة تهيئة الجهاز",
+        "configuring_alt": "جاري التهيئة",
+        "introduction": "أعد تهيئة جهاز على شبكة Zigbee الخاصة بك. استخدم هذه الميزة إذا لم يكن الجهاز يعمل بشكل صحيح.",
+        "battery_device_warning": "ستحتاج إلى إيقاظ الأجهزة التي تعمل بالبطارية قبل بدء عملية إعادة التهيئة. راجع دليل الجهاز للحصول على تعليمات حول كيفية إيقاظ الجهاز.",
+        "run_in_background": "يمكنك إغلاق هذا الحوار، وستستمر إعادة التهيئة في الخلفية.",
+        "start_reconfiguration": "ابدأ إعادة التهيئة",
+        "in_progress": "يجري إعادة تهيئة الجهاز. قد يستغرق ذلك بعض الوقت.",
+        "configuration_failed": "فشلت إعادة تهيئة الجهاز. قد تتوفر معلومات إضافية في السجلات.",
+        "configuration_complete": "اكتملت إعادة تهيئة الجهاز.",
         "button_show": "عرض التفاصيل",
-        "button_hide": "إخفاء التفاصيل"
+        "button_hide": "إخفاء التفاصيل",
+        "cluster_header": "مجموعة",
+        "bind_header": "ربط",
+        "reporting_header": "الإبلاغ",
+        "attribute": "سمة",
+        "min_max_change": "الحد الأدنى/الحد الأقصى/التغيير"
       },
       "zha_device_info": {
+        "manuf": "بواسطة {manufacturer}",
+        "no_area": "لا توجد منطقة",
+        "device_signature": "توقيع جهاز Zigbee",
+        "device_children": "عناصر جهاز Zigbee الفرعية",
+        "quirk": "خاصية غير قياسية",
         "last_seen": "آخر ظهور",
+        "power_source": "مصدر الطاقة",
         "unknown": "غير معروف",
         "buttons": {
-          "remove": "إزالة"
+          "add": "أضف أجهزة عبر هذا الجهاز",
+          "remove": "إزالة",
+          "manage": "إدارة جهاز Zigbee",
+          "reconfigure": "إعادة التهيئة",
+          "view_network": "عرض الشبكة"
+        },
+        "services": {
+          "reconfigure": "إعادة تهيئة جهاز ZHA (شفاء الجهاز). استخدم هذا إذا كنت تواجه مشكلات مع الجهاز. إذا كان الجهاز المعني جهازًا يعمل بالبطارية، فتأكد من أنه مستيقظ ومقبّل للأوامر عند استخدام هذا الإجراء.",
+          "updateDeviceName": "اضبط اسمًا مخصصًا لهذا الجهاز في سجل الأجهزة.",
+          "remove": "أزل جهازًا من شبكة Zigbee.",
+          "zigbee_information": "اعرض معلومات Zigbee الخاصة بالجهاز."
+        },
+        "confirmations": {
+          "remove_title": "إزالة الجهاز",
+          "remove_text": "سيتم إزالة هذا الجهاز نهائيًا من شبكة Zigbee."
+        },
+        "zha_device_card": {
+          "device_name_placeholder": "تغيير اسم الجهاز"
         }
       },
       "enter_code": {
+        "title": "أدخل الرمز",
         "input_label": "الرمز"
       },
       "tts-try": {
+        "header": "جرّب تحويل النص إلى كلام",
         "message": "الرسالة",
+        "message_example": "مرحبًا. كيف يمكنني المساعدة؟",
+        "message_placeholder": "أدخل جملة لتُلقى.",
         "play": "تشغيل"
       },
       "update_backup": {
+        "title": "هل تريد إنشاء نسخة احتياطية؟",
+        "text": "سيؤدي هذا إلى إنشاء نسخة احتياطية قبل التثبيت.",
         "create": "إنشاء"
       },
       "shortcuts": {
         "other": {
           "title": "أخرى"
         }
+      },
+      "codemirror": {
+        "open_documentation": "افتح التوثيق"
+      },
+      "safe_mode": {
+        "title": "الوضع الآمن",
+        "text": "Home Assistant يعمل في الوضع الآمن؛ التكاملات المخصصة ووحدات الواجهة الأمامية المجتمعية غير متاحة. أعد تشغيل Home Assistant للخروج من الوضع الآمن."
+      },
+      "matter-add-device": {
+        "add_device": "أضف الجهاز",
+        "add_device_failed": "تعذر إضافة الجهاز",
+        "commissioning": {
+          "header": "أضف جهاز Matter",
+          "note": "جارٍ إضافة الجهاز؛ قد يستغرق ذلك دقيقة أو دقيقتين."
+        },
+        "main": {
+          "header": "أضف جهاز Matter",
+          "question": "هل تمت إضافة جهازك بالفعل إلى وحدة تحكم Matter أخرى؟",
+          "answer_new": "لا. إنه جديد.",
+          "answer_new_description": "جهازي جديد تمامًا أو تمت إعادة ضبطه من المصنع.",
+          "answer_existing": "نعم. هو قيد الاستخدام بالفعل.",
+          "answer_existing_description": "جهازي متصل بوحدة تحكم أخرى."
+        },
+        "new": {
+          "note": "تحتاج إلى استخدام تطبيق Home Assistant Companion على هاتفك المحمول لإضافة أجهزة Matter.",
+          "download_app": "ثبّته من Google Play Store أو App Store إذا لم يكن لديك. إذا كنت تستخدم تطبيق iOS بالفعل، فتأكد من أن iPhone أو iPad يعمل بنظام iOS 16 أو أحدث."
+        },
+        "existing": {
+          "question": "إلى أي وحدة تحكم يتصل؟",
+          "answer_google_home": "Google Home",
+          "answer_apple_home": "Apple Home",
+          "answer_generic": "وحدات تحكم أخرى"
+        },
+        "google_home": {
+          "header": "شارك من Google Home",
+          "step_1": "ابحث عن جهازك في تطبيق Google Home. اضغط على أيقونة الترس لفتح إعدادات الجهاز، ثم اضغط على معلومات الجهاز.",
+          "step_2": "اضغط على {linked_matter_apps_services}.",
+          "step_3": "اضغط على {link_apps_services} واختر {home_assistant} من القائمة.",
+          "linked_matter_apps_services": "التطبيقات والخدمات المرتبطة بـ Matter",
+          "link_apps_services": "اربط التطبيقات والخدمات",
+          "no_home_assistant": "لا أستطيع العثور على Home Assistant في القائمة",
+          "redirect": "سيتم إعادة توجيهك إلى تطبيق Home Assistant. يرجى اتباع التعليمات."
+        },
+        "google_home_fallback": {
+          "header": "انسخ رمز الاقتران",
+          "step_3": "اضغط على {link_apps_services} واختر {use_pairing_code} من القائمة",
+          "use_pairing_code": "استخدم رمز الاقتران",
+          "pairing_code": "رمز الاقتران",
+          "code_instructions": "الصق الرمز الذي تلقيته للتو من وحدة التحكم الأخرى."
+        },
+        "apple_home": {
+          "header": "انسخ رمز الإعداد",
+          "step_1": "ابحث عن جهازك في Apple Home وافتح {accessory_settings}.",
+          "step_2": "مرّر إلى الأسفل تمامًا واضغط على {turn_on_pairing_mode}.",
+          "step_3": "سترى الآن رمز الإعداد.",
+          "accessory_settings": "إعدادات الملحق",
+          "turn_on_pairing_mode": "فعّل وضع الاقتران",
+          "setup_code": "رمز الإعداد",
+          "code_instructions": "الصق الرمز الذي تلقيته للتو من وحدة التحكم الأخرى."
+        },
+        "generic": {
+          "header": "أدخل رمز الإعداد",
+          "code_instructions": "ابحث عن وضع المشاركة في تطبيق وحدة التحكم الخاصة بك وفعّله. ستحصل على رمز إعداد، أدخله أدناه.",
+          "setup_code": "رمز الإعداد"
+        },
+        "device_added": {
+          "header": "تمت إضافة الجهاز",
+          "finish": "أنهِ"
+        }
+      },
+      "generic": {
+        "default_confirmation_title": "هل أنت متأكد؟"
+      },
+      "image_cropper": {
+        "crop": "اقتصاص",
+        "crop_image": "الصورة المراد اقتصاصها",
+        "use_original": "استخدم الأصل"
+      },
+      "voice-settings": {
+        "expose_header": "إظهار",
+        "aliases_header": "أسماء مستعارة",
+        "aliases_description": "الأسماء المستعارة هي الأسماء التي يستخدمها مساعدو الصوت لهذا الكيان.",
+        "aliases_description_assist": "Assist يستخدم جميع الأسماء المستعارة بالتساوي.",
+        "aliases_description_alexa": "Amazon Alexa يستخدم الاسم المستعار الأول فقط.",
+        "aliases_description_google": "Google Assistant يستخدم الاسم المستعار الأول كاسم رئيسي والباقي كبدائل.",
+        "aliases_no_unique_id": "لا يتم دعم الأسماء المستعارة للكيانات التي لا تحتوي على معرف فريد. راجع {faq_link} لمزيد من التفاصيل.",
+        "entity_name_alias_description": "الاسم الافتراضي. عند تفعيله، يُستخدم كالاسم المستعار الأول.",
+        "ask_pin": "طلب رمز PIN",
+        "manual_config": "يتم إدارته في configuration.yaml",
+        "unsupported": "غير مدعوم",
+        "view_entity": "مزيد من المعلومات عن الكيان"
+      },
+      "repair_flow": {
+        "form": {
+          "header": "أصلح المشكلة"
+        },
+        "loading": {
+          "loading_flow": "يرجى الانتظار بينما يتم تهيئة عملية الإصلاح لـ {integration}"
+        },
+        "success": {
+          "description": "تم إصلاح المشكلة!"
+        }
+      },
+      "mqtt_device_debug_info": {
+        "title": "معلومات تصحيح أخطاء {device}",
+        "deserialize": "حاول تحليل رسائل MQTT كـ JSON",
+        "entities": "الكيانات",
+        "no_entity_debug_info": "لا توجد معلومات تصحيح أخطاء للكيان",
+        "no_trigger_debug_info": "لا توجد معلومات تصحيح أخطاء للمحفز",
+        "payload_display": "عرض الحمولة",
+        "recent_messages": "{n} أحدث {n,plural,zero{رسائل} one{رسالة} two{رسائل} few{رسائل} many{رسائل} other{رسائل}}",
+        "recent_tx_messages": "{n} أحدث {n,plural,zero{رسائل} one{رسالة} two{رسائل} few{رسائل} many{رسائل} other{رسائل}} المرسلة",
+        "show_as_yaml": "عرض كـ YAML",
+        "triggers": "المحفزات"
+      },
+      "unsupported": {
+        "title": "أنت تشغّل تثبيتًا غير مدعوم",
+        "description": "فيما يلي قائمة بالمشكلات التي تم العثور عليها في تثبيتك؛ افتح الروابط لتتعرف على كيفية حل المشكلات.",
+        "reasons": {
+          "apparmor": "AppArmor غير مفعّل على المضيف",
+          "content_trust": "التحقق من الثقة في المحتوى معطّل",
+          "dbus": "DBUS",
+          "docker_configuration": "تهيئة Docker",
+          "docker_version": "إصدار Docker",
+          "job_conditions": "شروط الوظيفة المتجاهلة",
+          "lxc": "LXC",
+          "network_manager": "مدير الشبكة",
+          "os": "نظام التشغيل",
+          "os_agent": "وكيل نظام التشغيل",
+          "privileged": "المشرف ليس ذا امتيازات",
+          "software": "تم اكتشاف برنامج غير مدعوم",
+          "source_mods": "تعديلات المصدر",
+          "systemd": "Systemd",
+          "systemd_resolved": "Systemd-Resolved"
+        }
+      },
+      "unhealthy": {
+        "title": "تركيبك غير سليم",
+        "description": "تشغيل تركيب غير سليم سيسبب مشاكل. فيما يلي قائمة بالمشاكل المكتشفة في تركيبك؛ افتح الروابط لتعرف كيف يمكنك حل المشاكل.",
+        "reasons": {
+          "docker": "بيئة Docker لا تعمل بشكل صحيح",
+          "oserror_bad_message": "خطأ نظام التشغيل: رسالة غير صالحة",
+          "duplicate_os_installation": "تركيب مكرر لنظام التشغيل Home Assistant",
+          "privileged": "المشرف ليس ذا صلاحيات خاصة",
+          "supervisor": "تعذر تحديث المشرف",
+          "setup": "فشل إعداد المشرف",
+          "untrusted": "تم اكتشاف محتوى غير موثوق"
+        }
+      },
+      "join_beta_channel": {
+        "title": "انضم إلى قناة بيتا",
+        "backup": "تأكد من أن لديك نسخًا احتياطية من بياناتك قبل تفعيل هذه الميزة.",
+        "warning": "إصدارات بيتا مخصصة للمختبرين والمتبنين المبكرين، وقد تحتوي على تغييرات كود غير مستقرة",
+        "release_items": "يشمل ذلك إصدارات بيتا لـ:",
+        "view_documentation": "عرض الوثائق",
+        "join": "انضم"
       }
     },
     "panel": {
@@ -2969,8 +4325,13 @@
         },
         "day": "اليوم",
         "night": "ليلي",
+        "forecast": "توقعات",
+        "forecast_daily": "توقعات يومية",
+        "forecast_hourly": "توقعات كل ساعة",
+        "forecast_twice_daily": "توقعات مرتين يوميًا",
         "daily": "يوميًا",
         "hourly": "كل ساعة",
+        "twice_daily": "مرتين يوميًا",
         "high": "مرتفع",
         "low": "منخفضة",
         "cardinal_direction": {
@@ -2982,7 +4343,14 @@
           "nne": "شمال-شمال-شرق",
           "nw": "شمال-غرب",
           "nnw": "شمال-شمال-غرب",
-          "s": "جنوب"
+          "s": "جنوب",
+          "se": "جنوب شرقي",
+          "sse": "جنوب شرق شرقي",
+          "ssw": "جنوب غرب شرقي",
+          "sw": "جنوب غربي",
+          "w": "غربي",
+          "wnw": "غرب شمال غربي",
+          "wsw": "غرب جنوب غربي"
         }
       },
       "area": {
@@ -3086,6 +4454,62 @@
     },
     "backup": {
       "upload_backup": "رفع النسخة الاحتياطية"
+    },
+    "card_features": {
+      "area_controls": {
+        "light": {
+          "on": "تشغيل إضاءة المنطقة",
+          "off": "إيقاف إضاءة المنطقة"
+        },
+        "fan": {
+          "on": "تشغيل مراوح المنطقة",
+          "off": "إيقاف مراوح المنطقة"
+        },
+        "switch": {
+          "on": "تشغيل مفاتيح المنطقة",
+          "off": "إيقاف مفاتيح المنطقة"
+        },
+        "cover-awning": {
+          "on": "فتح مظلات المنطقة",
+          "off": "إغلاق مظلات المنطقة"
+        },
+        "cover-blind": {
+          "on": "فتح ستائر المنطقة",
+          "off": "إغلاق ستائر المنطقة"
+        },
+        "cover-curtain": {
+          "on": "فتح ستائر المنطقة",
+          "off": "إغلاق ستائر المنطقة"
+        },
+        "cover-damper": {
+          "on": "فتح صمامات المنطقة",
+          "off": "إغلاق صمامات المنطقة"
+        },
+        "cover-door": {
+          "on": "فتح أبواب المنطقة",
+          "off": "إغلاق أبواب المنطقة"
+        },
+        "cover-garage": {
+          "on": "فتح باب المرآب",
+          "off": "إغلاق باب المرآب"
+        },
+        "cover-gate": {
+          "on": "فتح بوابات المنطقة",
+          "off": "إغلاق بوابات المنطقة"
+        },
+        "cover-shade": {
+          "on": "فتح حواجز المنطقة",
+          "off": "إغلاق حواجز المنطقة"
+        },
+        "cover-shutter": {
+          "on": "فتح مصاريع المنطقة",
+          "off": "إغلاق مصاريع المنطقة"
+        },
+        "cover-window": {
+          "on": "فتح نوافذ المنطقة",
+          "off": "إغلاق نوافذ المنطقة"
+        }
+      }
     }
   },
   "panel": {
