@@ -39,6 +39,7 @@
       "submit": "Enviar",
       "rename": "Cambiar nombre",
       "reset": "Restablecer",
+      "retry": "Reintentar",
       "ok": "Aceptar",
       "yes": "Sí",
       "no": "No",
@@ -46,9 +47,11 @@
       "skip": "Omitir",
       "menu": "Menú",
       "overflow_menu": "Menú de desbordamiento",
+      "overflow_menu_for": "Acciones para {name}",
       "help": "Ayuda",
       "successfully_saved": "Guardado correctamente",
       "successfully_deleted": "Eliminado correctamente",
+      "successfully_replaced": "Sustituido correctamente",
       "deleting_failed": "Error al eliminar",
       "error_required": "Requerido",
       "copied": "Copiado",
@@ -302,6 +305,13 @@
           "responded": "Respondió",
           "ran": "Ejecutado",
           "command_sent": "Comando enviado"
+        },
+        "cause_filter": {
+          "caption": "Provocado por",
+          "automation": "Automatizaciones",
+          "script": "Scripts",
+          "integration": "Integraciones",
+          "other": "Otros"
         }
       },
       "related-items": {
@@ -343,7 +353,6 @@
           },
           "mode_composed": "Compuesto",
           "mode_custom": "Personalizado",
-          "add": "Añadir",
           "search": "Buscar nombre",
           "custom_name": "Nombre personalizado",
           "no_more_parts": "No queda nada más que añadir"
@@ -359,10 +368,22 @@
         "entity-attribute-picker": {
           "attribute": "Atributo",
           "show_attributes": "Mostrar atributos"
+        },
+        "entity-toggle": {
+          "toggle": "Alternar {name}",
+          "turn_on": "Encender {name}",
+          "turn_off": "Apagar {name}"
         }
       },
       "target-picker": {
         "add_target": "Añadir destino",
+        "exclude_target": "Excluir destino",
+        "remove_exclusion": "Quitar exclusión",
+        "excluded_count": "{count} excluidos",
+        "excluded_by": "Excluido por",
+        "exclusions": "Exclusiones",
+        "exclusions_no_effect": "Exclusiones sin efecto",
+        "excluded": "Excluido",
         "remove": "Eliminar",
         "remove_floor_id": "Quitar planta",
         "remove_area_id": "Quitar área",
@@ -465,7 +486,8 @@
         "no_match": "No se encontraron usuarios para {term}",
         "user": "Usuario",
         "add_user": "Añadir usuario",
-        "unknown": "Usuario desconocido seleccionado"
+        "unknown": "Usuario desconocido seleccionado",
+        "load_failed": "No se han podido cargar los usuarios"
       },
       "label-picker": {
         "label": "Etiqueta",
@@ -528,6 +550,9 @@
         "source_history": "Origen: historial",
         "source_stats": "Origen: Estadísticas a largo plazo",
         "zoom_reset": "Restablecer zoom",
+        "zoom_range": "Parte visible del gráfico",
+        "zoom_start": "Inicio de la parte visible",
+        "zoom_end": "Fin de la parte visible",
         "expand_legend": "Más",
         "collapse_legend": "Menos",
         "toggle_visibility": "Alternar visibilidad",
@@ -634,6 +659,10 @@
         "search": {
           "search_placeholder": "Buscar {name}",
           "no_results": "No se encontraron resultados"
+        },
+        "filter": {
+          "filter_placeholder": "Filtrar {name}",
+          "no_matches": "Ningún elemento coincide con tu filtro"
         }
       },
       "todo": {
@@ -735,6 +764,7 @@
         "no_categories": "No hay categorías disponibles",
         "no_match": "No se encontraron categorías para {term}",
         "unknown": "Categoría desconocida seleccionada",
+        "load_failed": "No se han podido cargar las categorías",
         "add_dialog": {
           "title": "Añadir nueva categoría",
           "text": "Introduzca el nombre de la nueva categoría.",
@@ -973,7 +1003,8 @@
         "device_class": "Clase de dispositivo",
         "add": "Añadir clase de dispositivo",
         "no_device_classes": "No hay clases de dispositivo disponibles",
-        "no_match": "No se encontraron clases de dispositivo para {term}"
+        "no_match": "No se encontraron clases de dispositivo para {term}",
+        "unit_not_supported": "No admite {unit}"
       },
       "area-filter": {
         "title": "Áreas",
@@ -991,7 +1022,8 @@
         "no_state": "Entidad sin estado",
         "missing_entity": "¿Por qué no aparece mi entidad en la lista?",
         "learn_more": "Más información sobre las estadísticas",
-        "unknown": "Estadística seleccionada desconocida"
+        "unknown": "Estadística seleccionada desconocida",
+        "load_failed": "No se han podido cargar las estadísticas"
       },
       "picture-upload": {
         "label": "Añadir imagen",
@@ -1003,9 +1035,14 @@
         "select_media": "seleccionar desde los medios"
       },
       "grid-size-picker": {
-        "reset_default": "Restablecer tamaño predeterminado",
-        "columns": "Número de columnas",
-        "rows": "Número de filas"
+        "columns": "Ancho",
+        "rows": "Alto",
+        "columns_value": "{count,plural,one{# columna} many{# columnas} other{# columnas}}",
+        "rows_value": "{count,plural,one{# fila} many{# filas} other{# filas}}",
+        "full_width": "Ancho completo",
+        "fit_content": "Ajustar al contenido",
+        "enter_precise_mode": "Entrar en modo preciso",
+        "exit_precise_mode": "Salir del modo preciso"
       },
       "statistics_charts": {
         "loading_statistics": "Cargando estadísticas…",
@@ -1029,7 +1066,10 @@
       "web-rtc-player": {
         "not_supported": "WebRTC no es compatible con este navegador.",
         "start_failed": "No se pudo iniciar la transmisión WebRTC: {message}",
-        "connect_failed": "No se pudo conectar la transmisión WebRTC: {message}"
+        "connect_failed": "No se pudo conectar la transmisión WebRTC: {message}",
+        "no_connection": "No se ha podido conectar la transmisión WebRTC.",
+        "microphone_failed": "No se ha podido acceder al micrófono: {message}",
+        "microphone_connect_failed": "No se ha podido conectar el micrófono a la cámara: {message}"
       },
       "secure_connection_required": {
         "microphone": "Tu navegador bloquea el micrófono porque tu conexión con Home Assistant no está protegida mediante HTTPS.",
@@ -1040,7 +1080,13 @@
       },
       "climate-control": {
         "temperature_up": "Aumentar temperatura",
-        "temperature_down": "Disminuir temperatura"
+        "temperature_down": "Disminuir temperatura",
+        "lower_temperature_up": "Aumentar la temperatura objetivo inferior",
+        "lower_temperature_down": "Disminuir la temperatura objetivo inferior",
+        "upper_temperature_up": "Aumentar la temperatura objetivo superior",
+        "upper_temperature_down": "Disminuir la temperatura objetivo superior",
+        "humidity_up": "Aumentar la humedad",
+        "humidity_down": "Disminuir la humedad"
       },
       "yaml-editor": {
         "syntax_error": "Error de sintaxis de YAML",
@@ -1050,7 +1096,44 @@
         "exit_fullscreen": "Salir de pantalla completa",
         "find_and_replace": "Buscar y reemplazar",
         "test_on": "Activar prueba",
-        "test_off": "Desactivar prueba"
+        "test_off": "Desactivar prueba",
+        "reasons": {
+          "duplicated_mapping_key": "Clave de mapeo duplicada",
+          "bad_mapping_indentation": "Sangría incorrecta de una entrada de mapeo",
+          "bad_sequence_indentation": "Sangría incorrecta de una entrada de secuencia",
+          "deficient_indentation": "Sangría insuficiente",
+          "tab_indentation": "No se deben usar caracteres de tabulación en la sangría",
+          "multiline_implicit_key": "No se puede leer una entrada de mapeo de bloque; una clave de varias líneas no puede ser una clave implícita",
+          "missing_key_value_space": "Se espera un carácter de espacio en blanco tras el separador clave-valor dentro de un mapeo de bloque",
+          "missing_colon": "Se espera ':' tras una clave de mapeo",
+          "missing_comma": "Falta una coma entre las entradas de una colección de flujo",
+          "unterminated_flow_collection": "Fin inesperado del flujo dentro de una colección de flujo",
+          "unterminated_single_quote": "Fin inesperado del flujo dentro de un escalar entre comillas simples",
+          "unterminated_double_quote": "Fin inesperado del flujo dentro de un escalar entre comillas dobles",
+          "unexpected_content": "Se espera el fin del flujo o un separador de documentos"
+        },
+        "search": {
+          "find": "Buscar",
+          "select_all": "Todos",
+          "match_case": "Coincidir mayúsculas y minúsculas",
+          "regexp": "Expresión regular",
+          "by_word": "Por palabra",
+          "replace_all": "Reemplazar todos",
+          "current_match": "Coincidencia actual",
+          "on_line": "en la línea",
+          "replaced_match_on_line": "Coincidencia reemplazada en la línea {line}",
+          "replaced_matches": "Se han reemplazado {count} coincidencias"
+        },
+        "go_to_line": {
+          "label": "Ir a la línea",
+          "go": "Ir"
+        },
+        "fold": {
+          "fold_line": "Plegar línea",
+          "unfold_line": "Desplegar línea",
+          "folded_code": "Código plegado",
+          "unfold": "Desplegar"
+        }
       },
       "state-class-picker": {
         "state_class": "Clase de estado",
@@ -1079,7 +1162,10 @@
         "no_items": "No hay elementos disponibles",
         "unknown_item": "Elemento desconocido",
         "search_or_custom": "Buscar | Añadir elemento personalizado",
-        "add_custom_item": "Añadir elemento personalizado"
+        "add_custom_item": "Añadir elemento personalizado",
+        "result_count": "{count} {count,plural,one{resultado} many{resultados} other{resultados}} para {term}",
+        "no_results": "No hay resultados para {term}",
+        "filter_by_section": "Filtrar: {section}"
       },
       "navigation-picker": {
         "add_custom_path": "Añadir ruta personalizada",
@@ -1087,6 +1173,60 @@
         "views": "Vistas",
         "area_settings": "{area} - Configuración",
         "other_routes": "Otras rutas"
+      },
+      "log_viewer": {
+        "scroll_down_button": "Registros nuevos: haz clic para desplazarte",
+        "no_matches": "Ninguna línea de registro coincide con la búsqueda"
+      },
+      "entity-type-picker": {
+        "no_types": "No hay tipos disponibles"
+      },
+      "generic-picker": {
+        "loading": "Cargando {label}"
+      },
+      "rooms": {
+        "keywords": {
+          "living_room": "salón|sala de estar|sala familiar|sala de estar|cuarto de estar|salón",
+          "bedroom": "dormitorio|habitación de invitados|dormitorio principal|suite principal|dormitorio",
+          "kids_room": "habitación infantil|habitación de los niños|habitación del niño|habitación de los niños|cuarto de los niños|sala de juegos|habitación del bebé",
+          "kitchen": "cocina|cocineta",
+          "dining_room": "comedor|zona de comedor|comedor",
+          "bathroom": "baño|baño|ducha|baño privado|aseo",
+          "toilet": "inodoro|WC|aseo|aseo pequeño|retrete|lavabo",
+          "office": "oficina|estudio|oficina en casa|espacio de trabajo|sala de trabajo",
+          "laundry_room": "colada|cuarto de lavandería",
+          "hallway": "pasillo|vestíbulo|corredor|entrada|paso de entrada|vestíbulo|cuarto de ropa sucia",
+          "stairs": "escaleras|escalera|paso de escaleras|pozo de escaleras|rellano",
+          "garage": "garaje|cochera",
+          "garden": "jardín|patio|patio trasero|patio delantero|césped|invernadero",
+          "terrace": "terraza|patio|balcón|plataforma|porche|veranda",
+          "basement": "sótano|bodega",
+          "attic": "ático|desván",
+          "storage": "almacenamiento|cuarto de almacenamiento|despensa|armario|cobertizo|cuarto de almacén",
+          "utility_room": "cuarto de servicios|cuarto de calderas|cuarto técnico|cuarto de instalaciones",
+          "pool": "piscina|piscina de natación|casa de piscina",
+          "media_room": "sala multimedia|cine en casa|cine en casa|cine en casa|sala de cine|sala de películas|sala de TV",
+          "game_room": "sala de juegos|sala de juegos|sala de videojuegos|sala de recreo|sala recreativa|sala de billar",
+          "music_room": "sala de música|estudio musical|sala del piano|sala de práctica",
+          "library": "biblioteca|sala de lectura|sala de libros",
+          "bar": "bar|bar en casa|pub|sala de vinos|bodega de vinos",
+          "dressing_room": "vestidor|armario empotrado|armario vestidor",
+          "workshop": "taller|cuarto de herramientas|sala de manualidades|sala de aficiones",
+          "server_room": "sala de servidores|sala de red|sala de racks",
+          "safe_room": "sala segura|sala de pánico|refugio|refugio contra tormentas|búnker",
+          "prayer_room": "sala de oración|capilla|sala de meditación",
+          "sauna": "sauna|sala de vapor",
+          "outdoor_kitchen": "cocina exterior|cocina de verano|zona de barbacoa|zona de BBQ|zona de parrilla",
+          "driveway": "entrada para vehículos|aparcamiento|plaza de aparcamiento"
+        }
+      },
+      "icon_picker": {
+        "suggested": "Sugeridos",
+        "all_icons": "Todos los iconos"
+      },
+      "number-buttons": {
+        "increment": "Incrementar",
+        "decrement": "Decrementar"
       }
     },
     "dialogs": {
@@ -1194,6 +1334,7 @@
           "item": "Añadir a…",
           "automations_heading": "Automatizaciones",
           "scripts_heading": "Scripts",
+          "dashboards_heading": "Paneles",
           "app_actions": "Acciones de la aplicación",
           "no_actions": "No hay acciones disponibles",
           "action_failed": "No se ha podido realizar la acción {error}",
@@ -1202,7 +1343,8 @@
             "automation_condition": "Crear como nueva condición",
             "automation_action": "Crear como nueva acción",
             "script_action": "Crear como nueva acción",
-            "scene": "Crear como nueva escena"
+            "scene": "Crear como nueva escena",
+            "dashboard": "Añadir a un panel"
           }
         },
         "sun": {
@@ -1266,6 +1408,17 @@
           "reset_favorites_text": "¿Quieres restablecer todos los favoritos de esta persiana a los valores predeterminados?",
           "copy_favorites": "Copiar favoritos a...",
           "copy_favorites_helper": "Selecciona una o más persianas que reciban los favoritos copiados de esta persiana. Las persianas deben admitir los mismos controles de posición.",
+          "open": "Abrir",
+          "close": "Cerrar",
+          "stop": "Detener",
+          "requested": "Solicitado: {value}",
+          "requested_open": "Solicitado: abierto",
+          "requested_closed": "Solicitado: cerrado",
+          "currently": "Actualmente: {value}",
+          "currently_unknown": "Actualmente: desconocido",
+          "requested_value_text": "{value}, actualmente {current}",
+          "opens_on_release": "Se abre al soltar",
+          "closes_on_release": "Se cierra al soltar",
           "favorite_position": {
             "set": "Establecer posición en {value}",
             "edit": "Establecer posición en {value}",
@@ -1287,10 +1440,6 @@
             "add": "Añadir nueva posición de inclinación favorita",
             "edit_title": "Editar posición de inclinación favorita",
             "add_title": "Añadir posición de inclinación favorita"
-          },
-          "switch_mode": {
-            "button": "Cambiar a modo botón",
-            "position": "Cambiar a modo posición"
           }
         },
         "light": {
@@ -1368,11 +1517,29 @@
         },
         "valve": {
           "reset_favorites_text": "¿Quieres restablecer todos los favoritos de esta válvula a los valores predeterminados?",
-          "copy_favorites_helper": "Selecciona una o más válvulas para recibir los favoritos copiados de esta válvula."
+          "copy_favorites_helper": "Selecciona una o más válvulas para recibir los favoritos copiados de esta válvula.",
+          "switch_mode": {
+            "button": "Cambiar a modo botón",
+            "position": "Cambiar a modo posición"
+          }
         },
         "camera": {
           "download_snapshot": "Descargar instantánea",
-          "failed_to_download": "No se ha podido descargar la instantánea. Consulta los registros para obtener más información."
+          "failed_to_download": "No se ha podido descargar la instantánea. Consulta los registros para obtener más información.",
+          "start_talking": "Empezar a hablar",
+          "stop_talking": "Dejar de hablar",
+          "microphone_webrtc_only": "Solo se puede hablar con esta cámara cuando la transmisión utiliza WebRTC.",
+          "microphone_denied": "Se ha denegado el acceso al micrófono. Permítelo en la configuración de tu navegador para hablar con esta cámara.",
+          "app_microphone_error": {
+            "microphone_denied": "Se necesita acceso al micrófono para hablar con la cámara. Puedes permitirlo en la configuración de tu dispositivo.",
+            "server_unavailable": "No se puede conectar con Home Assistant.",
+            "signaling_failed": "La cámara no ha podido iniciar el flujo de micrófono.",
+            "connection_failed": "No se ha podido conectar el micrófono con la cámara.",
+            "timeout": "La cámara ha tardado demasiado en responder.",
+            "interrupted": "Se ha detenido el flujo de micrófono.",
+            "unsupported_stream_type": "Esta versión de la aplicación Home Assistant no permite comunicarse con cámaras. Actualiza la aplicación e inténtalo de nuevo.",
+            "unknown": "Error de la aplicación Home Assistant: {message}"
+          }
         },
         "timer": {
           "edit_mode": "Editar preajustes",
@@ -1391,6 +1558,11 @@
             "add_title": "Añadir preajuste",
             "duration_error": "La duración debe ser de al menos un segundo."
           }
+        },
+        "calendar": {
+          "upcoming_events": "Próximos eventos",
+          "no_events": "No hay eventos en los próximos 7 días",
+          "event_retrieval_error": "No se han podido cargar los eventos de este calendario"
         }
       },
       "entity_registry": {
@@ -1401,7 +1573,8 @@
         "faq": "documentación",
         "editor": {
           "name": "Nombre",
-          "use_device_name": "Usar nombre del dispositivo",
+          "main_entity": "Entidad principal del dispositivo ({device})",
+          "main_entity_description": "Representa la función principal del dispositivo y no tiene nombre independiente.",
           "change_device_name_link": "cambiar el nombre del dispositivo",
           "restore_name": "Restaurar nombre predeterminado",
           "icon": "Icono",
@@ -1422,6 +1595,8 @@
           "visibility_unit": "Unidad de visibilidad",
           "wind_speed_unit": "Unidad de velocidad del viento",
           "device_class": "Mostrar como",
+          "type": "Tipo",
+          "type_default": "Predeterminado ({type})",
           "switch_as_x": "Mostrar el interruptor como",
           "unavailable": "Esta entidad no está disponible.",
           "entity_status": "Estado de la entidad",
@@ -1498,8 +1673,8 @@
           "note": "Nota: Es posible que esto aún no funcione con todas las integraciones.",
           "use_device_area": "Usar el área del dispositivo",
           "use_device_area_confirm_title": "¿Quieres usar el área del dispositivo?",
-          "use_device_area_confirm_text": "Esta entidad está en {area}. Como no tiene nombre propio, usará en su lugar el área de su dispositivo.",
-          "use_device_area_required": "Una entidad sin nombre propio siempre usa el área de su dispositivo. Puedes {link} en la configuración del dispositivo.",
+          "use_device_area_confirm_text": "Esta entidad está en {area}. Como entidad principal, usará en su lugar el área de su dispositivo.",
+          "use_device_area_required": "Una entidad principal siempre usa el área de su dispositivo. Puedes {link} en la configuración del dispositivo.",
           "change_device_settings": "Puedes {link} en la configuración del dispositivo",
           "change_device_area_link": "cambiar el área del dispositivo",
           "configure_state": "Opciones de {integration}",
@@ -1798,7 +1973,8 @@
         "other": {
           "title": "Otro",
           "my_link": "obtener el enlace de Mi Home Assistant",
-          "show_shortcuts": "mostrar atajos de teclado"
+          "show_shortcuts": "mostrar atajos de teclado",
+          "toggle_yaml": "cambiar entre el editor visual y el editor YAML"
         },
         "keys": {
           "del": "Supr"
@@ -1827,6 +2003,7 @@
           "title": "Gráficos",
           "drag_to_zoom": "para ampliar una parte de un gráfico",
           "scroll_to_zoom": "para acercar o alejar",
+          "scroll_to_pan": "para desplazarse por un gráfico ampliado",
           "double_click": "para ampliar una parte del gráfico",
           "click_legend_solo": "en un elemento de la leyenda del gráfico para mostrar solo esa serie"
         }
@@ -1907,6 +2084,7 @@
       "image_cropper": {
         "crop": "Recortar",
         "crop_image": "Imagen a recortar",
+        "load_error": "No se ha podido cargar esta imagen. Prueba con otro archivo.",
         "use_original": "Usar original"
       },
       "voice-settings": {
@@ -1915,7 +2093,7 @@
         "aliases_description": "Los aliases son los nombres que los asistentes de voz usan para esta entidad.",
         "aliases_description_assist": "Assist usa todos los aliases por igual.",
         "aliases_description_alexa": "Amazon Alexa solo usa el primer alias.",
-        "aliases_description_google": "Google Assistant usa el primer alias como nombre principal y los demás como alternativas.",
+        "aliases_description_google": "Google Home usa el primer alias como nombre principal y los demás como alternativas.",
         "aliases_no_unique_id": "Los aliases no son compatibles con las entidades que no tienen un ID único. Consulta {faq_link} para obtener más detalles.",
         "entity_name_alias_description": "Nombre predeterminado. Si está habilitado, se usa como primer alias.",
         "ask_pin": "Solicitar PIN",
@@ -2018,9 +2196,6 @@
             "unknown_error": "Se ha producido un error desconocido al guardar la categoría",
             "confirm_delete": "¿Eliminar categoría?",
             "confirm_delete_text": "Esto eliminará la categoría y desasignará todo lo que esté asignado a ella actualmente."
-          },
-          "filter": {
-            "show_all": "Mostrar todo"
           },
           "assign": {
             "edit": "Editar categoría",
@@ -2356,7 +2531,6 @@
             }
           },
           "overview": {
-            "header": "Copia de seguridad",
             "agent_error": "Error en la ubicación {name}",
             "create_backup_failed": "No se pudo crear la copia de seguridad",
             "new_backup": "Hacer copia de seguridad ahora",
@@ -2372,15 +2546,15 @@
               },
               "description": {
                 "create_backup": {
-                  "app_repositories": "Haciendo copia de seguridad de los repositorios de aplicaciones",
-                  "apps": "Haciendo copia de seguridad de las aplicaciones",
-                  "await_app_restarts": "Esperando a que las aplicaciones se reinicien",
-                  "docker_config": "Haciendo copia de seguridad de la configuración de Docker",
-                  "finishing_file": "Finalizando el archivo de copia de seguridad",
-                  "folders": "Haciendo copia de seguridad de las carpetas",
-                  "home_assistant": "Haciendo copia de seguridad de Home Assistant",
-                  "upload_to_agents": "Subiendo a las ubicaciones",
-                  "cleaning_up": "Limpiando"
+                  "app_repositories": "Haciendo copia de seguridad de los repositorios de aplicaciones...",
+                  "apps": "Haciendo copia de seguridad de las aplicaciones...",
+                  "await_app_restarts": "Esperando a que las aplicaciones se reinicien...",
+                  "docker_config": "Haciendo copia de seguridad de la configuración de Docker...",
+                  "finishing_file": "Finalizando el archivo de copia de seguridad...",
+                  "folders": "Haciendo copia de seguridad de las carpetas...",
+                  "home_assistant": "Haciendo copia de seguridad de Home Assistant...",
+                  "upload_to_agents": "Subiendo la copia de seguridad...",
+                  "cleaning_up": "Limpiando..."
                 },
                 "restore_backup": {
                   "app_repositories": "Restaurando los repositorios de aplicaciones",
@@ -2404,7 +2578,7 @@
                 "apps": "Aplicaciones",
                 "media": "Multimedia",
                 "upload": "Subiendo copia de seguridad",
-                "cleaning_up": "Limpiando"
+                "cleaning_up": "Limpieza"
               }
             },
             "settings": {
@@ -2594,7 +2768,7 @@
           "set_up_voice_assistant": "Configurar asistente de voz",
           "download_diagnostics": "Descargar diagnósticos",
           "download_diagnostics_integration": "Descargar diagnósticos de {integration}",
-          "delete_device": "Eliminar",
+          "delete_device": "Eliminar dispositivo",
           "delete_device_integration": "Quitar dispositivo de {integration}",
           "cant_edit": "Solo se pueden editar los elementos creados en la interfaz de usuario.",
           "device_not_found": "Dispositivo / servicio no encontrado.",
@@ -2637,10 +2811,10 @@
             "diagnostic": "Diagnóstico",
             "notify": "Notificadores",
             "config": "Configuración",
-            "add_entities_lovelace": "Añadir al panel",
             "none": "Este dispositivo no tiene entidades",
             "show_less": "Mostrar menos",
             "disabled_entities": "+{count} {count,plural,one{entidad} many{entidades} other{entidades}} deshabilitadas",
+            "disabled_entities_list": "Elementos deshabilitados",
             "hidden": "Oculto"
           },
           "data_table": {
@@ -2658,7 +2832,8 @@
             "no_integration": "Sin integración",
             "unknown": "desconocido"
           },
-          "confirm_delete": "¿Seguro que quieres eliminar este dispositivo?",
+          "confirm_delete_title": "¿Eliminar el dispositivo?",
+          "confirm_delete": "¿Está seguro de que quiere eliminar este dispositivo?",
           "confirm_delete_integration": "¿Seguro que quieres quitar este dispositivo de {integration}?",
           "error_delete": "Error al eliminar el dispositivo",
           "picker": {
@@ -2681,56 +2856,58 @@
             "show_encryption_key": "Mostrar clave de cifrado",
             "encryption_key_title": "Clave de cifrado de ESPHome",
             "encryption_key_description": "Esta es la clave de cifrado de tu dispositivo ESPHome. Guárdala en un lugar seguro, ya que puede que la necesites al transferir dispositivos entre instancias de Home Assistant.",
-            "setup_title": "Configura tu proxy de ESPHome",
+            "setup_title": "Configure su dispositivo ESPHome",
             "setup_continue_title": "Continuar con la configuración de {name}",
-            "setup_intro": "{count,plural,one{Este adaptador desbloquea una capacidad en Home Assistant. Configúralo ahora o vuelve a esta lista de comprobación en cualquier momento.} many{Este adaptador desbloquea {count} capacidades simultáneas en Home Assistant. Configúralas ahora o vuelve a esta lista de comprobación en cualquier momento.} other{Este adaptador desbloquea {count} capacidades simultáneas en Home Assistant. Configúralas ahora o vuelve a esta lista de comprobación en cualquier momento.}}",
+            "setup_intro": "{count,plural,one{Este dispositivo desbloquea una capacidad en Home Assistant. Configúrelo ahora o vuelva a esta lista de comprobación en cualquier momento.} many{Este dispositivo desbloquea {count} capacidades simultáneas en Home Assistant. Configúrelas ahora o vuelva a esta lista de comprobación en cualquier momento.} other{Este dispositivo desbloquea {count} capacidades simultáneas en Home Assistant. Configúrelas ahora o vuelva a esta lista de comprobación en cualquier momento.}}",
             "setup_action": "Configurar",
             "setup_later": "Más tarde",
             "setup_learn_more": "Más información",
             "setup_reminder_remaining": "Configura {count} más {count,plural,one{capacidad} many{capacidades} other{capacidades}}",
             "setup_reminder_done": "Todo está configurado",
-            "setup_reminder_intro": "{count,plural,one{Este adaptador desbloquea una capacidad en Home Assistant.} many{Este adaptador desbloquea {count} capacidades simultáneas en Home Assistant.} other{Este adaptador desbloquea {count} capacidades simultáneas en Home Assistant.}}",
+            "setup_reminder_intro": "{count,plural,one{Este dispositivo desbloquea una capacidad en Home Assistant.} many{Este dispositivo desbloquea {count} capacidades simultáneas en Home Assistant.} other{Este dispositivo desbloquea {count} capacidades simultáneas en Home Assistant.}}",
             "setup_reminder_done_intro": "{count,plural,one{Esta capacidad está configurada.} many{Todas las {count} capacidades simultáneas están configuradas.} other{Todas las {count} capacidades simultáneas están configuradas.}}",
             "setup_capability_bluetooth_title": "Proxy de Bluetooth",
             "setup_capability_bluetooth_short": "Ampliar el alcance de Bluetooth",
             "setup_capability_bluetooth_description": "Añade dispositivos Bluetooth cercanos a Home Assistant. Al añadir varios proxies Bluetooth, se mejora la conectividad con los dispositivos de toda la casa.",
             "setup_capability_audio_title": "Transmitir audio mediante Sendspin",
-            "setup_capability_audio_short": "Sonido multizona sincronizado con Music Assistant",
-            "setup_capability_audio_description": "Convierte el altavoz de este dispositivo en un reproductor multizona sincronizado con Music Assistant, un gestor de bibliotecas multimedia gratuito compatible con Home Assistant. Transmite tu biblioteca, Spotify y docenas de otras fuentes de forma sincronizada en todas las habitaciones.",
-            "setup_capability_connectivity_title": "Conectar un adaptador de Z-Wave",
+            "setup_capability_audio_short": "Audio multizona sincronizado",
+            "setup_capability_audio_description": "Configure Sendspin y Music Assistant para convertir este dispositivo en un reproductor de música sincronizado. Music Assistant gestiona su biblioteca de audio y utiliza el protocolo de streaming Sendspin para mantener la sincronización del audio entre los altavoces inteligentes de su hogar. Sin esta configuración, Home Assistant aún podrá reproducir audio en este dispositivo, pero no de forma sincronizada con otros altavoces.",
+            "setup_capability_connectivity_title": "Conecte un dispositivo Z-Wave",
             "setup_capability_connectivity_short": "Conectividad de red para ZWA-2",
             "setup_capability_connectivity_description": "Conecta un Connect ZWA-2 al puerto USB para habilitar la conectividad de Z-Wave por Ethernet o Wi-Fi. Coloca la antena en una ubicación óptima para mejorar la respuesta de los dispositivos.",
             "setup_capability_serial_title": "Controlar un dispositivo por serie",
             "setup_capability_serial_short": "Receptores A/V, amplificadores y más",
-            "setup_capability_serial_description": "Añade dispositivos serie a Home Assistant para poder controlar receptores A/V y amplificadores multizona.",
+            "setup_capability_serial_description": "Añada receptores AV, televisores, sistemas de calefacción, baterías domésticas y otros dispositivos serie a Home Assistant. Asegúrese de que haya una integración serie para el dispositivo que quiera conectar.",
+            "setup_bluetooth_turn_on": "Activar",
+            "setup_bluetooth_turn_off": "Desactivar",
             "setup_audio_music_assistant": "Music Assistant",
             "setup_audio_byline": "De la Open Home Foundation",
             "setup_audio_offer_title": "Mejora tu experiencia musical",
-            "setup_audio_offer_body": "Music Assistant es un gestor de bibliotecas multimedia gratuito que convierte el altavoz de este dispositivo en un reproductor multizona sincronizado. Sendspin transmite a través de él.",
+            "setup_audio_offer_body": "Para empezar, instale Music Assistant. Este gestor de bibliotecas multimedia gratuito reúne música de archivos locales, Spotify, Tidal y más. Utiliza el protocolo de streaming Sendspin para reproducir su música de forma sincronizada en este dispositivo y en otros altavoces repartidos por su hogar.",
             "setup_audio_skip": "Omitir por ahora",
-            "setup_enable_stream_audio": "Habilitar transmisión de audio",
+            "setup_synchronized_audio": "Configure el audio sincronizado",
             "setup_audio_sendspin": "Sendspin",
             "setup_enabling_sendspin": "Habilitando Sendspin",
             "setup_audio_benefit_multiroom": "Reproducción multizona sincronizada",
+            "setup_audio_benefit_mix_and_match": "Combine altavoces inteligentes a su gusto",
             "setup_audio_benefit_lossless": "Audio sin pérdidas y de alta resolución",
-            "setup_audio_benefit_album_art": "Carátula del álbum en todas las pantallas",
             "setup_install_music_assistant": "Instalar Music Assistant",
-            "setup_installing_music_assistant": "Instalando Music Assistant",
-            "setup_starting_music_assistant": "Iniciando Music Assistant",
-            "setup_discovering_music_assistant": "Esperando la detección de Music Assistant",
-            "setup_error_music_assistant": "No se ha podido instalar Music Assistant",
+            "setup_manage_sendspin": "Gestionar Sendspin",
+            "setup_protect_title": "Proteja este altavoz",
+            "setup_protect_heading": "Exija un código de emparejamiento para reproducir audio",
+            "setup_protect_body": "Sin un código de emparejamiento, cualquiera en su red puede transmitir audio a este altavoz. Exija uno para que solo las personas con las que lo comparta puedan reproducir audio aquí.",
+            "setup_protect_require_pairing_code": "Exigir código de emparejamiento para reproducir",
+            "setup_protect_require_pairing_code_description": "Los invitados deben introducir un código antes de poder transmitir",
+            "setup_finish": "Finalizar",
             "setup_error_capabilities": "No se han podido cargar las capacidades del dispositivo",
             "setup_error_defer": "No se ha podido guardar la configuración para más tarde",
             "setup_error_zwave": "La configuración de Z-Wave para este dispositivo no está disponible ahora mismo. Inténtalo de nuevo dentro de un momento.",
             "setup_status_completed": "Completado",
             "setup_zwave": "Configurar Z-Wave",
             "setup_zwave_configured": "Configurado",
-            "setup_what_are_adapters": "¿Qué es este adaptador?",
-            "setup_adapters_title": "Añadir Z-Wave",
-            "setup_adapters_intro": "Conecta un adaptador Connect de Home Assistant al puerto USB de tu proxy para añadir una radio inalámbrica:",
-            "setup_adapter_zwa2": "Connect ZWA-2",
-            "setup_adapter_zwa2_description": "Añade una radio de Z-Wave.",
+            "setup_what_are_adapters": "¿Qué es este dispositivo?",
             "setup_serial_configured": "Configurado",
+            "setup_serial_offline": "Sin conexión",
             "setup_serial_port_ttl": "TTL",
             "setup_serial_port_rs232": "RS-232",
             "setup_serial_port_rs485": "RS-485",
@@ -2747,7 +2924,7 @@
             "show_more": "+{count} dispositivos no mostrados"
           },
           "child_devices": {
-            "heading": "Subdispositivos",
+            "heading": "Dispositivos secundarios",
             "show_more": "+{count} dispositivos no mostrados"
           },
           "type": {
@@ -2888,7 +3065,9 @@
             "del": "Supr",
             "targets": "Destinos",
             "select_target": "Selecciona un destino",
-            "time_sun": "Hora y sol",
+            "other": "Otro",
+            "recently_used": "Recientemente usados",
+            "clear_recently_used": "Borrar recientemente usados",
             "unassigned_entities": "Entidades sin asignar",
             "unassigned_devices": "Dispositivos sin asignar",
             "load_target_items_failed": "No se han podido cargar los elementos de destino para",
@@ -2901,18 +3080,25 @@
               "learn_more": "Más información sobre los activadores",
               "triggered": "Activado",
               "add": "Añadir desencadenador",
+              "replace_title": "Reemplazar disparador",
               "id": "Trigger ID",
               "optional": "Opcional",
               "edit_id": "Editar ID",
+              "edit_id_title": "Editar ID de disparador",
+              "edit_id_info": "Los IDs de disparador se generan automáticamente, por lo que normalmente no es necesario establecer uno manualmente. {link}",
+              "edit_id_learn_more": "Más información sobre los IDs de disparador",
+              "edit_id_placeholder": "p. ej., sun_has_set",
               "re_order": "Reordenar",
               "rename": "Cambiar nombre",
               "cut": "Cortar",
               "copy": "Copiar",
               "paste": "Pegar",
+              "paste_element": "Pegar disparador",
               "change_alias": "Renombrar disparador",
               "alias": "Nombre del disparador",
               "unsupported_platform": "No hay soporte para el editor visual en la plataforma: {platform}",
               "type_select": "Tipo de disparador",
+              "describe_error": "Error al describir el disparador: {error}",
               "triggering_event_detail": "Detalle del evento que dispara",
               "trigger": "Desencadenador",
               "copied_to_clipboard": "Disparador copiado al portapapeles",
@@ -2939,6 +3125,9 @@
                 },
                 "sun": {
                   "label": "Sol"
+                },
+                "event": {
+                  "label": "Evento"
                 }
               },
               "type": {
@@ -2946,9 +3135,7 @@
                   "label": "Calendario",
                   "start": "Inicio del evento",
                   "end": "Fin del evento",
-                  "offset": "Desplazamiento (opcional)",
-                  "before": "Antes",
-                  "after": "Después",
+                  "offset": "Desplazamiento",
                   "description": {
                     "picker": "Se dispara cuando empieza o termina un evento del calendario.",
                     "full": "Cuando{offsetChoice, select, \n before { es {offset} antes}\n after { es {offset} después}\n other {}\n} un evento del calendario{eventChoice, select, \n start { empieza}\n end { termina}\n other { empieza o termina}\n}{hasCalendar, select, \n true { en {calendar}}\n other {}\n}"
@@ -3104,7 +3291,13 @@
                   "any_state_ignore_attributes": "Cualquier estado (ignorando cambios de atributo)",
                   "description": {
                     "picker": "Se dispara cuando cambia el estado de una entidad (o de un atributo).",
-                    "changed": "{hasAttribute, select, \n true {{attribute}} \n other {Estado}\n}{anyChange, select, \n true { o cualquier atributo} \n other {}\n} cambiado{fromChoice, select, \n fromUsed { desde {fromString}}\n null { desde cualquier estado} \n other {}\n}{toChoice, select, \n toUsed { hasta {toString}} \n null { hasta cualquier estado} \n other {}\n}{hasDuration, select, \n true { durante {duration}} \n other {}\n}"
+                    "changed": "{hasAttribute, select, \n true {{attribute}} \n other {Estado}\n}{anyChange, select, \n true { o cualquier atributo} \n other {}\n} cambiado{fromChoice, select, \n fromUsed { desde {fromString}}\n fromNotUsed { desde cualquier estado excepto {fromString}}\n null { desde cualquier estado} \n other {}\n}{toChoice, select, \n toUsed { a {toString}} \n toNotUsed { a cualquier estado excepto {toString}}\n null { a cualquier estado} \n other {}\n}{hasDuration, select, \n true { durante {duration}} \n other {}\n}"
+                  },
+                  "match_type": {
+                    "choices": {
+                      "is": "Es",
+                      "is_not": "No es"
+                    }
                   }
                 },
                 "mqtt": {
@@ -3120,7 +3313,7 @@
                   "label": "Sol",
                   "sunrise": "Amanecer",
                   "sunset": "Atardecer",
-                  "offset": "Desplazamiento en segundos o HH:MM:SS (opcional)",
+                  "offset": "Desplazamiento",
                   "description": {
                     "picker": "Se activa cuando el sol se pone o sale.",
                     "sets": "Cuando el sol se pone{hasDuration, select, \n true { con un desplazamiento de {duration}} \n other {}\n }",
@@ -3164,6 +3357,7 @@
               "description": "Todas las condiciones añadidas aquí deben cumplirse para que la automatización se ejecute. Una condición puede cumplirse o no en un momento dado; por ejemplo: ''Si {user} está en casa''. Puede usar bloques para crear condiciones más complejas.",
               "learn_more": "Más información sobre las condiciones",
               "add": "Añadir condición",
+              "replace_title": "Reemplazar condición",
               "add_building_block": "Añadir bloque",
               "test": "Probar",
               "testing_error": "La condición no se ha cumplido",
@@ -3171,10 +3365,12 @@
               "invalid_condition": "Configuración de la condición no válida",
               "validation_failed": "La validación de la condición ha fallado",
               "test_failed": "Se ha producido un error al probar la condición",
+              "paste_element": "Pegar condición",
               "change_alias": "Cambiar nombre de la condición",
               "alias": "Nombre de la condición",
               "unsupported_condition": "No hay soporte del editor visual para la condición: {condition}",
               "type_select": "Tipo de condición",
+              "describe_error": "Error al describir la condición: {error}",
               "condition": "Condición",
               "copied_to_clipboard": "Condición copiada al portapapeles",
               "cut_to_clipboard": "Condición cortada al portapapeles",
@@ -3231,11 +3427,14 @@
                   "label": "Activado por",
                   "no_triggers": "Esta automatización no tiene activadores. Añade primero un activador.",
                   "no_triggers_selected": "No se han seleccionado activadores.",
+                  "blueprint_no_trigger_ids": "Esta plantilla no tiene disparadores con IDs, así que no hay nada que elegir.",
+                  "blueprint_triggers_unavailable": "Complete todas las entradas obligatorias de la plantilla para ver sus disparadores.",
                   "id": "Desencadenador",
                   "missing_trigger": "Falta un activador",
                   "missing_triggers": "Esta condición hace referencia a un disparador que ya no existe. Desmárcalo para borrarlo.",
                   "duplicate_ids": "Algunos disparadores comparten el mismo ID de disparador. Evita reutilizar un ID de disparador para agrupar disparadores y, en su lugar, selecciona varios disparadores aquí.",
                   "duplicate_ids_fix": "Corrección",
+                  "duplicate_id": "ID de disparador duplicado",
                   "assign_unique_ids_title": "¿Corregir los ID de disparador duplicados?",
                   "assign_unique_ids_description": "Los disparadores que comparten un ID ya usado recibirán un ID único, y las condiciones que lo utilizan se actualizarán para que coincidan. Se eliminarán los ID que no se usen. Es posible que haya que actualizar las plantillas o las acciones que usen trigger.id directamente.",
                   "description": {
@@ -3325,18 +3524,21 @@
               "description": "Todas las acciones añadidas aquí se ejecutarán en secuencia cuando se active la automatización. Una acción suele controlar una de tus áreas, dispositivos o entidades; por ejemplo: «Encender las luces». Puedes usar bloques de construcción para crear secuencias de acciones más complejas.",
               "learn_more": "Más información sobre las acciones",
               "add": "Añadir acción",
+              "replace_title": "Reemplazar acción",
               "add_building_block": "Añadir bloque de construcción",
               "invalid_action": "Acción no válida",
               "run": "Ejecutar acción",
               "running_action": "Acción en ejecución",
               "run_action_error": "Error al ejecutar la acción",
               "run_action_success": "La acción se ha ejecutado correctamente",
+              "paste_element": "Pegar acción",
               "change_alias": "Cambiar nombre de la acción",
               "alias": "Nombre de la acción",
               "enable": "Habilitar",
               "disable": "Deshabilitar",
               "disabled": "Deshabilitado",
               "unsupported_action": "Esta acción no tiene soporte en el editor visual",
+              "describe_error": "Error al describir la acción: {error}",
               "type_select": "Tipo de acción",
               "continue_on_error": "Continuar ante errores",
               "continue_on_error_description": "Si esta acción falla, la siguiente acción se ejecutará igualmente.",
@@ -3376,8 +3578,7 @@
                   "action": "Acción",
                   "description": {
                     "picker": "Hace algo en un dispositivo. Una buena forma de empezar.",
-                    "no_device": "Acción de dispositivo",
-                    "perform_device_action": "Ejecutar acción con {device}"
+                    "no_device": "Acción de dispositivo"
                   }
                 },
                 "repeat": {
@@ -3465,10 +3666,7 @@
                   "description": {
                     "picker": "Anteriormente conocida como llamada a servicio.",
                     "service_based_on_template": "Ejecuta una acción basada en una plantilla en {targets}",
-                    "service_based_on_name": "Ejecuta la acción '‘{name}’' en {targets}",
-                    "service_name": "{name} en {targets}",
                     "service_based_on_template_no_targets": "Ejecuta una acción basada en una plantilla",
-                    "service_based_on_name_no_targets": "Ejecuta la acción '‘{name}’'",
                     "service": "Ejecuta una acción",
                     "target_template": "{name} con plantilla",
                     "target_every_entity": "cada entidad",
@@ -3632,6 +3830,7 @@
               "template": "Plantilla",
               "device_replaced": "Dispositivo reemplazado",
               "device_replaced_description": "Este dispositivo se ha reemplazado por uno o más dispositivos nuevos. Actualiza esta automatización para usarlos.",
+              "excluded": "Excluido del destino",
               "types": {
                 "floor": "Plantas"
               }
@@ -3726,6 +3925,7 @@
               "evaluated_not_triggered": "Se evaluó un cambio a las {time}",
               "not_triggered": "No se activó a las {time}. Seleccione los detalles del paso disparador para ver por qué.",
               "disabled": "(deshabilitado)",
+              "show_more_items": "Mostrar {count} {count,plural,one{elemento} many{elementos} other{elementos}} más",
               "triggered_by": "{triggeredBy, select, \n alias {{alias} activado}\n other {Activado} \n} {triggeredPath, select, \n trigger {por {trigger}}\n other {manualmente} \n} a las {time}",
               "path_error": "No se pudo extraer la ruta {path}. Descargue el seguimiento e informe de un error.",
               "not_all_entries_are_related_automation_note": "Puede que no toda la actividad mostrada esté relacionada con esta automatización.",
@@ -3801,12 +4001,22 @@
             "introduction": "La configuración de planos te permite importar y gestionar tus planos.",
             "learn_more": "Más información sobre el uso de planos",
             "error": "No se pudo cargar {path}",
+            "used_count": "{count,plural,=0{No se usa} one{Usado una vez} many{Usado {count} veces} other{Usado {count} veces}}",
             "blueprint_in_use_title": "Este plano está en uso y no se puede eliminar",
             "blueprint_in_use_text": "Antes de eliminarlo, quita todas las {type} que usan este plano. {list}",
             "blueprint_in_use_view_automation": "Ver automatizaciones",
             "blueprint_in_use_view_script": "Ver scripts",
             "confirm_delete_title": "¿Eliminar plano?",
             "confirm_delete_text": "{name} se eliminará de forma permanente.",
+            "confirm_delete_selected_title": "¿Eliminar las plantillas seleccionadas?",
+            "confirm_delete_selected": "{count,plural,one{La plantilla seleccionada se eliminará de forma permanente.} many{Las {count} plantillas seleccionadas se eliminarán de forma permanente.} other{Las {count} plantillas seleccionadas se eliminarán de forma permanente.}}",
+            "confirm_delete_selected_partly": "Solo se pueden eliminar {deletable} de las {selected} plantillas. Las demás las usan automatizaciones o scripts.",
+            "delete_none_deletable_title": "Plantillas en uso",
+            "delete_none_deletable": "Ninguna de las plantillas seleccionadas se puede eliminar porque todas están en uso.",
+            "delete_failed_title": "Error al eliminar",
+            "delete_failed": "No se han podido eliminar algunas plantillas. Consulte los registros del sistema para obtener más información.",
+            "delete_check_failed_title": "No se pueden comprobar las plantillas",
+            "delete_check_failed": "No se ha podido verificar el uso de algunas plantillas seleccionadas. Consulte los registros del sistema para obtener más información.",
             "add_blueprint": "Importar plano",
             "create_automation": "Crear automatización",
             "headers": {
@@ -3854,6 +4064,7 @@
           "disabled_by_user": "Desactivado por el usuario",
           "manage_integration": "Gestionar integración",
           "option_flow": "Configurar opciones de Bluetooth",
+          "source_option_flow": "Configurar las opciones de {integration}",
           "no_connections": "No hay conexiones activas",
           "active_connections": "conexiones",
           "no_advertisements_found": "No se han encontrado anuncios Bluetooth que coincidan",
@@ -3942,7 +4153,7 @@
           },
           "marketplace": {
             "main": "Mercado",
-            "secondary": "Instale integraciones, tarjetas de panel, temas y plantillas compartidos por la comunidad"
+            "secondary": "Instala integraciones comunitarias, contenido de paneles, temas y plantillas"
           },
           "dashboards": {
             "main": "Paneles",
@@ -4103,19 +4314,17 @@
           "gen_image_settings": "Configuración de la generación de imágenes",
           "evaluate_header": "Decisiones",
           "evaluate_description": "Evaluar preguntas.",
-          "evaluate_settings": "Configuración de decisiones",
-          "allow_automatic_evaluation": "Usar decisiones en las funciones de Home Assistant",
-          "allow_automatic_evaluation_description": "Permitir que Home Assistant use automáticamente el modelo de decisión seleccionado para mejorar las funciones integradas."
+          "evaluate_settings": "Configuración de decisiones"
         },
         "mcp": {
           "header": "Protocolo de contexto de modelo",
-          "description": "Añada una de las URL siguientes a su agente de IA. Consulte {documentation_link} para ver las instrucciones específicas del agente.",
-          "description_disabled": "Consulta {documentation_link} para aprender cómo conectar tu agente de IA a Home Assistant.",
+          "description": "Añade una de las URL siguientes a tu aplicación de IA. Consulta {documentation_link} para ver las instrucciones específicas de cada aplicación.",
+          "description_disabled": "Consulta {documentation_link} para saber cómo conectar tu aplicación de IA con Home Assistant.",
           "documentation": "documentación",
           "disable_confirm_title": "¿Deshabilitar el servidor del Protocolo de Contexto de Modelo?",
-          "disable_confirm_text": "Los agentes de IA conectados al servidor perderán el acceso a Home Assistant.",
-          "your_api_header": "Tu API de MCP",
-          "apis_header": "APIs de MCP individuales",
+          "disable_confirm_text": "Las aplicaciones de IA conectadas al servidor perderán el acceso a Home Assistant.",
+          "your_api_header": "URL principal",
+          "apis_header": "URL individuales",
           "copy_url": "Copiar URL",
           "configure": "Configurar",
           "error_load": "No se pudo cargar la configuración del Protocolo de Contexto de Modelo",
@@ -4136,6 +4345,9 @@
           "store": {
             "title": "Tienda de aplicaciones",
             "check_updates": "Comprobar actualizaciones",
+            "checking_updates": "Comprobando si hay actualizaciones de aplicaciones...",
+            "updates_available": "{count} {count,plural,one{actualización de aplicación} many{actualizaciones de aplicación} other{actualizaciones de aplicación}} disponible",
+            "no_updates": "No hay actualizaciones de aplicaciones disponibles",
             "repositories": "Repositorios",
             "registries": "Credenciales de registro",
             "no_results_found": "No se encontraron resultados en {repository}"
@@ -4409,8 +4621,12 @@
           "no_labels": "No tienes ninguna etiqueta",
           "introduction": "Las etiquetas pueden ayudarte a organizar tus áreas, dispositivos y entidades. Se pueden usar para filtrar en la interfaz o como destino en las automatizaciones.",
           "introduction2": "Ve al área, dispositivo o entidad al que quieras añadir una etiqueta y pulsa el botón de edición para asignarles etiquetas.",
-          "confirm_remove_title": "¿Eliminar etiqueta?",
-          "confirm_remove": "¿Seguro que quieres eliminar la etiqueta {label}? Se eliminará de todas las áreas, dispositivos y entidades."
+          "confirm_delete_title": "¿Eliminar la etiqueta?",
+          "confirm_delete": "¿Seguro que quieres eliminar la etiqueta {label}? Se eliminará de todas las áreas, dispositivos y entidades.",
+          "confirm_delete_selected_title": "¿Eliminar las etiquetas seleccionadas?",
+          "confirm_delete_selected": "{count,plural,one{La etiqueta seleccionada se eliminará de todas las áreas, dispositivos y entidades.} many{Las {count} etiquetas seleccionadas se eliminarán de todas las áreas, dispositivos y entidades.} other{Las {count} etiquetas seleccionadas se eliminarán de todas las áreas, dispositivos y entidades.}}",
+          "delete_failed_title": "Error al eliminar",
+          "delete_failed": "No se han podido eliminar algunas etiquetas. Consulta los registros del sistema para obtener más información."
         },
         "areas": {
           "caption": "Áreas",
@@ -4478,6 +4694,14 @@
             "reorder_failed": "No se ha podido guardar el orden",
             "empty_floor": "No hay áreas en esta planta",
             "empty_unassigned": "Todas tus áreas están asignadas a plantas"
+          },
+          "related_lists": {
+            "automations_assigned": "Automatizaciones asignadas a {area}",
+            "automations_targeting": "Automatizaciones dirigidas a {area}",
+            "scenes_assigned": "Escenas asignadas a {area}",
+            "scenes_targeting": "Escenas dirigidas a {area}",
+            "scripts_assigned": "Scripts asignados a {area}",
+            "scripts_targeting": "Scripts dirigidos a {area}"
           }
         },
         "tag": {
@@ -4489,7 +4713,6 @@
           "never_scanned": "Nunca escaneada",
           "confirm_delete_title": "¿Eliminar la etiqueta?",
           "confirm_delete": "La etiqueta '‘{tag}’' se eliminará de forma permanente.",
-          "delete_selected": "Eliminar seleccionadas",
           "confirm_delete_selected_title": "¿Eliminar las etiquetas seleccionadas?",
           "confirm_delete_selected": "{count,plural,one{La etiqueta seleccionada se eliminará de forma permanente.} many{Las {count} etiquetas seleccionadas se eliminarán de forma permanente.} other{Las {count} etiquetas seleccionadas se eliminarán de forma permanente.}}",
           "delete_failed_title": "Eliminación fallida",
@@ -4763,6 +4986,7 @@
                   "no_statistics_found": "No se han encontrado estadísticas para este período.",
                   "info_text_1": "A veces, las estadísticas resultan incorrectas en un momento concreto. ¡Esto puede arruinar tus gráficos tan bonitos! Selecciona una hora abajo para encontrar el momento problemático y ajustar los datos.",
                   "pick_a_time": "Elige una hora",
+                  "statistic_values": "Valores estadísticos",
                   "statistic": "Estadística:",
                   "start": "Iniciar",
                   "end": "Finalizar",
@@ -4872,6 +5096,21 @@
                 "title": "Entorno del dispositivo y del navegador",
                 "description": "Captura de valores del entorno CSS, características multimedia y valores relacionados con la ventana de visualización."
               }
+            },
+            "action_history": {
+              "title": "Historial de acciones",
+              "action": "Acción",
+              "action_id": "ID de acción",
+              "targets": "Destinos",
+              "cause": "Causa",
+              "time": "Hora",
+              "user": "Usuario",
+              "context_id": "ID de contexto",
+              "data": "Datos",
+              "perform_again": "Ejecutar de nuevo",
+              "copy_yaml": "Copiar como YAML",
+              "no_actions": "No se realizó ninguna acción en este intervalo de tiempo.",
+              "load_failed": "No se pudo cargar el historial de acciones: {error}"
             }
           }
         },
@@ -4891,6 +5130,7 @@
             }
           },
           "delete_source": "¿Seguro que quieres eliminar esta fuente?",
+          "save_config_failed": "No se pudo guardar la configuración: {error}",
           "delete_integration": "¿Seguro que quieres eliminar esta integración? Se eliminarán las entidades que proporciona.",
           "grid": {
             "title": "Red eléctrica",
@@ -4898,7 +5138,6 @@
             "learn_more": "Más información sobre cómo empezar",
             "grid_connections": "Conexiones a la red",
             "add_connection": "Añadir conexión a la red",
-            "edit_connection": "Editar conexión a la red",
             "delete_connection": "Eliminar conexión a la red",
             "grid_carbon_footprint": "Huella de carbono de la red",
             "remove_co2_signal": "Quitar integración de Electricity Maps",
@@ -4933,7 +5172,10 @@
               "power_stat": "Sensor de potencia",
               "power_helper": "Selecciona un sensor que mida la potencia de la red en cualquiera de {unit}.",
               "power_from": "Potencia importada de la red",
-              "power_to": "Potencia exportada a la red"
+              "power_to": "Potencia exportada a la red",
+              "energy_sensors_needed": "Para registrar la energía que importas y exportas, necesitas sensores de energía.",
+              "imported_energy_name": "Energía importada por {name}",
+              "exported_energy_name": "Energía exportada por {name}"
             },
             "flow_dialog": {
               "from": {
@@ -4952,7 +5194,6 @@
             "sub": "Si tienes un sistema de baterías, puedes configurarlo para supervisar cuánta energía se ha almacenado y consumido de tu batería.",
             "learn_more": "Más información sobre cómo empezar",
             "battery_systems": "Sistemas de baterías",
-            "edit_battery_system": "Editar sistema de baterías",
             "delete_battery_system": "Eliminar sistema de baterías",
             "add_battery_system": "Añadir sistema de baterías",
             "dialog": {
@@ -4964,7 +5205,44 @@
               "state_of_charge": "Sensor del estado de carga de la batería",
               "state_of_charge_helper": "Sensor que informa del estado de carga de la batería en %.",
               "capacity": "Capacidad de la batería",
+              "capacity_manual": "Introducir manualmente",
+              "capacity_use_sensor": "Usar un sensor",
+              "capacity_sensor": "Sensor de capacidad de la batería",
+              "capacity_sensor_helper": "Sensor que informa de la capacidad útil de la batería en Wh, kWh o MWh. Usa la capacidad total, no la energía restante ni la energía cargada en la vida útil. Se usa para ponderar el estado de carga combinado.",
               "capacity_helper": "Capacidad útil de la batería en kWh. Se usa para ponderar el estado de carga combinado cuando tienes varias baterías de tamaños diferentes.",
+              "directions": {
+                "from_grid": {
+                  "title": "Carga desde la red",
+                  "energy": "Energía cargada desde la red",
+                  "power": "Potencia de carga desde la red",
+                  "helper": "Seleccione un sensor que mida la electricidad que fluye desde la red hacia la batería en cualquiera de {unit}.",
+                  "missing_source": "Su importación de red no está configurada. Añádala en Red eléctrica para que el panel de energía pueda mostrar de dónde procede esta energía.",
+                  "energy_name": "{name} energía cargada desde la red"
+                },
+                "from_solar": {
+                  "title": "Carga desde la solar",
+                  "energy": "Energía cargada desde la solar",
+                  "power": "Potencia de carga desde la solar",
+                  "helper": "Seleccione un sensor que mida la electricidad que fluye desde la solar hacia la batería en cualquiera de {unit}.",
+                  "missing_source": "Sus paneles solares no están configurados. Añádalos en Paneles solares para que el panel de energía pueda mostrar de dónde procede esta energía.",
+                  "energy_name": "{name} energía cargada desde la solar"
+                },
+                "to_home": {
+                  "title": "Descarga hacia la vivienda",
+                  "energy": "Energía descargada hacia la vivienda",
+                  "power": "Potencia de descarga hacia la vivienda",
+                  "helper": "Seleccione un sensor que mida la electricidad que fluye desde la batería hacia la vivienda en cualquiera de {unit}.",
+                  "energy_name": "{name} energía descargada hacia la vivienda"
+                },
+                "to_grid": {
+                  "title": "Descarga hacia la red",
+                  "energy": "Energía descargada hacia la red",
+                  "power": "Potencia de descarga hacia la red",
+                  "helper": "Seleccione un sensor que mida la electricidad que fluye desde la batería hacia la red en cualquiera de {unit}.",
+                  "missing_source": "Su exportación de red no está configurada. Añádala en Red eléctrica para que el panel de energía pueda mostrar adónde va esta energía.",
+                  "energy_name": "{name} energía descargada hacia la red"
+                }
+              },
               "power": "Potencia de la batería",
               "power_helper": "Selecciona un sensor que mida la electricidad que entra y sale de la batería en cualquiera de {unit}. Los valores positivos indican descarga de la batería; los valores negativos, carga de la batería.",
               "sensor_type": "Tipo de medición de potencia",
@@ -4976,8 +5254,30 @@
               "type_two_sensors": "Dos sensores",
               "power_from": "Potencia de descarga",
               "power_to": "Potencia de carga",
-              "helper_sensor_note": "Home Assistant creará una entidad de sensor auxiliar para esta opción.",
-              "helper_sensor_in_use": "Actualmente se usa el auxiliar {entity}"
+              "helper_sensor_note": "Home Assistant creará una entidad de sensor derivada para esta opción.",
+              "helper_sensor_in_use": "Actualmente se usa la entidad {entity}",
+              "energy_sensors_needed": "Para registrar tu batería, necesitas sensores para la energía que se carga en ella y la que se descarga de ella.",
+              "discharged_energy_name": "Energía descargada por {name}",
+              "charged_energy_name": "Energía cargada por {name}",
+              "measurement_intro": "Algunas baterías solo miden la electricidad que entra y sale. Otras también miden de dónde viene (red o solar) y adónde va (vivienda o red). Revisa los sensores de tu batería y selecciona lo que miden.",
+              "measurement": "¿Qué mide tu batería?",
+              "measurement_total": "Solo total entrada y salida",
+              "measurement_total_description": "Un sensor para la electricidad que entra en la batería y otro para la electricidad que sale.",
+              "measurement_directions": "Por separado para red, solar y vivienda",
+              "measurement_directions_description": "Sensores separados para la carga desde la red y desde la solar, y para la descarga hacia la vivienda y hacia la red.",
+              "measurement_directions_helper": "Seleccione al menos un sensor para la carga y uno para la descarga.",
+              "direction_hint": "Déjelo vacío si esto nunca ocurre.",
+              "direction_energy_needed": "Seleccione un sensor de energía para este sensor de potencia.",
+              "energy_sensors_needed_directions": "Para seguir su batería, necesita un sensor de energía para cada dirección que tenga un sensor de potencia."
+            },
+            "summary": {
+              "directions": "{charge} · {discharge}",
+              "charges_from_grid": "Cargas desde la red",
+              "charges_from_solar": "Cargas desde la solar",
+              "charges_from_grid_and_solar": "Cargas desde la red y la solar",
+              "discharges_to_home": "Descargas hacia la vivienda",
+              "discharges_to_grid": "Descargas hacia la red",
+              "discharges_to_home_and_grid": "Descargas hacia la vivienda y la red"
             }
           },
           "tabs": {
@@ -4990,7 +5290,6 @@
             "sub": "Deja que Home Assistant supervise tus paneles solares y te dé información sobre su rendimiento.",
             "learn_more": "Más información sobre cómo empezar",
             "solar_production": "Producción solar",
-            "edit_solar_production": "Editar producción solar",
             "delete_solar_production": "Eliminar producción solar",
             "add_solar_production": "Añadir producción solar",
             "stat_production": "Tu producción de energía solar",
@@ -5003,9 +5302,8 @@
               "solar_production_power": "Potencia de producción solar",
               "solar_production_forecast": "Previsión de producción solar",
               "solar_production_forecast_description": "Al añadir información de previsión de producción solar, podrás ver rápidamente tu producción prevista para hoy.",
-              "dont_forecast_production": "No predecir la producción",
-              "forecast_production": "Predecir producción",
-              "add_forecast": "Añadir previsión"
+              "add_forecast": "Añadir previsión",
+              "energy_sensor_needed": "Para registrar tu producción solar, necesitas un sensor de energía."
             }
           },
           "gas": {
@@ -5013,7 +5311,6 @@
             "sub": "Deja que Home Assistant supervise tu consumo de gas.",
             "learn_more": "Más información sobre cómo empezar",
             "gas_consumption": "Consumo de gas",
-            "edit_gas_source": "Editar fuente de gas",
             "delete_gas_source": "Eliminar fuente de gas",
             "add_gas_source": "Añadir fuente de gas",
             "dialog": {
@@ -5027,7 +5324,10 @@
               "cost_entity_helper_volume": "volumen",
               "gas_usage": "Consumo de gas",
               "gas_flow_rate": "Caudal de gas",
-              "flow_rate_para": "Opcionalmente, selecciona un sensor que mida el caudal de gas en cualquiera de {unit}."
+              "flow_rate_para": "Opcionalmente, selecciona un sensor que mida el caudal de gas en cualquiera de {unit}.",
+              "flow_rate_no_volume": "Home Assistant no puede calcular el volumen de gas a partir de esta caudal, así que seleccione un sensor de gas arriba.",
+              "flow_rate_energy_sources": "Sus fuentes de gas miden energía, algo que un caudal no puede proporcionar; por eso, seleccione un sensor de gas arriba.",
+              "gas_sensor_needed": "Para seguir su consumo de gas, necesita un sensor de gas."
             }
           },
           "water": {
@@ -5035,7 +5335,6 @@
             "sub": "Deja que Home Assistant supervise tu consumo de agua.",
             "learn_more": "Más información sobre cómo empezar",
             "water_consumption": "Consumo de agua",
-            "edit_water_source": "Editar fuente de agua",
             "delete_water_source": "Eliminar fuente de agua",
             "add_water_source": "Añadir fuente de agua",
             "dialog": {
@@ -5046,7 +5345,9 @@
               "cost_entity_helper": "Se puede usar cualquier entidad con una unidad de `{currency}/(valid water unit)` (como `{currency}/gal` o `{currency}/m³`), y se convertirá automáticamente.",
               "water_usage": "Consumo de agua",
               "water_flow_rate": "Caudal de agua",
-              "flow_rate_para": "Opcionalmente, seleccione un sensor que mida el caudal de agua en cualquiera de {unit}."
+              "flow_rate_para": "Opcionalmente, seleccione un sensor que mida el caudal de agua en cualquiera de {unit}.",
+              "flow_rate_no_volume": "Home Assistant no puede calcular el volumen de agua a partir de este caudal, así que seleccione un sensor de agua arriba.",
+              "water_sensor_needed": "Para seguir su consumo de agua, necesita un sensor de agua."
             }
           },
           "device_consumption": {
@@ -5065,7 +5366,8 @@
               "selected_stat_intro": "Seleccione el sensor que mide el consumo eléctrico del dispositivo en cualquiera de {unit}.",
               "included_in_device": "Dispositivo superior",
               "included_in_device_helper": "Si este dispositivo ya se contabiliza mediante otro dispositivo (como un interruptor inteligente medido por un disyuntor inteligente), al seleccionar el dispositivo superior se evita el seguimiento energético duplicado.",
-              "no_upstream_devices": "No hay dispositivos superiores elegibles"
+              "no_upstream_devices": "No hay dispositivos superiores elegibles",
+              "energy_sensor_needed": "Para seguir este dispositivo, necesita un sensor de energía."
             }
           },
           "device_consumption_water": {
@@ -5082,7 +5384,65 @@
               "selected_stat_intro": "Seleccione el sensor de agua que mide el consumo de agua del dispositivo en cualquiera de {unit}.",
               "included_in_device": "Dispositivo superior",
               "included_in_device_helper": "Si este dispositivo ya se contabiliza mediante otro dispositivo (como un contador de agua medido por el suministro principal de agua), al seleccionar el dispositivo superior se evita el seguimiento de agua duplicado.",
-              "no_upstream_devices": "No hay dispositivos superiores elegibles"
+              "no_upstream_devices": "No hay dispositivos superiores elegibles",
+              "water_sensor_needed": "Para seguir este dispositivo, necesita un sensor de agua."
+            }
+          },
+          "home": {
+            "title": "Consumo doméstico",
+            "sub": "Si tienes un contador que mide el consumo de toda la vivienda, puedes configurarlo aquí.",
+            "add_home_meter": "Añadir contador doméstico",
+            "remove_home_meter": "Quitar contador doméstico",
+            "dialog": {
+              "header": "Configurar el consumo doméstico",
+              "entity_para": "Selecciona un sensor que mida el consumo doméstico en cualquiera de {unit}.",
+              "home_energy": "Energía doméstica",
+              "home_power": "Potencia doméstica",
+              "energy_sensor_needed": "Para registrar tu consumo doméstico, necesitas un sensor de energía."
+            }
+          },
+          "device_consumption_gas": {
+            "title": "Dispositivos de gas individuales",
+            "sub": "Al seguir el uso de gas de dispositivos individuales, Home Assistant puede desglosar su uso de gas por dispositivo.",
+            "learn_more": "Más información sobre cómo empezar",
+            "devices": "Dispositivos",
+            "add_device": "Añadir dispositivo",
+            "dialog": {
+              "header": "Añadir un dispositivo de gas",
+              "display_name": "Nombre para mostrar",
+              "device_consumption_gas": "Consumo de gas del dispositivo",
+              "device_consumption_gas_flow_rate": "Caudal de gas del dispositivo",
+              "selected_stat_intro": "Seleccione el sensor de gas que mide el consumo de gas del dispositivo en cualquiera de {unit}.",
+              "included_in_device": "Dispositivo superior",
+              "included_in_device_helper": "Si este dispositivo ya se contabiliza con otro dispositivo (como un contador de gas medido por el suministro principal de gas), seleccionar el dispositivo superior evita el seguimiento duplicado del gas.",
+              "no_upstream_devices": "No hay dispositivos superiores elegibles",
+              "gas_sensor_needed": "Para seguir este dispositivo, necesita un sensor de gas."
+            }
+          },
+          "integral": {
+            "energy": {
+              "create_title": "{count,plural,one{¿Crear sensor de energía?} many{¿Crear sensores de energía?} other{¿Crear sensores de energía?}}",
+              "use_title": "{count,plural,one{¿Usar sensor de energía existente?} many{¿Usar sensores de energía existentes?} other{¿Usar sensores de energía existentes?}}",
+              "create_item": "Home Assistant puede crear {name}, que calcula la energía a partir de {rate}.",
+              "use_item": "{total} ya calcula la energía a partir de {rate}.",
+              "sensor_name": "Energía de {name}"
+            },
+            "counting_note": "Los sensores nuevos empiezan a contar ahora, así que no se incluyen los valores anteriores.",
+            "use": "{count,plural,one{Usar sensor} many{Usar sensores} other{Usar sensores}}",
+            "create_failed": "No se ha podido crear el sensor.",
+            "gas": {
+              "create_title": "{count,plural,one{¿Crear sensor de gas?} many{¿Crear sensores de gas?} other{¿Crear sensores de gas?}}",
+              "use_title": "{count,plural,one{¿Usar sensor de gas existente?} many{¿Usar sensores de gas existentes?} other{¿Usar sensores de gas existentes?}}",
+              "create_item": "Home Assistant puede crear {name}, que calcula el volumen de gas a partir de {rate}.",
+              "use_item": "{total} ya calcula el volumen de gas a partir de {rate}.",
+              "sensor_name": "Gas de {name}"
+            },
+            "water": {
+              "create_title": "{count,plural,one{¿Crear sensor de agua?} many{¿Crear sensores de agua?} other{¿Crear sensores de agua?}}",
+              "use_title": "{count,plural,one{¿Usar sensor de agua existente?} many{¿Usar sensores de agua existentes?} other{¿Usar sensores de agua existentes?}}",
+              "create_item": "Home Assistant puede crear {name}, que calcula el volumen de agua a partir de {rate}.",
+              "use_item": "{total} ya calcula el volumen de agua a partir de {rate}.",
+              "sensor_name": "Agua de {name}"
             }
           }
         },
@@ -5113,13 +5473,50 @@
             "delete_confirm_title": "¿Eliminar el ayudante?",
             "delete_confirm_text": "¿Seguro que quieres eliminar {name}?",
             "delete_failed": "No se ha podido eliminar el ayudante",
+            "duplicate_name": "{name} (Copia)",
+            "duplicate_failed": "No se ha podido duplicar el ayudante",
             "no_category_support": "No se puede asignar una categoría a este ayudante",
             "no_category_entity_reg": "Para asignar una categoría a un ayudante, este debe tener un identificador único."
           },
           "dialog": {
             "create": "Crear",
             "create_helper": "Crear ayudante",
-            "create_platform": "Crear {platform}"
+            "create_platform": "Crear {platform}",
+            "categories": {
+              "input": "Entradas",
+              "time": "Tiempo",
+              "calculation": "Cálculos",
+              "other": "Otros"
+            },
+            "descriptions": {
+              "input_boolean": "Cambia entre encendido y apagado",
+              "input_button": "Inicia las automatizaciones al pulsarlo",
+              "input_text": "Almacena un valor de texto que puedes cambiar",
+              "input_number": "Almacena un número que puedes ajustar con un control deslizante o un campo de entrada",
+              "input_datetime": "Almacena una fecha, una hora o ambas",
+              "input_select": "Te permite elegir entre una lista de opciones",
+              "counter": "Cuenta hacia arriba o hacia abajo en pasos",
+              "schedule": "Se enciende durante los bloques horarios que configures para cada día",
+              "timer": "Cuenta hacia atrás desde una duración establecida",
+              "tod": "Se enciende entre dos horas del día",
+              "history_stats": "Mide cuánto tiempo o con qué frecuencia una entidad estuvo en un estado durante un período",
+              "derivative": "Muestra la velocidad a la que cambia el valor de un sensor",
+              "filter": "Suaviza o limpia los valores de un sensor",
+              "integration": "Suma el valor de un sensor a lo largo del tiempo, como convertir potencia en energía",
+              "min_max": "Combina sensores para obtener su mínimo, máximo, media, mediana o suma",
+              "mold_indicator": "Estima el riesgo de moho a partir de la temperatura y la humedad",
+              "random": "Crea valores aleatorios",
+              "statistics": "Calcula estadísticas, como la media, a partir del historial de un sensor",
+              "threshold": "Se enciende cuando el valor de un sensor está por encima o por debajo de un límite",
+              "trend": "Se enciende cuando el valor de un sensor sube o baja",
+              "template": "Crea una entidad cuyo estado proviene de una plantilla",
+              "utility_meter": "Registra el consumo, como el de energía o agua, por período de facturación",
+              "generic_hygrostat": "Controla la humedad mediante un interruptor o un ventilador y un sensor de humedad",
+              "generic_thermostat": "Controla la temperatura mediante un interruptor o un ventilador y un sensor de temperatura",
+              "group": "Combina entidades del mismo tipo en una sola",
+              "otp": "Crea contraseñas de un solo uso para la autenticación de dos factores",
+              "switch_as_x": "Muestra un interruptor como una luz, un ventilador, una persiana u otro tipo de entidad"
+            }
           }
         },
         "core": {
@@ -5858,6 +6255,10 @@
           "search": "Buscar registros",
           "failed_get_logs": "No se pudieron obtener los registros de {provider}, {error}",
           "no_issues_search": "No se han encontrado problemas para el término de búsqueda '‘{term}’'",
+          "no_issues_integration": "No se han encontrado problemas para {integration}",
+          "no_issues_filters": "Ningún problema coincide con los filtros seleccionados",
+          "no_matches_showing_all": "Nada en los registros recientes menciona '‘{term}’', así que se muestran todas las líneas.",
+          "show_hidden_lines": "Mostrar {count} {count,plural,one{línea oculta} many{líneas ocultas} other{líneas ocultas}}",
           "load_logs": "Cargar registros",
           "nr_of_lines": "Número de líneas",
           "loading_log": "Cargando registro…",
@@ -5871,12 +6272,12 @@
           "custom_integration": "integración personalizada",
           "error_from_custom_integration": "Esta entrada de registro procede de una integración personalizada.",
           "show_full_logs": "Mostrar registros sin procesar",
+          "supervisor_logs": "Registros del Supervisor",
           "show_condensed_logs": "Mostrar registros resumidos",
           "select_number_of_lines": "Seleccionar número de líneas a descargar",
           "lines": "Líneas",
           "download_logs": "Descargar registros",
           "log_file_disabled_title": "Archivo de registro desactivado",
-          "scroll_down_button": "Registros nuevos: haz clic para desplazarte",
           "live": "En vivo",
           "provider_not_found": "Proveedor de registros no encontrado",
           "provider_not_available": "Los registros de '‘{provider}’' no están disponibles en tu sistema.",
@@ -5934,6 +6335,17 @@
           },
           "log_file_disabled_debug_download": {
             "environment": "El registro de depuración se ha desactivado, pero no se ha descargado ningún archivo de registro porque está establecida HA_DISABLE_LOG_FILE y Home Assistant no está escribiendo un archivo de registro."
+          },
+          "level_filter": {
+            "caption": "Nivel",
+            "critical": "Crítico",
+            "error": "Error",
+            "warning": "Advertencia"
+          },
+          "level_count": {
+            "critical": "{count} crítico {count,plural,one{entrada} many{entradas} other{entradas}}",
+            "error": "{count} {count,plural,one{error} many{errores} other{errores}}",
+            "warning": "{count} {count,plural,one{advertencia} many{advertencias} other{advertencias}}"
           }
         },
         "lovelace": {
@@ -5956,6 +6368,7 @@
               },
               "open": "Abierto",
               "edit": "Editar",
+              "duplicate": "Duplicar",
               "delete": "Eliminar",
               "add_dashboard": "Añadir panel",
               "set_as_default": "Establecer como predeterminado",
@@ -5967,6 +6380,13 @@
             },
             "confirm_delete_title": "¿Eliminar {dashboard_title}?",
             "confirm_delete_text": "Este panel se eliminará de forma permanente.",
+            "confirm_delete_selected_title": "¿Eliminar los paneles seleccionados?",
+            "confirm_delete_selected": "{count,plural,one{El panel seleccionado se eliminará de forma permanente.} many{Los {count} paneles seleccionados se eliminarán de forma permanente.} other{Los {count} paneles seleccionados se eliminarán de forma permanente.}}",
+            "confirm_delete_selected_partly": "Solo se pueden eliminar {deletable} de los {selected} paneles. Los demás son integrados o están configurados en YAML.",
+            "delete_failed_title": "Error al eliminar",
+            "delete_failed": "No se han podido eliminar algunos paneles. Consulte los registros del sistema para obtener más información.",
+            "duplicate_title": "{title} (copia)",
+            "duplicate_failed": "No se ha podido duplicar este panel.",
             "cant_edit_yaml": "Los paneles creados en YAML no se pueden editar desde la interfaz. Cámbialos en configuration.yaml.",
             "cant_edit_lovelace": "No se puede cambiar el título ni el icono del panel Resumen. Puedes crear un panel nuevo para obtener más opciones de personalización.",
             "detail": {
@@ -6294,8 +6714,8 @@
               "sign_in": "Iniciar sesión",
               "features": {
                 "assistants": {
-                  "title": "Google Assistant y Amazon Alexa",
-                  "text": "Controla todos tus dispositivos Home Assistant mediante cualquier dispositivo compatible con Google Assistant o Alexa."
+                  "title": "Google Home y Amazon Alexa",
+                  "text": "Controle todos sus dispositivos Home Assistant mediante cualquier dispositivo compatible con Google Home o Alexa."
                 },
                 "speech": {
                   "title": "Opciones de voz increíbles para Assist",
@@ -6500,7 +6920,7 @@
         "cloud": {
           "description_login": "Iniciado sesión y conectado",
           "description_not_login": "No iniciado sesión",
-          "description_features": "Controla el hogar cuando estés fuera e integra con Alexa y Google Assistant",
+          "description_features": "Controle el hogar cuando esté fuera e integre con Alexa y Google Home",
           "login": {
             "title": "Inicio de sesión en la nube",
             "hero_title": "Herramientas para tu hogar, apoyo para el Open Home",
@@ -6586,7 +7006,7 @@
             "support_package_privacy_warning": "Este archivo puede contener datos personales sobre tu hogar. Evita compartirlos con terceros no verificados o no confiables.",
             "reset_cloud_data": "Restablecer datos de la nube",
             "reset_data_confirm_title": "¿Restablecer datos de la nube?",
-            "reset_data_confirm_text": "Esto restablecerá toda tu configuración de la nube. Incluye tu conexión remota y las integraciones con Google Assistant y Amazon Alexa. Esta acción no se puede deshacer.",
+            "reset_data_confirm_text": "Esto restablecerá todos sus ajustes en la nube. Esto incluye su conexión remota, Google Home y las integraciones de Amazon Alexa. Esta acción no se puede deshacer.",
             "reset": "Restablecer",
             "reset_data_failed": "No se ha podido restablecer los datos de la nube",
             "thank_you_note": "Gracias a personas como tú, podemos crear una gran experiencia de domótica para todos.",
@@ -6599,7 +7019,7 @@
             "integrations_introduction": "Las integraciones de Home Assistant Cloud te permiten conectarte con servicios en la nube sin tener que exponer tu instancia de Home Assistant públicamente en Internet.",
             "integrations_introduction2": "Consulta el sitio web para ",
             "integrations_link_all_features": " todas las funciones disponibles",
-            "tip_moved_voice_assistants": "¿Buscas la configuración de Google Assistant y Amazon Alexa? Se ha trasladado a la nueva página de asistentes de voz.",
+            "tip_moved_voice_assistants": "¿Busca los ajustes de Google Home y Amazon Alexa? Se han trasladado a la nueva página de asistentes de voz.",
             "connected": "Conectado",
             "connecting": "Conectando…",
             "fetching_subscription": "Obteniendo suscripción…",
@@ -6648,7 +7068,7 @@
               "alexa_google_both": "Alexa y Google vinculados",
               "alexa_google_alexa": "Alexa vinculada",
               "alexa_google_google": "Google vinculado",
-              "alexa_google_none": "Controla tu hogar con Amazon Alexa y Google Assistant",
+              "alexa_google_none": "Controle su hogar con Amazon Alexa y Google Home",
               "feature_cameras": "Cámaras y transmisión",
               "feature_webhooks": "Webhooks",
               "webhooks_active": "{count} activas",
@@ -6685,7 +7105,7 @@
               "backup_body": "Mantén una copia cifrada externa de tu última copia de seguridad, lista para restaurar en el primer arranque.",
               "voice_title": "Asistentes de voz",
               "voice_helper": "Voz de Alexa, Google y Home Assistant",
-              "voice_body": "Habla con tu hogar a tu manera. Home Assistant Cloud habilita voz rápida y privada para Assist desde el principio, y puedes añadir Amazon Alexa o Google Assistant.",
+              "voice_body": "Hable con su hogar a su manera. Home Assistant Cloud impulsa la voz rápida y privada para Assist de serie, y puede añadir Amazon Alexa o Google Home.",
               "streaming_title": "Transmisión más fluida",
               "streaming_helper": "Transmisiones de cámara más rápidas y fiables",
               "streaming_body": "Haz que las transmisiones de cámara y la reproducción de Music Assistant sean más rápidas y fiables mediante una conexión segura.",
@@ -6700,7 +7120,7 @@
               "alexa_tagline": "Control por voz con dispositivos Echo",
               "alexa_bullet1": "Controla los dispositivos desde tu Echo mediante la voz",
               "alexa_bullet2": "Usa Home Assistant en tus rutinas de Alexa",
-              "google_name": "Google Assistant",
+              "google_name": "Google Home",
               "google_tagline": "Control manos libres con dispositivos Nest",
               "google_bullet1": "Controla los dispositivos desde tus altavoces Nest mediante la voz",
               "google_bullet2": "Transmite tus cámaras a una pantalla Nest Hub"
@@ -6817,25 +7237,25 @@
               "expose_new_entities_info": "¿Deben exponerse automáticamente las entidades nuevas a Alexa? Expone los dispositivos compatibles que no se clasifican como dispositivos de seguridad."
             },
             "google": {
-              "title": "Google Assistant",
-              "info": "Con la integración de Google Assistant para Home Assistant Cloud, podrás controlar todos tus dispositivos Home Assistant mediante cualquier dispositivo compatible con Google Assistant.",
+              "title": "Google Home",
+              "info": "Con la integración de Google Home para Home Assistant Cloud, podrá controlar todos sus dispositivos Home Assistant mediante cualquier dispositivo compatible con Google Home.",
               "http_use_ssl_warning_title": "Comunicación local no disponible",
               "http_use_ssl_warning_text": "Los dispositivos de Google no podrán comunicarse localmente con Home Assistant porque has configurado un certificado SSL para tu integración HTTP.",
               "config_documentation": "Documentación de configuración",
               "enable_state_reporting": "Activar informes de estado",
               "info_state_reporting": "Si activas los informes de estado, Home Assistant enviará todos los cambios de estado de las entidades expuestas a Google. Esto acelera los comandos de voz y te permite ver siempre los estados más recientes en la aplicación Google.",
               "security_devices": "Dispositivos de seguridad",
-              "enter_pin_info": "Introduce un PIN para interactuar con los dispositivos de seguridad. Los dispositivos de seguridad son puertas, puertas de garaje y cerraduras. Se te pedirá que digas o introduzcas este PIN al interactuar con los dispositivos de seguridad mediante Google Assistant.",
+              "enter_pin_info": "Introduzca un PIN para interactuar con los dispositivos de seguridad. Los dispositivos de seguridad son puertas, puertas de garaje y cerraduras. Se le pedirá que diga o introduzca este PIN al interactuar con dispositivos de seguridad mediante Google Home.",
               "devices_pin": "PIN de dispositivos de seguridad",
               "enter_pin_hint": "Introduce un PIN para usar los dispositivos de seguridad",
               "show_entities": "Mostrar entidades",
               "exposed_entities": "{number} {number,plural,one{entidad} many{entidades} other{entidades}} expuestas",
               "manual_config": "La edición de las entidades expuestas mediante la interfaz de usuario está desactivada porque has configurado filtros de entidades en configuration.yaml.",
               "enter_pin_error": "No se puede guardar el PIN:",
-              "not_configured_title": "Sigue configurando Google Assistant",
-              "not_configured_text": "Para empezar a usar Google Assistant, añade el servicio 'Home Assistant Cloud by Nabu Casa' en la aplicación Google Home de tu smartphone.",
+              "not_configured_title": "Continúe configurando Google Home",
+              "not_configured_text": "Para empezar a usar Google Home, añada el servicio 'Home Assistant Cloud by Nabu Casa' en la aplicación Google Home de su smartphone.",
               "expose_new_entities": "Exponer entidades nuevas",
-              "expose_new_entities_info": "¿Deben exponerse automáticamente las entidades nuevas a Google Assistant? Expone los dispositivos compatibles que no se clasifican como dispositivos de seguridad."
+              "expose_new_entities_info": "¿Deben exponerse automáticamente los nuevos elementos a Google Home? Expone los dispositivos compatibles que no se clasifican como dispositivos de seguridad."
             }
           },
           "dialog_certificate": {
@@ -6891,6 +7311,7 @@
               "state_icon": "Icono de estado",
               "entity": "Entidad",
               "device": "Dispositivo",
+              "device_class": "Clase de dispositivo",
               "integration": "Integración",
               "disabled_by": "Deshabilitado por",
               "status": "Estado",
@@ -6939,6 +7360,16 @@
             },
             "unhide_selected": {
               "button": "Mostrar seleccionados"
+            },
+            "expose_selected": {
+              "button": "Exponer al asistente de voz",
+              "all_assistants": "Todos los asistentes",
+              "no_entities": "Ninguno de los elementos seleccionados se puede exponer.",
+              "toast": "Se ha expuesto {count} {count,plural,one{elemento} many{elementos} other{elementos}} a {assistants}"
+            },
+            "unexpose_selected": {
+              "button": "Dejar de exponer al asistente de voz",
+              "toast": "Se ha dejado de exponer {count} {count,plural,one{elemento} many{elementos} other{elementos}} a {assistants}"
             }
           }
         },
@@ -7033,6 +7464,7 @@
           "rename_dialog": "Editar el nombre de esta entrada de configuración",
           "rename_input_label": "Nombre de la entrada",
           "search": "Buscar integraciones",
+          "filters_disabled_hidden": "Filtros, {number} {number,plural,one{integración} many{integraciones} other{integraciones}} deshabilitados ocultos",
           "search_brand": "Buscar un nombre de marca",
           "search_helper": "Buscar un ayudante",
           "add_zwave_js_device": "Añadir dispositivo Z-Wave",
@@ -7043,6 +7475,28 @@
           "confirm_add_discovered": "¿Quieres añadir estos dispositivos descubiertos?",
           "config_entry": {
             "devices": "{count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+            "health": {
+              "menu": "Estado",
+              "title": "Estado de {title}",
+              "load_failed": "No se pudo cargar el estado de esta integración.",
+              "disabled": "Deshabilitada",
+              "flows": "Hay que volver a autenticarse o volver a configurar",
+              "flows_link": "Ir a las integraciones",
+              "entities": "{available} de {total} entidades disponibles",
+              "entities_link": "Ver entidades",
+              "and_more": "y {count} más",
+              "repairs": "{count,plural,=0{Sin reparaciones abiertas para {integration}} one{1 reparación abierta para {integration}} many{# reparaciones abiertas para {integration}} other{# reparaciones abiertas para {integration}}}",
+              "repairs_link": "Ver reparaciones",
+              "logs": "{errors,plural,one{1 error} many{# errores} other{# errores}} y {warnings,plural,one{1 advertencia} many{# advertencias} other{# advertencias}} de {integration} en el registro reciente",
+              "logs_link": "Ver registros",
+              "setup_time": "{integration} tardó {seconds} s en iniciarse",
+              "setup_time_fast": "{integration} tardó menos de 0,1 s en iniciarse",
+              "summary": {
+                "ok": "Todo parece estar bien.",
+                "warning": "Algunas cosas requieren revisión.",
+                "error": "Esta integración tiene un problema."
+              }
+            },
             "entities": "{count} {count,plural,one{entidad} many{entidades} other{entidades}}",
             "services": "{count} {count,plural,one{servicio} many{servicios} other{servicios}}",
             "entries": "{count} {count,plural,one{entrada} many{entradas} other{entradas}}",
@@ -7100,8 +7554,10 @@
             "no_config_flow": "Esta integración no se configuró desde la interfaz",
             "disabled_polling": "Polling automático para datos actualizados deshabilitado",
             "debug_logging_enabled": "Registro de depuración activado",
-            "debug_logging_enabled_description": "Se está escribiendo información adicional de esta integración en los registros. Reproduce el problema y luego desactívalo. Si las descargas de archivos de registro están disponibles, Home Assistant descargará el registro para tu informe de incidencia. Dejarlo activado puede ralentizar Home Assistant y llenar los registros.",
+            "debug_logging_enabled_description": "Se está escribiendo información adicional de esta integración en los registros. Reproduce el problema y luego deshabilita esta opción para descargar el registro para tu informe de incidencia. Dejarla activada puede ralentizar Home Assistant y llenar los registros.",
             "show_logs": "Mostrar registros",
+            "debug_log_ready": "Registro de depuración listo",
+            "debug_log_ready_description": "El registro de depuración está deshabilitado. Descarga el registro para adjuntarlo a tu informe de incidencia.",
             "state": {
               "loaded": "Cargado",
               "setup_error": "Error al configurar",
@@ -7146,8 +7602,11 @@
             "live_log": {
               "title": "Registro en vivo",
               "waiting": "Esperando mensajes de registro de {integration}…",
-              "unsupported": "Esta versión de Home Assistant no puede transmitir el registro.",
-              "no_matches": "Ninguna línea del registro coincide con la búsqueda"
+              "unsupported": "Esta versión de Home Assistant no puede transmitir el registro."
+            },
+            "attention": {
+              "some": "{attention} de {count} {count,plural,one{entrada} many{entradas} other{entradas}} {state,select,setup_error{fallo al configurar} setup_retry{fallo al configurar, reintentando} migration_error{fallo al migrar} failed_unload{fallo al descargar} not_loaded{{attention,plural,one{está} many{están} other{están}} sin cargar} other{{attention,plural,one{necesita} many{necesitan} other{necesitan}} atención}}",
+              "all": "{count} {count,plural,one{entrada} many{entradas} other{entradas}} {state,select,setup_error{fallo al configurar} setup_retry{fallo al configurar, reintentando} migration_error{fallo al migrar} failed_unload{fallo al descargar} not_loaded{{count,plural,one{está} many{están} other{están}} sin cargar} other{{count,plural,one{necesita} many{necesitan} other{necesitan}} atención}}"
             }
           },
           "configure": "Configurar",
@@ -7164,14 +7623,16 @@
             "entries_helper": "Ayudantes",
             "entries_hardware": "Hardware",
             "no_entries": "Sin entradas",
-            "yaml_entry": "Esta integración no se configuró mediante la interfaz de usuario; la has configurado en YAML o es una dependencia configurada por otra integración. Si quieres configurarla, tendrás que hacerlo en tu archivo configuration.yaml.",
+            "used_by": "Utilizado por",
+            "yaml_entry": "Esta integración no se configuró mediante la interfaz de usuario; o bien la configuraste en YAML, o bien es una dependencia configurada por otra integración. Si quieres configurarla, tendrás que hacerlo en tu archivo configuration.yaml.",
             "attention_entries": "Requiere atención",
             "add_entry": "Añadir entrada",
             "add_device": "Añadir dispositivo",
             "add_hub": "Añadir hub",
             "add_service": "Añadir servicio",
             "add_helper": "Añadir ayudante",
-            "add_hardware": "Añadir hardware"
+            "add_hardware": "Añadir hardware",
+            "open_config_panel": "Ajustes de {name}"
           },
           "config_flow": {
             "success": "Éxito",
@@ -7192,6 +7653,7 @@
             "error_saving_device": "Error al actualizar el dispositivo: {error}",
             "error_saving_entity": "Error al actualizar la entidad: {error}",
             "created_config": "Se ha creado la configuración para {name}.",
+            "helper_area": "Este asistente no forma parte de un dispositivo, así que puedes añadirlo a un área.",
             "error": "Error",
             "could_not_load": "No se ha podido cargar el flujo de configuración",
             "not_loaded": "No se ha podido cargar la integración; intenta reiniciar Home Assistant.",
@@ -7529,6 +7991,7 @@
             "information": "Información del dispositivo",
             "ieee": "IEEE",
             "nwk": "NWK",
+            "src_id": "ID de origen",
             "bindings_error": "Error al cargar las opciones de vinculación",
             "no_bindings": "No se encontraron dispositivos ni grupos vinculables",
             "not_found": "Dispositivo Zigbee no encontrado",
@@ -7595,7 +8058,9 @@
             "coordinator": "Coordinador",
             "router": "Enrutador",
             "end_device": "Dispositivo final",
-            "offline": "Sin conexión"
+            "green_power": "Green Power",
+            "offline": "Sin conexión",
+            "unknown_parent": "Padre desconocido"
           },
           "neighbors": {
             "name": "Nombre",
@@ -7606,12 +8071,12 @@
             "no_neighbors": "No se encontraron vecinos"
           },
           "add_device_page": {
-            "spinner": "Buscando dispositivos Zigbee…",
+            "spinner": "Esperando a que se unan los dispositivos Zigbee…",
             "pairing_mode": "Asegúrese de que sus dispositivos estén en modo de emparejamiento. Consulte las instrucciones de su dispositivo o de {documentation_link} para saber cómo hacerlo.",
             "pairing_mode_link": "la documentación",
-            "discovered_text": "Los dispositivos aparecerán aquí una vez descubiertos.",
-            "no_devices_found": "No se encontraron dispositivos; asegúrese de que estén en modo de emparejamiento y manténgalos despiertos mientras Home Assistant busca.",
-            "search_again": "Buscar de nuevo"
+            "discovered_text": "Los dispositivos aparecerán aquí cuando se unan.",
+            "no_devices_found": "Ningún dispositivo se ha unido. Asegúrate de que estén en modo de emparejamiento y mantenlos activos mientras la red esté abierta para la unión.",
+            "search_again": "Intentar de nuevo"
           },
           "cluster_attributes": {
             "header": "Atributos del clúster",
@@ -7729,6 +8194,11 @@
             "online": "En línea",
             "unknown_device": "Dispositivo desconocido",
             "unknown_devices": "Dispositivos desconocidos",
+            "bridged": "Puenteado",
+            "bridged_device": "Dispositivo puenteado",
+            "bridged_devices": "Dispositivos puenteados",
+            "show_bridged_devices": "Selecciona para mostrar los dispositivos puenteados",
+            "hide_bridged_devices": "Selecciona para ocultar los dispositivos puenteados",
             "node": "Nodo {node_id}",
             "node_id": "ID del nodo",
             "network": "Red",
@@ -7800,7 +8270,14 @@
             "failed": "El comando ha fallado. Es posible que haya información adicional en los registros.",
             "success": "Tu dispositivo está listo para añadirse a otra plataforma Matter.",
             "scan_code": "Con su aplicación, escanee el código QR o introduzca el código de uso compartido que aparece abajo para finalizar la configuración.",
-            "copy_code": "Copiar código"
+            "scan_code_add_to_apple_home": "Si usas Apple Home en este dispositivo, selecciona \"{button}\". De lo contrario, escanea el código QR o introduce el código de uso compartido que aparece abajo en la otra aplicación para finalizar la configuración.",
+            "scan_code_share_with_app": "Si la otra aplicación, como Google Home, está en este dispositivo, selecciona \"{button}\". De lo contrario, escanea el código QR o introduce el código de uso compartido que aparece abajo en esa aplicación para finalizar la configuración.",
+            "copy_code": "Copiar código",
+            "add_to_apple_home": "Añadir a Apple Home",
+            "share_with_app": "Compartir con la aplicación",
+            "share_failed": "No se pudo compartir el dispositivo. Inténtalo de nuevo o cierra este diálogo para obtener un código nuevo.",
+            "share_expired": "Este código ha caducado.",
+            "new_code": "Obtener código nuevo"
           },
           "lock": {
             "manage": "Gestionar acceso",
@@ -7974,7 +8451,7 @@
           "description": "Gestiona el formato de los ID de entidad creados recientemente",
           "card": {
             "header": "Formato de ID de entidad para entidades nuevas",
-            "description": "Los ID de entidad se usan para hacer referencia a entidades en automatizaciones, scripts y paneles. Este formato solo se aplica cuando se crea una entidad nueva. Su uso es opcional y, después, puedes renombrar cada ID de entidad en su configuración. Las partes sin valor se omiten del ID de entidad.",
+            "description": "Los ID de entidad se usan para hacer referencia a entidades en automatizaciones, scripts y paneles. Este formato solo se aplica al crear un nuevo ID. Su uso es opcional; después podrás cambiar el nombre del ID de cada entidad en su configuración. Las partes sin valor se omiten del ID de la entidad.",
             "learn_more": "Más información",
             "preview": "Ejemplos",
             "preview_error": "No se ha podido generar la vista previa",
@@ -8062,6 +8539,7 @@
             "title": "Configurar interfaces de red",
             "connected_to": "Conectado a {ssid}",
             "scan_ap": "Buscar redes",
+            "access_points": "Wi-Fi redes",
             "reset": "Restablecer configuración",
             "signal_strength": "Intensidad de señal",
             "open": "Abierto",
@@ -8254,7 +8732,10 @@
           "leave_beta": "Abandonar el canal beta",
           "skipped": "Omitido",
           "update_in_progress": "Actualización en curso",
-          "no_area": "Sin área"
+          "no_area": "Sin área",
+          "update_integrations_not_loaded": {
+            "description": "Las integraciones que proporcionan las actualizaciones no están cargadas. Inténtalo de nuevo más tarde."
+          }
         },
         "url": {
           "caption": "URL de Home Assistant",
@@ -8371,6 +8852,34 @@
             "failed_to_move": "No se ha podido mover el disco de datos",
             "move": "Mover"
           },
+          "database": {
+            "title": "Base de datos",
+            "description": "Analiza la base de datos para ver qué tablas, entidades y estadísticas ocupan más espacio.",
+            "analyzing": "Analizando la base de datos; esto puede llevar un rato en una base de datos grande...",
+            "analyze": "Analizar",
+            "analyze_again": "Analizar de nuevo",
+            "as_of": "a fecha de {time}",
+            "tables": "Tablas",
+            "other_tables": "Otras tablas",
+            "unused_space": "Espacio no utilizado",
+            "unused_space_of": "{size} sin usar",
+            "wal": "más {size} registro de escritura anticipada",
+            "unknown": "Sin entidad o estadística conocida",
+            "search": "Buscar entidades",
+            "no_entities": "No hay entidades registradas",
+            "errors": {
+              "recorder_not_ready": "La base de datos del grabador aún no está disponible.",
+              "migration_in_progress": "Se está migrando la base de datos del grabador. Vuelve a intentarlo cuando haya finalizado la migración."
+            },
+            "columns": {
+              "entity": "Entidad",
+              "entity_id": "ID de entidad",
+              "states": "Estados",
+              "statistics": "Estadísticas",
+              "statistics_short_term": "Estadísticas a corto plazo",
+              "size": "Tamaño"
+            }
+          },
           "description": "{percent_used} usado - {free_space} libre",
           "used_space": "Almacenamiento",
           "detailed_description": "{used} de {total} usado",
@@ -8396,6 +8905,7 @@
             "title": "Almacenamiento adicional",
             "add_title": "Añadir almacenamiento",
             "update_title": "Actualizar almacenamiento",
+            "reload": "Recargar almacenamiento",
             "no_mounts": "No hay almacenamiento adicional configurado",
             "no_disks": "No se han encontrado discos adecuados. Conecta un disco con un sistema de archivos compatible y vuelve a abrir este diálogo.",
             "documentation": "Documentación",
@@ -8522,13 +9032,15 @@
         }
       },
       "app": {
+        "error_loading_app": "No se ha podido cargar la información de la aplicación desde el Supervisor: {error}",
+        "error_app_unauthorized": "No tienes permiso para abrir esta aplicación.",
         "error_app_not_installed": "La aplicación no está instalada. Instálala primero.",
         "error_app_no_ingress": "Esta aplicación no admite ingress.",
         "error_app_not_running": "La aplicación no se está ejecutando. ¿Quieres iniciarla ahora?",
         "start_app": "Iniciar aplicación",
         "app_starting": "La aplicación se está iniciando; puede llevar algo de tiempo...",
         "error_starting_app": "Error al iniciar la aplicación",
-        "error_creating_session": "No se ha podido crear una sesión de ingress",
+        "error_creating_session": "No se ha podido crear una sesión de ingress: {error}",
         "error_app_not_ready": "Parece que la aplicación no está lista; puede que todavía se esté iniciando. ¿Quieres intentarlo de nuevo?",
         "retry": "Reintentar"
       },
@@ -8835,10 +9347,12 @@
           "energy_devices_detail_graph_title": "Detalle de dispositivos individuales",
           "energy_sankey_title": "Flujo de energía",
           "water_sankey_title": "Flujo de agua",
+          "gas_sankey_title": "Flujo de gas",
           "energy_top_consumers_title": "Principales consumidores",
           "power_sankey_title": "Flujo de potencia actual",
           "water_flow_sankey_title": "Flujo de agua actual",
-          "power_sources_graph_title": "Fuentes de potencia",
+          "gas_flow_sankey_title": "Flujo de gas actual",
+          "power_sources_graph_title": "Perfil de potencia",
           "energy_grid_balance_title": "Balanza energética de la red",
           "energy_grid_neutrality_gauge_title": "Indicador de neutralidad de la red",
           "energy_solar_consumed_gauge_title": "Indicador de energía solar consumida",
@@ -8926,7 +9440,9 @@
             "lights": "Luces",
             "other_lights": "Otras luces",
             "on": "Activado",
-            "off": "Desactivada"
+            "off": "Desactivada",
+            "turn_on_area": "Apagado: encender todas las luces en {area}",
+            "turn_off_area": "Encendido: apagar todas las luces en {area}"
           },
           "security": {
             "devices": "Dispositivos",
@@ -8967,6 +9483,15 @@
             "no_devices_content": "Añade tus luces inteligentes, interruptores o sensores a esta área para empezar.",
             "no_devices_add_device": "Añadir dispositivo nuevo",
             "no_devices_assign_device": "Asignar dispositivo existente"
+          },
+          "device": {
+            "no_device": "Selecciona un dispositivo para mostrar sus entidades.",
+            "device_not_found": "Este dispositivo ya no existe."
+          },
+          "entities": {
+            "other": "Otros",
+            "no_criteria": "Elige al menos un tipo y un destino.",
+            "no_entities": "Ninguna entidad coincide con esta sección."
           }
         },
         "cards": {
@@ -9000,6 +9525,7 @@
               "show_more": "Mostrar más",
               "no_activity": "Sin actividad reciente",
               "activity_unavailable": "No se ha podido cargar la actividad",
+              "directions": "Direcciones",
               "entered": "Entró",
               "left": "Salió",
               "people_in_zone": "{count,plural,=0{Nadie aquí} one{{count} persona} many{{count} personas} other{{count} personas}}"
@@ -9030,7 +9556,8 @@
               "untracked_consumption": "Consumo no rastreado",
               "over_reported_consumption": "Consumo sobreestimado",
               "untracked": "no rastreado",
-              "other": "Otro"
+              "other": "Otro",
+              "other_devices": "{count,plural,one{# otro dispositivo} many{# otros dispositivos} other{# otros dispositivos}}"
             },
             "power_total_title": "Consumo de potencia",
             "energy_usage_graph": {
@@ -9293,7 +9820,12 @@
             "section_to_card_not_supported": "No puedes cambiar tu vista de secciones a otro tipo. Si quieres usar otro tipo de vista, empieza desde cero con una vista nueva.",
             "show_icon_and_title": "Mostrar icono y título",
             "subview": "Subvista",
-            "max_columns": "Número máximo de columnas de secciones",
+            "max_columns": "Máx. secciones en paralelo",
+            "max_columns_helper": "En pantallas más pequeñas caben menos secciones en paralelo, y en los teléfonos se apilan una debajo de otra.",
+            "max_columns_option": "{count} {count,plural,one{sección} many{secciones} other{secciones}}",
+            "max_columns_option_default": "{count} secciones (predeterminado)",
+            "max_columns_custom_option": "Personalizado",
+            "max_columns_custom": "Número de secciones",
             "section_specifics": "Ajustes específicos de vistas de secciones",
             "dense_section_placement": "Colocación densa de secciones",
             "dense_section_placement_helper": "Se intentará rellenar los huecos con secciones que encajen en el hueco. Esto puede hacer que la colocación de las secciones sea menos predecible.",
@@ -9365,6 +9897,11 @@
             "delete": "Eliminar",
             "copy": "Copiar",
             "cut": "Cortar",
+            "copied_to_clipboard": "Tarjeta copiada al portapapeles",
+            "cut_to_clipboard": "Tarjeta cortada al portapapeles",
+            "paste": "Pegar",
+            "paste_error": "Error al pegar la tarjeta",
+            "replaced": "Tarjeta reemplazada",
             "duplicate": "Duplicado",
             "move": "Mover a vista",
             "move_before": "Mover tarjeta antes",
@@ -9379,12 +9916,12 @@
             "tab_layout": "Diseño",
             "paste_condition": "Pegar condición",
             "layout": {
+              "recommended_size": "Usar tamaño recomendado",
+              "size": "{width} × {height}",
               "full_width": "Ancho completo",
-              "full_width_helper": "Ocupa todo el ancho de la sección, independientemente de su tamaño",
-              "auto_height": "Altura automática",
-              "auto_height_helper": "Ajusta la altura de la tarjeta según su contenido",
-              "precise_mode": "Modo preciso",
-              "precise_mode_helper": "Cambia el ancho de la tarjeta con mayor precisión",
+              "full_width_helper": "Ocupar siempre toda la sección, independientemente de su anchura",
+              "fit_content": "Ajustar altura al contenido",
+              "fit_content_helper": "Hacer que la tarjeta tenga la misma altura que su contenido",
               "no_grid_support": "Esta tarjeta aún no admite por completo el cambio de tamaño y puede no mostrarse correctamente con tamaños personalizados."
             }
           },
@@ -9392,17 +9929,22 @@
             "header": "Elige una vista",
             "dashboard_label": "Panel de control",
             "views_label": "Ver",
+            "views_heading": "Vistas de {dashboard}",
             "no_config": "No se ha encontrado configuración.",
             "no_views": "No hay vistas en este panel.",
             "strategy_type": "estrategia"
           },
           "edit_section": {
-            "header": "Editar sección",
+            "header": "Configuración de la sección",
+            "typed_header": "{type} configuración de la sección",
+            "preview": "Vista previa",
+            "preview_desktop": "Vista previa en escritorio",
+            "preview_mobile": "Vista previa en móvil",
             "tab_strategy": "Configuración",
             "tab_appearance": "Apariencia",
             "settings": {
               "column_span": "Ancho",
-              "column_span_helper": "Las secciones más grandes se reducirán para ajustarse a la pantalla (por ejemplo, en dispositivos móviles).",
+              "column_span_helper": "En pantallas más pequeñas puede mostrarse más estrecha, y en los teléfonos las secciones se apilan una debajo de otra.",
               "background": "Opciones de fondo",
               "background_enabled": "Fondo",
               "background_enabled_helper": "Muestra un fondo de color detrás de la sección",
@@ -9410,7 +9952,13 @@
               "background_color_default": "Predeterminado",
               "background_opacity": "Opacidad",
               "theme": "Tema",
-              "theme_helper": "Aplica un tema específico a esta sección, sobrescribiendo el tema de la vista"
+              "theme_helper": "Aplica un tema específico a esta sección, sobrescribiendo el tema de la vista",
+              "column_span_options": {
+                "single": "Simple",
+                "double": "Doble",
+                "triple": "Triple",
+                "full": "Ancho completo"
+              }
             }
           },
           "save_config": {
@@ -9677,6 +10225,7 @@
               "name": "Selector de fecha de energía",
               "description": "Esta tarjeta te permite elegir qué datos se muestran en los gráficos estadísticos vinculados y en otras tarjetas de energía.",
               "disable_compare": "Desactivar comparación de datos",
+              "show_combine_sources": "Mostrar la opción combinar fuentes",
               "vertical_opening_direction": "Dirección de apertura vertical",
               "vertical_opening_directions": {
                 "auto": "Automático",
@@ -9784,6 +10333,7 @@
               "energy_date_selection": "Enlace a la colección de tarjetas de energía",
               "collection_key": "Clave de la colección de tarjetas de energía",
               "collection_key_description": "Clave opcional para conectar una colección de tarjetas de energía a cualquier selector de fecha coincidente. Las tarjetas de energía de este panel sin clave se vincularán automáticamente entre sí.",
+              "combine_sources": "Combinar fuentes",
               "double_tap_action": "Comportamiento al doble toque",
               "entities": "Entidades",
               "entity": "Entidad",
@@ -9883,7 +10433,7 @@
               "appearance": "Apariencia",
               "theme_mode": "Modo de tema",
               "map_style": "Estilo del mapa",
-              "map_style_helper": "Cada estilo tiene una versión clara y una oscura. El modo de tema elige cuál se muestra.",
+              "map_style_helper": "La mayoría de los estilos tienen una versión clara y otra oscura. El modo de tema elige cuál se muestra.",
               "scale_ruler": "Regla de escala",
               "scale_ruler_helper": "Mostrar una regla de escala de distancias en la esquina del mapa",
               "default_zoom": "Zoom predeterminado",
@@ -9905,6 +10455,7 @@
               },
               "map_styles": {
                 "default": "Predeterminado",
+                "neon": "Neón",
                 "colorful": "Colorido",
                 "natural": "Natural",
                 "muted": "Atenuado",
@@ -9983,7 +10534,16 @@
                   "separator-dash": "Guion",
                   "separator-slash": "Barra inclinada",
                   "separator-dot": "Punto",
+                  "separator-comma": "Coma",
                   "separator-new-line": "Nueva línea"
+                },
+                "presets": {
+                  "short": "Corta",
+                  "medium": "Media",
+                  "long": "Larga",
+                  "full": "Completa",
+                  "iso": "ISO 8601",
+                  "custom": "Personalizada"
                 }
               },
               "no_background": "Sin fondo",
@@ -10104,23 +10664,40 @@
             "gauge": {
               "name": "Indicador",
               "needle_gauge": "Mostrar como indicador de aguja",
+              "color_mode": "Modo de color",
+              "color_default": "Color de información",
+              "color_mode_options": {
+                "color": "Color único",
+                "severity": "Gravedad",
+                "segments": "Segmentos"
+              },
+              "segments": "Segmentos",
               "description": "Esta tarjeta es una tarjeta básica que permite ver visualmente los datos de los sensores.",
               "severity": {
-                "define": "Definir gravedad",
                 "green": "Verde",
                 "red": "Rojo",
                 "yellow": "Amarillo"
+              },
+              "segment": {
+                "from": "Desde",
+                "label": "Etiqueta"
               }
             },
             "history-graph": {
               "name": "Gráfico histórico",
               "description": "Esta tarjeta te permite mostrar un gráfico para cada una de las entidades de la lista.",
               "show_names": "Mostrar nombres de entidades",
+              "label_position": "Posición de la etiqueta",
+              "label_position_helper": "Solo se aplica a las entidades que se muestran como barras.",
               "logarithmic_scale": "Escala logarítmica",
               "expand_legend": "Expandir leyenda",
               "min_y_axis": "Mínimo del eje Y",
               "max_y_axis": "Máximo del eje Y",
-              "fit_y_data": "Ampliar límites del eje Y para ajustar los datos"
+              "fit_y_data": "Ampliar límites del eje Y para ajustar los datos",
+              "label_position_options": {
+                "side": "Junto al gráfico",
+                "below": "Debajo de cada barra"
+              }
             },
             "energy-distribution": {
               "name": "Distribución de energía",
@@ -10144,7 +10721,7 @@
               "description": "Esta tarjeta muestra la cantidad de agua consumida por fuente."
             },
             "power-sources-graph": {
-              "name": "Gráfico de fuentes de alimentación",
+              "name": "Gráfico del perfil de potencia",
               "description": "Esta tarjeta muestra los datos históricos de potencia.",
               "show_legend": "Mostrar leyenda"
             },
@@ -10169,7 +10746,8 @@
                 "solar": "Solar",
                 "battery": "Batería",
                 "gas": "Gas",
-                "water": "Agua"
+                "water": "Agua",
+                "home": "Casa"
               }
             },
             "energy-compare": {
@@ -10250,7 +10828,8 @@
               "dark_mode_image": "Ruta de la imagen del modo oscuro",
               "state_filter": "Filtro de estado",
               "dark_mode_filter": "Filtro de estado del modo oscuro",
-              "position_hint": "Haz clic en la vista previa de la imagen para posicionar este elemento",
+              "move_hint": "Arrastra este elemento en la vista previa de la imagen o selecciona el punto donde debe ir.",
+              "select_hint": "Selecciona un elemento en la vista previa de la imagen para editarlo o arrástralo para moverlo.",
               "element_types": {
                 "state-badge": "Insignia de estado",
                 "state-icon": "Icono de estado",
@@ -10308,6 +10887,36 @@
             "vertical-stack": {
               "name": "Pila vertical",
               "description": "Esta tarjeta permite agrupar varias tarjetas para que siempre estén en la misma columna."
+            },
+            "alert": {
+              "name": "Alerta",
+              "description": "Esta tarjeta resalta una entidad que requiere atención, con un color opcional y un fondo pulsante.",
+              "alert_color": "Color de alerta",
+              "alert_color_helper": "Se usa mientras la entidad está en estado de alerta, como un sensor binario activado o un candado desbloqueado.",
+              "clear_color": "Color de limpieza",
+              "clear_color_helper": "Se usa cuando la entidad no está en estado de alerta. El fondo no pulsa.",
+              "pulse": "Pulsar",
+              "pulse_helper": "Anima el fondo coloreado mientras la entidad está en estado de alerta. Si el movimiento reducido está activado, el fondo permanece teñido en su lugar.",
+              "alert_section": "Alerta"
+            },
+            "gas-sankey": {
+              "name": "Gráfico Sankey de gas",
+              "description": "Esta tarjeta muestra la distribución del consumo de gas en tu casa mediante un gráfico Sankey."
+            },
+            "gas-flow-sankey": {
+              "name": "Gráfico Sankey del flujo de gas",
+              "description": "Esta tarjeta muestra el flujo en tiempo real de gas en tu casa."
+            },
+            "date": {
+              "name": "Fecha",
+              "description": "Esta tarjeta muestra la fecha actual con el tamaño y el formato que desees.",
+              "date_size": "Tamaño de la fecha",
+              "date_format": "Formato de fecha",
+              "date_sizes": {
+                "small": "Pequeño",
+                "medium": "Mediano",
+                "large": "Grande"
+              }
             }
           },
           "elements": {
@@ -10337,11 +10946,13 @@
             "generic": {
               "manual": "Manual",
               "manual_description": "¿Necesitas añadir una insignia comunitaria o simplemente quieres escribir el YAML manualmente?",
-              "paste": "Pegar del portapapeles",
-              "paste_description": "Pegar una insignia {type} del portapapeles",
               "suggested_badges": "Insignias sugeridas",
               "other_badges": "Otras insignias",
               "custom_badges": "Insignias comunitarias"
+            },
+            "alert": {
+              "name": "Alerta",
+              "description": "Insignia que resalta una entidad que requiere atención, con color opcional y fondo pulsante."
             }
           },
           "features": {
@@ -10495,7 +11106,13 @@
                 "label": "Dirección del ventilador"
               },
               "fan-speed": {
-                "label": "Velocidad del ventilador"
+                "label": "Velocidad del ventilador",
+                "style_helper": "Los botones pasan a ser un control deslizante cuando la tarjeta es demasiado estrecha para mostrarlos.",
+                "style_unavailable": "Este ventilador tiene demasiadas velocidades para mostrarlas como botones.",
+                "style_list": {
+                  "buttons_description": "Selecciona una velocidad en una fila de botones",
+                  "slider_description": "Arrastra para ajustar la velocidad"
+                }
               },
               "alarm-modes": {
                 "label": "Modos de alarma",
@@ -10671,6 +11288,43 @@
             "home": {
               "favorite_entities": "Entidades favoritas",
               "add_favorite_entity": "Añadir favorito"
+            },
+            "device": {
+              "device_id": "Dispositivo",
+              "categories": "Categorías",
+              "display": "Visualización",
+              "group_by_category": "Agrupar por categoría",
+              "group_by_category_helper": "Añade un subtítulo encima de cada categoría",
+              "heading": "Encabezado",
+              "heading_helper": "Cuando se muestra, el encabezado incluye el nivel de batería",
+              "entities": "Entidades",
+              "exclude_entities": "Excluir entidades",
+              "exclude_entities_helper": "No se muestran en esta sección, aunque esté seleccionada su categoría",
+              "display_options": {
+                "tiles": "Mosaicos",
+                "tiles_description": "Una tarjeta por entidad",
+                "list": "Lista",
+                "list_description": "Todas las entidades en una sola tarjeta"
+              },
+              "heading_options": {
+                "none": "Sin encabezado",
+                "device": "Nombre del dispositivo",
+                "area": "Zona y nombre del dispositivo"
+              }
+            },
+            "entities": {
+              "title": "Título",
+              "entity_types": "Tipos a mostrar",
+              "group_by": "Agrupar por",
+              "name": "Nombre de visualización",
+              "include_config_and_diagnostic": "Incluir entidades de configuración y diagnóstico",
+              "include_config_and_diagnostic_helper": "De forma predeterminada, estas solo se muestran cuando las añades como entidades o mediante una etiqueta",
+              "group_by_options": {
+                "none": "Sin agrupación",
+                "area": "Zona",
+                "floor": "Planta",
+                "type": "Tipo"
+              }
             }
           },
           "cardpicker": {
@@ -10692,6 +11346,7 @@
             "suggestions_title": "Sugerencias",
             "community_title": "Comunidad",
             "not_found": "¿No encuentras la tarjeta que quieres?",
+            "paste_card": "Pegar tarjeta",
             "suggestions": {
               "periods": {
                 "last_24h": "Últimas 24 h",
@@ -10711,7 +11366,8 @@
             "with_name": "Con nombre",
             "content_empty_description": "O explora todos los tipos de insignias.",
             "browse_badges": "Explorar todas las insignias",
-            "not_found": "¿No encuentras la insignia que quieres?"
+            "not_found": "¿No encuentras la insignia que quieres?",
+            "paste_badge": "Pegar insignia"
           },
           "edit_view_footer": {
             "header": "Configuración del pie de página",
@@ -10729,7 +11385,11 @@
             "pick_badge": "¿Qué insignia quieres añadir?",
             "pick_badge_title": "¿Qué insignia quieres añadir a \"{name}\"?",
             "add": "Añadir insignia",
-            "edit_label": "Editar insignia"
+            "edit_label": "Editar insignia",
+            "copied_to_clipboard": "Insignia copiada al portapapeles",
+            "cut_to_clipboard": "Insignia cortada al portapapeles",
+            "paste_error": "Error al pegar la insignia",
+            "replaced": "Insignia reemplazada"
           },
           "move_section": {
             "header": "Elige una vista a la que mover la sección",
@@ -10752,8 +11412,11 @@
           "section": {
             "automatic": "Sección automática",
             "edit_automatic": "Editar sección automática",
-            "paste_above": "Pegar encima",
-            "paste_below": "Pegar debajo",
+            "convert_to_manual": "Convertir en sección manual",
+            "convert_to_manual_text": "La sección dejará de actualizarse sola. A cambio, tendrás control total sobre ella: podrás editar cada tarjeta, reordenarlas, eliminar las que no necesites y añadir las tuyas propias.",
+            "convert_to_manual_confirm": "Convertir",
+            "convert_to_manual_error": "Error al convertir la sección",
+            "paste": "Pegar",
             "copied_to_clipboard": "Sección copiada al portapapeles",
             "cut_to_clipboard": "Sección cortada al portapapeles",
             "cut_error": "Error al cortar la sección",
@@ -10830,6 +11493,36 @@
               "heading-badge": "Editor de insignia de encabezado",
               "element_type": "{type} editor de elemento"
             }
+          },
+          "section_strategy": {
+            "common-controls": {
+              "name": "Controles comunes",
+              "description": "Muestra las entidades que más usas, según tu actividad."
+            },
+            "device": {
+              "name": "Dispositivo",
+              "description": "Muestra los controles y sensores de un dispositivo."
+            },
+            "entities": {
+              "name": "Entidades",
+              "description": "Muestra las entidades de los tipos que selecciones, como todas las luces de una habitación."
+            }
+          },
+          "create_section": {
+            "header": "Crear sección",
+            "manual": "Sección manual",
+            "manual_description": "Empieza vacía y añade tus propias tarjetas.",
+            "automatic_description": "Se rellena sola con tarjetas y se mantiene actualizada.",
+            "paste": "Pegar sección",
+            "paste_description": "Añade la sección que has copiado."
+          },
+          "select_section_strategy": {
+            "header": "Elige una sección automática",
+            "built_in": "Secciones integradas",
+            "custom": "Secciones de la comunidad"
+          },
+          "add_device_card": {
+            "header": "Añadir {device} al panel"
           }
         },
         "components": {
@@ -10837,7 +11530,8 @@
             "now": "Ahora",
             "previous": "Anterior",
             "next": "Siguiente",
-            "compare": "Comparar datos"
+            "compare": "Comparar datos",
+            "combine_sources": "Combinar fuentes"
           },
           "timestamp-display": {
             "invalid": "Marca de tiempo no válida",
@@ -10847,7 +11541,10 @@
         "add_entities": {
           "yaml_unsupported": "No puedes usar esta función cuando usas tu panel de control en modo YAML.",
           "generated_unsupported": "Solo puedes usar esta función cuando has tomado el control de tu panel de control.",
-          "saving_failed": "No se ha podido guardar la configuración del panel de control."
+          "saving_failed": "No se ha podido guardar la configuración del panel de control.",
+          "added": "Añadido a {dashboard}",
+          "added_unnamed": "Añadido al panel",
+          "open": "Abrir"
         },
         "views": {
           "unnamed_view": "Vista sin nombre",
@@ -11072,6 +11769,7 @@
           "location_name": "Nombre de tu instalación de Home Assistant",
           "location_name_default": "Inicio",
           "address_label": "Buscar dirección",
+          "search_results": "Resultados de búsqueda",
           "button_detect": "Detectar",
           "finish": "Siguiente"
         },
@@ -11172,6 +11870,7 @@
           "go_back": "Volver",
           "continue": "Continuar",
           "risks": {
+            "access": "Acceso y control de todo en Home Assistant",
             "internet": "Conectarse a internet",
             "data": "Compartir tus datos con otros",
             "stability": "Ralentizar o bloquear Home Assistant"
@@ -11211,7 +11910,11 @@
           "no_repositories": "Aún no has añadido ningún repositorio desde un enlace.",
           "remove_title": "¿Quieres eliminar {name} de la lista?",
           "remove_text": "Dejará de mostrarse en el Mercado. Más tarde podrás añadirlo de nuevo.",
-          "remove_installed": "Desinstálalo primero"
+          "remove_installed": "Desinstálalo primero",
+          "remove_selected_title": "¿Quieres eliminar los repositorios seleccionados?",
+          "remove_selected_text": "{count,plural,one{El repositorio seleccionado ya no aparece en el Marketplace. Puedes añadirlo de nuevo más tarde.} many{Los {count} repositorios seleccionados ya no aparecen en el Marketplace. Puedes añadirlos de nuevo más tarde.} other{Los {count} repositorios seleccionados ya no aparecen en el Marketplace. Puedes añadirlos de nuevo más tarde.}}",
+          "remove_failed_title": "Error al eliminar",
+          "remove_failed": "No se han podido eliminar algunos repositorios."
         },
         "github": {
           "connect": "Conectar GitHub",
@@ -11254,10 +11957,11 @@
           "already_installing": "Ya se está instalando; espera un momento.",
           "install_failed": "La instalación ha fallado. Consulta los registros de Home Assistant para obtener detalles.",
           "pre_release": "Versión preliminar",
+          "release_installed": "Instalado",
+          "release_latest": "Más reciente",
           "install_intro": "Esto instala la versión {version} de {name} en Home Assistant.",
           "update_intro": "Esto actualiza {name} de la versión {installed} a la versión {version}.",
           "reinstall_intro": "Esto vuelve a instalar la versión {version} de {name}.",
-          "fetching_releases": "Cargando versiones…",
           "no_releases": "No hay otras versiones entre las que elegir.",
           "release": "Versión",
           "release_warning": "Para volver a una versión anterior, restaurar una copia de seguridad es la opción más segura.",
@@ -11310,6 +12014,7 @@
           },
           "version_installed": "Versión {version} instalada",
           "version_update": "Versión {installed} instalada, {version} disponible",
+          "version_skipped": "Versión {installed} instalada, {version} omitida",
           "requires_homeassistant": "La versión más reciente requiere Home Assistant {version} o una versión más reciente.",
           "requires_newer_homeassistant": "La versión más reciente requiere una versión más reciente de Home Assistant.",
           "earlier_version_hint": "Actualiza Home Assistant o selecciona una versión anterior con «Instalar otra versión» en el menú.",
@@ -11320,11 +12025,12 @@
             "last_change": "Último cambio en GitHub {time}",
             "downloads": "{number,plural,one{Descargado {count} vez} many{Descargado {count} veces} other{Descargado {count} veces}}",
             "stars": "{number,plural,one{{count} estrella en GitHub} many{{count} estrellas en GitHub} other{{count} estrellas en GitHub}}",
-            "open_issues": "{number,plural,one{{count} incidencia abierta en GitHub} many{{count} incidencias abiertas en GitHub} other{{count} incidencias abiertas en GitHub}}",
-            "no_open_issues": "No hay incidencias abiertas en GitHub"
+            "open_issues_and_prs": "{number,plural,one{{count} incidencia abierta o solicitud de incorporación de cambios en GitHub} many{{count} incidencias abiertas y solicitudes de incorporación de cambios en GitHub} other{{count} incidencias abiertas y solicitudes de incorporación de cambios en GitHub}}",
+            "no_open_issues_and_prs": "No hay incidencias ni solicitudes de incorporación de cambios abiertas en GitHub"
           },
           "details": {
             "requires": "Requiere Home Assistant {version} o una versión más reciente",
+            "pre_releases_included": "Versiones preliminares incluidas",
             "source_code": "Ver código fuente",
             "issue_tracker": "Seguimiento de incidencias"
           }
@@ -11334,12 +12040,14 @@
           "pending-upgrade": "Actualización disponible",
           "installed": "Instalado",
           "new": "Nuevo",
-          "default": "Disponible"
+          "default": "Disponible",
+          "update_skipped": "Actualización omitida"
         },
         "menu": {
           "custom_repositories": "Repositorios personalizados",
           "dismiss": "Ocultar repositorios nuevos",
-          "documentation": "Documentación"
+          "documentation": "Documentación",
+          "download_source": "Descargar origen"
         },
         "entry": {
           "disabled": "El Mercado está desactivado. Actívalo en la página de integración para usarlo.",
@@ -11358,6 +12066,8 @@
         },
         "repository_menu": {
           "dismiss_new": "Ocultar novedades",
+          "exclude_pre_releases": "Excluir versiones preliminares",
+          "include_pre_releases": "Incluir versiones preliminares",
           "issue_tracker": "Seguimiento de incidencias",
           "install_other_version": "Instalar otra versión",
           "reinstall": "Reinstalar",
@@ -11377,7 +12087,14 @@
           },
           "uninstall": {
             "title": "¿Desinstalar {name}?",
-            "message": "Esto elimina los archivos que el Mercado instaló para él."
+            "message": "Esto elimina los archivos que el Mercado instaló para él.",
+            "selected_title": "¿Quieres desinstalar los repositorios seleccionados?",
+            "selected": "{count,plural,one{Se desinstalará el repositorio seleccionado. Esto eliminará los archivos que el Marketplace instaló para él.} many{Se desinstalarán los {count} repositorios seleccionados. Esto eliminará los archivos que el Marketplace instaló para ellos.} other{Se desinstalarán los {count} repositorios seleccionados. Esto eliminará los archivos que el Marketplace instaló para ellos.}}",
+            "selected_in_use": "{count,plural,one{El repositorio seleccionado} many{Los {count} repositorios seleccionados} other{Los {count} repositorios seleccionados}} se desinstalarán. {in_use,plural,one{La configuración de uno de ellos} many{Las configuraciones de # de ellos} other{Las configuraciones de # de ellos}} se eliminarán junto con sus dispositivos y entidades. Esta acción no se puede deshacer.",
+            "check_failed_title": "No se ha podido comprobar los repositorios",
+            "check_failed": "No se han podido verificar las configuraciones de algunos repositorios seleccionados.",
+            "failed_title": "Error al desinstalar",
+            "failed": "No se han podido desinstalar algunos repositorios."
           },
           "disabled": {
             "title": "El Mercado está desactivado",
@@ -11396,6 +12113,16 @@
             "delete_and_uninstall": "Borrar y desinstalar",
             "confirm_title": "¿Borrar y desinstalar {name}?",
             "confirm_message": "Esto borra {count,plural,one{su entrada} many{sus # entradas} other{sus # entradas}} junto con sus dispositivos y entidades, y desinstala {name}. Esta acción no se puede deshacer."
+          },
+          "dismiss_new": {
+            "title": "¿Quieres descartar los repositorios nuevos?",
+            "text": "{count,plural,one{El repositorio nuevo ya no se marcará como nuevo.} many{Los {count} repositorios nuevos ya no se marcarán como nuevos.} other{Los {count} repositorios nuevos ya no se marcarán como nuevos.}}",
+            "confirm": "Descartar"
+          },
+          "include_pre_releases": {
+            "title": "¿Quieres incluir las versiones preliminares de {name}?",
+            "text": "Las actualizaciones incluirán versiones marcadas como preliminares en GitHub, como betas y candidatos a versión. Están destinadas a quienes prueban y pueden contener cambios inestables. Si vuelves a excluirlas más tarde, una versión preliminar instalada permanecerá hasta que salga una versión estable más reciente.",
+            "confirm": "Incluir"
           }
         }
       },
@@ -11453,6 +12180,7 @@
         "turn_on": "Activar",
         "turn_off": "Desactivar",
         "toggle": "Alternar",
+        "value": "Valor",
         "entity_not_found": "Entidad no encontrada"
       },
       "alarm_control_panel": {
@@ -11718,6 +12446,7 @@
         "count_media_playing": "{count} {count,plural,one{reproduciéndose} many{reproduciéndose} other{reproduciéndose}}",
         "count_maintenance_low_battery_issues": "{count} {count,plural,one{batería baja} many{baterías bajas} other{baterías bajas}}",
         "count_maintenance_issues_unavailable_battery_entities": "{count} {count,plural,one{dispositivo no disponible} many{dispositivos no disponibles} other{dispositivos no disponibles}}",
+        "count_maintenance_problem_issues": "{count} {count,plural,one{problema} many{problemas} other{problemas}}",
         "all_maintenance_good": "Todo bien",
         "count_persons_home": "{count} {count,plural,one{persona} many{personas} other{personas}} en casa",
         "nobody_home": "Nadie en casa"
@@ -11725,7 +12454,9 @@
       "toggle-group": {
         "all_off": "Todos apagados",
         "all_on": "Todos encendidos",
-        "some_on": "{on_count} de {total_count} {on_count,plural,one{encendida} many{encendidas} other{encendidas}}"
+        "some_on": "{on_count} de {total_count} {on_count,plural,one{encendida} many{encendidas} other{encendidas}}",
+        "turn_all_on": "Activar todo",
+        "turn_all_off": "Desactivar todo"
       },
       "discovered-devices": {
         "title": "Dispositivos descubiertos",
@@ -11738,6 +12469,7 @@
       "update": {
         "installing": "Instalando",
         "installing_with_progress": "Instalando ({progress}%)",
+        "preparing": "Preparando",
         "up_to_date": "Actualizado"
       },
       "text": {
@@ -11747,6 +12479,10 @@
         "open_valve": "Abrir válvula",
         "close_valve": "Cerrar válvula",
         "stop_valve": "Detener válvula"
+      },
+      "tile": {
+        "icon_activate": "Activar {name}",
+        "icon_press": "Pulsar {name}"
       }
     },
     "weekdays": {
@@ -11774,14 +12510,13 @@
       "action_failed": "No se ha podido realizar la acción {service}.",
       "connection_lost": "Conexión perdida. Reconectando…",
       "started": "¡Home Assistant ha comenzado!",
-      "starting": "Home Assistant se está iniciando. No estará disponible todo hasta que termine.",
-      "wrapping_up_startup": "Finalizando el arranque. No estará disponible todo hasta que termine.",
-      "integration_starting": "Iniciando {integration}. No estará disponible todo hasta que termine el arranque.",
+      "started_with_issues": "Home Assistant ha comenzado. {count,plural,one{# integración necesita} many{# integraciones necesitan} other{# integraciones necesitan}} atención.",
+      "details": "Detalles",
       "triggered": "Se ha activado {name}",
       "dismiss": "Descartar",
       "no_matching_link_found": "No se ha encontrado ningún enlace de Mi coincidente para {path}",
       "new_version_available": "Hay una nueva versión de la interfaz web disponible. Esta página se actualizará en {seconds,plural,one{# segundo} many{# segundos} other{# segundos}}.",
-      "new_version_available_reload": "Hay una nueva versión de la interfaz web disponible. Se aplicará cuando hayas guardado o descartado los cambios.",
+      "new_version_available_reload": "Hay una nueva versión de la interfaz web. Se aplicará cuando hayas terminado lo que estás haciendo.",
       "update_now": "Actualizar ahora",
       "theme_save_failed": "No se han podido guardar los ajustes del tema en tu perfil de usuario.",
       "theme_preferences_unavailable": "No se han podido cargar los ajustes del tema del perfil de usuario.",
@@ -11892,6 +12627,28 @@
       "key_m_tip": "Pulsa {keyboard_shortcut} 'm' en cualquier página para obtener el enlace de Mi Home Assistant",
       "key_a_tip": "Pulsa {keyboard_shortcut} 'a' en cualquier página para abrir el diálogo de Asistente",
       "key_shortcut_quick_search": "Pulsa {keyboard_shortcut} '‘{modifier}+k'' en cualquier página para abrir la búsqueda rápida"
+    },
+    "startup_progress": {
+      "phase": {
+        "preparing": "Preparando el inicio",
+        "setup": "Configurando integraciones",
+        "wrap_up": "Finalizando la configuración de las integraciones",
+        "starting": "Ejecutando las tareas finales de inicio",
+        "running": "Home Assistant ha comenzado"
+      },
+      "integrations": "{done} de {total} integraciones configuradas",
+      "integrations_unknown": "No todo estará disponible hasta que finalice el inicio",
+      "starting": "Home Assistant se está iniciando",
+      "starting_secondary": "Puede que algunas funciones aún no estén disponibles",
+      "details": "Detalles del inicio",
+      "elapsed": "Iniciando durante {seconds} s",
+      "active": "Configurando ahora",
+      "seconds": "{seconds} s",
+      "failed": "No se ha podido configurar",
+      "started": "Home Assistant se inició en {seconds} s.",
+      "started_with_issues": "Home Assistant se inició en {seconds} s. {count,plural,one{# integración necesita} many{# integraciones necesitan} other{# integraciones necesitan}} atención.",
+      "slowest": "Integraciones más lentas",
+      "open_integrations": "Abrir integraciones"
     }
   },
   "panel": {
@@ -11912,6 +12669,7 @@
     "climate": "Climatización",
     "home": "Resumen",
     "maintenance": "Mantenimiento",
+    "marketplace": "Mercado",
     "notfound": "Página no encontrada"
   },
   "state": {
