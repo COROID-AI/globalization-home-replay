@@ -17,6 +17,7 @@
     "climate": "气候",
     "home": "概览",
     "maintenance": "维护",
+    "marketplace": "应用市场",
     "notfound": "页面未找到"
   },
   "state": {
@@ -82,6 +83,7 @@
         "turn_on": "启用",
         "turn_off": "关闭",
         "toggle": "切换",
+        "value": "值",
         "entity_not_found": "实体未找到"
       },
       "alarm_control_panel": {
@@ -347,6 +349,7 @@
         "count_media_playing": "{count} {count,plural,other{个正在播放}}",
         "count_maintenance_low_battery_issues": "{count} {count,plural,other{个电量不足}}",
         "count_maintenance_issues_unavailable_battery_entities": "{count} {count,plural,other{个设备不可用}}",
+        "count_maintenance_problem_issues": "{count} {count,plural,other{问题}}",
         "all_maintenance_good": "全部正常",
         "count_persons_home": "{count} {count,plural,other{人}}在家",
         "nobody_home": "无人在家"
@@ -354,7 +357,9 @@
       "toggle-group": {
         "all_off": "全部关闭",
         "all_on": "全部开启",
-        "some_on": "{on_count} / {total_count} {on_count,plural,other{个已开启}}"
+        "some_on": "{on_count} / {total_count} {on_count,plural,other{个已开启}}",
+        "turn_all_on": "全部开启",
+        "turn_all_off": "全部关闭"
       },
       "discovered-devices": {
         "title": "已发现设备",
@@ -367,6 +372,7 @@
       "update": {
         "installing": "安装中",
         "installing_with_progress": "安装中 ({progress}%)",
+        "preparing": "准备中",
         "up_to_date": "已是最新"
       },
       "text": {
@@ -376,6 +382,10 @@
         "open_valve": "打开阀门",
         "close_valve": "关闭阀门",
         "stop_valve": "停止阀门"
+      },
+      "tile": {
+        "icon_activate": "激活 {name}",
+        "icon_press": "按下 {name}"
       }
     },
     "common": {
@@ -417,6 +427,7 @@
       "submit": "提交",
       "rename": "重命名",
       "reset": "重置",
+      "retry": "重试",
       "ok": "确定",
       "yes": "是",
       "no": "否",
@@ -424,9 +435,11 @@
       "skip": "跳过",
       "menu": "菜单",
       "overflow_menu": "溢出菜单",
+      "overflow_menu_for": "{name} 的操作",
       "help": "帮助",
       "successfully_saved": "已成功保存",
       "successfully_deleted": "已成功删除",
+      "successfully_replaced": "已成功替换",
       "deleting_failed": "删除失败",
       "error_required": "必填",
       "copied": "已复制",
@@ -680,6 +693,13 @@
           "responded": "已响应",
           "ran": "已执行",
           "command_sent": "命令已发送"
+        },
+        "cause_filter": {
+          "caption": "触发原因",
+          "automation": "自动化",
+          "script": "脚本",
+          "integration": "集成",
+          "other": "其他"
         }
       },
       "related-items": {
@@ -721,7 +741,6 @@
           },
           "mode_composed": "组合",
           "mode_custom": "自定义",
-          "add": "添加",
           "search": "搜索名称",
           "custom_name": "自定义名称",
           "no_more_parts": "没有可添加的内容了"
@@ -737,10 +756,22 @@
         "entity-attribute-picker": {
           "attribute": "属性",
           "show_attributes": "显示属性"
+        },
+        "entity-toggle": {
+          "toggle": "切换 {name}",
+          "turn_on": "开启 {name}",
+          "turn_off": "关闭 {name}"
         }
       },
       "target-picker": {
         "add_target": "添加目标",
+        "exclude_target": "排除目标",
+        "remove_exclusion": "移除排除",
+        "excluded_count": "{count} 已排除",
+        "excluded_by": "排除者",
+        "exclusions": "排除项",
+        "exclusions_no_effect": "无效排除项",
+        "excluded": "已排除",
         "remove": "删除",
         "remove_floor_id": "移除楼层",
         "remove_area_id": "移除区域",
@@ -856,7 +887,8 @@
         "no_match": "未找到与 {term} 匹配的用户",
         "user": "用户",
         "add_user": "添加用户",
-        "unknown": "已选择未知用户"
+        "unknown": "已选择未知用户",
+        "load_failed": "加载用户失败"
       },
       "device-picker": {
         "clear": "清除",
@@ -893,6 +925,7 @@
         "no_categories": "无可用类别",
         "no_match": "未找到与 {term} 匹配的类别",
         "unknown": "已选择未知类别",
+        "load_failed": "加载分类失败",
         "add_dialog": {
           "title": "添加新类别",
           "text": "输入新类别的名称。",
@@ -1041,6 +1074,9 @@
         "source_history": "来源: 历史记录",
         "source_stats": "来源: 长期统计",
         "zoom_reset": "重置缩放",
+        "zoom_range": "图表可见部分",
+        "zoom_start": "可见部分的起点",
+        "zoom_end": "可见部分结束",
         "expand_legend": "更多",
         "collapse_legend": "收起",
         "toggle_visibility": "切换可见性",
@@ -1166,6 +1202,10 @@
         "search": {
           "search_placeholder": "搜索 {name}",
           "no_results": "未找到结果"
+        },
+        "filter": {
+          "filter_placeholder": "筛选 {name}",
+          "no_matches": "没有项目符合您的筛选条件"
         }
       },
       "todo": {
@@ -1351,7 +1391,8 @@
         "device_class": "设备类",
         "add": "添加设备类",
         "no_device_classes": "无可用设备类",
-        "no_match": "未找到与 {term} 匹配的设备类"
+        "no_match": "未找到与 {term} 匹配的设备类",
+        "unit_not_supported": "不支持 {unit}"
       },
       "area-filter": {
         "title": "区域",
@@ -1369,7 +1410,8 @@
         "no_state": "实体无状态",
         "missing_entity": "我的实体为何未列出？",
         "learn_more": "了解更多关于统计的信息",
-        "unknown": "所选统计未知"
+        "unknown": "所选统计未知",
+        "load_failed": "加载统计数据失败"
       },
       "picture-upload": {
         "label": "添加图片",
@@ -1381,9 +1423,14 @@
         "select_media": "从媒体中选择"
       },
       "grid-size-picker": {
-        "reset_default": "重置为默认尺寸",
-        "columns": "列数",
-        "rows": "行数"
+        "columns": "宽度",
+        "rows": "高度",
+        "columns_value": "{count,plural,other{# 列}}",
+        "rows_value": "{count,plural,other{# 行}}",
+        "full_width": "全宽",
+        "fit_content": "内容适配",
+        "enter_precise_mode": "进入精确模式",
+        "exit_precise_mode": "退出精确模式"
       },
       "statistics_charts": {
         "loading_statistics": "正在加载统计数据…",
@@ -1407,7 +1454,10 @@
       "web-rtc-player": {
         "not_supported": "此浏览器不支持 WebRTC。",
         "start_failed": "启动 WebRTC 流失败：{message}",
-        "connect_failed": "连接 WebRTC 流失败：{message}"
+        "connect_failed": "连接 WebRTC 流失败：{message}",
+        "no_connection": "无法连接 WebRTC 流。",
+        "microphone_failed": "无法访问麦克风：{message}",
+        "microphone_connect_failed": "无法将麦克风连接到摄像头：{message}"
       },
       "secure_connection_required": {
         "microphone": "您的浏览器已阻止麦克风访问，因为您与 Home Assistant 的连接未使用 HTTPS 进行加密。",
@@ -1418,7 +1468,13 @@
       },
       "climate-control": {
         "temperature_up": "提高温度",
-        "temperature_down": "降低温度"
+        "temperature_down": "降低温度",
+        "lower_temperature_up": "提高较低目标温度",
+        "lower_temperature_down": "降低较低目标温度",
+        "upper_temperature_up": "提高较高目标温度",
+        "upper_temperature_down": "降低较高目标温度",
+        "humidity_up": "提高湿度",
+        "humidity_down": "降低湿度"
       },
       "yaml-editor": {
         "syntax_error": "YAML 语法错误",
@@ -1428,7 +1484,44 @@
         "exit_fullscreen": "退出全屏",
         "find_and_replace": "查找并替换",
         "test_on": "开启测试",
-        "test_off": "关闭测试"
+        "test_off": "关闭测试",
+        "reasons": {
+          "duplicated_mapping_key": "映射键重复",
+          "bad_mapping_indentation": "映射条目缩进错误",
+          "bad_sequence_indentation": "序列条目缩进错误",
+          "deficient_indentation": "缩进不足",
+          "tab_indentation": "缩进中不得使用制表符",
+          "multiline_implicit_key": "无法读取块映射条目；多行键不能是隐式键",
+          "missing_key_value_space": "在块映射内，键值分隔符后应有空白字符",
+          "missing_colon": "映射键后应有 ':'",
+          "missing_comma": "流集合条目之间缺少逗号",
+          "unterminated_flow_collection": "在流集合内，流意外结束",
+          "unterminated_single_quote": "在单引号标量内，流意外结束",
+          "unterminated_double_quote": "在双引号标量内，流意外结束",
+          "unexpected_content": "预期流结束或文档分隔符"
+        },
+        "search": {
+          "find": "查找",
+          "select_all": "全部",
+          "match_case": "区分大小写",
+          "regexp": "正则表达式",
+          "by_word": "按单词",
+          "replace_all": "全部替换",
+          "current_match": "当前匹配项",
+          "on_line": "在第",
+          "replaced_match_on_line": "已替换匹配项，在第 {line} 行",
+          "replaced_matches": "已替换 {count} 个匹配项"
+        },
+        "go_to_line": {
+          "label": "跳转到行",
+          "go": "跳转"
+        },
+        "fold": {
+          "fold_line": "折叠行",
+          "unfold_line": "展开行",
+          "folded_code": "已折叠代码",
+          "unfold": "展开"
+        }
       },
       "state-class-picker": {
         "state_class": "状态类",
@@ -1457,7 +1550,10 @@
         "no_items": "无可用项",
         "unknown_item": "未知项",
         "search_or_custom": "搜索 | 添加自定义项",
-        "add_custom_item": "添加自定义项"
+        "add_custom_item": "添加自定义项",
+        "result_count": "{count} {count,plural,other{结果}} 用于 {term}",
+        "no_results": "没有 {term} 的结果",
+        "filter_by_section": "筛选：{section}"
       },
       "navigation-picker": {
         "add_custom_path": "添加自定义路径",
@@ -1465,6 +1561,60 @@
         "views": "视图",
         "area_settings": "{area} - 设置",
         "other_routes": "其他路由"
+      },
+      "log_viewer": {
+        "scroll_down_button": "新日志 - 点击滚动",
+        "no_matches": "无日志行匹配搜索条件"
+      },
+      "entity-type-picker": {
+        "no_types": "无可用类型"
+      },
+      "generic-picker": {
+        "loading": "正在加载 {label}"
+      },
+      "rooms": {
+        "keywords": {
+          "living_room": "客厅|休息室|家庭房|起居室|休闲室|居住区",
+          "bedroom": "卧室|客房|主卧|主套房|卧室",
+          "kids_room": "儿童房|孩子房| kids房|儿童房间|育婴室|游戏室|婴儿房",
+          "kitchen": "厨房|小厨房",
+          "dining_room": "餐厅|用餐区|用餐",
+          "bathroom": "浴室|洗澡间|淋浴房|套内浴室|盥洗室",
+          "toilet": "厕所|WC|洗手间|化妆间|厕所|盥洗室",
+          "office": "办公室|书房|家庭办公室|工作区|工作间",
+          "laundry_room": "洗衣房|洗衣间",
+          "hallway": "走廊|门厅|过道|入口|入户通道|门廊| Mudroom",
+          "stairs": "楼梯|楼梯间|梯道|楼梯井|平台",
+          "garage": "车库|车棚",
+          "garden": "花园|庭院|后院|前院|草坪|温室",
+          "terrace": "露台|露台|阳台|甲板|门廊|游廊",
+          "basement": "地下室|地窖",
+          "attic": "阁楼|阁楼",
+          "storage": "储物区|储物间|食品储藏室|壁橱|棚屋|储藏室",
+          "utility_room": "设备间|锅炉房|技术室|机房",
+          "pool": "泳池|游泳池|泳池房",
+          "media_room": "媒体室|家庭影院|家庭影音室|家庭影院|电影室|观影室|电视室",
+          "game_room": "游戏室|游戏房|电竞室|娱乐室|娱乐间|台球室",
+          "music_room": "音乐室|音乐工作室|钢琴室|练习室",
+          "library": "图书馆|阅览室|图书室",
+          "bar": "酒吧|家庭酒吧|酒馆|酒窖|酒窖",
+          "dressing_room": "更衣室|步入式衣帽间|步入式衣柜",
+          "workshop": "工坊|工具房|手工房|爱好室",
+          "server_room": "服务器室|网络室|机架室",
+          "safe_room": "安全室|应急室|避难所|风暴避难所|掩体",
+          "prayer_room": "祈祷室|小礼拜堂|冥想室",
+          "sauna": "桑拿房|蒸汽房",
+          "outdoor_kitchen": "户外厨房|夏季厨房|烧烤区|BBQ区|烤架区",
+          "driveway": "车道|停车处|停车位"
+        }
+      },
+      "icon_picker": {
+        "suggested": "推荐",
+        "all_icons": "所有图标"
+      },
+      "number-buttons": {
+        "increment": "增加",
+        "decrement": "减少"
       }
     },
     "panel": {
@@ -2159,6 +2309,10 @@
           "search": "搜索日志",
           "failed_get_logs": "获取 {provider} 日志失败，{error}",
           "no_issues_search": "未找到与搜索词 '‘{term}’' 相关的问题",
+          "no_issues_integration": "未发现 {integration} 的问题",
+          "no_issues_filters": "没有问题匹配所选筛选条件",
+          "no_matches_showing_all": "近期日志中未提及 '‘{term}’'，因此显示所有行。",
+          "show_hidden_lines": "显示 {count} 隐藏的 {count,plural,other{行}}",
           "load_logs": "加载日志",
           "nr_of_lines": "行数",
           "loading_log": "正在加载日志…",
@@ -2172,12 +2326,12 @@
           "custom_integration": "自定义集成",
           "error_from_custom_integration": "此日志条目来自自定义集成。",
           "show_full_logs": "显示原始日志",
+          "supervisor_logs": "Supervisor 日志",
           "show_condensed_logs": "显示精简日志",
           "select_number_of_lines": "选择要下载的行数",
           "lines": "代码行数",
           "download_logs": "下载日志",
           "log_file_disabled_title": "日志文件已禁用",
-          "scroll_down_button": "新日志 - 点击滚动",
           "live": "运行中",
           "provider_not_found": "未找到日志提供方",
           "provider_not_available": "您的系统上没有 '‘{provider}’' 的日志。",
@@ -2235,6 +2389,17 @@
           },
           "log_file_disabled_debug_download": {
             "environment": "调试日志记录已禁用，但未下载日志文件，因为已设置 HA_DISABLE_LOG_FILE，且 Home Assistant 未写入日志文件。"
+          },
+          "level_filter": {
+            "caption": "级别",
+            "critical": "严重",
+            "error": "错误",
+            "warning": "警告"
+          },
+          "level_count": {
+            "critical": "{count} 严重 {count,plural,other{条记录}}",
+            "error": "{count} {count,plural,other{个错误}}",
+            "warning": "{count} {count,plural,other{条警告}}"
           }
         },
         "lovelace": {
@@ -2257,6 +2422,7 @@
               },
               "open": "未结清",
               "edit": "编辑",
+              "duplicate": "复制",
               "delete": "删除",
               "add_dashboard": "添加仪表板",
               "set_as_default": "设为默认",
@@ -2268,6 +2434,13 @@
             },
             "confirm_delete_title": "删除 {dashboard_title}？",
             "confirm_delete_text": "此仪表板将被永久删除。",
+            "confirm_delete_selected_title": "删除选中的仪表板？",
+            "confirm_delete_selected": "{count,plural,other{选中的 {count} 个仪表板将被永久删除。}}",
+            "confirm_delete_selected_partly": "您只能删除 {deletable} 个仪表板，共 {selected} 个。其余的为内置仪表板，或已在 YAML 中配置。",
+            "delete_failed_title": "删除失败",
+            "delete_failed": "部分仪表板无法删除。请查看系统日志以获取更多信息。",
+            "duplicate_title": "{title}（副本）",
+            "duplicate_failed": "此仪表板无法复制。",
             "cant_edit_yaml": "通过 YAML 创建的仪表板无法从界面编辑。请在 configuration.yaml 中修改。",
             "cant_edit_lovelace": "概览仪表板的标题和图标无法更改。您可以创建新仪表板以获得更多自定义选项。",
             "detail": {
@@ -2439,8 +2612,8 @@
               "sign_in": "登录",
               "features": {
                 "assistants": {
-                  "title": "Google Assistant 和 Amazon Alexa",
-                  "text": "可通过任意支持 Google Assistant 或 Alexa 的设备控制您所有的 Home Assistant 设备。"
+                  "title": "Google Home 和 Amazon Alexa",
+                  "text": "通过任意支持 Google Home 或 Alexa 的设备控制您所有的 Home Assistant 设备。"
                 },
                 "speech": {
                   "title": "适用于 Assist 的出色语音选项",
@@ -2670,7 +2843,7 @@
           "set_up_voice_assistant": "设置语音助手",
           "download_diagnostics": "下载诊断信息",
           "download_diagnostics_integration": "下载 {integration} 诊断信息",
-          "delete_device": "删除",
+          "delete_device": "移除设备",
           "delete_device_integration": "从 {integration} 中移除设备",
           "cant_edit": "您只能编辑在界面中创建的项目。",
           "device_not_found": "设备/服务未找到。",
@@ -2713,10 +2886,10 @@
             "diagnostic": "诊断",
             "notify": "通知器",
             "config": "配置",
-            "add_entities_lovelace": "添加到仪表板",
             "none": "此设备没有实体",
             "show_less": "显示更少",
             "disabled_entities": "+{count} 个已禁用 {count,plural,other{实体}}",
+            "disabled_entities_list": "已禁用的实体",
             "hidden": "隐藏"
           },
           "data_table": {
@@ -2734,9 +2907,10 @@
             "no_integration": "无集成",
             "unknown": "未知"
           },
-          "confirm_delete": "您确定要删除此设备吗？",
+          "confirm_delete_title": "要移除设备吗？",
+          "confirm_delete": "您确定要移除此设备吗？",
           "confirm_delete_integration": "您确定要从 {integration} 中移除此设备吗？",
-          "error_delete": "删除设备时出错",
+          "error_delete": "移除设备时出错",
           "picker": {
             "search": "搜索 {number,plural,other{设备}} {number}",
             "state": "状态",
@@ -2757,56 +2931,58 @@
             "show_encryption_key": "显示加密密钥",
             "encryption_key_title": "ESPHome 加密密钥",
             "encryption_key_description": "这是您的 ESPHome 设备的加密密钥。请将其妥善保管，因为在将设备在 Home Assistant 实例之间迁移时可能需要该密钥。",
-            "setup_title": "设置您的 ESPHome 代理",
+            "setup_title": "设置您的 ESPHome 设备",
             "setup_continue_title": "继续设置 {name}",
-            "setup_intro": "{count,plural,other{此适配器可在 Home Assistant 中解锁 {count} 项并发功能。现在进行设置，或随时返回此检查清单。}}",
+            "setup_intro": "{count,plural,other{此设备可在 Home Assistant 中解锁 {count} 个同时能力。现在设置它们，或随时返回此检查清单。}}",
             "setup_action": "设置",
             "setup_later": "稍后处理",
             "setup_learn_more": "了解更多",
             "setup_reminder_remaining": "再设置 {count} {count,plural,other{功能}}",
             "setup_reminder_done": "全部已设置",
-            "setup_reminder_intro": "{count,plural,other{此适配器可在 Home Assistant 中解锁 {count} 个同时运行的功能。}}",
+            "setup_reminder_intro": "{count,plural,other{此设备可在 Home Assistant 中解锁 {count} 个同时能力。}}",
             "setup_reminder_done_intro": "{count,plural,other{所有 {count} 个同时运行的功能均已配置。}}",
             "setup_capability_bluetooth_title": "Bluetooth 代理",
             "setup_capability_bluetooth_short": "扩展 Bluetooth 范围",
             "setup_capability_bluetooth_description": "将附近的 Bluetooth 设备加入 Home Assistant。添加多个 Bluetooth 代理可改善家中各设备之间的连接。",
             "setup_capability_audio_title": "通过 Sendspin 流式传输音频",
-            "setup_capability_audio_short": "使用 Music Assistant 实现同步多房间音效",
-            "setup_capability_audio_description": "借助 Music Assistant——一款可与 Home Assistant 配合使用的免费媒体库管理器——将此设备上的扬声器变为同步多房间播放器。可同步在每个房间内流式传输您的媒体库、Spotify 以及数十种其他音源。",
-            "setup_capability_connectivity_title": "连接 Z-Wave 适配器",
+            "setup_capability_audio_short": "同步多房间音频",
+            "setup_capability_audio_description": "设置 Sendspin 和 Music Assistant，将此设备变成同步音乐播放器。Music Assistant 管理您的音频库，并使用 Sendspin 流协议让音频在您家中的智能音箱之间保持同步。不进行此设置，Home Assistant 仍可在此设备上播放音频，但无法与其他音箱同步。",
+            "setup_capability_connectivity_title": "连接 Z-Wave 设备",
             "setup_capability_connectivity_short": "ZWA-2 的网络连接",
             "setup_capability_connectivity_description": "将 Connect ZWA-2 插入 USB 端口，即可通过以太网或 Wi-Fi 启用 Z-Wave 连接。将天线置于最佳位置，以获得更好的设备响应性。",
             "setup_capability_serial_title": "通过串行方式控制设备",
             "setup_capability_serial_short": "AV 接收器、放大器等",
-            "setup_capability_serial_description": "将串行设备加入 Home Assistant，即可控制 A/V 接收器和多区域放大器。",
+            "setup_capability_serial_description": "将 AV 接收器、电视、供暖系统、家用电池及其他串行设备添加到 Home Assistant。请确保您要连接的设备有对应的串行集成。",
+            "setup_bluetooth_turn_on": "开启",
+            "setup_bluetooth_turn_off": "关闭",
             "setup_audio_music_assistant": "Music Assistant",
             "setup_audio_byline": "由 Open Home Foundation 提供",
             "setup_audio_offer_title": "提升您的音乐体验",
-            "setup_audio_offer_body": "Music Assistant 是一款免费的媒体库管理器，可将此设备上的扬声器变为同步多房间播放器。Sendspin 通过它进行流式传输。",
+            "setup_audio_offer_body": "要开始使用，请安装 Music Assistant。这个免费的媒体库管理器可整合本地文件、Spotify、Tidal 等来源的音乐。它使用 Sendspin 流协议，让您在这台设备以及家中其他音箱上同步播放音乐。",
             "setup_audio_skip": "暂且跳过",
-            "setup_enable_stream_audio": "启用音频流式传输",
+            "setup_synchronized_audio": "设置同步音频",
             "setup_audio_sendspin": "Sendspin",
             "setup_enabling_sendspin": "正在启用 Sendspin",
             "setup_audio_benefit_multiroom": "同步多房间播放",
+            "setup_audio_benefit_mix_and_match": "混合搭配智能音箱",
             "setup_audio_benefit_lossless": "无损高解析度音频",
-            "setup_audio_benefit_album_art": "每个屏幕上都显示专辑封面",
             "setup_install_music_assistant": "安装 Music Assistant",
-            "setup_installing_music_assistant": "正在安装 Music Assistant",
-            "setup_starting_music_assistant": "正在启动 Music Assistant",
-            "setup_discovering_music_assistant": "等待 Music Assistant 发现",
-            "setup_error_music_assistant": "无法安装 Music Assistant",
+            "setup_manage_sendspin": "管理 Sendspin",
+            "setup_protect_title": "保护此音箱",
+            "setup_protect_heading": "播放音频需要配对码",
+            "setup_protect_body": "没有配对码的话，您网络上的任何人都可以向此音箱流式传输音频。设置配对码要求后，只有您分享过配对码的人才能在此播放音频。",
+            "setup_protect_require_pairing_code": "播放需要配对码",
+            "setup_protect_require_pairing_code_description": "访客需先输入代码才能流式传输",
+            "setup_finish": "完成",
             "setup_error_capabilities": "无法加载设备功能",
             "setup_error_defer": "无法保存后续设置",
             "setup_error_zwave": "此设备的 Z-Wave 设置目前不可用。稍后再试。",
             "setup_status_completed": "已完成",
             "setup_zwave": "设置 Z-Wave",
             "setup_zwave_configured": "已配置",
-            "setup_what_are_adapters": "这是什么适配器？",
-            "setup_adapters_title": "添加 Z-Wave",
-            "setup_adapters_intro": "将 Home Assistant Connect 适配器插入代理的 USB 端口，即可添加无线无线电模块：",
-            "setup_adapter_zwa2": "连接 ZWA-2",
-            "setup_adapter_zwa2_description": "添加 Z-Wave 无线电模块。",
+            "setup_what_are_adapters": "这是什么设备？",
             "setup_serial_configured": "已配置",
+            "setup_serial_offline": "离线",
             "setup_serial_port_ttl": "TTL",
             "setup_serial_port_rs232": "RS-232",
             "setup_serial_port_rs485": "RS-485",
@@ -2918,6 +3094,7 @@
               "evaluated_not_triggered": "于 {time} 评估到变更",
               "not_triggered": "于 {time} 未触发。选择触发器步骤详情以查看原因。",
               "disabled": "(已禁用)",
+              "show_more_items": "显示更多 {count,plural,other{项}}，共 {count} 项",
               "triggered_by": "{triggeredBy, select, \n alias {{alias} 触发}\n other {已触发} \n} {triggeredPath, select, \n trigger {由 {trigger} 触发}\n other {手动触发} \n} 于 {time}",
               "path_error": "无法提取路径 {path}。请下载跟踪信息并作为缺陷报告提交。",
               "not_all_entries_are_related_automation_note": "显示的所有活动可能并非都与此自动化相关。",
@@ -3057,7 +3234,9 @@
             "del": "Del",
             "targets": "目标",
             "select_target": "选择目标",
-            "time_sun": "时间与太阳",
+            "other": "其他",
+            "recently_used": "最近使用过",
+            "clear_recently_used": "清除最近使用过",
             "unassigned_entities": "未分配实体",
             "unassigned_devices": "未分配设备",
             "load_target_items_failed": "加载目标项失败，针对",
@@ -3070,18 +3249,25 @@
               "learn_more": "了解更多关于触发器的信息",
               "triggered": "已触发",
               "add": "添加触发器",
+              "replace_title": "替换触发器",
               "id": "Trigger ID",
               "optional": "可选",
               "edit_id": "编辑 ID",
+              "edit_id_title": "编辑触发器 ID",
+              "edit_id_info": "触发器 ID 会自动生成，因此通常无需您自行设置。{link}",
+              "edit_id_learn_more": "了解更多关于触发器 ID 的信息",
+              "edit_id_placeholder": "例如：sun_has_set",
               "re_order": "重新排序",
               "rename": "重命名",
               "cut": "剪切",
               "copy": "复制",
               "paste": "粘贴",
+              "paste_element": "粘贴触发器",
               "change_alias": "重命名触发器",
               "alias": "触发器名称",
               "unsupported_platform": "平台 {platform} 不支持可视化编辑器",
               "type_select": "触发器类型",
+              "describe_error": "描述触发器时出错：{error}",
               "triggering_event_detail": "触发事件详情",
               "trigger": "触发器",
               "copied_to_clipboard": "触发器已复制到剪贴板",
@@ -3108,6 +3294,9 @@
                 },
                 "sun": {
                   "label": "太阳"
+                },
+                "event": {
+                  "label": "事件"
                 }
               },
               "type": {
@@ -3115,9 +3304,7 @@
                   "label": "日历",
                   "start": "事件开始",
                   "end": "事件结束",
-                  "offset": "偏移量（可选）",
-                  "before": "之前",
-                  "after": "之后",
+                  "offset": "偏移量",
                   "description": {
                     "picker": "当日历事件开始或结束时触发。",
                     "full": "当{offsetChoice, select, \n before { 在 {offset} 之前}\n after { 在 {offset} 之后}\n other {}\n}日历事件{eventChoice, select, \n start { 开始}\n end { 结束}\n other { 开始或结束}\n}{hasCalendar, select, \n true { 在 {calendar} 中}\n other {}\n}"
@@ -3273,7 +3460,13 @@
                   "any_state_ignore_attributes": "任意状态（忽略属性变化）",
                   "description": {
                     "picker": "当实体（或属性）的状态发生变化时触发。",
-                    "changed": "{hasAttribute, select, \n true {{attribute}} \n other {状态}\n}{anyChange, select, \n true { 或任意属性} \n other {}\n}已更改{fromChoice, select, \n fromUsed { 从 {fromString}}\n null { 从任意状态} \n other {}\n}{toChoice, select, \n toUsed { 到 {toString}} \n null { 到任意状态} \n other {}\n}{hasDuration, select, \n true { 持续 {duration}} \n other {}\n}"
+                    "changed": "{hasAttribute, select, \n true {{attribute}} \n other {状态}\n}{anyChange, select, \n true { 或任意属性} \n other {}\n} 已更改{fromChoice, select, \n fromUsed { 从 {fromString}}\n fromNotUsed { 从除 {fromString} 外的任意状态}\n null { 从任意状态} \n other {}\n}{toChoice, select, \n toUsed { 到 {toString}} \n toNotUsed { 到除 {toString} 外的任意状态}\n null { 到任意状态} \n other {}\n}{hasDuration, select, \n true { 持续 {duration}} \n other {}\n}"
+                  },
+                  "match_type": {
+                    "choices": {
+                      "is": "等于",
+                      "is_not": "不等于"
+                    }
                   }
                 },
                 "mqtt": {
@@ -3289,7 +3482,7 @@
                   "label": "太阳",
                   "sunrise": "日出",
                   "sunset": "日落",
-                  "offset": "偏移量，以秒或 HH:MM:SS 表示（可选）",
+                  "offset": "偏移量",
                   "description": {
                     "picker": "当太阳落下或升起时触发。",
                     "sets": "当太阳落下{hasDuration, select, \n true { 偏移 {duration}} \n other {}\n }",
@@ -3333,6 +3526,7 @@
               "description": "此处添加的所有条件都需满足，自动化才会运行。任一给定时刻，条件可能满足也可能不满足，例如：“如果 {user} 在家”。您可以使用构建块来创建更复杂的条件。",
               "learn_more": "了解更多关于条件的信息",
               "add": "添加条件",
+              "replace_title": "替换条件",
               "add_building_block": "添加构建块",
               "test": "测试",
               "testing_error": "条件未通过",
@@ -3340,10 +3534,12 @@
               "invalid_condition": "条件配置无效",
               "validation_failed": "条件验证失败",
               "test_failed": "测试条件时发生错误",
+              "paste_element": "粘贴条件",
               "change_alias": "重命名条件",
               "alias": "条件名称",
               "unsupported_condition": "条件 {condition} 不支持可视化编辑器",
               "type_select": "条件类型",
+              "describe_error": "描述条件时出错：{error}",
               "condition": "条件",
               "copied_to_clipboard": "条件已复制到剪贴板",
               "cut_to_clipboard": "条件已剪切到剪贴板",
@@ -3400,11 +3596,14 @@
                   "label": "触发来源",
                   "no_triggers": "此自动化中没有触发器。请先添加一个触发器。",
                   "no_triggers_selected": "未选择触发器。",
+                  "blueprint_no_trigger_ids": "此蓝图没有带 ID 的触发器，因此无可选项。",
+                  "blueprint_triggers_unavailable": "请完成此蓝图的所有必填输入项，才能查看其触发器。",
                   "id": "触发器",
                   "missing_trigger": "缺少触发器",
                   "missing_triggers": "此条件引用了一个已不存在的触发器。取消勾选以清除它。",
                   "duplicate_ids": "部分触发器共用同一个触发器 ID。避免重复使用触发器 ID 来分组触发器，改为在此处选择多个触发器。",
                   "duplicate_ids_fix": "修复",
+                  "duplicate_id": "触发器 ID 重复",
                   "assign_unique_ids_title": "修复重复的触发器 ID？",
                   "assign_unique_ids_description": "共享已使用 ID 的触发器会获得唯一 ID，使用该 ID 的条件会更新以匹配。未被任何内容使用的 ID 将被移除。直接使用 trigger.id 的模板或操作可能需要更新。",
                   "description": {
@@ -3494,18 +3693,21 @@
               "description": "在此添加的所有操作将在自动化运行时按顺序执行。操作通常控制您的一个区域、设备或实体，例如：“打开灯光”。您可以使用构建块来创建更复杂的操作序列。",
               "learn_more": "了解更多关于操作的信息",
               "add": "添加操作",
+              "replace_title": "替换操作",
               "add_building_block": "添加构建块",
               "invalid_action": "无效操作",
               "run": "运行操作",
               "running_action": "正在运行操作",
               "run_action_error": "运行操作时出错",
               "run_action_success": "操作已成功运行",
+              "paste_element": "粘贴操作",
               "change_alias": "重命名操作",
               "alias": "操作名称",
               "enable": "启用",
               "disable": "禁用",
               "disabled": "已禁用",
               "unsupported_action": "此操作不支持可视化编辑器",
+              "describe_error": "描述操作时出错：{error}",
               "type_select": "操作类型",
               "continue_on_error": "出错时继续",
               "continue_on_error_description": "如果此操作失败，下一个操作仍会运行。",
@@ -3545,8 +3747,7 @@
                   "action": "操作",
                   "description": {
                     "picker": "在设备上执行某项操作。入门的好方法。",
-                    "no_device": "设备操作",
-                    "perform_device_action": "使用{device}执行操作"
+                    "no_device": "设备操作"
                   }
                 },
                 "repeat": {
@@ -3634,10 +3835,7 @@
                   "description": {
                     "picker": "以前称为调用服务。",
                     "service_based_on_template": "基于 {targets} 上的模板执行操作",
-                    "service_based_on_name": "在 {targets} 上执行操作“{name}”",
-                    "service_name": "{name} 在 {targets} 上",
                     "service_based_on_template_no_targets": "基于模板执行操作",
-                    "service_based_on_name_no_targets": "执行操作“{name}”",
                     "service": "执行操作",
                     "target_template": "模板化 {name}",
                     "target_every_entity": "每个实体",
@@ -3801,6 +3999,7 @@
               "template": "模板",
               "device_replaced": "已替换设备",
               "device_replaced_description": "此设备已被一个或多个新设备替换。请更新此自动化以使用这些新设备。",
+              "excluded": "从目标中排除",
               "types": {
                 "floor": "楼层"
               }
@@ -4008,7 +4207,7 @@
         "cloud": {
           "description_login": "已登录且已连接",
           "description_not_login": "未登录",
-          "description_features": "外出时控制家居，并与 Alexa 和 Google Assistant 集成",
+          "description_features": "离家时控制家居，并与 Alexa 及 Google Home 集成",
           "login": {
             "title": "云登录",
             "hero_title": "您的家居工具，对开放家居的支持",
@@ -4102,7 +4301,7 @@
               "alexa_google_both": "已关联 Alexa 和 Google",
               "alexa_google_alexa": "已关联 Alexa",
               "alexa_google_google": "已关联 Google",
-              "alexa_google_none": "使用 Amazon Alexa 和 Google Assistant 控制您的家庭环境",
+              "alexa_google_none": "通过 Amazon Alexa 和 Google Home 控制您的家",
               "feature_cameras": "摄像头与流媒体",
               "feature_webhooks": "Webhook",
               "webhooks_active": "{count} 个处于活跃状态",
@@ -4120,7 +4319,7 @@
             "support_package_privacy_warning": "此文件可能包含有关您家居环境的个人数据。请勿与未经验证或不可信的各方共享这些文件。",
             "reset_cloud_data": "重置云端数据",
             "reset_data_confirm_title": "是否重置云端数据？",
-            "reset_data_confirm_text": "此操作将重置您的所有云端设置，包括远程连接、Google Assistant 和 Amazon Alexa 集成。此操作不可撤销。",
+            "reset_data_confirm_text": "这将重置您的所有云端设置。包括远程连接、Google Home 和 Amazon Alexa 集成。此操作不可撤销。",
             "reset": "重置",
             "reset_data_failed": "重置云端数据失败",
             "thank_you_note": "正因为有像您这样的人，我们才能为所有人打造出色的家庭自动化体验。",
@@ -4133,7 +4332,7 @@
             "integrations_introduction": "Home Assistant 云的集成可让您连接到云端服务，而无需在互联网上公开暴露您的 Home Assistant 实例。",
             "integrations_introduction2": "请查看网站以获取 ",
             "integrations_link_all_features": "所有可用功能",
-            "tip_moved_voice_assistants": "正在寻找 Google Assistant 和 Amazon Alexa 设置？它们已移至新的语音助手页面。",
+            "tip_moved_voice_assistants": "在找 Google Home 和 Amazon Alexa 设置？它们已移至新的语音助手页面。",
             "connected": "已连接",
             "connecting": "正在连接…",
             "fetching_subscription": "正在获取订阅信息…",
@@ -4184,7 +4383,7 @@
               "backup_body": "保留最新备份的加密异地副本，以便在首次启动时随时恢复。",
               "voice_title": "语音助手",
               "voice_helper": "Alexa、Google 和 Home Assistant 语音",
-              "voice_body": "用您的方式与家居对话。Home Assistant Cloud 为 Assist 提供快速、私密的语音功能，开箱即用；您还可以添加 Amazon Alexa 或 Google Assistant。",
+              "voice_body": "按您的方式与家居交互。Home Assistant Cloud 为 Assist 提供开箱即用的快速、私密语音功能，您还可以添加 Amazon Alexa 或 Google Home。",
               "streaming_title": "更流畅的流媒体",
               "streaming_helper": "更快、更可靠的摄像头画面",
               "streaming_body": "通过安全连接，让摄像头画面和 Music Assistant 播放更快、更可靠。",
@@ -4199,7 +4398,7 @@
               "alexa_tagline": "通过 Echo 设备进行语音控制",
               "alexa_bullet1": "通过语音从您的 Echo 控制设备",
               "alexa_bullet2": "在您的 Alexa 例程中使用 Home Assistant",
-              "google_name": "Google Assistant",
+              "google_name": "Google Home",
               "google_tagline": "使用 Nest 设备实现免手操作控制",
               "google_bullet1": "通过语音从您的 Nest 音箱控制设备",
               "google_bullet2": "将您的摄像头画面投射到 Nest Hub 显示屏上"
@@ -4316,25 +4515,25 @@
               "expose_new_entities_info": "是否应自动向 Alexa 公开新实体？会公开未归类为安全设备的受支持设备。"
             },
             "google": {
-              "title": "Google Assistant",
-              "info": "通过用于 Home Assistant Cloud 的 Google Assistant 集成，您可以通过任意支持 Google Assistant 的设备控制所有 Home Assistant 设备。",
+              "title": "Google Home",
+              "info": "通过用于 Home Assistant Cloud 的 Google Home 集成，您可以通过任何支持 Google Home 的设备控制所有 Home Assistant 设备。",
               "http_use_ssl_warning_title": "本地通信不可用",
               "http_use_ssl_warning_text": "由于您已为 HTTP 集成配置了 SSL 证书，Google 设备将无法与 Home Assistant 进行本地通信。",
               "config_documentation": "配置文档",
               "enable_state_reporting": "启用状态报告",
               "info_state_reporting": "如果启用状态报告，Home Assistant 会将已公开实体的所有状态变化发送给 Google。这样可以加快语音命令响应速度，并让您在 Google 应用中始终看到最新状态。",
               "security_devices": "安全设备",
-              "enter_pin_info": "请输入 PIN 码以与安全设备交互。安全设备包括门、车库门和锁。通过 Google Assistant 与安全设备交互时，系统会要求您说出或输入此 PIN 码。",
+              "enter_pin_info": "请输入 PIN 码以与安全设备交互。安全设备包括门、车库门和锁。通过 Google Home 与安全设备交互时，系统会要求您说出或输入此 PIN 码。",
               "devices_pin": "安全设备 PIN 码",
               "enter_pin_hint": "输入 PIN 码以使用安全设备",
               "show_entities": "显示实体",
               "exposed_entities": "{number} {number,plural,other{实体}} 已公开",
               "manual_config": "由于您在 configuration.yaml 中配置了实体过滤器，因此无法通过界面编辑已公开的实体。",
               "enter_pin_error": "无法存储 PIN 码：",
-              "not_configured_title": "继续设置 Google Assistant",
-              "not_configured_text": "要开始使用 Google Assistant，请在智能手机上的 Google Home 应用中添加“由 Nabu Casa 提供的 Home Assistant Cloud”服务。",
+              "not_configured_title": "继续设置 Google Home",
+              "not_configured_text": "要开始使用 Google Home，请在智能手机上的 Google Home 应用中添加“Home Assistant Cloud by Nabu Casa”服务。",
               "expose_new_entities": "公开新实体",
-              "expose_new_entities_info": "是否应自动向 Google Assistant 公开新实体？会公开未归类为安全设备的受支持设备。"
+              "expose_new_entities_info": "是否自动将新实体暴露给 Google Home？这会暴露未归类为安全设备的受支持设备。"
             }
           },
           "forgot_password": {
@@ -4480,7 +4679,7 @@
           },
           "marketplace": {
             "main": "市场",
-            "secondary": "安装社区共享的集成、仪表板卡片、主题和模板"
+            "secondary": "安装社区集成、仪表板内容、主题和模板"
           },
           "dashboards": {
             "main": "仪表板",
@@ -4609,7 +4808,10 @@
           "leave_beta": "退出测试版通道",
           "skipped": "已跳过",
           "update_in_progress": "更新中",
-          "no_area": "无区域"
+          "no_area": "无区域",
+          "update_integrations_not_loaded": {
+            "description": "提供更新的集成尚未加载。请稍后再试。"
+          }
         },
         "repairs": {
           "caption": "修复操作",
@@ -4669,19 +4871,17 @@
           "gen_image_settings": "图像生成设置",
           "evaluate_header": "决策",
           "evaluate_description": "评估问题。",
-          "evaluate_settings": "决策设置",
-          "allow_automatic_evaluation": "在 Home Assistant 功能中使用决策",
-          "allow_automatic_evaluation_description": "允许 Home Assistant 自动使用所选决策模型来改进内置功能。"
+          "evaluate_settings": "决策设置"
         },
         "mcp": {
           "header": "模型上下文协议",
-          "description": "将以下 URL 之一添加到您的 AI 代理。请参阅 {documentation_link} 以获取针对特定代理的说明。",
-          "description_disabled": "请参阅 {documentation_link}，了解如何将您的 AI 代理连接到 Home Assistant。",
+          "description": "将以下 URL 之一添加到您的 AI 应用中。请参阅 {documentation_link}，了解针对特定应用的说明。",
+          "description_disabled": "请参阅 {documentation_link}，了解如何将您的 AI 应用连接到 Home Assistant。",
           "documentation": "文档",
           "disable_confirm_title": "要禁用模型上下文协议服务器吗？",
-          "disable_confirm_text": "连接到该服务器的 AI 代理将无法访问 Home Assistant。",
-          "your_api_header": "您的 MCP API",
-          "apis_header": "单个 MCP API",
+          "disable_confirm_text": "连接到服务器的 AI 应用将失去对 Home Assistant 的访问权限。",
+          "your_api_header": "主 URL",
+          "apis_header": "单个 URL",
           "copy_url": "复制 URL",
           "configure": "配置",
           "error_load": "加载模型上下文协议配置失败",
@@ -4702,6 +4902,9 @@
           "store": {
             "title": "应用商店",
             "check_updates": "检查更新",
+            "checking_updates": "正在检查应用更新...",
+            "updates_available": "{count} {count,plural,other{个应用更新}}可用",
+            "no_updates": "无应用更新可用",
             "repositories": "代码库",
             "registries": "注册表凭据",
             "no_results_found": "在 {repository} 中未找到结果"
@@ -4974,9 +5177,6 @@
             "confirm_delete": "删除类别？",
             "confirm_delete_text": "这将删除该类别，并取消当前分配给它的所有内容。"
           },
-          "filter": {
-            "show_all": "显示全部"
-          },
           "assign": {
             "edit": "编辑类别",
             "assign": "分配类别",
@@ -4997,8 +5197,12 @@
           "no_labels": "您没有任何标签",
           "introduction": "标签可帮助您整理区域、设备和实体。可在界面中用于筛选，也可在自动化中用作目标。",
           "introduction2": "转到要添加标签的区域、设备或实体，然后按编辑按钮为其分配标签。",
-          "confirm_remove_title": "移除标签？",
-          "confirm_remove": "确定要移除标签 {label} 吗？该标签将从所有区域、设备和实体中移除。"
+          "confirm_delete_title": "删除标签？",
+          "confirm_delete": "您确定要删除标签 {label} 吗？该标签将从所有区域、设备和实体中移除。",
+          "confirm_delete_selected_title": "删除所选标签？",
+          "confirm_delete_selected": "{count,plural,other{所选的 {count} 个标签将从所有区域、设备和实体中移除。}}",
+          "delete_failed_title": "删除失败",
+          "delete_failed": "部分标签无法删除。请查看系统日志以获取更多信息。"
         },
         "areas": {
           "caption": "区域",
@@ -5066,6 +5270,14 @@
             "reorder_failed": "保存顺序失败",
             "empty_floor": "此楼层没有区域",
             "empty_unassigned": "您的所有区域都已分配到楼层"
+          },
+          "related_lists": {
+            "automations_assigned": "分配给 {area} 的自动化",
+            "automations_targeting": "以 {area} 为目标的自动化",
+            "scenes_assigned": "分配给 {area} 的场景",
+            "scenes_targeting": "针对 {area} 的场景",
+            "scripts_assigned": "分配给 {area} 的脚本",
+            "scripts_targeting": "针对 {area} 的脚本"
           }
         },
         "backup": {
@@ -5420,7 +5632,6 @@
             "set_encryption_key_action": "设置"
           },
           "overview": {
-            "header": "备份",
             "agent_error": "位置 {name} 出错",
             "create_backup_failed": "备份创建失败",
             "new_backup": "立即备份",
@@ -5436,15 +5647,15 @@
               },
               "description": {
                 "create_backup": {
-                  "app_repositories": "正在备份应用仓库",
-                  "apps": "正在备份应用",
-                  "await_app_restarts": "等待应用重启",
-                  "docker_config": "正在备份 Docker 配置",
-                  "finishing_file": "正在完成备份文件",
-                  "folders": "正在备份文件夹",
-                  "home_assistant": "正在备份 Home Assistant",
-                  "upload_to_agents": "正在上传到位置",
-                  "cleaning_up": "正在清理"
+                  "app_repositories": "正在备份应用仓库...",
+                  "apps": "正在备份应用...",
+                  "await_app_restarts": "等待应用重启...",
+                  "docker_config": "正在备份 Docker 配置...",
+                  "finishing_file": "正在完成备份文件...",
+                  "folders": "正在备份文件夹...",
+                  "home_assistant": "正在备份 Home Assistant...",
+                  "upload_to_agents": "正在上传备份...",
+                  "cleaning_up": "正在清理..."
                 },
                 "restore_backup": {
                   "app_repositories": "正在恢复应用仓库",
@@ -5468,7 +5679,7 @@
                 "apps": "应用",
                 "media": "媒体",
                 "upload": "正在上传备份",
-                "cleaning_up": "正在清理"
+                "cleaning_up": "清理"
               }
             },
             "settings": {
@@ -5615,7 +5826,6 @@
           "never_scanned": "从未扫描",
           "confirm_delete_title": "要删除标签吗？",
           "confirm_delete": "标签 '‘{tag}’' 将被永久删除。",
-          "delete_selected": "删除所选项",
           "confirm_delete_selected_title": "要删除所选标签吗？",
           "confirm_delete_selected": "{count,plural,other{所选的 {count} 个标签将被永久删除。}}",
           "delete_failed_title": "删除失败",
@@ -5889,6 +6099,7 @@
                   "no_statistics_found": "此时间段内未找到统计数据。",
                   "info_text_1": "有时，在特定时间点，统计数据会出错。这可能会弄乱您精美的图表！请在下方选择一个时间，以找到异常时刻并调整数据。",
                   "pick_a_time": "选择时间",
+                  "statistic_values": "统计值",
                   "statistic": "统计数据：",
                   "start": "启动",
                   "end": "结束",
@@ -5998,6 +6209,21 @@
                 "title": "设备和浏览器环境",
                 "description": "CSS 环境值、媒体特性和视口相关值的快照。"
               }
+            },
+            "action_history": {
+              "title": "操作历史",
+              "action": "操作",
+              "action_id": "操作 ID",
+              "targets": "目标",
+              "cause": "原因",
+              "time": "时间",
+              "user": "用户",
+              "context_id": "上下文 ID",
+              "data": "数据",
+              "perform_again": "再次执行",
+              "copy_yaml": "复制为 YAML",
+              "no_actions": "此时间范围内未执行任何操作。",
+              "load_failed": "无法加载操作历史：{error}"
             }
           }
         },
@@ -6017,6 +6243,7 @@
             }
           },
           "delete_source": "您确定要移除此来源吗？",
+          "save_config_failed": "保存配置失败：{error}",
           "delete_integration": "您确定要移除此集成吗？这将移除该集成提供的实体。",
           "grid": {
             "title": "电网",
@@ -6024,7 +6251,6 @@
             "learn_more": "关于如何入门的更多信息",
             "grid_connections": "电网连接",
             "add_connection": "添加电网连接",
-            "edit_connection": "编辑电网连接",
             "delete_connection": "删除电网连接",
             "grid_carbon_footprint": "电网碳足迹",
             "remove_co2_signal": "移除 Electricity Maps 集成",
@@ -6059,7 +6285,10 @@
               "power_stat": "功率传感器",
               "power_helper": "选择一个传感器，用于测量 {unit} 中的电网功率。",
               "power_from": "从电网导入的功率",
-              "power_to": "输出到电网的功率"
+              "power_to": "输出到电网的功率",
+              "energy_sensors_needed": "要跟踪您输入和输出的电能，需要电能传感器。",
+              "imported_energy_name": "{name} 输入电能",
+              "exported_energy_name": "{name} 输出电能"
             },
             "flow_dialog": {
               "from": {
@@ -6078,7 +6307,6 @@
             "sub": "如果您有电池系统，可以对其进行配置，以监控从电池中储存和使用的能源量。",
             "learn_more": "关于如何入门的更多信息",
             "battery_systems": "电池系统",
-            "edit_battery_system": "编辑电池系统",
             "delete_battery_system": "移除电池系统",
             "add_battery_system": "添加电池系统",
             "dialog": {
@@ -6090,7 +6318,44 @@
               "state_of_charge": "电池荷电状态传感器",
               "state_of_charge_helper": "报告电池荷电状态的传感器，以 % 表示。",
               "capacity": "电池容量",
+              "capacity_manual": "手动输入",
+              "capacity_use_sensor": "使用传感器",
+              "capacity_sensor": "电池容量传感器",
+              "capacity_sensor_helper": "报告可用电池容量的传感器，单位可为 Wh、kWh 或 MWh。请使用总容量，而非剩余能量或生命周期充电能量。用于对组合荷电状态进行加权。",
               "capacity_helper": "可用电池容量，单位为 kWh。当存在多个尺寸不同的电池时，用于对综合荷电状态进行加权。",
+              "directions": {
+                "from_grid": {
+                  "title": "从电网充电",
+                  "energy": "从电网充入的能量",
+                  "power": "来自电网的充电功率",
+                  "helper": "选择一个传感器，用于测量从电网流入电池的电能，单位采用 {unit} 中的任意一种。",
+                  "missing_source": "您的电网输入未设置。请在“电网”下添加，以便能源仪表板显示该能量的来源。",
+                  "energy_name": "{name} 从电网充入的能量"
+                },
+                "from_solar": {
+                  "title": "从太阳能充电",
+                  "energy": "从太阳能充入的能量",
+                  "power": "来自太阳能的充电功率",
+                  "helper": "选择一个传感器，用于测量从太阳能流入电池的电能，单位采用 {unit} 中的任意一种。",
+                  "missing_source": "您的太阳能板未设置。请在“太阳能板”下添加，以便能源仪表板显示该能量的来源。",
+                  "energy_name": "{name} 从太阳能充入的能量"
+                },
+                "to_home": {
+                  "title": "向家庭放电",
+                  "energy": "向家庭放出的能量",
+                  "power": "向家庭放电的功率",
+                  "helper": "选择一个传感器，用于测量从电池流出到家庭的电能，单位采用 {unit} 中的任意一种。",
+                  "energy_name": "{name} 向家庭放出的能量"
+                },
+                "to_grid": {
+                  "title": "向电网放电",
+                  "energy": "向电网放出的能量",
+                  "power": "向电网放电的功率",
+                  "helper": "选择一个传感器，用于测量从电池流出到电网的电能，单位采用 {unit} 中的任意一种。",
+                  "missing_source": "您的电网输出未设置。请在“电网”下添加，以便能源仪表板显示该能量的去向。",
+                  "energy_name": "{name} 向电网放出的能量"
+                }
+              },
               "power": "电池功率",
               "power_helper": "选择用于测量流入和流出电池的电量的传感器，单位可为 {unit} 中的任意一种。正值表示电池放电，负值表示电池充电。",
               "sensor_type": "功率测量类型",
@@ -6102,8 +6367,30 @@
               "type_two_sensors": "两个传感器",
               "power_from": "放电功率",
               "power_to": "充电功率",
-              "helper_sensor_note": "Home Assistant 将为该选项创建一个辅助传感器实体。",
-              "helper_sensor_in_use": "当前使用辅助传感器 {entity}"
+              "helper_sensor_note": "Home Assistant 将为此选项创建一个派生传感器实体。",
+              "helper_sensor_in_use": "当前使用实体 {entity}",
+              "energy_sensors_needed": "要跟踪您的电池，需要用于测量充入和放出电能的传感器。",
+              "discharged_energy_name": "{name} 放出电能",
+              "charged_energy_name": "{name} 充入电能",
+              "measurement_intro": "有些电池只测量流入和流出的电量。另一些电池还会测量电量的来源（电网或太阳能）及去向（家庭或电网）。请检查电池的传感器，并选择它们所测量的内容。",
+              "measurement": "您的电池测量什么？",
+              "measurement_total": "仅总流入和流出",
+              "measurement_total_description": "一个传感器用于测量流入电池的电量，另一个用于测量流出电池的电量。",
+              "measurement_directions": "分别针对电网、太阳能和家庭",
+              "measurement_directions_description": "分别设置用于电网充电、太阳能充电，以及向家庭放电和向电网放电的传感器。",
+              "measurement_directions_helper": "至少选择一个充电传感器和一个放电传感器。",
+              "direction_hint": "如果这种情况从不发生，请留空。",
+              "direction_energy_needed": "为此功率传感器选择一个能量传感器。",
+              "energy_sensors_needed_directions": "要跟踪电池情况，每个带有功率传感器的方向都需要一个能量传感器。"
+            },
+            "summary": {
+              "directions": "{charge} · {discharge}",
+              "charges_from_grid": "从电网充电",
+              "charges_from_solar": "从太阳能充电",
+              "charges_from_grid_and_solar": "从电网和太阳能充电",
+              "discharges_to_home": "向家庭放电",
+              "discharges_to_grid": "向电网放电",
+              "discharges_to_home_and_grid": "向家庭和电网放电"
             }
           },
           "tabs": {
@@ -6116,7 +6403,6 @@
             "sub": "让 Home Assistant 监控您的太阳能板，并让您了解其性能。",
             "learn_more": "关于如何入门的更多信息",
             "solar_production": "太阳能发电量",
-            "edit_solar_production": "编辑太阳能发电量",
             "delete_solar_production": "移除太阳能发电量",
             "add_solar_production": "添加太阳能发电量",
             "stat_production": "您的太阳能发电量",
@@ -6129,9 +6415,8 @@
               "solar_production_power": "太阳能发电功率",
               "solar_production_forecast": "太阳能发电预测",
               "solar_production_forecast_description": "添加太阳能发电预测信息后，您就能快速查看今日的预计发电量。",
-              "dont_forecast_production": "不预测发电量",
-              "forecast_production": "预测发电量",
-              "add_forecast": "添加预测"
+              "add_forecast": "添加预测",
+              "energy_sensor_needed": "要跟踪您的太阳能发电量，需要一个电能传感器。"
             }
           },
           "gas": {
@@ -6139,7 +6424,6 @@
             "sub": "让 Home Assistant 监控您的燃气用量。",
             "learn_more": "关于如何入门的更多信息",
             "gas_consumption": "燃气消耗",
-            "edit_gas_source": "编辑燃气来源",
             "delete_gas_source": "移除燃气来源",
             "add_gas_source": "添加燃气来源",
             "dialog": {
@@ -6153,7 +6437,10 @@
               "cost_entity_helper_volume": "体积",
               "gas_usage": "燃气消耗",
               "gas_flow_rate": "燃气流量",
-              "flow_rate_para": "可选：选择用于测量燃气流量的传感器，单位可为 {unit} 中的任意一种。"
+              "flow_rate_para": "可选：选择用于测量燃气流量的传感器，单位可为 {unit} 中的任意一种。",
+              "flow_rate_no_volume": "Home Assistant 无法根据此流量计算燃气体积，请在上方选择一个燃气传感器。",
+              "flow_rate_energy_sources": "您的燃气源测量的是能量，而流量无法提供能量，请在上方选择一个燃气传感器。",
+              "gas_sensor_needed": "要跟踪燃气消耗情况，需要一个燃气传感器。"
             }
           },
           "water": {
@@ -6161,7 +6448,6 @@
             "sub": "让 Home Assistant 监控您的用水情况。",
             "learn_more": "关于如何入门的更多信息",
             "water_consumption": "用水消耗",
-            "edit_water_source": "编辑水源",
             "delete_water_source": "移除水源",
             "add_water_source": "添加水源",
             "dialog": {
@@ -6172,7 +6458,9 @@
               "cost_entity_helper": "任何单位为 `{currency}/(valid water unit)` 的实体（如 `{currency}/gal` 或 `{currency}/m³`）均可使用，并将自动转换。",
               "water_usage": "用水消耗",
               "water_flow_rate": "水流速",
-              "flow_rate_para": "可选：选择用于测量水流速的传感器，单位可为 {unit} 中的任意一种。"
+              "flow_rate_para": "可选：选择用于测量水流速的传感器，单位可为 {unit} 中的任意一种。",
+              "flow_rate_no_volume": "Home Assistant 无法根据此流量计算水体积，请在上方选择一个水传感器。",
+              "water_sensor_needed": "要跟踪用水消耗情况，需要一个水传感器。"
             }
           },
           "device_consumption": {
@@ -6191,7 +6479,8 @@
               "selected_stat_intro": "选择用于测量设备用电量的传感器，单位可为 {unit} 中的任意一种。",
               "included_in_device": "上游设备",
               "included_in_device_helper": "如果此设备已由另一台设备统计（例如智能断路器所测量的智能开关），则选择上游设备可避免重复跟踪能耗。",
-              "no_upstream_devices": "无符合条件的上游设备"
+              "no_upstream_devices": "无符合条件的上游设备",
+              "energy_sensor_needed": "要跟踪此设备，需要一个能量传感器。"
             }
           },
           "device_consumption_water": {
@@ -6208,7 +6497,65 @@
               "selected_stat_intro": "选择用于测量设备用水量的水传感器，单位可为 {unit} 中的任意一种。",
               "included_in_device": "上游设备",
               "included_in_device_helper": "如果此设备已由另一台设备统计（例如主供水管线上所测量的水表），则选择上游设备可避免重复跟踪用水量。",
-              "no_upstream_devices": "无符合条件的上游设备"
+              "no_upstream_devices": "无符合条件的上游设备",
+              "water_sensor_needed": "要跟踪此设备，需要一个水传感器。"
+            }
+          },
+          "home": {
+            "title": "家庭用电消耗",
+            "sub": "如果您有用于测量整栋房屋用电消耗的计量表，可在此处进行配置。",
+            "add_home_meter": "添加家庭计量表",
+            "remove_home_meter": "移除家庭计量表",
+            "dialog": {
+              "header": "配置家庭用电消耗",
+              "entity_para": "选择一个以 {unit} 之一为单位测量家庭用电消耗的传感器。",
+              "home_energy": "家庭电能",
+              "home_power": "家庭功率",
+              "energy_sensor_needed": "要跟踪您的家庭用电消耗，需要一个电能传感器。"
+            }
+          },
+          "device_consumption_gas": {
+            "title": "单个燃气设备",
+            "sub": "跟踪单个设备的燃气用量，可使 Home Assistant 按设备细分您的燃气用量。",
+            "learn_more": "关于如何入门的更多信息",
+            "devices": "设备",
+            "add_device": "添加设备",
+            "dialog": {
+              "header": "添加燃气设备",
+              "display_name": "显示名称",
+              "device_consumption_gas": "设备燃气消耗",
+              "device_consumption_gas_flow_rate": "设备燃气流量",
+              "selected_stat_intro": "选择用于测量设备燃气消耗的燃气传感器，单位采用 {unit} 中的任意一种。",
+              "included_in_device": "上游设备",
+              "included_in_device_helper": "如果此设备已由另一设备计入（例如由主燃气供应计量的燃气表），选择上游设备可避免重复跟踪燃气用量。",
+              "no_upstream_devices": "无符合条件的上游设备",
+              "gas_sensor_needed": "要跟踪此设备，需要一个燃气传感器。"
+            }
+          },
+          "integral": {
+            "energy": {
+              "create_title": "{count,plural,other{创建能量传感器？}}",
+              "use_title": "{count,plural,other{使用现有能量传感器？}}",
+              "create_item": "Home Assistant 可以创建 {name}，该实体根据 {rate} 计算能量。",
+              "use_item": "{total} 已根据 {rate} 计算能量。",
+              "sensor_name": "{name} 能量"
+            },
+            "counting_note": "新传感器现在开始计数，因此不包含更早的值。",
+            "use": "{count,plural,other{使用传感器}}",
+            "create_failed": "创建传感器失败。",
+            "gas": {
+              "create_title": "{count,plural,other{创建燃气传感器？}}",
+              "use_title": "{count,plural,other{使用现有燃气传感器？}}",
+              "create_item": "Home Assistant 可以创建 {name}，该实体根据 {rate} 计算燃气体积。",
+              "use_item": "{total} 已根据 {rate} 计算燃气体积。",
+              "sensor_name": "{name} 燃气"
+            },
+            "water": {
+              "create_title": "{count,plural,other{创建水传感器？}}",
+              "use_title": "{count,plural,other{使用现有水传感器？}}",
+              "create_item": "Home Assistant 可以创建 {name}，该实体根据 {rate} 计算水体积。",
+              "use_item": "{total} 已根据 {rate} 计算水体积。",
+              "sensor_name": "{name} 水"
             }
           }
         },
@@ -6239,13 +6586,50 @@
             "delete_confirm_title": "删除辅助项？",
             "delete_confirm_text": "您确定要删除 {name} 吗？",
             "delete_failed": "辅助项删除失败",
+            "duplicate_name": "{name} (副本)",
+            "duplicate_failed": "复制辅助实体失败",
             "no_category_support": "无法为此辅助项分配类别",
             "no_category_entity_reg": "要为辅助项分配类别，该辅助项需要具有唯一 ID。"
           },
           "dialog": {
             "create": "创建",
             "create_helper": "创建辅助项",
-            "create_platform": "创建 {platform}"
+            "create_platform": "创建 {platform}",
+            "categories": {
+              "input": "输入",
+              "time": "时间",
+              "calculation": "计算",
+              "other": "其他"
+            },
+            "descriptions": {
+              "input_boolean": "在开和关之间切换",
+              "input_button": "按下时启动自动化",
+              "input_text": "存储可更改的文本值",
+              "input_number": "存储可通过滑块或输入框设置的数字",
+              "input_datetime": "存储日期、时间或两者",
+              "input_select": "可从选项列表中选择",
+              "counter": "按步长递增或递减计数",
+              "schedule": "在为每天设置的时间段内开启",
+              "timer": "从设定时长开始倒计时",
+              "tod": "在一天中的两个时间点之间开启",
+              "history_stats": "测量实体在一段时间内处于某状态的时间长度或频率",
+              "derivative": "显示传感器值的变化速度",
+              "filter": "平滑或清理传感器的值",
+              "integration": "随时间累加传感器的值，例如将功率积分为能量",
+              "min_max": "将传感器合并为最小值、最大值、平均值、中位数或总和",
+              "mold_indicator": "根据温度和湿度估算发霉风险",
+              "random": "生成随机值",
+              "statistics": "根据传感器的历史数据计算统计数据，例如平均值",
+              "threshold": "当传感器值高于或低于阈值时开启",
+              "trend": "当传感器值上升或下降时开启",
+              "template": "创建状态来自模板的实体",
+              "utility_meter": "按计费周期跟踪能耗或用水量等消耗情况",
+              "generic_hygrostat": "使用开关或风扇以及湿度传感器控制湿度",
+              "generic_thermostat": "使用开关或风扇以及温度传感器控制温度",
+              "group": "将同类型的实体合并为一个",
+              "otp": "为双因素认证生成一次性密码",
+              "switch_as_x": "将开关显示为灯、风扇、卷帘或其他实体类型"
+            }
           }
         },
         "core": {
@@ -6320,12 +6704,22 @@
             "introduction": "通过蓝图配置，您可以导入和管理您的蓝图。",
             "learn_more": "了解更多关于使用蓝图的信息",
             "error": "无法加载 {path}",
+            "used_count": "{count,plural,=0{未使用} other{已使用 {count} 次}}",
             "blueprint_in_use_title": "此蓝图正在使用中，无法删除",
             "blueprint_in_use_text": "删除此蓝图之前，请移除所有下方使用此蓝图的 {type}。{list}",
             "blueprint_in_use_view_automation": "查看自动化",
             "blueprint_in_use_view_script": "查看脚本",
             "confirm_delete_title": "删除蓝图？",
             "confirm_delete_text": "{name} 将被永久删除。",
+            "confirm_delete_selected_title": "删除选中的蓝图？",
+            "confirm_delete_selected": "{count,plural,other{选中的 {count} 个蓝图将被永久删除。}}",
+            "confirm_delete_selected_partly": "您只能删除 {deletable} 个蓝图，共 {selected} 个。其余的被自动化或脚本使用。",
+            "delete_none_deletable_title": "正在使用的蓝图",
+            "delete_none_deletable": "所选蓝图均无法删除，因为全部都在使用中。",
+            "delete_failed_title": "删除失败",
+            "delete_failed": "部分蓝图无法删除。请查看系统日志以获取更多信息。",
+            "delete_check_failed_title": "无法检查蓝图",
+            "delete_check_failed": "无法验证某些所选蓝图的使用情况。请查看系统日志以获取更多信息。",
             "add_blueprint": "导入蓝图",
             "create_automation": "创建自动化规则",
             "headers": {
@@ -6392,6 +6786,7 @@
               "state_icon": "状态图标",
               "entity": "实体",
               "device": "设备",
+              "device_class": "设备类别",
               "integration": "集成",
               "disabled_by": "禁用者",
               "status": "状态",
@@ -6440,6 +6835,16 @@
             },
             "unhide_selected": {
               "button": "取消隐藏所选项"
+            },
+            "expose_selected": {
+              "button": "暴露给语音助手",
+              "all_assistants": "所有助手",
+              "no_entities": "所选实体均无法暴露。",
+              "toast": "已将 {count} {count,plural,other{实体}} 暴露给 {assistants}"
+            },
+            "unexpose_selected": {
+              "button": "停止暴露给语音助手",
+              "toast": "已停止将 {count} {count,plural,other{实体}} 暴露给 {assistants}"
             }
           }
         },
@@ -6534,6 +6939,7 @@
           "rename_dialog": "编辑此配置条目的名称",
           "rename_input_label": "条目名称",
           "search": "搜索集成",
+          "filters_disabled_hidden": "筛选器，{number} 已禁用 {number,plural,other{集成}} 已隐藏",
           "search_brand": "搜索品牌名称",
           "search_helper": "搜索辅助项",
           "add_zwave_js_device": "添加 Z-Wave 设备",
@@ -6544,6 +6950,28 @@
           "confirm_add_discovered": "要添加这些已发现的设备吗？",
           "config_entry": {
             "devices": "{count} {count,plural,other{设备}}",
+            "health": {
+              "menu": "运行状况",
+              "title": "{title} 的运行状况",
+              "load_failed": "无法加载此集成的运行状况。",
+              "disabled": "已禁用",
+              "flows": "需要重新认证或重新配置",
+              "flows_link": "前往集成",
+              "entities": "{available} 个 {total} 实体可用",
+              "entities_link": "查看实体",
+              "and_more": "以及 {count} 个更多",
+              "repairs": "{count,plural,=0{{integration} 无未解决修复事项} other{# 个 {integration} 未解决修复事项}}",
+              "repairs_link": "查看修复事项",
+              "logs": "{errors,plural,other{# 个错误}} 和 {warnings,plural,other{# 个警告}} 来自 {integration}，位于近期日志中",
+              "logs_link": "查看日志",
+              "setup_time": "{integration} 启动耗时 {seconds} 秒",
+              "setup_time_fast": "{integration} 启动耗时不到 0.1 秒",
+              "summary": {
+                "ok": "一切看起来都正常。",
+                "warning": "有些事项需要查看一下。",
+                "error": "此集成存在问题。"
+              }
+            },
             "entities": "{count} {count,plural,other{实体}}",
             "services": "{count} {count,plural,other{服务}}",
             "entries": "{count} {count,plural,other{条目}}",
@@ -6601,8 +7029,10 @@
             "no_config_flow": "此集成并非通过界面设置",
             "disabled_polling": "已禁用自动轮询以获取更新数据",
             "debug_logging_enabled": "已启用调试日志记录",
-            "debug_logging_enabled_description": "来自此集成的额外详情正写入日志。复现问题后，请将其禁用。如果日志文件下载可用，Home Assistant 将下载日志以用于您的问题报告。保持开启可能会拖慢 Home Assistant 并占满日志空间。",
+            "debug_logging_enabled_description": "来自此集成的额外详情正写入日志。复现问题后，请将其禁用，以便下载日志用于问题报告。保持开启可能会拖慢 Home Assistant 并占满日志空间。",
             "show_logs": "显示日志",
+            "debug_log_ready": "调试日志已就绪",
+            "debug_log_ready_description": "调试日志记录已禁用。下载日志，以便附加到您的问题报告中。",
             "state": {
               "loaded": "已加载",
               "setup_error": "设置失败",
@@ -6647,8 +7077,11 @@
             "live_log": {
               "title": "实时日志",
               "waiting": "正在等待来自 {integration} 的日志消息…",
-              "unsupported": "此版本的 Home Assistant 无法流式传输日志。",
-              "no_matches": "没有日志行匹配搜索条件"
+              "unsupported": "此版本的 Home Assistant 无法流式传输日志。"
+            },
+            "attention": {
+              "some": "{attention} 个 {count} {count,plural,other{条目}} {state,select,setup_error{设置失败} setup_retry{设置失败，正在重试} migration_error{迁移失败} failed_unload{卸载失败} not_loaded{{attention,plural,other{未加载}} 未加载} other{{attention,plural,other{需要}} 注意}}",
+              "all": "{count} {count,plural,other{条目}} {state,select,setup_error{设置失败} setup_retry{设置失败，正在重试} migration_error{迁移失败} failed_unload{卸载失败} not_loaded{{count,plural,other{未加载}} 未加载} other{{count,plural,other{需要}} 注意}}"
             }
           },
           "configure": "配置",
@@ -6665,14 +7098,16 @@
             "entries_helper": "辅助项",
             "entries_hardware": "硬件",
             "no_entries": "无条目",
-            "yaml_entry": "此集成未通过界面设置。您要么已在 YAML 中设置过它，要么它是由另一个集成设置的依赖项。如果要配置它，则需要在您的 configuration.yaml 文件中进行配置。",
+            "used_by": "使用方",
+            "yaml_entry": "此集成未通过界面设置；您要么已在 YAML 中设置过它，要么它是由另一个集成设置的依赖项。如果要配置它，则需要在您的 configuration.yaml 文件中进行配置。",
             "attention_entries": "需关注",
             "add_entry": "添加条目",
             "add_device": "添加设备",
             "add_hub": "添加中枢",
             "add_service": "添加服务",
             "add_helper": "添加辅助项",
-            "add_hardware": "添加硬件"
+            "add_hardware": "添加硬件",
+            "open_config_panel": "{name} 设置"
           },
           "config_flow": {
             "success": "成功",
@@ -6693,6 +7128,7 @@
             "error_saving_device": "更新设备时出错：{error}",
             "error_saving_entity": "更新实体时出错：{error}",
             "created_config": "已为 {name} 创建配置。",
+            "helper_area": "此辅助项不属于任何设备，因此可以添加到区域中。",
             "error": "错误",
             "could_not_load": "无法加载配置流程",
             "not_loaded": "无法加载该集成，请尝试重启 Home Assistant。",
@@ -6925,6 +7361,7 @@
             "information": "设备信息",
             "ieee": "IEEE",
             "nwk": "NWK",
+            "src_id": "源 ID",
             "bindings_error": "加载绑定选项失败",
             "no_bindings": "未找到可绑定的设备或组",
             "not_found": "Zigbee 设备未找到",
@@ -7003,7 +7440,9 @@
             "coordinator": "协调员",
             "router": "路由器",
             "end_device": "终端设备",
-            "offline": "离线"
+            "green_power": "Green Power",
+            "offline": "离线",
+            "unknown_parent": "未知父项"
           },
           "neighbors": {
             "name": "名称",
@@ -7014,12 +7453,12 @@
             "no_neighbors": "未找到邻居"
           },
           "add_device_page": {
-            "spinner": "正在搜索 Zigbee 设备…",
+            "spinner": "正在等待 Zigbee 设备加入…",
             "pairing_mode": "请确保设备处于配对模式。请查看设备说明或 {documentation_link} 中的相关说明，了解如何操作。",
             "pairing_mode_link": "文档",
-            "discovered_text": "发现设备后，设备将显示在此处。",
-            "no_devices_found": "未找到设备。请确保设备处于配对模式，并在 Home Assistant 搜索期间保持设备唤醒状态。",
-            "search_again": "再次搜索"
+            "discovered_text": "设备加入后将显示在此处。",
+            "no_devices_found": "无设备加入。请确保设备处于配对模式，并在网络开放以供加入期间让设备保持唤醒状态。",
+            "search_again": "再试一次"
           },
           "cluster_attributes": {
             "header": "集群属性",
@@ -7122,6 +7561,7 @@
           "disabled_by_user": "已由用户禁用",
           "manage_integration": "管理集成",
           "option_flow": "配置 Bluetooth 选项",
+          "source_option_flow": "配置 {integration} 选项",
           "no_connections": "无活动连接",
           "active_connections": "连接",
           "no_advertisements_found": "未找到匹配的 Bluetooth 广播",
@@ -7374,6 +7814,11 @@
             "online": "在线",
             "unknown_device": "未知设备",
             "unknown_devices": "未知设备",
+            "bridged": "已桥接",
+            "bridged_device": "已桥接设备",
+            "bridged_devices": "已桥接设备",
+            "show_bridged_devices": "选择以显示已桥接设备",
+            "hide_bridged_devices": "选择以隐藏已桥接设备",
             "node": "节点 {node_id}",
             "node_id": "节点 ID",
             "network": "网络",
@@ -7445,7 +7890,14 @@
             "failed": "命令失败。日志中可能包含更多信息。",
             "success": "您的设备已准备好添加到另一个 Matter 平台。",
             "scan_code": "使用对方应用扫描二维码，或输入下方的共享码以完成设置。",
-            "copy_code": "复制代码"
+            "scan_code_add_to_apple_home": "如果您在此设备上使用 Apple Home，请选择“{button}”。否则，请扫描二维码或在另一个应用中输入下方的共享码以完成设置。",
+            "scan_code_share_with_app": "如果另一个应用（例如 Google Home）位于此设备上，请选择“{button}”。否则，请扫描二维码或在该应用中输入下方的共享码以完成设置。",
+            "copy_code": "复制代码",
+            "add_to_apple_home": "添加到 Apple Home",
+            "share_with_app": "与应用共享",
+            "share_failed": "无法共享该设备。请再试一次，或关闭此对话框以获取新代码。",
+            "share_expired": "此代码已过期。",
+            "new_code": "获取新代码"
           },
           "lock": {
             "manage": "管理访问权限",
@@ -7629,7 +8081,7 @@
           "description": "管理新建实体 ID 的格式",
           "card": {
             "header": "新实体的实体 ID 格式",
-            "description": "实体 ID 用于在自动化、脚本和仪表板中引用实体。此格式仅适用于创建新实体时。使用此格式是可选的，之后仍可在各实体的设置中重命名每个实体 ID。没有值的部分会从实体 ID 中省略。",
+            "description": "实体 ID 用于在自动化、脚本和仪表板中引用实体。此格式仅在创建新 ID 时适用。使用此格式是可选的，之后仍可在各实体的设置中重命名其 ID。没有值的部分不会包含在实体 ID 中。",
             "learn_more": "了解更多",
             "preview": "示例",
             "preview_error": "预览生成失败",
@@ -7678,6 +8130,7 @@
             "title": "配置网络接口",
             "connected_to": "已连接到 {ssid}",
             "scan_ap": "搜索网络",
+            "access_points": "Wi-Fi 网络",
             "reset": "重置配置",
             "signal_strength": "信号强度",
             "open": "未结清",
@@ -7802,6 +8255,34 @@
             "failed_to_move": "数据盘迁移失败",
             "move": "移动"
           },
+          "database": {
+            "title": "数据库",
+            "description": "分析数据库，查看哪些表、实体和统计数据占用空间最多。",
+            "analyzing": "正在分析数据库，对于大型数据库，这可能需要一段时间……",
+            "analyze": "分析",
+            "analyze_again": "再次分析",
+            "as_of": "截至 {time}",
+            "tables": "表",
+            "other_tables": "其他表",
+            "unused_space": "未使用空间",
+            "unused_space_of": "{size} 未使用",
+            "wal": "加上 {size} 预写式日志",
+            "unknown": "无已知实体或统计数据",
+            "search": "搜索实体",
+            "no_entities": "无已记录的实体",
+            "errors": {
+              "recorder_not_ready": "记录器数据库尚未可用。",
+              "migration_in_progress": "记录器数据库正在迁移。迁移完成后再试一次。"
+            },
+            "columns": {
+              "entity": "实体",
+              "entity_id": "实体 ID",
+              "states": "状态",
+              "statistics": "统计数据",
+              "statistics_short_term": "短期统计数据",
+              "size": "大小"
+            }
+          },
           "description": "已使用 {percent_used} - 剩余 {free_space}",
           "used_space": "存储空间",
           "detailed_description": "已使用 {used} / {total}",
@@ -7827,6 +8308,7 @@
             "title": "附加存储",
             "add_title": "添加存储",
             "update_title": "更新存储",
+            "reload": "重新加载存储",
             "no_mounts": "未配置附加存储",
             "no_disks": "未找到合适的磁盘。请连接使用受支持文件系统的磁盘，然后重新打开此对话框。",
             "documentation": "文档",
@@ -8005,7 +8487,9 @@
             "lights": "灯光",
             "other_lights": "其他灯光",
             "on": "开启",
-            "off": "关闭"
+            "off": "关闭",
+            "turn_on_area": "关闭，打开 {area} 中的所有灯",
+            "turn_off_area": "开启，关闭 {area} 中的所有灯"
           },
           "areas": {
             "sensors": "传感器",
@@ -8087,6 +8571,15 @@
             "no_devices_content": "添加您的智能灯、开关或传感器到此区域，即可开始使用。",
             "no_devices_add_device": "添加新设备",
             "no_devices_assign_device": "分配现有设备"
+          },
+          "device": {
+            "no_device": "选择设备以显示其实体。",
+            "device_not_found": "此设备已不存在。"
+          },
+          "entities": {
+            "other": "其他",
+            "no_criteria": "至少选择一个类型和一个目标。",
+            "no_entities": "无实体匹配此部分。"
           }
         },
         "cards": {
@@ -8120,6 +8613,7 @@
               "show_more": "显示更多",
               "no_activity": "近期无活动记录",
               "activity_unavailable": "无法加载活动",
+              "directions": "方向",
               "entered": "已进入",
               "left": "已离开",
               "people_in_zone": "{count,plural,=0{这里没有人} other{{count} 人}}"
@@ -8158,7 +8652,8 @@
               "untracked_consumption": "未追踪消耗",
               "over_reported_consumption": "上报过高的消耗",
               "untracked": "未追踪",
-              "other": "其他"
+              "other": "其他",
+              "other_devices": "{count,plural,other{# 其他设备}}"
             },
             "power_total_title": "功率消耗",
             "energy_usage_graph": {
@@ -8413,7 +8908,12 @@
             "section_to_card_not_supported": "无法将您的区块视图更改为其他类型。如果想使用其他视图类型，请从零开始创建新视图。",
             "show_icon_and_title": "显示图标和标题",
             "subview": "子视图",
-            "max_columns": "最大区块列数",
+            "max_columns": "并排最大分区数",
+            "max_columns_helper": "屏幕较小则并排容纳的分区更少，手机上分区会垂直堆叠。",
+            "max_columns_option": "{count} {count,plural,other{分区}}",
+            "max_columns_option_default": "{count} 个分区（默认）",
+            "max_columns_custom_option": "自定义",
+            "max_columns_custom": "分区数量",
             "section_specifics": "区块视图专用设置",
             "dense_section_placement": "密集区块排列",
             "dense_section_placement_helper": "将尝试用适配空隙的区块来填充空隙。这可能使区块排列变得不太可预测。",
@@ -8485,6 +8985,11 @@
             "delete": "删除",
             "copy": "复制",
             "cut": "剪切",
+            "copied_to_clipboard": "卡片已复制到剪贴板",
+            "cut_to_clipboard": "卡片已剪切到剪贴板",
+            "paste": "粘贴",
+            "paste_error": "粘贴卡片时出错",
+            "replaced": "卡片已替换",
             "duplicate": "重复项",
             "move": "移动到视图",
             "move_before": "将卡片移到前面",
@@ -8499,12 +9004,12 @@
             "tab_layout": "布局",
             "paste_condition": "粘贴条件",
             "layout": {
+              "recommended_size": "使用推荐尺寸",
+              "size": "{width} × {height}",
               "full_width": "全宽",
-              "full_width_helper": "无论区域大小如何，均占据区域的全部宽度",
-              "auto_height": "自动高度",
-              "auto_height_helper": "根据内容调整卡片高度",
-              "precise_mode": "精确模式",
-              "precise_mode_helper": "更精确地更改卡片宽度",
+              "full_width_helper": "始终填满分区，无论分区宽度如何",
+              "fit_content": "高度适配内容",
+              "fit_content_helper": "使卡片高度与内容一致",
               "no_grid_support": "此卡片目前尚未完全支持调整大小，使用自定义尺寸时可能无法正确显示。"
             }
           },
@@ -8512,6 +9017,7 @@
             "header": "选择视图",
             "dashboard_label": "仪表盘",
             "views_label": "查看",
+            "views_heading": "{dashboard} 的视图",
             "no_config": "未找到配置。",
             "no_views": "此仪表板中没有视图。",
             "strategy_type": "策略"
@@ -8520,12 +9026,16 @@
             "title": "错误"
           },
           "edit_section": {
-            "header": "编辑区域",
+            "header": "区域配置",
+            "typed_header": "{type} 区域配置",
+            "preview": "预览",
+            "preview_desktop": "桌面预览",
+            "preview_mobile": "移动端预览",
             "tab_strategy": "配置",
             "tab_appearance": "外观",
             "settings": {
               "column_span": "宽度",
-              "column_span_helper": "较大的区域会缩小以适应显示界面。（例如，在移动设备上）",
+              "column_span_helper": "较小屏幕上可能显示得更窄，手机上区域会上下堆叠。",
               "background": "背景选项",
               "background_enabled": "背景",
               "background_enabled_helper": "在区域后方显示彩色背景",
@@ -8533,7 +9043,13 @@
               "background_color_default": "默认",
               "background_opacity": "不透明度",
               "theme": "主题",
-              "theme_helper": "为此区域应用特定主题，覆盖视图主题"
+              "theme_helper": "为此区域应用特定主题，覆盖视图主题",
+              "column_span_options": {
+                "single": "单列",
+                "double": "双列",
+                "triple": "三列",
+                "full": "全宽"
+              }
             }
           },
           "save_config": {
@@ -8800,6 +9316,7 @@
               "name": "能源日期选择器",
               "description": "此卡片允许您选择要在关联的统计图表及其他能源卡片上显示的数据。",
               "disable_compare": "禁用数据比较",
+              "show_combine_sources": "显示合并来源选项",
               "vertical_opening_direction": "垂直打开方向",
               "vertical_opening_directions": {
                 "auto": "自动",
@@ -8907,6 +9424,7 @@
               "energy_date_selection": "链接至能源卡片集合",
               "collection_key": "能源卡片集合键",
               "collection_key_description": "可选键，用于将能源卡片集合连接到任意匹配的日期选择器。此仪表板上没有键的能源卡片将自动相互关联。",
+              "combine_sources": "合并来源",
               "double_tap_action": "双击行为",
               "entities": "实体",
               "entity": "实体",
@@ -9006,7 +9524,7 @@
               "appearance": "外观",
               "theme_mode": "主题模式",
               "map_style": "地图样式",
-              "map_style_helper": "每种样式都有浅色和深色版本。主题模式决定显示哪一个版本。",
+              "map_style_helper": "大多数样式都有浅色和深色版本。主题模式决定显示哪一个版本。",
               "scale_ruler": "比例尺",
               "scale_ruler_helper": "在地图角落显示距离比例尺",
               "default_zoom": "默认缩放级别",
@@ -9028,6 +9546,7 @@
               },
               "map_styles": {
                 "default": "默认",
+                "neon": "霓虹",
                 "colorful": "多彩",
                 "natural": "自然",
                 "muted": "柔和",
@@ -9106,7 +9625,16 @@
                   "separator-dash": "短横线",
                   "separator-slash": "斜杠",
                   "separator-dot": "点",
+                  "separator-comma": "逗号",
                   "separator-new-line": "换行"
+                },
+                "presets": {
+                  "short": "短格式",
+                  "medium": "中格式",
+                  "long": "长格式",
+                  "full": "完整格式",
+                  "iso": "ISO 8601",
+                  "custom": "自定义"
                 }
               },
               "no_background": "无背景",
@@ -9227,23 +9755,40 @@
             "gauge": {
               "name": "仪表",
               "needle_gauge": "显示为指针式仪表",
+              "color_mode": "颜色模式",
+              "color_default": "信息色",
+              "color_mode_options": {
+                "color": "单色",
+                "severity": "严重程度",
+                "segments": "分段"
+              },
+              "segments": "分段",
               "description": "此卡片是基础卡片，可让您直观查看传感器数据。",
               "severity": {
-                "define": "定义严重程度",
                 "green": "绿色",
                 "red": "红色",
                 "yellow": "黄色"
+              },
+              "segment": {
+                "from": "起始值",
+                "label": "标签"
               }
             },
             "history-graph": {
               "name": "历史图表",
               "description": "此卡片允许您为列出的每个实体显示一张图表。",
               "show_names": "显示实体名称",
+              "label_position": "标签位置",
+              "label_position_helper": "仅适用于以条形显示的实体。",
               "logarithmic_scale": "对数刻度",
               "expand_legend": "展开图例",
               "min_y_axis": "Y 轴最小值",
               "max_y_axis": "Y 轴最大值",
-              "fit_y_data": "扩展 Y 轴范围以适配数据"
+              "fit_y_data": "扩展 Y 轴范围以适配数据",
+              "label_position_options": {
+                "side": "在图表旁",
+                "below": "在每个条形下方"
+              }
             },
             "energy-distribution": {
               "name": "能源分布",
@@ -9267,7 +9812,7 @@
               "description": "此卡片显示按来源划分的用水量。"
             },
             "power-sources-graph": {
-              "name": "电源图表",
+              "name": "功率来源图",
               "description": "此卡片显示历史电力数据。",
               "show_legend": "显示图例"
             },
@@ -9292,7 +9837,8 @@
                 "solar": "太阳能",
                 "battery": "电池",
                 "gas": "燃气",
-                "water": "水"
+                "water": "水",
+                "home": "家庭"
               }
             },
             "energy-compare": {
@@ -9373,7 +9919,8 @@
               "dark_mode_image": "深色模式图像路径",
               "state_filter": "状态筛选器",
               "dark_mode_filter": "深色模式状态筛选器",
-              "position_hint": "点击图像预览以定位此元素",
+              "move_hint": "在图像预览中拖动此元素，或选择其应放置的位置。",
+              "select_hint": "在图像预览中选择一个元素进行编辑，或拖动它来移动。",
               "element_types": {
                 "state-badge": "状态徽章",
                 "state-icon": "状态图标",
@@ -9431,6 +9978,36 @@
             "vertical-stack": {
               "name": "垂直堆叠",
               "description": "此卡片允许你将多个卡片分组，使它们始终位于同一列中。"
+            },
+            "alert": {
+              "name": "警报",
+              "description": "此卡片用于突出显示需要关注的实体，可选颜色和脉动背景。",
+              "alert_color": "警报颜色",
+              "alert_color_helper": "在实体处于警报状态时使用，例如二进制传感器为开启状态或锁未锁定时。",
+              "clear_color": "正常颜色",
+              "clear_color_helper": "在实体未处于警报状态时使用。背景不会脉动。",
+              "pulse": "脉动",
+              "pulse_helper": "在实体处于警报状态时为彩色背景添加动画效果。若开启减少动态效果，则背景保持着色状态。",
+              "alert_section": "警报"
+            },
+            "gas-sankey": {
+              "name": "燃气桑基图",
+              "description": "此卡片通过桑基图显示您家中的燃气消耗分布。"
+            },
+            "gas-flow-sankey": {
+              "name": "燃气流量桑基图",
+              "description": "此卡片显示您家中的实时燃气流量。"
+            },
+            "date": {
+              "name": "日期",
+              "description": "此卡片以您所需的大小和格式显示当前日期。",
+              "date_size": "日期大小",
+              "date_format": "日期格式",
+              "date_sizes": {
+                "small": "小",
+                "medium": "中",
+                "large": "大"
+              }
             }
           },
           "elements": {
@@ -9456,8 +10033,6 @@
             "generic": {
               "manual": "手动",
               "manual_description": "需要添加社区徽章，还是只想手动编写 YAML？",
-              "paste": "从剪贴板粘贴",
-              "paste_description": "从剪贴板粘贴一个 {type} 徽章",
               "suggested_badges": "建议的徽章",
               "other_badges": "其他徽章",
               "custom_badges": "社区徽章"
@@ -9465,6 +10040,10 @@
             "shortcut": {
               "name": "快捷方式",
               "description": "一种徽章，用于触发导航到页面、打开 URL 或执行操作。"
+            },
+            "alert": {
+              "name": "警报",
+              "description": "一个徽章，用于突出显示需要关注的实体，可选颜色和脉动背景。"
             }
           },
           "features": {
@@ -9618,7 +10197,13 @@
                 "label": "风扇风向"
               },
               "fan-speed": {
-                "label": "风扇速度"
+                "label": "风扇速度",
+                "style_helper": "当卡片过窄无法容纳按钮时，按钮会切换为滑块。",
+                "style_unavailable": "此风扇的速度太多，无法以按钮形式显示。",
+                "style_list": {
+                  "buttons_description": "从一排按钮中选择速度",
+                  "slider_description": "拖动以设置速度"
+                }
               },
               "alarm-modes": {
                 "label": "报警模式",
@@ -9785,6 +10370,7 @@
             "suggestions_title": "建议",
             "community_title": "社区",
             "not_found": "找不到您想要的卡片？",
+            "paste_card": "粘贴卡片",
             "suggestions": {
               "periods": {
                 "last_24h": "最近24小时",
@@ -9804,7 +10390,8 @@
             "with_name": "带名称",
             "content_empty_description": "或浏览所有徽章类型。",
             "browse_badges": "浏览所有徽章",
-            "not_found": "找不到您想要的徽章？"
+            "not_found": "找不到您想要的徽章？",
+            "paste_badge": "粘贴徽章"
           },
           "strategy": {
             "iframe": {
@@ -9834,6 +10421,43 @@
             "home": {
               "favorite_entities": "收藏实体",
               "add_favorite_entity": "添加收藏"
+            },
+            "device": {
+              "device_id": "设备",
+              "categories": "类别",
+              "display": "显示",
+              "group_by_category": "按类别分组",
+              "group_by_category_helper": "在每个类别上方添加副标题",
+              "heading": "标题",
+              "heading_helper": "显示时，标题会包含电池电量",
+              "entities": "实体",
+              "exclude_entities": "排除实体",
+              "exclude_entities_helper": "即使选中了其类别，这些实体也不会显示在此部分中",
+              "display_options": {
+                "tiles": "磁贴",
+                "tiles_description": "每个实体一张卡片",
+                "list": "列表",
+                "list_description": "所有实体都在一张卡片中"
+              },
+              "heading_options": {
+                "none": "无标题",
+                "device": "设备名称",
+                "area": "区域和设备名称"
+              }
+            },
+            "entities": {
+              "title": "标题",
+              "entity_types": "要显示的类型",
+              "group_by": "分组依据",
+              "name": "显示名称",
+              "include_config_and_diagnostic": "包含配置和诊断实体",
+              "include_config_and_diagnostic_helper": "默认情况下，只有将这些实体添加为实体或通过标签添加时，它们才会显示。",
+              "group_by_options": {
+                "none": "不分组",
+                "area": "区域",
+                "floor": "楼层",
+                "type": "类型"
+              }
             }
           },
           "edit_view_footer": {
@@ -9852,7 +10476,11 @@
             "pick_badge": "您想添加哪个徽章？",
             "pick_badge_title": "您想将哪个徽章添加到“{name}”？",
             "add": "添加徽章",
-            "edit_label": "编辑徽章"
+            "edit_label": "编辑徽章",
+            "copied_to_clipboard": "徽章已复制到剪贴板",
+            "cut_to_clipboard": "徽章已剪切到剪贴板",
+            "paste_error": "粘贴徽章时出错",
+            "replaced": "徽章已替换"
           },
           "move_section": {
             "header": "选择要将区域移动到的视图",
@@ -9875,8 +10503,11 @@
           "section": {
             "automatic": "自动区域",
             "edit_automatic": "编辑自动区域",
-            "paste_above": "上方粘贴",
-            "paste_below": "下方粘贴",
+            "convert_to_manual": "转换为手动分区",
+            "convert_to_manual_text": "该分区将不再自动更新。作为交换，您将拥有对它的完全控制权：可以编辑每张卡片、重新排列卡片、移除不需要的卡片并添加自己的卡片。",
+            "convert_to_manual_confirm": "转换",
+            "convert_to_manual_error": "转换分区时出错",
+            "paste": "粘贴",
             "copied_to_clipboard": "区域已复制到剪贴板",
             "cut_to_clipboard": "区域已剪切到剪贴板",
             "cut_error": "剪切区域时出错",
@@ -9950,6 +10581,36 @@
               "heading-badge": "标题徽章编辑器",
               "element_type": "{type} 元素编辑器"
             }
+          },
+          "section_strategy": {
+            "common-controls": {
+              "name": "常用控件",
+              "description": "根据您的活动情况，显示您最常用的实体。"
+            },
+            "device": {
+              "name": "设备",
+              "description": "显示设备的控件和传感器。"
+            },
+            "entities": {
+              "name": "实体",
+              "description": "显示您所选类型的实体，例如某个房间内的所有灯具。"
+            }
+          },
+          "create_section": {
+            "header": "创建区域",
+            "manual": "手动区域",
+            "manual_description": "从空状态开始，添加您自己的卡片。",
+            "automatic_description": "自动填充卡片并保持最新。",
+            "paste": "粘贴区域",
+            "paste_description": "添加您已复制的区域。"
+          },
+          "select_section_strategy": {
+            "header": "选择自动区域",
+            "built_in": "内置区域",
+            "custom": "社区区域"
+          },
+          "add_device_card": {
+            "header": "将 {device} 添加到仪表板"
           }
         },
         "components": {
@@ -9957,7 +10618,8 @@
             "now": "当前",
             "previous": "上一步",
             "next": "下一步",
-            "compare": "比较数据"
+            "compare": "比较数据",
+            "combine_sources": "合并来源"
           },
           "timestamp-display": {
             "invalid": "时间戳无效",
@@ -9968,7 +10630,10 @@
         "add_entities": {
           "yaml_unsupported": "使用 YAML 模式查看仪表板时，无法使用此功能。",
           "generated_unsupported": "仅当您已取得仪表板控制权时，才能使用此功能。",
-          "saving_failed": "保存仪表板配置失败。"
+          "saving_failed": "保存仪表板配置失败。",
+          "added": "已添加到 {dashboard}",
+          "added_unnamed": "已添加到仪表板",
+          "open": "打开"
         },
         "views": {
           "unnamed_view": "未命名视图",
@@ -10267,6 +10932,7 @@
           "location_name": "您的 Home Assistant 安装名称",
           "location_name_default": "首页",
           "address_label": "搜索地址",
+          "search_results": "搜索结果",
           "button_detect": "检测",
           "finish": "下一步"
         },
@@ -10387,10 +11053,12 @@
           "energy_devices_detail_graph_title": "单个设备详情",
           "energy_sankey_title": "能量流",
           "water_sankey_title": "水流",
+          "gas_sankey_title": "燃气流量",
           "energy_top_consumers_title": "能耗最高的设备",
           "power_sankey_title": "当前功率流",
           "water_flow_sankey_title": "当前水流",
-          "power_sources_graph_title": "电源",
+          "gas_flow_sankey_title": "当前燃气流量",
+          "power_sources_graph_title": "功率曲线",
           "energy_grid_balance_title": "电网能量平衡",
           "energy_grid_neutrality_gauge_title": "电网中性度仪表",
           "energy_solar_consumed_gauge_title": "太阳能自耗仪表",
@@ -10444,6 +11112,7 @@
           "go_back": "返回",
           "continue": "继续",
           "risks": {
+            "access": "访问并控制 Home Assistant 中的所有内容",
             "internet": "连接互联网",
             "data": "与他人共享您的数据",
             "stability": "导致 Home Assistant 变慢或崩溃"
@@ -10483,7 +11152,11 @@
           "no_repositories": "你尚未通过链接添加过任何仓库。",
           "remove_title": "要从列表中移除 {name} 吗？",
           "remove_text": "它将不再显示在应用市场中。之后你可以再次添加。",
-          "remove_installed": "请先卸载"
+          "remove_installed": "请先卸载",
+          "remove_selected_title": "要移除选中的仓库吗？",
+          "remove_selected_text": "{count,plural,other{选中的 {count} 个仓库将不再显示在应用市场中。您稍后可以再次添加它们。}}",
+          "remove_failed_title": "移除失败",
+          "remove_failed": "部分仓库无法移除。"
         },
         "github": {
           "connect": "连接GitHub",
@@ -10509,10 +11182,11 @@
           "already_installing": "此项已在安装中，请稍候。",
           "install_failed": "安装失败。请查看 Home Assistant 日志以了解详情。",
           "pre_release": "预发布版",
+          "release_installed": "已安装",
+          "release_latest": "最新",
           "install_intro": "此操作将在 Home Assistant 中安装 {name} 版本 {version}。",
           "update_intro": "此操作将把 {name} 从版本 {installed} 更新到版本 {version}。",
           "reinstall_intro": "此操作将重新安装 {name} 的版本 {version}。",
-          "fetching_releases": "正在加载版本…",
           "no_releases": "没有其他版本可供选择。",
           "release": "版本",
           "release_warning": "要回退到较早版本，恢复备份是更安全的方式。",
@@ -10565,6 +11239,7 @@
           },
           "version_installed": "已安装版本 {version}",
           "version_update": "已安装版本 {installed}，有 {version} 可用",
+          "version_skipped": "已安装版本 {installed}，已跳过版本 {version}",
           "requires_homeassistant": "最新版本需要 Home Assistant {version} 或更高版本。",
           "requires_newer_homeassistant": "最新版本需要更新版本的 Home Assistant。",
           "earlier_version_hint": "更新 Home Assistant，或在菜单中选择“安装其他版本”来选取较早版本。",
@@ -10575,11 +11250,12 @@
             "last_change": "在 GitHub 上的最后更改：{time}",
             "downloads": "{number,plural,other{已下载 {count} 次}}",
             "stars": "{number,plural,other{GitHub 上的 {count} 颗星}}",
-            "open_issues": "{number,plural,other{GitHub 上的 {count} 个未关闭问题}}",
-            "no_open_issues": "GitHub 上无未关闭问题"
+            "open_issues_and_prs": "{number,plural,other{GitHub 上有 {count} 个未关闭的问题和拉取请求}}",
+            "no_open_issues_and_prs": "GitHub 上没有未关闭的问题或拉取请求"
           },
           "details": {
             "requires": "需要 Home Assistant {version} 或更高版本",
+            "pre_releases_included": "包含预发布版本",
             "source_code": "查看源代码",
             "issue_tracker": "问题追踪器"
           }
@@ -10589,12 +11265,14 @@
           "pending-upgrade": "有更新可用",
           "installed": "已安装",
           "new": "新建",
-          "default": "可用"
+          "default": "可用",
+          "update_skipped": "更新已跳过"
         },
         "menu": {
           "custom_repositories": "自定义仓库",
           "dismiss": "忽略新仓库",
-          "documentation": "文档"
+          "documentation": "文档",
+          "download_source": "下载源代码"
         },
         "dialog": {
           "error": {
@@ -10606,7 +11284,14 @@
           },
           "uninstall": {
             "title": "要卸载 {name} 吗？",
-            "message": "这将移除应用商店为其安装的文件。"
+            "message": "这将移除应用商店为其安装的文件。",
+            "selected_title": "要卸载选中的仓库吗？",
+            "selected": "{count,plural,other{所选的 {count} 仓库将被卸载。这将移除应用市场为这些仓库安装的文件。}}",
+            "selected_in_use": "{count,plural,other{所选的 {count} 仓库}}将被卸载。{in_use,plural,other{其中 # 个的配置}}将连同其设备和实体一起被删除。此操作不可撤销。",
+            "check_failed_title": "无法检查仓库",
+            "check_failed": "部分所选仓库的配置无法验证。",
+            "failed_title": "卸载失败",
+            "failed": "部分仓库无法卸载。"
           },
           "disabled": {
             "title": "应用商店已禁用",
@@ -10625,6 +11310,16 @@
             "delete_and_uninstall": "删除并卸载",
             "confirm_title": "要删除并卸载 {name} 吗？",
             "confirm_message": "这将删除 {count,plural,other{其 # 条条目}}及其设备和实体，并卸载 {name}。此操作不可撤销。"
+          },
+          "dismiss_new": {
+            "title": "要忽略新仓库吗？",
+            "text": "{count,plural,other{选中的 {count} 个新仓库将不再标记为新仓库。}}",
+            "confirm": "忽略"
+          },
+          "include_pre_releases": {
+            "title": "要包含 {name} 的预发布版本吗？",
+            "text": "更新将包含在 GitHub 上标记为预发布版本的版本，例如测试版和发布候选版。这些版本面向测试人员，可能包含不稳定变更。如果之后再次排除它们，已安装的预发布版本会保留，直到有更新的稳定版本发布。",
+            "confirm": "包含"
           }
         },
         "entry": {
@@ -10644,6 +11339,8 @@
         },
         "repository_menu": {
           "dismiss_new": "忽略新项",
+          "exclude_pre_releases": "排除预发布版本",
+          "include_pre_releases": "包含预发布版本",
           "issue_tracker": "问题追踪器",
           "install_other_version": "安装其他版本",
           "reinstall": "重新安装",
@@ -10655,13 +11352,15 @@
         }
       },
       "app": {
+        "error_loading_app": "无法从 Supervisor 加载应用信息：{error}",
+        "error_app_unauthorized": "您没有打开此应用的权限。",
         "error_app_not_installed": "应用未安装。请先安装。",
         "error_app_no_ingress": "此应用不支持 ingress。",
         "error_app_not_running": "应用未运行。是否现在启动？",
         "start_app": "启动应用",
         "app_starting": "应用正在启动，这可能需要一些时间……",
         "error_starting_app": "启动应用时出错",
-        "error_creating_session": "无法创建 ingress 会话",
+        "error_creating_session": "无法创建 ingress 会话：{error}",
         "error_app_not_ready": "应用似乎尚未就绪，可能仍在启动中。是否要再试一次？",
         "retry": "重试"
       },
@@ -11025,6 +11724,7 @@
           "item": "添加到…",
           "automations_heading": "自动化任务",
           "scripts_heading": "脚本",
+          "dashboards_heading": "仪表板",
           "app_actions": "应用操作",
           "no_actions": "无可用操作",
           "action_failed": "执行操作 {error} 失败",
@@ -11033,7 +11733,8 @@
             "automation_condition": "创建为新条件",
             "automation_action": "创建为新操作",
             "script_action": "创建为新操作",
-            "scene": "创建为新场景"
+            "scene": "创建为新场景",
+            "dashboard": "添加到仪表板"
           }
         },
         "sun": {
@@ -11097,6 +11798,17 @@
           "reset_favorites_text": "是否要将此帘幕的所有收藏项重置为默认值？",
           "copy_favorites": "复制收藏项到...",
           "copy_favorites_helper": "选择一个或多个帘幕，以接收从此帘幕复制的收藏项。各帘幕必须支持相同的位置控制功能。",
+          "open": "打开",
+          "close": "关闭",
+          "stop": "停止",
+          "requested": "已请求 {value}",
+          "requested_open": "已请求打开",
+          "requested_closed": "已请求关闭",
+          "currently": "当前 {value}",
+          "currently_unknown": "当前未知",
+          "requested_value_text": "{value}，当前 {current}",
+          "opens_on_release": "释放时打开",
+          "closes_on_release": "释放时关闭",
           "favorite_position": {
             "set": "将位置设置为 {value}",
             "edit": "将位置设置为 {value}",
@@ -11118,10 +11830,6 @@
             "add": "添加新的收藏倾斜位置",
             "edit_title": "编辑收藏倾斜位置",
             "add_title": "添加收藏倾斜位置"
-          },
-          "switch_mode": {
-            "button": "切换到按钮模式",
-            "position": "切换到位置模式"
           }
         },
         "light": {
@@ -11193,11 +11901,29 @@
         },
         "valve": {
           "reset_favorites_text": "是否将此阀门的所有收藏重置为默认值？",
-          "copy_favorites_helper": "选择一个或多个阀门，以接收从此阀门复制的收藏。"
+          "copy_favorites_helper": "选择一个或多个阀门，以接收从此阀门复制的收藏。",
+          "switch_mode": {
+            "button": "切换到按钮模式",
+            "position": "切换到位置模式"
+          }
         },
         "camera": {
           "download_snapshot": "下载快照",
-          "failed_to_download": "下载快照失败。请查看日志以获取更多信息。"
+          "failed_to_download": "下载快照失败。请查看日志以获取更多信息。",
+          "start_talking": "开始说话",
+          "stop_talking": "停止说话",
+          "microphone_webrtc_only": "仅当流使用 WebRTC 时，才能与此摄像头通话。",
+          "microphone_denied": "麦克风访问已被拒绝。请在浏览器设置中允许访问，以便与此摄像头通话。",
+          "app_microphone_error": {
+            "microphone_denied": "与摄像头通话需要麦克风访问权限。您可以在设备设置中允许访问。",
+            "server_unavailable": "无法连接到 Home Assistant。",
+            "signaling_failed": "摄像头无法启动麦克风流。",
+            "connection_failed": "无法将麦克风连接到摄像头。",
+            "timeout": "摄像头响应时间过长。",
+            "interrupted": "麦克风流已停止。",
+            "unsupported_stream_type": "此版本的 Home Assistant 应用不支持与摄像头通信。请更新应用后重试。",
+            "unknown": "Home Assistant 应用错误：{message}"
+          }
         },
         "timer": {
           "edit_mode": "编辑预设",
@@ -11216,6 +11942,11 @@
             "add_title": "添加预设",
             "duration_error": "持续时间至少为一秒。"
           }
+        },
+        "calendar": {
+          "upcoming_events": "即将发生的事件",
+          "no_events": "未来 7 天内无事件",
+          "event_retrieval_error": "无法加载此日历的事件"
         }
       },
       "entity_registry": {
@@ -11226,7 +11957,8 @@
         "faq": "文档",
         "editor": {
           "name": "名称",
-          "use_device_name": "使用设备名称",
+          "main_entity": "设备的主实体（{device}）",
+          "main_entity_description": "表示设备的主要功能，没有单独的名称。",
           "change_device_name_link": "更改设备名称",
           "restore_name": "恢复默认名称",
           "icon": "图标",
@@ -11247,6 +11979,8 @@
           "visibility_unit": "能见度单位",
           "wind_speed_unit": "风速单位",
           "device_class": "显示为",
+          "type": "类型",
+          "type_default": "默认（{type}）",
           "switch_as_x": "将开关显示为",
           "unavailable": "此实体不可用。",
           "entity_status": "实体状态",
@@ -11323,8 +12057,8 @@
           "note": "注意：此功能可能尚未适用于所有集成。",
           "use_device_area": "使用设备区域",
           "use_device_area_confirm_title": "使用设备的区域？",
-          "use_device_area_confirm_text": "此实体位于 {area} 中。由于它没有自己的名称，因此将改用其设备的区域。",
-          "use_device_area_required": "没有自己名称的实体始终使用其设备所在区域。您可以在设备设置中{link}。",
+          "use_device_area_confirm_text": "此实体位于 {area} 中。作为主实体，它将改用其所属设备的区域。",
+          "use_device_area_required": "主实体始终使用其所属设备的区域。您可以在设备设置中 {link}。",
           "change_device_settings": "您可以在设备设置中{link}",
           "change_device_area_link": "更改设备区域",
           "configure_state": "{integration} 选项",
@@ -11623,7 +12357,8 @@
         "other": {
           "title": "其他",
           "my_link": "获取我的 Home Assistant 链接",
-          "show_shortcuts": "显示键盘快捷键"
+          "show_shortcuts": "显示键盘快捷键",
+          "toggle_yaml": "在可视化编辑器和 YAML 编辑器之间切换"
         },
         "keys": {
           "del": "Del"
@@ -11652,6 +12387,7 @@
           "title": "图表",
           "drag_to_zoom": "拖拽以放大图表的一部分",
           "scroll_to_zoom": "放大或缩小",
+          "scroll_to_pan": "用于在放大后的图表中移动",
           "double_click": "双击以放大图表的一部分",
           "click_legend_solo": "在图表图例项上单击，仅显示该系列"
         }
@@ -11732,6 +12468,7 @@
       "image_cropper": {
         "crop": "裁剪",
         "crop_image": "要裁剪的图片",
+        "load_error": "无法加载此图片。请尝试另一个文件。",
         "use_original": "使用原图"
       },
       "voice-settings": {
@@ -11740,7 +12477,7 @@
         "aliases_description": "别名是语音助手用于此实体的名称。",
         "aliases_description_assist": "Assist 同等使用所有别名。",
         "aliases_description_alexa": "Amazon Alexa 仅使用第一个别名。",
-        "aliases_description_google": "Google Assistant 将第一个别名用作主名称，其余别名用作备选名称。",
+        "aliases_description_google": "Google Home 将第一个别名用作主名称，其余别名用作备选名称。",
         "aliases_no_unique_id": "没有唯一 ID 的实体不支持别名。详情请参阅 {faq_link}。",
         "entity_name_alias_description": "默认名称。启用后，该名称将用作第一个别名。",
         "ask_pin": "要求输入 PIN",
@@ -11839,14 +12576,13 @@
       "action_failed": "执行操作 {service} 失败。",
       "connection_lost": "连接丢失。正在重新连接…",
       "started": "Home Assistant 已启动！",
-      "starting": "Home Assistant 正在启动。在启动完成之前，并非所有功能都可用。",
-      "wrapping_up_startup": "正在收尾启动过程。在完成之前，并非所有功能都可用。",
-      "integration_starting": "正在启动 {integration}。在启动完成之前，并非所有功能都可用。",
+      "started_with_issues": "Home Assistant 已启动。{count,plural,other{# 个集成需要}}关注。",
+      "details": "详情",
       "triggered": "已触发 {name}",
       "dismiss": "忽略",
       "no_matching_link_found": "未找到与 {path} 匹配的 My 链接",
       "new_version_available": "前端有新版本可用。此页面将在 {seconds,plural,other{# 秒}} 后更新。",
-      "new_version_available_reload": "前端有新版本可用。保存或放弃更改后，新版本即会应用。",
+      "new_version_available_reload": "前端有新版本可用。待您完成当前工作后，该版本将生效。",
       "update_now": "立即更新",
       "theme_save_failed": "无法将主题设置保存到您的用户配置文件。",
       "theme_preferences_unavailable": "无法加载用户配置文件中的主题设置。",
@@ -11957,6 +12693,28 @@
       "key_m_tip": "在任何页面上按 {keyboard_shortcut} 'm' 即可获取我的 Home Assistant 链接",
       "key_a_tip": "在任何页面上按 {keyboard_shortcut} 'a' 即可打开 Assist 对话框",
       "key_shortcut_quick_search": "在任何页面上按 {keyboard_shortcut} '‘{modifier}+k'' 即可打开快速搜索"
+    },
+    "startup_progress": {
+      "phase": {
+        "preparing": "准备启动",
+        "setup": "设置集成",
+        "wrap_up": "完成集成设置",
+        "starting": "运行最终启动任务",
+        "running": "Home Assistant 已启动"
+      },
+      "integrations": "{done} / {total} 个集成已设置",
+      "integrations_unknown": "在启动完成之前，并非所有内容都可用",
+      "starting": "Home Assistant 正在启动",
+      "starting_secondary": "部分功能可能尚不可用",
+      "details": "启动详情",
+      "elapsed": "已启动 {seconds} 秒",
+      "active": "正在设置",
+      "seconds": "{seconds} 秒",
+      "failed": "设置失败",
+      "started": "Home Assistant 已在 {seconds} 秒内启动。",
+      "started_with_issues": "Home Assistant 已在 {seconds} 秒内启动。{count,plural,other{# 个集成需要}}关注。",
+      "slowest": "最慢的集成",
+      "open_integrations": "打开集成"
     }
   },
   "landing-page": {
