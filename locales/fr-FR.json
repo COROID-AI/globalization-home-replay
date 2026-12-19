@@ -7318,8 +7318,11 @@
               "title": "Appareils",
               "description": "Informations génériques sur vos appareils",
               "header": "Base de données des appareils",
+              "info": "Partagez anonymement des données sur vos appareils afin de contribuer à la constitution de la base de données d'appareils de la Open Home Foundation. Cette ressource gratuite et open source aide les utilisateurs à trouver des informations utiles sur les appareils domotiques. Seuls les détails spécifiques aux appareils (comme le modèle ou le fabricant) sont partagés — jamais les informations permettant de vous identifier personnellement (comme les noms que vous leur attribuez). En savoir plus sur la base de données d'appareils et sur la manière dont nous traitons vos données dans notre {data_use_statement}, que vous acceptez en optant pour ce partage.",
+              "data_use_statement": "Déclaration d'utilisation des données",
               "alert": {
-                "title": "Importante"
+                "title": "Importante",
+                "content": "N'activez cette option que si vous comprenez que les informations relatives à votre appareil seront partagées."
               }
             },
             "statistics": {
@@ -7330,45 +7333,269 @@
               "title": "Diagnostics",
               "description": "Partagez les rapports de plantage lorsque des erreurs inattendues se produisent"
             }
-          }
+          },
+          "need_base_enabled": "Vous devez activer l'analytique de base pour que cette option soit disponible.",
+          "learn_more": "En savoir plus sur la manière dont nous traitons vos données",
+          "intro": "Partagez des informations anonymisées issues de votre installation afin d'aider à améliorer Home Assistant et de nous aider à convaincre les fabricants d'ajouter un contrôle local ainsi que des fonctionnalités axées sur la confidentialité.",
+          "download_device_info": "Aperçu de l'analytique des appareils"
         },
         "entity_id_format": {
+          "caption": "Format de l'ID d'entité",
+          "description": "Gérez le format des ID d'entité créés récemment",
           "card": {
+            "header": "Format de l'ID d'entité pour les nouvelles entités",
+            "description": "Les ID d'entité servent à faire référence aux entités dans les automatisations, les scripts et les tableaux de bord. Ce format s'applique uniquement lorsqu'une nouvelle entité est créée. Son utilisation est facultative ; vous pouvez toujours renommer chaque ID d'entité ensuite dans ses paramètres. Les parties sans valeur sont omises de l'ID d'entité.",
+            "learn_more": "En savoir plus",
             "preview": "Exemples",
+            "preview_error": "Échec de la génération de l'aperçu",
+            "unused_part": "{name} (non utilisé dans le format)",
+            "reset": "Réinitialiser à la valeur par défaut",
             "examples": {
               "thermostat": {
+                "name": "Thermostat",
+                "floor": "Rez-de-chaussée",
+                "area": "Salon",
+                "device": "Thermostat",
                 "entity": "Température"
+              },
+              "power_strip": {
+                "name": "Multiprise",
+                "floor": "Premier étage",
+                "area": "Bureau",
+                "parent_device": "Multiprise",
+                "device": "Prise 1",
+                "entity": "Alimentation"
               }
             },
             "editor": {
-              "add": "Ajouter"
+              "label": "Format",
+              "add": "Ajouter",
+              "search": "Rechercher une partie"
             }
           }
         },
         "labs": {
+          "caption": "Labs",
+          "custom_integration": "Intégration personnalisée",
+          "empty": {
+            "title": "Aucune fonctionnalité d'aperçu disponible",
+            "description": "Il n'y a actuellement aucune fonctionnalité d'aperçu à essayer. Revenez voir lors des prochaines versions pour découvrir de nouvelles fonctionnalités !"
+          },
+          "description": "Aperçu des nouvelles fonctionnalités",
+          "description_enabled": "Les fonctionnalités d'aperçu sont activées",
+          "intro_title": "Home Assistant Labs",
+          "intro_subtitle": "Aperçu des fonctionnalités à venir",
+          "intro_description": "Home Assistant Labs vous permet d'apercevoir les nouvelles fonctionnalités sur lesquelles nous travaillons activement. Ces fonctionnalités sont stables et pleinement opérationnelles, mais peuvent ne pas inclure encore l'ensemble complet des fonctionnalités que nous envisageons. Nous continuons d'affiner la conception et l'approche en fonction de vos retours.",
+          "intro_warning": "Les fonctionnalités d'aperçu peuvent changer ou être remplacées par d'autres solutions lors de versions futures.",
+          "learn_more": "En savoir plus",
+          "provide_feedback": "Fournir des retours",
+          "report_issue": "Signaler un problème",
           "enable": "Activer",
-          "disable": "Désactiver"
+          "disable": "Désactiver",
+          "enable_title": "Activer la fonctionnalité d'aperçu ?",
+          "enable_confirmation": "Cette fonctionnalité d'aperçu est stable, mais peut évoluer en fonction des retours. Son activation peut avoir une incidence sur votre configuration, et les modifications peuvent persister après sa désactivation.",
+          "disable_title": "Désactiver la fonctionnalité d'aperçu ?",
+          "disable_confirmation": "Cela désactivera la fonctionnalité d'aperçu, mais les modifications apportées pendant qu'elle était active pourront encore avoir une incidence sur votre configuration.",
+          "enabled_success": "Fonctionnalité d'aperçu activée",
+          "disabled_success": "Fonctionnalité d'aperçu désactivée",
+          "enable_failed": "Échec de l'activation de la fonctionnalité d'aperçu : {error}",
+          "disable_failed": "Échec de la désactivation de la fonctionnalité d'aperçu : {error}",
+          "progress": {
+            "creating_backup": "Création de la sauvegarde",
+            "backing_up_before_enabling": "Home Assistant est sauvegardé avant l'activation de la fonctionnalité d'aperçu Home Assistant Labs",
+            "backing_up_before_disabling": "Home Assistant est sauvegardé avant la désactivation de la fonctionnalité d'aperçu Home Assistant Labs"
+          },
+          "create_backup": {
+            "automatic": "Sauvegarde automatique avant l'activation",
+            "automatic_description_last": "Dernière sauvegarde automatique : {relative_time}.",
+            "automatic_description_none": "Aucune sauvegarde automatique pour l'instant.",
+            "manual": "Créer une sauvegarde manuelle avant d'activer",
+            "manual_description": "Inclut les paramètres Home Assistant et l'historique."
+          }
         },
         "network": {
           "caption": "Réseau",
+          "discovery": {
+            "title": "Découverte réseau",
+            "description": "Explorez les données que Home Assistant peut voir sur le réseau.",
+            "dhcp": "Navigateur DHCP",
+            "dhcp_info": "Affiche les appareils détectés au moyen de méthodes telles que DHCP, les recherches ARP+PTR et les traceurs d'appareils basés sur le routeur.",
+            "ssdp": "Navigateur SSDP",
+            "ssdp_info": "Affiche les appareils découverts via SSDP/UPnP.",
+            "zeroconf": "Navigateur Zeroconf",
+            "zeroconf_info": "Affiche les services découverts via mDNS. N'inclut pas les services inconnus de Home Assistant."
+          },
+          "description": "Accès externe {state}",
+          "enabled": "activé",
+          "disabled": "désactivé",
           "supervisor": {
+            "title": "Configurer les interfaces réseau",
+            "connected_to": "Connecté à {ssid}",
+            "scan_ap": "Rechercher des réseaux",
+            "reset": "Réinitialiser la configuration",
+            "signal_strength": "Intensité du signal",
             "open": "En attente",
+            "wep": "WEP",
+            "wpa": "WPA-PSK",
+            "wifi": "Wi-Fi",
+            "wifi_password": "Mot de passe Wi-Fi",
+            "warning": "Si vous modifiez les adresses Wi-Fi, IP ou de passerelle, vous risquez de perdre la connexion !",
             "static": "Statique",
             "auto": "Automatique",
             "disabled": "Désactivé",
-            "custom_dns": "Personnalisé"
+            "ip": "Adresse IP",
+            "netmask": "Masque de sous-réseau",
+            "prefix": "Préfixe de sous-réseau",
+            "add_address": "Ajouter une adresse",
+            "gateway": "Adresse de la passerelle",
+            "dns_server": "Serveur DNS",
+            "add_dns_server": "Ajouter un serveur DNS",
+            "custom_dns": "Personnalisé",
+            "unsaved": "Vous avez des modifications non enregistrées ; elles seront perdues si vous changez d'onglet. Voulez-vous continuer ?",
+            "failed_to_change": "Impossible de modifier les paramètres réseau",
+            "hostname": {
+              "title": "Nom d'hôte",
+              "description": "Le nom que votre instance portera sur votre réseau",
+              "failed_to_set_hostname": "Échec de la définition du nom d'hôte"
+            }
           },
           "http": {
+            "caption": "Serveur HTTP",
+            "description": "Configurez la manière dont Home Assistant sert son interface web. L'enregistrement redémarre Home Assistant.",
             "save": "Enregistrer",
+            "save_no_changes": "Rien n'a changé — aucun redémarrage nécessaire.",
+            "save_error": "Impossible d'enregistrer la configuration HTTP.",
+            "port_warning": "Les clients tels que les applications mobiles Home Assistant perdront leur connexion jusqu'à ce que vous mettiez à jour l'URL dans leurs paramètres. Si Home Assistant n'est pas confirmé joignable sur le nouveau port, la modification est annulée automatiquement après 5 minutes.",
+            "server_host_warning": "Laissez ce champ vide pour écouter sur toutes les interfaces. Si vous définissez des adresses spécifiques, Home Assistant n'est joignable que via celles-ci — l'attacher uniquement à une adresse inaccessible depuis les autres appareils (par exemple localhost) le rendra inaccessible depuis ces appareils.",
+            "invalid_host": "Saisissez une adresse IP ou un nom d'hôte valide.",
+            "invalid_network": "Saisissez une adresse IP ou un réseau valide.",
+            "invalid_port": "Saisissez un numéro de port compris entre 1 et 65535.",
+            "invalid_login_attempts_threshold": "Saisissez un nombre compris entre 1 et 1000.",
+            "running_default": "Votre configuration HTTP enregistrée n'a pas pu être appliquée ; Home Assistant fonctionne donc avec la configuration par défaut intégrée.",
+            "running_default_legacy_port": "Votre configuration HTTP enregistrée n'a pas pu être appliquée et le port par défaut n'était pas disponible ; Home Assistant fonctionne donc avec la configuration par défaut intégrée sur l'ancien port par défaut.",
+            "reverted_not_confirmed": "La dernière modification de la configuration HTTP n'a pas été confirmée à temps et a été annulée. Home Assistant fonctionne avec la configuration précédente.",
+            "reverted_failed": "La dernière modification de la configuration HTTP n'a pas pu être appliquée et a été annulée. Home Assistant fonctionne avec la configuration précédente. Raison : {error}",
             "reverted_action": "Examinez la modification",
+            "ssl_profile_modern_v6": "Moderne v6",
+            "ssl_profile_modern_v6_description": "TLS 1.3 uniquement. Recommandé pour la plupart des configurations. Les navigateurs et les applications le prennent en charge depuis environ 2018.",
+            "ssl_profile_intermediate_v6": "Intermédiaire v6",
+            "ssl_profile_intermediate_v6_description": "TLS 1.2 et versions ultérieures avec les chiffrements actuels. Choisissez ceci si des appareils ou applications plus anciens ne peuvent pas se connecter.",
+            "ssl_profile_modern_v4": "Moderne v4 (obsolète)",
+            "ssl_profile_modern_v4_description": "TLS 1.2 et versions ultérieures avec des chiffrements plus anciens, conformément aux directives Mozilla de 2016. Conservé pour les configurations existantes.",
+            "ssl_profile_intermediate_v4": "Intermédiaire v4 (obsolète)",
+            "ssl_profile_intermediate_v4_description": "TLS 1.2 et versions ultérieures avec des chiffrements hérités, conformément aux directives Mozilla de 2016. Conservé pour les configurations existantes.",
             "sections": {
+              "ssl": "SSL/TLS",
+              "reverse_proxy": "Proxy inverse",
+              "ip_banning": "Blocage d'adresses IP",
               "advanced": "Plus d'options"
+            },
+            "save_confirm": {
+              "title": "Redémarrage requis",
+              "text": "L'enregistrement redémarrera Home Assistant pour appliquer les nouveaux paramètres HTTP.",
+              "confirm": "Enregistrer et redémarrer"
+            },
+            "restart_address": {
+              "title": "Home Assistant redémarre",
+              "text": "L'adresse a changé. Une fois Home Assistant redémarré, vous pourrez y accéder à l'adresse suivante :",
+              "note": "Selon votre configuration réseau, cette adresse peut ne pas être joignable depuis cet appareil."
+            },
+            "fields": {
+              "server_port": "Port du serveur",
+              "server_host": "Adresses d'écoute",
+              "ssl_certificate": "Chemin du certificat SSL",
+              "ssl_key": "Chemin de la clé SSL",
+              "ssl_peer_certificate": "Chemin du certificat pair SSL",
+              "ssl_profile": "Profil SSL",
+              "cors_allowed_origins": "Origines autorisées pour CORS",
+              "use_x_forwarded_for": "Faire confiance à X-Forwarded-For",
+              "trusted_proxies": "Proxys de confiance",
+              "use_x_frame_options": "Envoyer X-Frame-Options",
+              "ip_ban_enabled": "Activer le blocage d'adresses IP",
+              "login_attempts_unlimited": "Tentatives de connexion illimitées",
+              "login_attempts_threshold": "Tentatives de connexion avant blocage"
+            },
+            "helpers": {
+              "server_port": "Le port sur lequel Home Assistant écoute. La valeur par défaut est {port}.",
+              "server_host": "Adresses IP ou noms d'hôte auxquels se lier. Laissez vide pour écouter sur toutes les interfaces.",
+              "ssl_certificate": "Chemin absolu vers votre certificat TLS (par exemple, /ssl/fullchain.pem).",
+              "ssl_key": "Chemin absolu vers votre clé privée TLS (par exemple, /ssl/privkey.pem).",
+              "ssl_peer_certificate": "Chemin absolu vers un certificat client que Home Assistant doit exiger pour les connexions sécurisées.",
+              "ssl_profile": "Profil TLS côté serveur de Mozilla, nommé d'après la version des directives qu'il suit.",
+              "cors_allowed_origins": "Origines pouvant effectuer des requêtes cross-origin. Incluez le schéma, par exemple https://example.com.",
+              "use_x_forwarded_for": "Faire confiance à l'en-tête X-Forwarded-For derrière un proxy inverse. Nécessite la liste des proxys de confiance ci-dessous.",
+              "trusted_proxies": "Adresses IP ou réseaux CIDR de proxy inverse autorisés à définir X-Forwarded-For. Utilisez une adresse réseau, pas un hôte.",
+              "use_x_frame_options": "Envoyer l'en-tête X-Frame-Options pour aider à prévenir le clickjacking.",
+              "ip_ban_enabled": "Bloquer automatiquement les adresses IP après plusieurs tentatives de connexion infructueuses. Les blocages d'adresses IP n'expirent pas automatiquement. Pour supprimer un blocage, supprimez l'adresse IP de ip_bans.yaml dans votre répertoire de configuration, puis redémarrez Home Assistant.",
+              "login_attempts_unlimited": "Ne jamais bloquer une adresse IP, quel que soit le nombre de tentatives de connexion infructueuses.",
+              "login_attempts_threshold": "Tentatives de connexion infructueuses avant le blocage d'une adresse IP."
             }
+          },
+          "network_adapter": "Adaptateur réseau",
+          "network_adapter_info": "Configurez les adaptateurs réseau que les intégrations utiliseront. Un redémarrage est nécessaire pour que ces paramètres prennent effet.",
+          "ip_information": "Informations IP",
+          "adapter": {
+            "auto_configure": "Configuration automatique",
+            "auto_configure_manual_hint": "Décochez pour sélectionner manuellement les adaptateurs réseau",
+            "detected": "Détecté",
+            "adapter": "Adaptateur"
           }
         },
         "lorawan": {
+          "devices": "Périphériques",
+          "all_connections": "Toutes les connexions",
           "overview": {
-            "connections": "Connexions"
+            "network": "Mon réseau",
+            "show_map": "Afficher la carte",
+            "connections": "Connexions",
+            "total_connections": "{count} {count,plural,one{connexion} many{connexions} other{connexions}}",
+            "devices_count": "{count} {count,plural,one{périphérique} many{périphériques} other{périphériques}}",
+            "view_devices": "Voir les périphériques",
+            "no_connections": "Aucune connexion LoRaWAN disponible.",
+            "load_error": "Impossible de charger les connexions LoRaWAN."
+          },
+          "title": "LoRaWAN",
+          "rssi": "RSSI",
+          "snr": "SNR",
+          "add_device": "Ajouter un périphérique",
+          "caption": "LoRaWAN",
+          "description": "Périphériques sur vos connexions LoRaWAN",
+          "topology": {
+            "title": "Réseau LoRaWAN",
+            "connection": "Connexion",
+            "gateway": "Passerelle",
+            "device": "Périphérique",
+            "unobserved": "Aucune passerelle observée",
+            "no_connections": "Aucune connexion LoRaWAN disponible.",
+            "load_error": "Impossible de charger le réseau LoRaWAN.",
+            "search": "Trouver un périphérique ou une passerelle"
+          },
+          "device": "Périphérique",
+          "connection": "Connexion",
+          "dev_eui": "DevEUI",
+          "application": "Application",
+          "last_uplink": "Dernier uplink",
+          "last_join": "Dernière connexion",
+          "last_status": "Dernier rapport d'état",
+          "battery": "Batterie",
+          "external_power": "Alimentation externe",
+          "downlink_margin": "Marge de downlink",
+          "gateways": "Passerelles du dernier uplink",
+          "gateway": "Passerelle",
+          "not_observed": "Non observé",
+          "no_devices": "Aucun périphérique LoRaWAN trouvé",
+          "search": "Rechercher des périphériques ou des connexions",
+          "device_info": "Informations LoRaWAN",
+          "add_device_dialog": {
+            "choose_connection": "Choisir une connexion",
+            "instructions": "Pour ajouter un périphérique à cette connexion, veuillez accéder à la console d'administration.",
+            "no_console": "Cette connexion ne fournit pas d'URL de console d'administration.",
+            "open_console": "Ouvrir la console d'administration"
+          },
+          "support": {
+            "missing_identity": "Le type de périphérique n'a pas pu être identifié.",
+            "integration_not_configured": "Configurez l'intégration du périphérique pour ajouter ce périphérique à Home Assistant.",
+            "unsupported_model": "Ce modèle de périphérique n'est pas pris en charge par une intégration configurée."
           }
         },
         "updates": {
@@ -8141,33 +8368,129 @@
         },
         "storage": {
           "caption": "Stockage",
-          "used_space": "Stockage",
-          "segments": {
-            "system": "Système",
-            "share": "Partager"
+          "datadisk": {
+            "title": "Déplacer le disque de données",
+            "description": "Vous utilisez actuellement '‘{current_path}’' comme disque de données. Le déplacement du disque de données entraînera le redémarrage de votre appareil et devrait prendre {time} minutes. Votre installation Home Assistant ne sera pas accessible pendant cette période. Ne déconnectez pas l'alimentation pendant le déplacement !",
+            "extra_information": "Taille : {size}, n° de série : {serial}",
+            "select_device": "Sélectionner un nouveau disque de données",
+            "no_devices_title": "Aucun stockage adapté trouvé",
+            "no_devices_text": "Aucun périphérique externe adapté n'a été trouvé. La capacité de stockage du disque de données externe doit être supérieure à celle du disque existant.",
+            "moving_desc": "Redémarrage et déplacement du disque de données. Veuillez patienter.",
+            "moving": "Déplacement du disque de données",
+            "loading_devices": "Chargement des périphériques",
+            "failed_to_move": "Échec du déplacement du disque de données",
+            "move": "Déplacer"
           },
+          "description": "{percent_used} utilisé - {free_space} libre",
+          "used_space": "Stockage",
+          "detailed_description": "{used} de {total} utilisé",
+          "loading_detailed": "Chargement des informations détaillées sur le stockage...",
+          "segments": {
+            "used": "Espace utilisé",
+            "free": "Espace libre",
+            "system": "Système",
+            "addons_data": "Données des add-ons",
+            "addons_config": "Configuration des add-ons",
+            "media": "Médias",
+            "share": "Partager",
+            "backup": "Sauvegardes",
+            "homeassistant": "Home Assistant",
+            "ssl": "SSL"
+          },
+          "lifetime": "Durée de vie",
+          "lifetime_description": "{lifetime} utilisé",
+          "lifetime_used_description": "L'usure du disque est affichée en pourcentage, d'après les indicateurs d'endurance signalés par l'appareil via SMART NVMe ou les champs d'estimation de durée de vie eMMC.",
+          "disk_metrics": "Métriques du disque",
+          "change_chart_type": "Changer le type de graphique",
           "network_mounts": {
+            "title": "Stockage supplémentaire",
+            "add_title": "Ajouter un stockage",
+            "update_title": "Mettre à jour le stockage",
+            "no_mounts": "Aucun stockage supplémentaire configuré",
+            "no_disks": "Aucun disque adapté trouvé. Connectez un disque doté d'un système de fichiers pris en charge, puis rouvrez cette boîte de dialogue.",
+            "documentation": "Documentation",
             "connect": "Se connecter",
             "update": "Mettre à jour",
             "mount_usage": {
+              "backup": "Sauvegarde",
+              "media": "Médias",
               "share": "Partager"
             },
             "options": {
               "name": {
-                "title": "Nom"
+                "title": "Nom",
+                "description": "Ce nom s'affichera dans l'interface utilisateur et sera également le nom du dossier créé sur votre système"
               },
               "usage": {
-                "title": "Utilisation"
+                "title": "Utilisation",
+                "description": "Ceci détermine l'usage prévu du partage"
               },
               "read_only": {
-                "title": "Lecture seule"
+                "title": "Lecture seule",
+                "description": "Home Assistant ne pourra pas écrire sur ce stockage. Le stockage de sauvegarde ne peut pas être en lecture seule"
               },
               "username": {
-                "title": "Nom d'utilisateur"
+                "title": "Nom d'utilisateur",
+                "description": "Il s'agit de votre nom d'utilisateur pour le partage Samba"
               },
               "password": {
-                "title": "Mot de passe"
+                "title": "Mot de passe",
+                "description": "Il s'agit de votre mot de passe pour le partage Samba"
+              },
+              "share": {
+                "title": "Partage distant",
+                "description": "Il s'agit du nom du partage que vous avez créé sur votre serveur de stockage"
+              },
+              "server": {
+                "title": "Serveur",
+                "description": "Il s'agit du nom de domaine (FQDN) ou de l'adresse IP du serveur de stockage auquel vous souhaitez vous connecter"
+              },
+              "default_backup_mount": {
+                "title": "Emplacement de sauvegarde par défaut",
+                "description": "Cet emplacement sera celui des sauvegardes par défaut"
+              },
+              "path": {
+                "title": "Chemin du partage distant",
+                "description": "Il s'agit du chemin du partage distant sur votre serveur de stockage"
+              },
+              "type": {
+                "title": "Type",
+                "description": "Ceci détermine le type de stockage que vous souhaitez ajouter"
+              },
+              "device": {
+                "title": "Disque",
+                "description": "Il s'agit du disque connecté à votre système que vous souhaitez utiliser"
+              },
+              "device_identity": {
+                "title": "Disque",
+                "description": "Il s'agit du disque avec lequel ce stockage a été configuré ; cela ne peut pas être modifié"
+              },
+              "version": {
+                "title": "Version Samba/Windows (CIFS)",
+                "description": "Ceci permet de choisir la version du protocole à utiliser"
               }
+            },
+            "not_supported": {
+              "title": "Le système d'exploitation ne prend pas en charge le stockage supplémentaire",
+              "supervised": "Le stockage supplémentaire n'est pas pris en charge sur cet hôte",
+              "os": "Pour utiliser un stockage supplémentaire, vous devez exécuter au moins Home Assistant OS {version}",
+              "navigate_to_updates": "Aller aux mises à jour"
+            },
+            "mount_type": {
+              "nfs": "Système de fichiers réseau (NFS)",
+              "cifs": "Samba/Windows (CIFS)",
+              "disk": "Disque local"
+            },
+            "cifs_versions": {
+              "auto": "Automatique (2.1+)",
+              "legacy": "Hérité ({version})"
+            },
+            "errors": {
+              "reload": "Impossible de recharger le montage {mount}",
+              "invalid_name": "Nom non valide : ne peut contenir que des caractères alphanumériques et des tirets bas"
+            },
+            "warnings": {
+              "not_recomeded_cifs_version": "La version CIFS sélectionnée n'est pas recommandée ; n'utilisez-la que si l'option automatique pose problème et que votre serveur ne prend pas en charge la version 2.1 ou ultérieure"
             }
           }
         },
@@ -8180,6 +8503,22 @@
           "hostname": "Nom d'hôte",
           "ip_address": "Adresse IP",
           "no_devices_found": "Aucune requête DHCP récente trouvée ; aucune découverte correspondante détectée"
+        },
+        "ai": {
+          "caption": "IA",
+          "description": "Configurez les suggestions d'IA, les préférences de tâches et le serveur du Model Context Protocol"
+        },
+        "system_health": {
+          "caption": "Intégrité du système",
+          "description": "État, métriques et temps de démarrage des intégrations",
+          "cpu_usage": "Utilisation du processeur",
+          "ram_usage": "Utilisation de la mémoire",
+          "core_stats": "Métriques principales",
+          "supervisor_stats": "Métriques du superviseur",
+          "integration_start_time": "Temps de démarrage des intégrations"
+        },
+        "system_dashboard": {
+          "restart_homeassistant": "Redémarrer Home Assistant"
         }
       },
       "app": {
@@ -8402,293 +8741,1022 @@
       "lovelace": {
         "strategy": {
           "areas": {
+            "sensors": "Capteurs",
+            "sensors_description": "Pour afficher les capteurs de température et d'humidité dans l'aperçu et dans la vue de la zone, ajoutez un capteur à cette zone et {edit_the_area} pour configurer les capteurs associés.",
+            "edit_the_area": "modifier la zone",
             "groups": {
-              "security": "Sécurité"
-            }
+              "lights": "Éclairages",
+              "covers": "Couvertures",
+              "climate": "Climatisation",
+              "media_players": "Lecteurs multimédia",
+              "security": "Sécurité",
+              "actions": "Actions",
+              "others": "Autres"
+            },
+            "other_areas": "Autres zones",
+            "areas": "Zones"
           },
           "home": {
             "summary_list": {
-              "alerts": "Alertes"
+              "alerts": "Alertes",
+              "media_players": "Lecteurs multimédia",
+              "other_devices": "Autres périphériques",
+              "weather": "Météo",
+              "maintenance": "Maintenance",
+              "energy": "Énergie d'aujourd'hui",
+              "persons": "Présence"
             },
-            "automations": "Automatisations"
+            "welcome_user": "Bonjour {user}",
+            "summaries": "Résumés",
+            "areas": "Zones",
+            "other_areas": "Autres zones",
+            "devices": "Périphériques",
+            "unnamed_device": "Périphérique sans nom",
+            "others": "Autres",
+            "scenes": "Scènes",
+            "automations": "Automatisations",
+            "favorites": "Favoris",
+            "welcome_title": "Aucun périphérique ici pour l'instant",
+            "welcome_content": "Ajoutez des éclairages, des interrupteurs, des capteurs ou d'autres périphériques domotiques pour commencer.",
+            "welcome_add_device": "Ajouter un nouveau périphérique",
+            "welcome_edit_areas": "Modifier les zones"
           },
           "light": {
+            "lights": "Éclairages",
+            "other_lights": "Autres lumières",
             "on": "Activé",
             "off": "Désactivée"
           },
           "security": {
+            "devices": "Appareils",
+            "other_devices": "Autres appareils",
+            "active_alerts": "Alertes actives",
             "activity": "Activité"
+          },
+          "original-states": {
+            "empty_state_title": "Bienvenue chez vous",
+            "empty_state_content": "Cette page vous permet de contrôler vos périphériques, mais il semble que vous n'ayez pas encore configuré de périphériques.",
+            "empty_state_action": "Aller à la page des intégrations"
+          },
+          "common_controls": {
+            "not_loaded": "L'intégration Prédiction d'utilisation n'est pas chargée.",
+            "no_data": "Cet espace se remplira bientôt des entités que vous utilisez le plus souvent, en fonction de votre activité."
+          },
+          "climate": {
+            "devices": "Appareils",
+            "other_devices": "Autres appareils"
+          },
+          "maintenance": {
+            "devices": "Appareils",
+            "other_devices": "Autres appareils"
+          },
+          "home_media_players": {
+            "media_players": "Lecteurs multimédia",
+            "other_media_players": "Autres lecteurs multimédia"
+          },
+          "home-other-devices": {
+            "helpers": "Utilitaires",
+            "entities": "Entités",
+            "assign_area": "Attribuer une zone",
+            "all_organized_title": "Tous les appareils sont organisés",
+            "all_organized_content": "Il ne reste aucun appareil non attribué. Tous les appareils sont organisés en zones."
+          },
+          "home-area": {
+            "no_devices_title": "C'est une toile vierge",
+            "no_devices_content": "Ajoutez vos lumières intelligentes, vos interrupteurs ou vos capteurs à cette zone pour commencer.",
+            "no_devices_add_device": "Ajouter un nouvel appareil",
+            "no_devices_assign_device": "Attribuer un appareil existant"
           }
         },
         "cards": {
+          "confirm_delete": "Voulez-vous vraiment supprimer cette carte ?",
+          "show_more_info": "Afficher plus d'informations",
           "todo-list": {
             "unchecked_items": "Actif",
+            "no_unchecked_items": "Vous n'avez aucune tâche !",
             "checked_items": "Terminé",
+            "no_status_items": "Aucun statut",
+            "clear_items": "Supprimer les éléments terminés",
             "add_item": "Ajouter un élément",
-            "today": "Aujourd'hui"
+            "today": "Aujourd'hui",
+            "reorder_items": "Réorganiser les éléments",
+            "exit_reorder_items": "Quitter le mode réorganisation",
+            "drag_and_drop": "Glisser-déposer",
+            "delete_item": "Supprimer l'élément",
+            "delete_confirm_title": "Supprimer les éléments terminés ?",
+            "delete_confirm_text": "{number} {number,plural,one{élément} many{éléments} other{éléments}} sera supprimé définitivement de la liste de tâches."
           },
           "map": {
+            "reset_focus": "Réinitialiser le focus",
+            "toggle_grouping": "Basculer le regroupement",
             "overview": {
+              "label": "Aperçu de la carte",
               "people": "Personnes",
+              "devices": "Appareils",
+              "zones": "Zones",
+              "me": "Moi",
               "activity": "Activité",
               "show_more": "Afficher plus",
-              "no_activity": "Aucune activité récente"
+              "no_activity": "Aucune activité récente",
+              "activity_unavailable": "Impossible de charger l'activité",
+              "entered": "Entré",
+              "left": "Sorti",
+              "people_in_zone": "{count,plural,=0{Aucune personne ici} one{{count} personne} many{{count} personnes} other{{count} personnes}}"
             }
           },
           "energy": {
             "loading": "Chargement…",
+            "no_data": "Aucune donnée à afficher. Il peut falloir jusqu'à 2 heures pour que de nouvelles données arrivent après la configuration de votre tableau de bord énergie.",
+            "no_data_period": "Aucune donnée pour cette période.",
             "energy_sources_table": {
-              "cost": "Coût"
+              "grid_total": "Total réseau",
+              "gas_total": "Total gaz",
+              "solar_total": "Total solaire",
+              "water_total": "Total eau",
+              "source": "Source",
+              "energy": "Énergie",
+              "cost": "Coût",
+              "previous_energy": "Énergie précédente",
+              "previous_cost": "Coût précédent",
+              "battery_total": "Total batterie",
+              "total_costs": "Coûts totaux",
+              "named_battery_charged": "{name} chargée",
+              "named_battery_discharged": "{name} déchargée",
+              "named_grid_imported": "{name} importée",
+              "named_grid_exported": "{name} exportée"
             },
             "energy_devices_detail_graph": {
+              "untracked_consumption": "Consommation non suivie",
+              "over_reported_consumption": "Consommation surévaluée",
+              "untracked": "non suivi",
               "other": "Autre"
+            },
+            "power_total_title": "Consommation d'énergie",
+            "energy_usage_graph": {
+              "total_consumed": "Total {num} kWh",
+              "total_usage": "{num} kWh",
+              "combined_from_grid": "Réseau",
+              "consumed_solar": "Solaire",
+              "consumed_battery": "Batterie",
+              "named_grid_consumed": "{name} consommé"
+            },
+            "energy_solar_graph": {
+              "production": "Production {name}",
+              "forecast": "Prévision {name}",
+              "total_produced": "Total produit {num} kWh"
+            },
+            "energy_gas_graph": {
+              "total_consumed": "Total {num} {unit}"
+            },
+            "solar_consumed_gauge": {
+              "card_indicates_solar_energy_used": "Cette carte indique quelle part de l'énergie solaire que vous avez produite a été utilisée par votre maison plutôt que d'être exportée vers le réseau.",
+              "card_indicates_solar_energy_used_charge_home_bat": "Si ce chiffre est généralement très faible, ce qui indique une production solaire excédentaire, vous pourriez envisager de charger une batterie domestique ou une voiture électrique à partir de vos panneaux solaires lors des périodes de forte production solaire.",
+              "self_consumed_solar_energy": "Énergie solaire autoconsommée",
+              "not_produced_solar_energy": "Vous n'avez produit aucune énergie solaire",
+              "self_consumed_solar_could_not_calc": "L'énergie solaire autoconsommée n'a pas pu être calculée"
+            },
+            "self_sufficiency_gauge": {
+              "card_indicates_self_sufficiency_quota": "Cette carte indique quelle part de l'électricité consommée par votre maison provenait de sources sur site (comme les panneaux solaires ou les batteries).",
+              "self_sufficiency_quota": "Autonomie",
+              "self_sufficiency_could_not_calc": "L'autonomie n'a pas pu être calculée"
+            },
+            "grid_neutrality_gauge": {
+              "energy_dependency": "Cette carte indique votre utilisation d'énergie du réseau.",
+              "color_explain": "Si l'aiguille se trouve dans la zone violette, vous avez exporté plus d'énergie vers le réseau que vous n'en avez importée depuis celui-ci. Si elle se trouve dans la zone bleue, vous avez importé plus d'énergie du réseau que vous n'en avez exportée.",
+              "net_returned_grid": "Net exporté vers le réseau",
+              "net_consumed_grid": "Net importé depuis le réseau",
+              "grid_neutrality_not_calculated": "La neutralité du réseau n'a pas pu être calculée"
+            },
+            "grid_balance": {
+              "title": "Bilan énergétique du réseau",
+              "imported": "Énergie totale importée : {value} kWh",
+              "exported": "Énergie totale exportée : {value} kWh",
+              "net_import": "Énergie nette importée : {value} kWh",
+              "net_export": "Énergie nette exportée : {value} kWh"
+            },
+            "energy_distribution": {
+              "title_today": "Répartition de l'énergie aujourd'hui",
+              "grid": "Réseau",
+              "gas": "Gaz",
+              "water": "Eau",
+              "solar": "Solaire",
+              "low_carbon": "Faible teneur en carbone",
+              "battery": "Batterie",
+              "go_to_energy_dashboard": "Accéder au tableau de bord énergie"
+            },
+            "energy_devices_graph": {
+              "energy_usage": "Énergie",
+              "previous_energy_usage": "Énergie précédente",
+              "total_energy_usage": "Total",
+              "change_chart_type": "Changer le type de graphique",
+              "untracked_consumption": "Consommation non suivie",
+              "untracked": "non suivi"
+            },
+            "carbon_consumed_gauge": {
+              "card_indicates_energy_used": "Cette carte indique quelle part de l'électricité consommée par votre maison a été générée à l'aide de combustibles non fossiles comme le solaire, l'éolien et le nucléaire. Plus le chiffre est élevé, mieux c'est !",
+              "low_carbon_energy_consumed": "Électricité à faible teneur en carbone consommée",
+              "low_carbon_energy_not_calculated": "L'électricité à faible teneur en carbone consommée n'a pas pu être calculée"
+            },
+            "power_graph": {
+              "grid": "Réseau",
+              "solar": "Solaire",
+              "battery": "Batterie",
+              "usage": "Consommation"
+            },
+            "energy_compare": {
+              "info": "Vous comparez la période {start} avec la période {end}",
+              "compare_previous_year": "Comparer avec l'année précédente",
+              "compare_previous_period": "Comparer avec la période précédente",
+              "compare_preview": "Aperçu de la carte"
             }
+          },
+          "actions": {
+            "action_confirmation": "Voulez-vous vraiment exécuter l'action '‘{action}’' ?",
+            "no_entity_more_info": "Aucune entité fournie pour la boîte de dialogue des informations complémentaires",
+            "no_entity_toggle": "Aucune entité fournie pour basculer",
+            "no_navigation_path": "Aucun chemin de navigation spécifié",
+            "no_url": "Aucune URL à ouvrir spécifiée",
+            "no_action": "Aucune action à exécuter spécifiée"
+          },
+          "entities": {
+            "never_triggered": "Jamais déclenché"
+          },
+          "picture-elements": {
+            "hold": "Maintenir :",
+            "tap": "Appuyer :",
+            "navigate_to": "Aller à {location}",
+            "url": "Ouvrir une fenêtre vers {url_path}",
+            "toggle": "Basculer {name}",
+            "perform_action": "Exécuter l'action {name}",
+            "more_info": "Afficher plus d'infos : {name}"
+          },
+          "iframe": {
+            "error_secure_context": "Impossible de charger les iframes pointant vers des sites web utilisant {target_protocol} si Home Assistant est servi via {context_protocol}."
+          },
+          "recovery-mode": {
+            "header": "Mode de récupération activé",
+            "description": "Home Assistant a rencontré un problème lors du chargement de votre configuration et fonctionne désormais en mode de récupération. Consultez le journal d'erreurs pour voir ce qui n'a pas fonctionné."
+          },
+          "starting": {
+            "description": "Home Assistant démarre, veuillez patienter…"
+          },
+          "distribution": {
+            "no_entities": "Aucune entité spécifiée",
+            "domain_mismatch": "Toutes les entités doivent provenir du même domaine. Trouvé : {domains}",
+            "device_class_mismatch": "Toutes les entités doivent avoir la même classe d'appareil. Trouvé : {classes}",
+            "no_data": "Aucune donnée à afficher. Toutes les entités sont masquées ou ont des valeurs nulles.",
+            "add_entities": "Ajouter des entités à afficher dans le graphique de répartition"
+          },
+          "heading": {
+            "default_heading": "Cuisine"
           }
         },
         "unused_entities": {
-          "state_icon": "État"
+          "title": "Entités non utilisées",
+          "available_entities": "Voici les entités dont vous disposez, mais qui ne figurent pas encore sur votre tableau de bord.",
+          "select_to_add": "Sélectionnez les entités que vous souhaitez ajouter à une carte, puis appuyez sur le bouton Ajouter une carte.",
+          "state_icon": "État",
+          "entity": "Entité",
+          "entity_id": "ID de l'entité",
+          "domain": "Domaine",
+          "last_changed": "Dernière modification",
+          "search": "Rechercher des entités",
+          "no_data": "Aucune entité non utilisée trouvée"
         },
         "menu": {
+          "configure_ui": "Modifier le tableau de bord",
           "help": "Aide",
+          "search_entities": "Rechercher des entités",
+          "assist": "Assistance",
+          "assist_tooltip": "Assistance",
+          "search_home_assistant": "Rechercher Home Assistant",
+          "reload_resources": "Recharger les ressources",
           "exit_edit_mode": "Terminé",
           "close": "Fermer",
-          "create_automation": "Créer une automatisation"
+          "add": "Ajouter à Home Assistant",
+          "add_device": "Ajouter un appareil",
+          "create_automation": "Créer une automatisation",
+          "create_area": "Créer une zone",
+          "create_area_success": "Zone créée",
+          "create_area_action": "Voir la zone",
+          "add_person_success": "Personne ajoutée",
+          "add_person_action": "Voir les personnes",
+          "add_person": "Ajouter une personne",
+          "edit_overview": "Modifier le aperçu",
+          "edit_area": "Modifier la zone"
         },
         "editor": {
+          "select_dashboard": {
+            "error_title": "Erreur lors de la récupération des tableaux de bord",
+            "error_text": "Échec de la récupération des tableaux de bord. Veuillez réessayer.",
+            "header": "Choisir un tableau de bord",
+            "cannot_move_to_strategy": "La vue ne peut pas être déplacée car le tableau de bord sélectionné est généré automatiquement.",
+            "get_config_failed": "Échec du chargement de la configuration du tableau de bord sélectionné.",
+            "move_failed": "Échec du déplacement de la vue vers le nouveau tableau de bord. Veuillez réessayer.",
+            "revert_failed": "Échec du déplacement de la vue vers le nouveau tableau de bord ; vos tableaux de bord sont dans un état inconnu. Veuillez recharger la page et vérifier que tout est en place.",
+            "success": "Vue déplacée avec succès"
+          },
+          "header": "Modifier l'interface utilisateur",
+          "yaml_unsupported": "La modification de l'interface utilisateur n'est pas disponible en mode YAML.",
+          "undo_redo_failed_to_apply_changes": "Impossible d'appliquer les modifications : {error}",
           "common": {
             "edit": "Modifier",
             "clear": "Effacer",
             "add": "Ajouter",
             "none": "Aucun"
           },
+          "menu": {
+            "open": "Ouvrir le menu du tableau de bord",
+            "raw_editor": "Éditeur de configuration brute",
+            "manage_dashboards": "Gérer les tableaux de bord",
+            "manage_resources": "Gérer les ressources"
+          },
           "raw_editor": {
+            "header": "Modifier la configuration",
             "save": "Enregistrer",
             "unsaved_changes": "Modifications non enregistrées",
             "saved": "Enregistré",
-            "reload": "Recharger"
+            "reload": "Recharger",
+            "confirm_reset_config_title": "Réinitialiser la configuration du tableau de bord ?",
+            "confirm_reset_config_text": "Votre tableau de bord sera réinitialisé à un état vide. Vous pourrez repartir de zéro et construire votre tableau de bord depuis le début.",
+            "confirm_unsaved_changes": "Vous avez des modifications non enregistrées. Êtes-vous sûr de vouloir quitter ?",
+            "confirm_unsaved_comments": "Votre configuration pourrait contenir des commentaires ; ceux-ci ne seront pas enregistrés. Souhaitez-vous continuer ?",
+            "error_invalid_config": "Votre configuration n'est pas valide : {error}",
+            "error_save_yaml": "Impossible d'enregistrer le YAML : {error}",
+            "resources_moved": "Les ressources ne doivent plus être ajoutées à la configuration du tableau de bord, mais peuvent l'être dans le panneau de configuration du tableau de bord."
           },
           "edit_lovelace": {
+            "header": "Titre de votre tableau de bord",
+            "explanation": "Ce titre s'affiche au-dessus de toutes vos vues sur le tableau de bord.",
+            "edit_title": "Modifier le titre",
             "title": "Titre"
           },
           "edit_view": {
+            "header": "Configuration de la vue",
+            "header_name": "Configuration de la vue {name}",
+            "add": "Ajouter une vue",
+            "edit": "Modifier la vue",
+            "delete": "Supprimer la vue",
+            "move_left": "Déplacer la vue vers la gauche",
+            "move_right": "Déplacer la vue vers la droite",
             "tab_settings": "Paramètres",
+            "tab_background": "Arrière-plan",
             "tab_visibility": "Visibilité",
             "type": "Mise en page",
+            "convert_view": "Convertir",
+            "convert_view_title": "Convertir la disposition de la vue",
+            "convert_view_text": "Une nouvelle vue utilisant des sections sera créée. Cette vue actuelle restera inchangée. Toutes vos cartes seront importées afin que vous puissiez les réorganiser librement.",
             "convert_view_action": "Créer",
             "background": {
+              "settings": "Paramètres d'arrière-plan",
+              "image": "Image d'arrière-plan",
+              "opacity": "Opacité de l'arrière-plan",
               "attachment": {
+                "name": "Attachement de l'arrière-plan",
                 "options": {
+                  "scroll": "Défilement",
                   "fixed": "Corrigé"
                 }
+              },
+              "size": {
+                "name": "Taille de l'arrière-plan",
+                "options": {
+                  "auto": "Original",
+                  "cover": "Remplir la vue",
+                  "contain": "Adapter à la vue"
+                }
+              },
+              "alignment": {
+                "name": "Alignement de l'arrière-plan",
+                "options": {
+                  "top left": "Haut à gauche",
+                  "top center": "Haut au centre",
+                  "top right": "Haut à droite",
+                  "center left": "Centre à gauche",
+                  "center": "Centre",
+                  "center right": "Centre à droite",
+                  "bottom left": "Bas à gauche",
+                  "bottom center": "Bas au centre",
+                  "bottom right": "Bas à droite"
+                }
+              },
+              "repeat": {
+                "name": "Répétition de l'arrière-plan",
+                "options": {
+                  "repeat": "Répéter (tuile)",
+                  "no-repeat": "Sans répétition"
+                }
               }
+            },
+            "card_to_section_convert": "Convertir votre vue en vue par sections.",
+            "section_to_card_not_supported": "Vous ne pouvez pas convertir votre vue par sections en un autre type. Si vous souhaitez utiliser un autre type de vue, commencez depuis zéro avec une nouvelle vue.",
+            "show_icon_and_title": "Afficher l'icône et le titre",
+            "subview": "Sous-vue",
+            "max_columns": "Nombre maximal de colonnes de sections",
+            "section_specifics": "Paramètres spécifiques aux vues par sections",
+            "dense_section_placement": "Placement dense des sections",
+            "dense_section_placement_helper": "Tentera de combler les espaces vides avec des sections adaptées à l'espace. Cela peut rendre le placement des sections moins prévisible.",
+            "top_margin": "Ajouter de l'espace supplémentaire en haut",
+            "top_margin_helper": "Permet de révéler davantage de l'arrière-plan",
+            "show_icon_and_title_helper": "Afficher à la fois l'icône et le titre texte.",
+            "subview_helper": "Les sous-vues n'apparaissent pas dans les onglets et disposent d'un bouton Retour.",
+            "path_helper": "Cette valeur fera partie du chemin URL permettant d'ouvrir cette vue.",
+            "edit_ui": "Modifier dans l'éditeur visuel",
+            "edit_yaml": "Modifier en YAML",
+            "saving_failed": "Échec de la sauvegarde",
+            "error_same_url": "Vous ne pouvez pas enregistrer une vue ayant la même URL qu'une autre vue existante.",
+            "error_invalid_path": "L'URL contient des caractères non valides ou réservés. Veuillez saisir uniquement une chaîne simple pour le chemin de cette vue.",
+            "error_number": "L'URL ne doit pas être un nombre.",
+            "move_to_dashboard": "Déplacer vers le tableau de bord",
+            "move_to_view": "Déplacer vers la vue",
+            "visibility": {
+              "select_users": "Sélectionner les utilisateurs qui doivent voir cette vue dans la navigation"
+            },
+            "types": {
+              "sections": "Sections (par défaut)",
+              "masonry": "Maçonnerie",
+              "sidebar": "Barre latérale",
+              "panel": "Panneau (carte unique)"
             }
           },
           "edit_view_header": {
+            "add_title": "Ajouter un titre",
+            "header": "Paramètres de l'en-tête",
+            "default_title": "# Bonjour {user}\nAjoutez votre texte ici ; les variables de modèle sont prises en charge ✨",
             "settings": {
               "layout": "Mise en page",
+              "badges_position": "Position des badges",
               "badges_position_options": {
-                "top": "Vue du dessus"
+                "top": "Vue du dessus",
+                "bottom": "En bas"
+              },
+              "badges_wrap": "Comportement des badges",
+              "layout_options": {
+                "responsive": "Adaptatif",
+                "responsive_description": "Empilé sur mobile",
+                "start": "Aligné à gauche",
+                "start_description": "Toujours empilé",
+                "start_rtl": "Aligné à droite",
+                "center": "Centré",
+                "center_description": "Toujours empilé"
+              },
+              "badges_wrap_options": {
+                "wrap": "Retour à la ligne",
+                "scroll": "Défilement",
+                "scroll_description": "Adapté aux écrans tactiles"
               }
             }
           },
           "edit_card": {
+            "header": "Configuration de la carte",
+            "typed_header": "{type} configuration de la carte",
+            "pick_card": "Ajouter au tableau de bord",
+            "pick_card_title": "Quelle carte souhaitez-vous ajouter à {name} ?",
+            "toggle_editor": "Basculer l'éditeur",
             "unsaved_changes": "Vous avez des modifications non enregistrées",
+            "confirm_cancel": "Êtes-vous sûr de vouloir annuler ?",
+            "show_visual_editor": "Afficher l'éditeur visuel",
+            "show_code_editor": "Afficher l'éditeur de code",
+            "add": "Ajouter une carte",
             "edit": "Modifier",
+            "edit_label": "Modifier la carte",
             "clear": "Effacer",
             "delete": "Supprimer",
             "copy": "Copier",
+            "cut": "Couper",
             "duplicate": "Doublon",
+            "move": "Déplacer vers la vue",
+            "move_before": "Déplacer la carte avant",
+            "move_after": "Déplacer la carte après",
+            "change_position": "Changer la position de la carte",
+            "decrease_position": "Diminuer la position de la carte",
+            "increase_position": "Augmenter la position de la carte",
             "options": "Plus d'options",
+            "search_cards": "Rechercher des cartes",
             "tab_config": "Configuration",
             "tab_visibility": "Visibilité",
-            "tab_layout": "Mise en page"
+            "tab_layout": "Mise en page",
+            "paste_condition": "Condition de collage",
+            "layout": {
+              "full_width": "Largeur pleine",
+              "full_width_helper": "Occupe toute la largeur de la section, quelle que soit sa taille",
+              "auto_height": "Hauteur automatique",
+              "auto_height_helper": "Ajuste la hauteur de la carte en fonction de son contenu",
+              "precise_mode": "Mode précis",
+              "precise_mode_helper": "Modifier la largeur de la carte avec plus de précision",
+              "no_grid_support": "Cette carte ne prend pas encore entièrement en charge le redimensionnement et peut ne pas s'afficher correctement avec des tailles personnalisées."
+            }
           },
           "select_view": {
+            "header": "Choisir une vue",
             "dashboard_label": "Tableau de bord",
-            "views_label": "Afficher"
+            "views_label": "Afficher",
+            "no_config": "Aucune configuration trouvée.",
+            "no_views": "Aucune vue dans ce tableau de bord.",
+            "strategy_type": "stratégie"
           },
           "error_section": {
             "title": "Erreur"
           },
           "edit_section": {
+            "header": "Modifier la section",
+            "tab_strategy": "Configuration",
+            "tab_appearance": "Apparence",
             "settings": {
+              "column_span": "Largeur",
+              "column_span_helper": "Les sections plus grandes seront réduites pour tenir sur l'écran (par exemple, sur les appareils mobiles).",
+              "background": "Options d'arrière-plan",
+              "background_enabled": "Arrière-plan",
+              "background_enabled_helper": "Afficher un arrière-plan coloré derrière la section",
+              "background_color": "Couleur",
               "background_color_default": "Par défaut",
-              "theme": "Thème"
+              "background_opacity": "Opacité",
+              "theme": "Thème",
+              "theme_helper": "Appliquer un thème spécifique à cette section, en remplaçant le thème de la vue"
             }
           },
           "save_config": {
-            "close": "Fermer"
+            "header": "Prenez le contrôle de votre tableau de bord",
+            "para": "Ce tableau de bord est actuellement maintenu par Home Assistant. Il est mis à jour automatiquement lorsque de nouvelles entités ou de nouveaux composants de tableau de bord deviennent disponibles. Si vous prenez le contrôle, ce tableau de bord ne sera plus mis à jour automatiquement. Vous pouvez toujours créer un nouveau tableau de bord dans les paramètres pour expérimenter.",
+            "para_sure": "Êtes-vous sûr de vouloir prendre le contrôle de votre interface utilisateur ?",
+            "yaml_mode": "Vous utilisez le mode YAML pour ce tableau de bord, ce qui signifie que vous ne pouvez pas modifier la configuration de votre tableau de bord depuis l'interface utilisateur. Si vous souhaitez gérer ce tableau de bord depuis l'interface utilisateur, supprimez 'mode: yaml' de la configuration de votre tableau de bord dans 'configuration.yaml'.",
+            "yaml_control": "Pour prendre le contrôle en mode YAML, créez un fichier YAML portant le nom que vous avez spécifié dans votre configuration pour ce tableau de bord, ou le nom par défaut 'ui-lovelace.yaml'.",
+            "yaml_config": "Pour vous aider à commencer, voici la configuration actuelle de ce tableau de bord :",
+            "empty_config": "Commencer avec un tableau de bord vide",
+            "close": "Fermer",
+            "save": "Prendre le contrôle"
           },
           "action-editor": {
+            "navigation_path": "Chemin de navigation",
+            "url_path": "Chemin URL",
+            "start_listening": "Commencer l'écoute",
+            "pipeline_id": "Assistant",
             "actions": {
               "default_action": "Par défaut",
+              "perform-action": "Exécuter une action",
+              "more-info": "Plus d'informations",
+              "toggle": "Basculer",
               "navigate": "Naviguer",
+              "assist": "Assister",
               "url": "URL",
               "none": "Rien"
             }
           },
           "condition-editor": {
+            "add": "Ajouter une condition",
             "condition": {
               "screen": {
+                "label": "Écran",
+                "breakpoints": "Tailles d'écran",
                 "breakpoints_list": {
+                  "mobile": "Mobile",
                   "tablet": "Tablette",
-                  "desktop": "Ordinateur de bureau"
-                }
+                  "desktop": "Ordinateur de bureau",
+                  "wide": "Large"
+                },
+                "min": "min : {size} px"
               },
               "time": {
-                "label": "Heure"
+                "label": "Heure",
+                "after": "Après",
+                "before": "Avant",
+                "weekdays": "Jours de la semaine"
               },
               "location": {
-                "label": "Emplacement"
+                "label": "Emplacement",
+                "migrated": "Cette condition utilisait des noms de zones et s'affiche désormais avec des zones à la place. Elle correspond de la même manière qu'auparavant. Les zones introuvables sont conservées et marquées comme non trouvées. Le nouveau format est enregistré lorsque vous modifiez cette condition.",
+                "target": "Zones",
+                "target_helper": "Cette condition sera vraie si l'entité personne de l'utilisateur qui consulte ce tableau de bord se trouve dans l'une des zones sélectionnées, ou dans une zone portant les étiquettes, les zones ou les étages sélectionnés. Indiquez les ensembles de correspondance dont les zones comptent.",
+                "match_mode": "Correspondance",
+                "passive_zones": "{zones} {count,plural,one{est une zone passive, donc ne correspond jamais} many{sont des zones passives, donc ne correspondent jamais} other{sont des zones passives, donc ne correspondent jamais}}. Les zones passives ne deviennent jamais l'état d'une personne.",
+                "away": "Absent",
+                "away_helper": "Cette condition sera également vraie si l'entité personne de l'utilisateur qui consulte ce tableau de bord est absente. Les zones passives ne modifient pas cela ; ainsi, une personne qui se trouve uniquement dans des zones passives est absente.",
+                "match_mode_options": {
+                  "any_zone": {
+                    "label": "Toute zone où ils se trouvent",
+                    "description": "Vrai lorsque la personne se trouve dans l'une de ces zones, même si une autre zone est affichée comme son état. Inclut les zones passives."
+                  },
+                  "active_zone": {
+                    "label": "Zone affichée comme leur état",
+                    "description": "Vrai uniquement lorsque l'une de ces zones est affichée comme l'état de la personne. Les zones passives ne correspondent jamais."
+                  }
+                }
               },
               "user": {
                 "label": "Utilisateur"
               },
               "template": {
                 "label": "Modèle"
+              },
+              "view_columns": {
+                "label": "Nombre de colonnes",
+                "min": "Minimum",
+                "max": "Maximum",
+                "unit": "colonnes"
+              },
+              "numeric_state": {
+                "label": "État numérique de l'entité",
+                "above": "Au-dessus",
+                "below": "En dessous"
+              },
+              "state": {
+                "label": "État de l'entité",
+                "attribute": "Attribut (facultatif)",
+                "current_entity": "Entité actuelle",
+                "state_equal": "L'état est égal à",
+                "state_not_equal": "L'état n'est pas égal à"
+              },
+              "or": {
+                "label": "Ou"
+              },
+              "not": {
+                "label": "Non"
+              },
+              "and": {
+                "label": "Et"
+              },
+              "sun": {
+                "label": "Soleil"
+              },
+              "zone": {
+                "label": "Zone"
+              },
+              "device": {
+                "label": "Appareil"
+              }
+            },
+            "visibility_status": {
+              "visible": {
+                "headline": "Visibilité actuelle : visible",
+                "supporting": "Toutes les conditions de visibilité sont remplies",
+                "supporting_empty": "Aucune condition de visibilité n'est définie"
+              },
+              "hidden": {
+                "headline": "Visibilité actuelle : masquée",
+                "supporting": "Toutes les conditions de visibilité ne sont pas remplies"
+              },
+              "unknown": {
+                "headline": "Visibilité actuelle : inconnue",
+                "supporting": "En attente du résultat d'une ou plusieurs conditions"
+              },
+              "invalid": {
+                "headline": "Configuration invalide",
+                "supporting": "Une ou plusieurs conditions ont une configuration invalide"
               }
             }
           },
           "card": {
             "entities": {
+              "name": "Entités",
+              "show_header_toggle": "Afficher le commutateur d'en-tête",
+              "toggle": "Basculer les entités.",
+              "description": "Cette carte est le type de carte le plus courant. Elle regroupe les éléments en listes.",
+              "special_row": "Ligne spéciale",
+              "edit_special_row": "Consultez les détails de cette ligne en appuyant sur le bouton Modifier",
+              "entity_row_editor": "Éditeur de ligne d'entité",
               "secondary_info_values": {
+                "none": "Aucune info secondaire",
+                "entity-id": "ID d'entité",
+                "last-changed": "Dernière modification",
+                "last-triggered": "Dernière activation",
+                "position": "Position",
+                "tilt-position": "Position d'inclinaison",
+                "brightness": "Luminosité",
                 "last-updated": "Dernière mise à jour",
                 "state": "État",
                 "area": "Zone"
               },
               "entity_row": {
+                "divider": "Séparateur",
+                "call-service": "Exécuter l'action",
+                "perform-action": "Exécuter l'action",
+                "section": "Section",
+                "weblink": "Lien web",
+                "attribute": "Attribut",
+                "buttons": "Boutons",
+                "conditional": "Conditionnel",
+                "cast": "Diffusion",
                 "button": "Bouton"
               }
             },
             "area": {
-              "name": "Zone"
+              "name": "Zone",
+              "alert_classes": "Classes d'alerte",
+              "alert_classes_helper": "En mode compact, seul le premier sera affiché. Classez les alertes par priorité.",
+              "sensor_classes": "Classes de capteurs",
+              "sum": "somme",
+              "median": "médiane",
+              "description": "Cette carte affiche automatiquement les entités d'une zone spécifique.",
+              "display_type": "Type d'affichage",
+              "image_tap_action": "Comportement au tap sur l'image",
+              "display_type_options": {
+                "compact": "Compact",
+                "icon": "Icône de zone",
+                "picture": "Image de zone",
+                "camera": "Flux caméra"
+              }
             },
             "calendar": {
               "name": "Calendrier",
+              "description": "Cette carte affiche un calendrier incluant les vues jour, semaine et liste.",
+              "initial_view": "Vue initiale",
+              "calendar_entities": "Entités de calendrier",
               "views": {
+                "dayGridMonth": "Mois",
                 "dayGridWeek": "Semaine",
-                "dayGridDay": "Jour"
+                "dayGridDay": "Jour",
+                "listWeek": "Liste (7 jours)"
               },
+              "show_add_event": "Afficher le bouton Ajouter un événement",
+              "add_event_style": "Style du bouton Ajouter un événement",
+              "add_event_size": "Taille du bouton Ajouter un événement",
               "add_event": {
                 "size": {
                   "s": "Petit",
                   "m": "Moyen",
                   "l": "Grand"
+                },
+                "style": {
+                  "header": "En-tête",
+                  "below": "En dessous",
+                  "on_top": "Au-dessus"
                 }
               }
             },
             "conditional": {
-              "card": "Carte"
+              "name": "Conditionnel",
+              "description": "Cette carte affiche une autre carte en fonction des états des entités.",
+              "conditions": "Conditions",
+              "card": "Carte",
+              "change_type": "Type de modification"
             },
             "config": {
+              "required": "Obligatoire",
               "optional": "Optionnel"
             },
             "empty_state": {
+              "name": "État vide",
+              "description": "Cette carte affiche un message centré avec une icône et des boutons d'action facultatifs.",
+              "style": "Style",
               "content": "Contenu",
               "style_options": {
-                "card": "Carte"
-              }
+                "card": "Carte",
+                "content-only": "Contenu uniquement"
+              },
+              "buttons": "Boutons"
             },
             "button": {
-              "name": "Bouton"
+              "name": "Bouton",
+              "description": "Cette carte vous permet d'ajouter des boutons pour exécuter des tâches.",
+              "default_action_help": "La valeur par défaut dépend des capacités de l'entité : soit l'entité sera basculée, soit la boîte de dialogue Plus d'informations s'affichera."
             },
             "glance": {
-              "columns": "Colonnes"
+              "name": "Aperçu",
+              "columns": "Colonnes",
+              "description": "Cette carte est utile pour regrouper plusieurs capteurs dans un aperçu compact."
             },
             "grid": {
+              "name": "Grille",
+              "description": "Cette carte vous permet d'afficher plusieurs cartes dans une grille.",
               "title": "Titre",
-              "columns": "Colonnes"
+              "columns": "Colonnes",
+              "square": "Afficher les cartes sous forme de carrés"
             },
             "logbook": {
               "name": "Activité",
+              "description": "Cette carte affiche une liste d'événements pour les entités.",
+              "state_filter": "Filtre d'état",
+              "name_detail": "Détail du nom",
               "name_detail_options": {
                 "auto": "Automatique",
-                "none": "Aucun"
+                "none": "Aucun",
+                "entity": "Entité",
+                "device": "Appareil ▸ Entité",
+                "area": "Zone ▸ Appareil ▸ Entité"
               }
             },
             "energy-date-selection": {
+              "name": "Sélecteur de date d'énergie",
+              "description": "Cette carte vous permet de choisir les données à afficher sur les graphiques statistiques liés et sur les autres cartes d'énergie.",
+              "disable_compare": "Désactiver la comparaison des données",
+              "vertical_opening_direction": "Direction d'ouverture verticale",
               "vertical_opening_directions": {
                 "auto": "Automatique",
                 "up": "Actif",
                 "down": "Inactif"
               },
+              "opening_direction": "Direction d'ouverture horizontale",
               "opening_directions": {
-                "auto": "Automatique"
+                "auto": "Automatique",
+                "right": "Droite",
+                "left": "Gauche",
+                "center": "Centre"
               }
             },
             "energy-sankey": {
+              "name": "Graphique Sankey de l'énergie électrique",
+              "description": "Cette carte montre la répartition de l'énergie dans votre maison au moyen d'un graphique Sankey.",
+              "group_by_floor": "Regrouper par étage",
+              "group_by_area": "Regrouper par zone",
+              "max_devices": "Nombre maximal d'appareils par parent",
+              "max_devices_description": "Les appareils au-delà de cette limite sont regroupés dans un nœud « Autre », en commençant par les plus petits. La limite s'applique par appareil parent, et non par étage ou par zone. Par défaut : 20.",
+              "show_values": "Afficher les valeurs",
+              "layout": "Direction du graphique",
               "layout_directions": {
-                "auto": "Automatique"
+                "auto": "Automatique",
+                "vertical": "Verticale",
+                "horizontal": "Horizontale"
               }
             },
             "statistics-graph": {
+              "name": "Graphique statistique",
+              "description": "Cette carte vous permet d'afficher un graphique des statistiques pour chacune des entités listées.",
               "period": "Période",
               "unit": "Unitaire",
+              "stat_types": "Afficher les types de statistiques",
               "stat_type_labels": {
+                "mean": "Moyenne",
+                "min": "Min",
+                "max": "Max",
                 "state": "État",
+                "sum": "Somme",
                 "change": "Modifier"
               },
+              "chart_type": "Type de graphique",
               "chart_type_labels": {
-                "line": "Ligne"
+                "line": "Ligne",
+                "line-stack": "Courbe empilée",
+                "bar": "Histogramme",
+                "bar-stack": "Histogramme empilé"
               },
               "periods": {
                 "auto": "Automatique",
+                "5minute": "5 minutes",
                 "hour": "Heure",
                 "day": "Jour",
-                "week": "Semaine"
-              }
+                "week": "Semaine",
+                "month": "Mois",
+                "year": "Année"
+              },
+              "pick_statistic": "Ajouter une statistique",
+              "picked_statistic": "Statistique",
+              "hide_legend": "Masquer la légende",
+              "expand_legend": "Légende développée",
+              "logarithmic_scale": "Échelle logarithmique",
+              "min_y_axis": "Minimum de l'axe Y",
+              "max_y_axis": "Maximum de l'axe Y",
+              "fit_y_data": "Ajuster les limites de l'axe Y pour inclure les données"
             },
             "statistic": {
+              "name": "Statistique",
+              "description": "Cette carte vous permet d'afficher une valeur statistique d'une entité sur une période donnée.",
               "period": "Période",
+              "stat_types": "Afficher la statistique",
               "stat_type_labels": {
+                "mean": "Moyenne",
+                "min": "Min",
+                "max": "Max",
                 "change": "Modifier"
               },
               "periods": {
                 "today": "Aujourd'hui",
                 "yesterday": "Hier",
                 "this_week": "Cette semaine",
+                "last_week": "Semaine dernière",
+                "this_month": "Ce mois-ci",
                 "last_month": "Le mois dernier",
+                "this_year": "Cette année",
                 "last_year": "L'année dernière"
               }
             },
             "light": {
-              "name": "Clair"
+              "name": "Clair",
+              "description": "Cette carte vous permet de modifier la luminosité d'un éclairage."
             },
             "generic": {
+              "alt_text": "Texte alternatif",
+              "aspect_ratio": "Ratio d'aspect",
+              "aspect_ratio_ignored": "Será ignoré car la carte est redimensionnée.",
+              "attribute": "Attribut",
+              "camera_image": "Entité caméra",
+              "image_entity": "Entité image",
+              "show_entity_picture": "Afficher l'image de l'entité",
+              "show_entity_picture_helper": "Utiliser l'image de l'entité si disponible ; sinon, utiliser l'image configurée",
+              "camera_view": "Vue caméra",
+              "energy_date_selection": "Lien vers la collection de cartes énergie",
+              "collection_key": "Clé de la collection de cartes énergie",
+              "collection_key_description": "Clé facultative pour relier une collection de cartes énergie à tout sélecteur de date correspondant. Les cartes énergie de ce tableau de bord sans clé seront automatiquement liées entre elles.",
+              "double_tap_action": "Comportement au double appui",
+              "entities": "Entités",
+              "entity": "Entité",
+              "expand_legend": "Développer la légende",
+              "fit_mode": "Mode d'ajustement",
+              "hold_action": "Comportement au maintien",
+              "hours_to_show": "Heures à afficher",
+              "days_to_show": "Jours à afficher",
+              "icon": "Icône",
+              "icon_height": "Hauteur de l'icône",
+              "image": "Chemin de l'image",
+              "label_mode": "Mode d'étiquette",
+              "maximum": "Maximum",
               "manual": "Manuel",
+              "manual_description": "Vous devez ajouter une carte communautaire ou vous souhaitez simplement écrire le YAML manuellement ?",
+              "minimum": "Minimum",
               "name": "Nom",
+              "paste": "Coller depuis le presse-papiers",
+              "paste_description": "Collez une carte {type} depuis le presse-papiers",
+              "refresh_interval": "Intervalle de rafraîchissement",
+              "show_icon": "Afficher l'icône",
+              "show_name": "Afficher le nom",
+              "show_state": "Afficher l'état",
+              "show_last_changed": "Afficher la dernière modification",
+              "tap_action": "Comportement au tap",
+              "time_format": "Format horaire",
+              "interactions": "Interactions",
               "title": "Titre",
               "theme": "Thème",
               "unit": "Unitaire",
               "url": "URL",
               "state": "État",
+              "secondary_info_attribute": "Attribut d'info secondaire",
               "search": "Recherche",
+              "state_color": "Afficher la couleur d'état",
+              "suggested_cards": "Cartes suggérées",
+              "core_cards": "Cartes principales",
+              "energy_cards": "Cartes énergie",
+              "custom_cards": "Cartes communautaires",
+              "favorite_cards": "Cartes favorites",
+              "add_favorite": "Ajouter aux favoris",
+              "remove_favorite": "Supprimer des favoris",
+              "reorder_favorites": "Réorganiser les favoris",
+              "favorite_save_failed": "Échec de sauvegarde des cartes favorites",
+              "round_temperature": "Arrondir la température",
               "features": "Fonctionnalités",
+              "actions": "Actions",
               "content": "Contenu",
               "camera_view_options": {
                 "auto": "Automatique",
                 "live": "Actif"
+              },
+              "fit_mode_options": {
+                "contain": "Mise à l'échelle (Contenir)",
+                "cover": "Recadrage (Couvrir)",
+                "fill": "Étirement (Remplir)"
               }
             },
             "heading": {
+              "name": "En-tête",
+              "description": "Cette carte structure votre tableau de bord en fournissant un titre, une icône et une navigation.",
+              "heading": "En-tête",
+              "heading_style": "Style de l'en-tête",
               "heading_style_options": {
                 "title": "Titre",
                 "subtitle": "Sous-titre"
               },
+              "badges": "Badges",
               "entity_config": {
-                "visibility": "Visibilité"
+                "name_helper": "Visible si sélectionné dans le contenu d'état",
+                "visibility": "Visibilité",
+                "visibility_explanation": "L'entité sera affichée lorsque TOUTES les conditions ci-dessous seront remplies. Si aucune condition n'est définie, l'entité sera toujours affichée.",
+                "state_content": "Contenu d'état"
               },
               "button_config": {
                 "text": "Texte",
-                "visibility": "Visibilité"
-              }
+                "color": "Couleur",
+                "visibility": "Visibilité",
+                "visibility_explanation": "Le bouton sera affiché lorsque TOUTES les conditions ci-dessous seront remplies. Si aucune condition n'est définie, le bouton sera toujours affiché."
+              },
+              "default_heading": "Cuisine"
             },
             "shortcut": {
+              "name": "Raccourci",
+              "description": "Une carte qui déclenche la navigation vers une page, l'ouverture d'une URL ou l'exécution d'une action.",
               "label": "Étiquette",
-              "text": "Texte"
+              "card_description": "Description",
+              "text": "Texte",
+              "additional_interactions": "Interactions supplémentaires"
             },
             "map": {
               "name": "Carte",
+              "geo_location_sources": "Sources de géolocalisation",
+              "no_geo_location_sources": "Aucune source de géolocalisation disponible",
+              "focus": "Focus",
+              "focus_helper": "Inclure cette entité lors du calcul de l'ajustement automatique",
+              "appearance": "Apparence",
+              "theme_mode": "Mode thème",
+              "map_style": "Style de carte",
+              "map_style_helper": "Chaque style dispose d'une version claire et d'une version sombre. Le mode thème choisit celle qui est affichée.",
+              "scale_ruler": "Règle d'échelle",
+              "scale_ruler_helper": "Afficher une échelle de distance dans le coin de la carte",
+              "default_zoom": "Zoom par défaut",
+              "auto_fit": "Ajustement automatique",
+              "auto_fit_helper": "Maintenir toutes les entités en vue en zoomant et en déplaçant la carte à mesure qu'elles bougent",
+              "fit_zones": "Ajuster sur les zones",
+              "fit_zones_helper": "Inclure les zones lors de l'ajustement de la carte, pas seulement les entités",
+              "show_zone_radius": "Afficher le rayon de la zone",
+              "show_zone_radius_helper": "Dans la disposition du panneau, afficher toujours le rayon de chaque zone, pas seulement sur l'onglet Zones",
+              "cluster": "Regrouper les marqueurs",
+              "cluster_helper": "Regrouper en une bulle les marqueurs proches les uns des autres",
               "show_all": "Afficher tout",
               "theme_modes": {
                 "auto": "Automatique",
@@ -8696,61 +9764,393 @@
                 "dark": "Sombre"
               },
               "map_styles": {
-                "default": "Par défaut"
+                "default": "Par défaut",
+                "colorful": "Coloré",
+                "natural": "Naturel",
+                "muted": "Atténué",
+                "gray": "Gris",
+                "toner": "Toner"
               },
+              "show_all_helper": "Ajouter automatiquement toutes les entités ayant des coordonnées",
+              "source": "Source",
               "label_modes": {
                 "name": "Nom",
-                "state": "État"
-              }
+                "icon": "Icône",
+                "state": "État",
+                "attribute": "Attribut"
+              },
+              "conditions": "Conditions de visibilité des entités",
+              "conditions_helper": "Chaque entité sélectionnée s'affichera lorsque toutes les conditions ci-dessous sont remplies. Si aucune condition n'est définie, les entités s'affichent toujours.",
+              "description": "Cette carte permet d'afficher des entités sur une carte."
             },
             "markdown": {
+              "name": "Markdown",
               "content": "Contenu",
+              "style": "Style",
               "style_options": {
-                "card": "Carte"
-              }
+                "card": "Carte",
+                "text-only": "Texte uniquement"
+              },
+              "actions_warning": "L'ajout d'une action désactivera les liens dans le contenu.",
+              "description": "Cette carte sert à afficher du Markdown."
             },
             "clock": {
               "name": "Horloge",
+              "border": {
+                "label": "Bordure",
+                "description": "Indique si une bordure doit être affichée autour de l'horloge"
+              },
+              "seconds_motion": {
+                "label": "Mouvement des secondes",
+                "continuous": {
+                  "label": "Continu",
+                  "description": "La troisième aiguille se déplace en continu"
+                },
+                "tick": {
+                  "label": "Par incréments",
+                  "description": "La troisième aiguille avance par incréments d'une seconde"
+                },
+                "description": "Mode de déplacement de la troisième aiguille sur l'horloge"
+              },
+              "description": "Cette carte affiche l'heure actuelle avec la taille et le format souhaités.",
+              "clock_style": "Style de l'horloge",
+              "clock_size": "Taille de l'horloge",
               "clock_sizes": {
                 "small": "Petit",
                 "medium": "Moyen",
                 "large": "Grand"
               },
+              "show_seconds": "Afficher les secondes",
               "date": {
+                "label": "Date",
+                "description": "Sélectionnez et ordonnez les éléments de la date. Ajoutez un séparateur pour contrôler la ponctuation.",
                 "sections": {
                   "weekday": "Jour de la semaine",
-                  "day": "Jour"
+                  "day": "Jour",
+                  "month": "Mois",
+                  "year": "Année",
+                  "separator": "Séparateur"
+                },
+                "parts": {
+                  "weekday-short": "Abrégé",
+                  "weekday-long": "Complet",
+                  "day-numeric": "Numérique",
+                  "day-2-digit": "Sur 2 chiffres",
+                  "month-short": "Abrégé",
+                  "month-long": "Complet",
+                  "month-numeric": "Numérique",
+                  "month-2-digit": "Sur 2 chiffres",
+                  "year-2-digit": "Sur 2 chiffres",
+                  "year-numeric": "Complet",
+                  "separator-dash": "Tiret",
+                  "separator-slash": "Barre oblique",
+                  "separator-dot": "Point",
+                  "separator-new-line": "Nouvelle ligne"
                 }
               },
+              "no_background": "Sans arrière-plan",
               "ticks": {
+                "label": "Repères",
+                "quarter": {
+                  "label": "Quart",
+                  "description": "4 repères (toutes les 15 minutes)"
+                },
+                "minute": {
+                  "label": "Minute",
+                  "description": "60 repères (chaque minute)"
+                },
+                "description": "Indique si des repères (indices) doivent être affichés à l'extérieur de l'horloge",
                 "none": {
-                  "label": "Aucun"
+                  "label": "Aucun",
+                  "description": "Pas de repères (aiguilles uniquement)"
                 },
                 "hour": {
-                  "label": "Heure"
+                  "label": "Heure",
+                  "description": "12 repères (toutes les heures)"
                 }
               },
               "face_style": {
+                "label": "Style du cadran",
+                "markers": {
+                  "label": "Repères",
+                  "description": "Afficher des repères simples autour du cadran (par défaut)"
+                },
+                "roman": {
+                  "label": "Chiffres romains",
+                  "description": "Afficher des chiffres romains (I-XII) autour du cadran"
+                },
+                "description": "Type d'indices à utiliser sur le cadran",
                 "numbers_upright": {
-                  "label": "Nombres"
+                  "label": "Nombres",
+                  "description": "Afficher des chiffres autour du cadran"
                 }
+              },
+              "clock_styles": {
+                "digital": "Numérique",
+                "analog": "Analogique"
+              },
+              "time_formats": {
+                "auto": "Utiliser les paramètres utilisateur"
+              },
+              "time_zones": {
+                "auto": "Utiliser les paramètres utilisateur"
               }
             },
             "sensor": {
+              "name": "Capteur",
+              "show_more_detail": "Afficher plus de détails",
+              "graph_type": "Type de graphique",
               "graph_options": {
                 "none": "Aucun",
                 "line": "Ligne"
-              }
+              },
+              "description": "Cette carte vous donne un aperçu rapide de l'état d'un capteur, avec un graphique optionnel pour visualiser l'évolution dans le temps.",
+              "limit_min": "Valeur minimale",
+              "limit_max": "Valeur maximale"
             },
             "todo-list": {
+              "name": "Liste de tâches",
+              "description": "Cette carte vous permet d'ajouter, de modifier, de cocher et de supprimer des éléments de votre liste de tâches.",
+              "integration_not_loaded": "Cette carte nécessite que l'intégration `todo` soit configurée.",
+              "hide_completed": "Masquer les éléments terminés",
+              "hide_create": "Masquer le champ « Ajouter un élément »",
+              "hide_section_headers": "Masquer les en-têtes de section",
+              "hide_section_headers_helper": "Supprime les en-têtes de section « Actif » et « Terminé », ainsi que leurs menus contextuels.",
+              "display_order": "Ordre d'affichage",
+              "due_date_period": "Date d'échéance",
+              "due_date_period_helper": "Filtrer les éléments sur ceux dont la date d'échéance se situe dans la période sélectionnée.",
+              "item_tap_action": "Comportement au tap sur un élément",
               "sort_modes": {
                 "none": "Par défaut",
-                "manual": "Manuel"
+                "manual": "Manuel",
+                "alpha_asc": "Alphabétique (A-Z)",
+                "alpha_desc": "Alphabétique (Z-A)",
+                "duedate_asc": "Date d'échéance (du plus proche au plus lointain)",
+                "duedate_desc": "Date d'échéance (du plus lointain au plus proche)"
+              },
+              "actions": {
+                "edit": "Par défaut (modifier l'élément)",
+                "toggle": "Basculer l'élément"
               }
             },
             "weather-forecast": {
               "daily": "Quotidiennement",
               "hourly": "Toutes les heures"
+            },
+            "alarm-panel": {
+              "name": "Panneau d'alarme",
+              "available_states": "États disponibles",
+              "description": "Cette carte vous permet d'armer et de désarmer vos intégrations de panneaux de contrôle d'alarme."
+            },
+            "entity": {
+              "name": "Entité",
+              "description": "Cette carte vous donne un aperçu rapide de l'état de votre entité."
+            },
+            "entity-filter": {
+              "name": "Filtre d'entités",
+              "description": "Cette carte vous permet de définir une liste d'entités que vous souhaitez suivre uniquement lorsqu'elles sont dans un certain état."
+            },
+            "entity-row": {
+              "secondary_info": "Informations secondaires"
+            },
+            "gauge": {
+              "name": "Jauge",
+              "needle_gauge": "Afficher sous forme de jauge à aiguille",
+              "description": "Cette carte est une carte de base qui permet de visualiser les données des capteurs.",
+              "severity": {
+                "define": "Définir la gravité",
+                "green": "Vert",
+                "red": "Rouge",
+                "yellow": "Jaune"
+              }
+            },
+            "history-graph": {
+              "name": "Graphique historique",
+              "description": "Cette carte vous permet d'afficher un graphique pour chacune des entités répertoriées.",
+              "show_names": "Afficher les noms des entités",
+              "logarithmic_scale": "Échelle logarithmique",
+              "expand_legend": "Développer la légende",
+              "min_y_axis": "Minimum de l'axe Y",
+              "max_y_axis": "Maximum de l'axe Y",
+              "fit_y_data": "Étendre les limites de l'axe Y pour ajuster aux données"
+            },
+            "energy-distribution": {
+              "name": "Distribution d'énergie",
+              "description": "Cette carte montre comment l'énergie a circulé entre les sources d'énergie et la maison.",
+              "link_dashboard": "Lien vers le tableau de bord énergie"
+            },
+            "energy-usage-graph": {
+              "name": "Graphique de consommation d'énergie",
+              "description": "Cette carte montre la quantité d'énergie consommée par votre maison et la source de cette énergie."
+            },
+            "energy-solar-graph": {
+              "name": "Graphique de production solaire",
+              "description": "Cette carte montre la quantité d'énergie produite par vos panneaux solaires."
+            },
+            "energy-gas-graph": {
+              "name": "Graphique de consommation de gaz",
+              "description": "Cette carte montre la quantité de gaz consommée par source."
+            },
+            "energy-water-graph": {
+              "name": "Graphique de consommation d'eau",
+              "description": "Cette carte montre la quantité d'eau consommée par source."
+            },
+            "power-sources-graph": {
+              "name": "Graphique des sources d'alimentation",
+              "description": "Cette carte affiche les données historiques sur la puissance.",
+              "show_legend": "Afficher la légende"
+            },
+            "energy-devices-graph": {
+              "name": "Graphique de l'énergie par appareil",
+              "description": "Cette carte montre la consommation d'énergie par appareil, triée selon la consommation.",
+              "max_devices": "Nombre maximal d'appareils autorisés",
+              "hide_compound_stats": "Masquer les appareils parents",
+              "modes": "Types de graphique",
+              "mode_options": {
+                "bar": "Barres",
+                "pie": "Camembert"
+              }
+            },
+            "energy-sources-table": {
+              "name": "Tableau des sources d'énergie",
+              "description": "Cette carte affiche toutes vos sources d'énergie ainsi que la quantité d'énergie correspondante pour chacune.",
+              "show_only_totals": "Afficher uniquement les totaux",
+              "types": "Types",
+              "type_options": {
+                "grid": "Réseau",
+                "solar": "Solaire",
+                "battery": "Batterie",
+                "gas": "Gaz",
+                "water": "Eau"
+              }
+            },
+            "energy-compare": {
+              "name": "Alerte de comparaison énergétique",
+              "description": "Cette carte indique les plages de dates comparées. Elle est masquée si la comparaison est désactivée."
+            },
+            "energy-devices-detail-graph": {
+              "name": "Graphique détaillé de l'énergie par appareil",
+              "description": "Cette carte montre la consommation d'énergie par appareil au fil du temps."
+            },
+            "power-sankey": {
+              "name": "Graphique Sankey de la puissance",
+              "description": "Cette carte montre le flux de puissance en temps réel dans votre maison."
+            },
+            "water-sankey": {
+              "name": "Graphique Sankey de l'eau",
+              "description": "Cette carte montre la répartition de la consommation d'eau dans votre maison au moyen d'un graphique Sankey."
+            },
+            "water-flow-sankey": {
+              "name": "Graphique Sankey du débit d'eau",
+              "description": "Cette carte montre le débit d'eau en temps réel dans votre maison."
+            },
+            "energy-solar-consumed-gauge": {
+              "name": "Jauge de l'énergie solaire consommée",
+              "description": "Cette carte montre quelle part de l'énergie solaire a été utilisée par votre maison et n'a pas été injectée dans le réseau."
+            },
+            "energy-self-sufficiency-gauge": {
+              "name": "Jauge d'autonomie énergétique",
+              "description": "Cette carte montre dans quelle mesure votre maison est autonome vis-à-vis du réseau."
+            },
+            "energy-grid-balance": {
+              "name": "Bilan énergétique du réseau",
+              "description": "Cette carte montre l'équilibre entre l'énergie importée et l'énergie exportée vers le réseau."
+            },
+            "energy-grid-neutrality-gauge": {
+              "name": "Jauge de neutralité vis-à-vis du réseau",
+              "description": "Cette carte montre votre dépendance énergétique au réseau."
+            },
+            "energy-carbon-consumed-gauge": {
+              "name": "Jauge du carbone consommé",
+              "description": "Cette carte indique quelle part de l'énergie consommée par votre maison a été produite à partir de combustibles non fossiles."
+            },
+            "horizontal-stack": {
+              "name": "Empilement horizontal",
+              "description": "Cette carte vous permet d'empiler plusieurs cartes afin qu'elles se trouvent toujours côte à côte dans l'espace d'une colonne."
+            },
+            "distribution": {
+              "name": "Répartition",
+              "description": "Cette carte affiche plusieurs entités numériques sous forme de graphique proportionnel avec une légende interactive."
+            },
+            "humidifier": {
+              "name": "Humidificateur",
+              "description": "Cette carte permet de contrôler une entité humidificateur pour humidifier ou déshumidifier, et de définir son mode ainsi que l'humidité souhaitée.",
+              "show_current_as_primary": "Afficher l'humidité actuelle comme information principale"
+            },
+            "iframe": {
+              "name": "Page web",
+              "description": "Cette carte vous permet d'intégrer votre page web préférée directement dans Home Assistant.",
+              "hide_background": "Masquer l'arrière-plan",
+              "hide_background_helper": "Utile pour les pages qui autorisent un arrière-plan transparent."
+            },
+            "media-control": {
+              "name": "Commande multimédia",
+              "description": "Cette carte sert à afficher des entités de lecteur multimédia dans une interface dotée de commandes faciles à utiliser."
+            },
+            "picture": {
+              "name": "Image",
+              "description": "Cette carte permet de définir une image à utiliser pour naviguer vers divers chemins de votre interface ou pour exécuter une action.",
+              "content_id_helper": "Saisissez un identifiant media_source ou une URL pour l'image à afficher."
+            },
+            "picture-elements": {
+              "name": "Éléments d'image",
+              "description": "Cette carte est l'un des types de cartes les plus polyvalents. Elle permet de positionner des icônes, du texte ou même des actions sur une image en fonction des coordonnées.",
+              "card_options": "Options de la carte",
+              "elements": "Éléments",
+              "new_element": "Ajouter un nouvel élément",
+              "confirm_delete_element": "Êtes-vous sûr de vouloir supprimer l'élément {type} ?",
+              "dark_mode_image": "Chemin de l'image en mode sombre",
+              "state_filter": "Filtre d'état",
+              "dark_mode_filter": "Filtre d'état en mode sombre",
+              "position_hint": "Cliquez sur l'aperçu de l'image pour positionner cet élément",
+              "element_types": {
+                "state-badge": "Badge d'état",
+                "state-icon": "Icône d'état",
+                "state-label": "Étiquette d'état",
+                "service-button": "Bouton d'exécution d'une action",
+                "action-button": "Bouton d'exécution d'une action",
+                "icon": "Icône",
+                "image": "Image",
+                "conditional": "Conditionnel"
+              }
+            },
+            "picture-entity": {
+              "name": "Entité image",
+              "description": "Cette carte affiche une entité sous forme d'image. Au lieu d'images provenant d'une URL, elle peut aussi afficher l'image d'entités caméra."
+            },
+            "picture-glance": {
+              "name": "Aperçu image",
+              "description": "Cette carte vous permet de définir une image à utiliser pour naviguer vers divers chemins de votre interface ou pour exécuter une action.",
+              "state_entity": "Entité d'état"
+            },
+            "plant-status": {
+              "name": "État des plantes",
+              "description": "Cette carte est destinée à tous les passionnés de botanique."
+            },
+            "thermostat": {
+              "name": "Thermostat",
+              "description": "Cette carte permet de contrôler une entité de climatisation ou de chauffe-eau pour le chauffage ou le refroidissement, et de définir son mode et sa température souhaitée.",
+              "show_current_as_primary": "Afficher la température actuelle comme information principale"
+            },
+            "tile": {
+              "name": "Tuile",
+              "description": "Cette carte vous donne un aperçu rapide d'une entité. Elle permet de basculer l'entité, d'afficher la boîte de dialogue Plus d'informations ou de déclencher des actions personnalisées.",
+              "color": "Couleur",
+              "color_helper": "L'état inactif (par exemple, désactivé ou fermé) ne sera pas coloré.",
+              "icon_tap_action": "Comportement au tap sur l'icône",
+              "icon_hold_action": "Comportement au maintien de l'icône",
+              "icon_double_tap_action": "Comportement au double tap sur l'icône",
+              "show_entity_picture": "Afficher l'image de l'entité",
+              "hide_state": "Masquer l'état",
+              "state_content": "Contenu de l'état",
+              "features_position": "Position des fonctionnalités",
+              "features_position_helper_vertical": "Toujours affiché en bas si la disposition du contenu est verticale",
+              "features_position_options": {
+                "bottom": "En bas",
+                "bottom_description": "Affiche toutes les fonctionnalités empilées",
+                "inline": "En ligne",
+                "inline_description": "Affiche les fonctionnalités en deux colonnes, en commençant à côté du nom"
+              }
             }
           },
           "elements": {
@@ -8833,6 +10233,77 @@
             "iframe": {
               "url": "URL"
             }
+          },
+          "edit_view_footer": {
+            "header": "Paramètres du pied de page",
+            "add": "Ajouter un pied de page",
+            "settings": {
+              "max_width": "Largeur max."
+            }
+          },
+          "edit_badges": {
+            "view_no_badges": "Les badges ne sont pas pris en charge par le type de vue actuel."
+          },
+          "edit_badge": {
+            "header": "Configuration du badge",
+            "typed_header": "{type} configuration du badge",
+            "pick_badge": "Quel badge souhaitez-vous ajouter ?",
+            "pick_badge_title": "Quel badge souhaitez-vous ajouter à \"{name}\" ?",
+            "add": "Ajouter un badge",
+            "edit_label": "Modifier le badge"
+          },
+          "move_section": {
+            "header": "Choisissez une vue vers laquelle déplacer la section",
+            "error_title": "Impossible de déplacer la section",
+            "error_text": "Le déplacement d'une section vers une vue qui n'est pas une vue de sections n'est pas pris en charge.",
+            "success": "Section déplacée avec succès",
+            "error": "Erreur lors du déplacement de la section"
+          },
+          "move_card": {
+            "header": "Choisissez une vue vers laquelle déplacer la carte",
+            "strategy_error_title": "Impossible de déplacer la carte",
+            "strategy_error_text_strategy": "Le déplacement d'une carte vers une vue générée automatiquement n'est pas pris en charge.",
+            "success": "Carte déplacée avec succès",
+            "error": "Erreur lors du déplacement de la carte"
+          },
+          "change_position": {
+            "title": "Changer la position de la carte",
+            "text": "À quelle position souhaitez-vous déplacer votre carte ?"
+          },
+          "section": {
+            "automatic": "Section automatique",
+            "edit_automatic": "Modifier la section automatique",
+            "paste_above": "Coller au-dessus",
+            "paste_below": "Coller en dessous",
+            "copied_to_clipboard": "Section copiée dans le presse-papiers",
+            "cut_to_clipboard": "Section coupée dans le presse-papiers",
+            "cut_error": "Erreur lors de la coupe de la section",
+            "paste_error": "Erreur lors du collage de la section",
+            "add_badge": "Ajouter un badge",
+            "drop_card_create_section": "Déposez une carte ici pour créer une nouvelle section",
+            "create_section": "Créer une section",
+            "default_section_title": "Nouvelle section",
+            "imported_cards_title": "Cartes importées",
+            "imported_cards_description": "Ces cartes sont importées d'une autre vue. Elles ne seront affichées qu'en mode édition. Déplacez-les dans des sections pour les afficher dans votre vue."
+          },
+          "delete_section": {
+            "title": "Supprimer la section",
+            "text": "Cette section et tout son contenu seront supprimés."
+          },
+          "suggest_card": {
+            "header": "Nous avons créé une suggestion pour vous",
+            "create_own": "Choisir une autre carte",
+            "add": "Ajouter au tableau de bord"
+          },
+          "migrate": {
+            "header": "Configuration incompatible",
+            "para_no_id": "Cet élément n'a pas d'ID. Veuillez ajouter un ID à cet élément dans 'ui-lovelace.yaml'.",
+            "para_migrate": "Home Assistant peut ajouter automatiquement des ID à toutes vos cartes et vues en appuyant sur le bouton 'Migrer la configuration'.",
+            "migrate": "Migrer la configuration"
+          },
+          "strategy-editor": {
+            "header": "Modifier le tableau de bord",
+            "take_control": "Prendre le contrôle"
           }
         },
         "components": {
@@ -8841,6 +10312,25 @@
             "previous": "Précédent",
             "next": "Suivant"
           }
+        },
+        "add_entities": {
+          "yaml_unsupported": "Vous ne pouvez pas utiliser cette fonction lorsque votre tableau de bord est en mode YAML.",
+          "generated_unsupported": "Vous ne pouvez utiliser cette fonction que si vous avez pris le contrôle de votre tableau de bord.",
+          "saving_failed": "Échec de l'enregistrement de la configuration du tableau de bord."
+        },
+        "views": {
+          "unnamed_view": "Vue sans nom",
+          "delete_title": "Supprimer la vue",
+          "delete_named_view_only": "La vue '‘{name}’' sera supprimée.",
+          "delete_unnamed_view_only": "Cette vue sera supprimée.",
+          "delete_named_view_cards": "La vue '‘{name}’' et toutes ses cartes seront supprimées.",
+          "delete_unnamed_view_cards": "Cette vue et toutes ses cartes seront supprimées.",
+          "delete_named_view_sections": "La vue '‘{name}’' et toutes ses sections seront supprimées.",
+          "delete_unnamed_view_sections": "Cette vue et toutes ses sections seront supprimées."
+        },
+        "reload_resources": {
+          "refresh_header": "Souhaitez-vous actualiser ?",
+          "refresh_body": "Vous devez actualiser la page pour terminer le rechargement. Souhaitez-vous actualiser maintenant ?"
         }
       },
       "todo": {
