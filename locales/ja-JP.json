@@ -1646,14 +1646,90 @@
         },
         "input_select": {
           "options": "オプション",
+          "no_options": "まだオプションがありません。",
           "add": "追加"
         },
         "timer": {
-          "duration": "所要時間"
+          "duration": "所要時間",
+          "restore": "Home Assistant の開始時に状態と時間を復元"
         },
         "schedule": {
+          "delete": "項目を削除しますか？",
+          "confirm_delete": "この項目を削除しますか？",
+          "edit_schedule_block": "スケジュールブロックを編集",
           "start": "開始",
-          "end": "終了"
+          "end": "終了",
+          "data": "追加データ"
+        },
+        "counter": {
+          "minimum": "最小値",
+          "maximum": "最大値",
+          "initial": "初期値",
+          "restore": "Home Assistant の開始時に最後に知られている値を復元",
+          "step": "ステップ幅"
+        }
+      },
+      "matter-add-device": {
+        "add_device": "デバイスを追加",
+        "add_device_failed": "デバイスの追加に失敗しました",
+        "commissioning": {
+          "header": "Matterデバイスを追加",
+          "note": "デバイスを追加しています。1～2分かかる場合があります。"
+        },
+        "main": {
+          "header": "Matterデバイスを追加",
+          "question": "デバイスはすでに別のMatterコントローラーに追加されていますか？",
+          "answer_new": "いいえ。新しいデバイスです。",
+          "answer_new_description": "デバイスは新品または工場出荷時リセット済みです。",
+          "answer_existing": "はい。すでに使用されています。",
+          "answer_existing_description": "デバイスは別のコントローラーに接続されています。"
+        },
+        "new": {
+          "note": "Matterデバイスを追加するには、携帯電話でHome Assistant Companionアプリを使用する必要があります。",
+          "download_app": "まだインストールしていない場合は、Google PlayストアまたはApp Storeからインストールしてください。iOSアプリをすでに使用している場合は、iPhoneまたはiPadがiOS 16以降を実行していることを確認してください。"
+        },
+        "existing": {
+          "question": "どのコントローラーに接続されていますか？",
+          "answer_google_home": "Google Home",
+          "answer_apple_home": "Apple Home",
+          "answer_generic": "その他のコントローラー"
+        },
+        "google_home": {
+          "header": "Google Homeから共有",
+          "step_1": "Google Homeアプリでデバイスを見つけます。歯車アイコンをタップしてデバイス設定を開き、次に「デバイス情報」をタップします。",
+          "step_2": "{linked_matter_apps_services}をタップします。",
+          "step_3": "{link_apps_services}をタップし、リストから{home_assistant}を選択します。",
+          "linked_matter_apps_services": "リンク済みのMatterアプリとサービス",
+          "link_apps_services": "アプリとサービスをリンク",
+          "no_home_assistant": "リストにHome Assistantが見つかりません",
+          "redirect": "Home Assistantアプリにリダイレクトされます。手順に従ってください。"
+        },
+        "google_home_fallback": {
+          "header": "ペアリングコードをコピー",
+          "step_3": "{link_apps_services}をタップし、リストから{use_pairing_code}を選択します",
+          "use_pairing_code": "ペアリングコードを使用",
+          "pairing_code": "ペアリングコード",
+          "code_instructions": "別のコントローラーから受け取ったばかりのコードを貼り付けてください。"
+        },
+        "apple_home": {
+          "header": "セットアップコードをコピー",
+          "step_1": "Apple Homeでデバイスを見つけ、{accessory_settings}を開きます。",
+          "step_2": "一番下までスクロールして、{turn_on_pairing_mode}をタップします。",
+          "step_3": "セットアップコードが表示されます。",
+          "accessory_settings": "アクセサリー設定",
+          "turn_on_pairing_mode": "ペアリングモードをオンにする",
+          "setup_code": "セットアップコード",
+          "code_instructions": "別のコントローラーから受け取ったばかりのコードを貼り付けてください。"
+        },
+        "generic": {
+          "header": "セットアップコードを入力",
+          "code_instructions": "コントローラーのアプリで共有モードを探して有効にします。セットアップコードが取得されるので、それを以下に入力してください。",
+          "setup_code": "セットアップコード"
+        },
+        "device_added": {
+          "header": "デバイスを追加しました",
+          "finish": "完了",
+          "skip": "スキップして完了"
         }
       },
       "generic": {
@@ -2153,39 +2229,201 @@
       "options_flow": {
         "form": {
           "header": "オプション"
+        },
+        "loading": {
+          "loading_flow": "{integration} のオプションを初期化しています。しばらくお待ちください"
+        },
+        "success": {
+          "description": "オプションを正常に保存しました。"
         }
       },
       "config_entry_system_options": {
+        "title": "{integration} のシステムオプション",
+        "enable_new_entities_label": "新しく追加されたエンティティを有効にする",
+        "enable_new_entities_description": "{integration} の新しく検出されたエンティティを自動的に有効にするかどうか。",
+        "enable_polling_label": "変更のポーリングを有効にする",
+        "enable_polling_description": "Home Assistant が {integration} のエンティティの状態変化を自動的にポーリングするかどうか。",
+        "restart_home_assistant": "変更を適用するには、Home Assistant を再起動する必要があります。",
         "update": "更新"
       },
       "zha_reconfigure_device": {
+        "heading": "デバイスの再設定",
+        "configuring_alt": "設定中",
+        "introduction": "Zigbee ネットワーク上のデバイスを再設定します。デバイスが正しく機能しない場合は、この機能を使用してください。",
+        "battery_device_warning": "再設定プロセスを開始する前に、電池駆動のデバイスを起動させる必要があります。デバイスを起動する方法については、デバイスのマニュアルを参照してください。",
+        "run_in_background": "このダイアログを閉じても、再設定はバックグラウンドで続行されます。",
+        "start_reconfiguration": "再設定を開始",
+        "in_progress": "デバイスを再設定中です。時間がかかる場合があります。",
+        "configuration_failed": "デバイスの再設定に失敗しました。詳細情報はログで確認できる場合があります。",
+        "configuration_complete": "デバイスの再設定が完了しました。",
         "button_show": "詳細を表示",
-        "button_hide": "詳細を非表示"
+        "button_hide": "詳細を非表示",
+        "cluster_header": "クラスタ",
+        "bind_header": "バインディング",
+        "reporting_header": "レポート",
+        "attribute": "属性",
+        "min_max_change": "最小/最大/変化"
       },
       "zha_device_info": {
+        "manuf": "{manufacturer} 製",
+        "no_area": "エリアなし",
+        "device_signature": "Zigbee デバイス署名",
+        "device_children": "Zigbee デバイス子要素",
+        "quirk": "クリック",
         "last_seen": "最終確認日時",
+        "power_source": "電源",
         "unknown": "不明",
         "buttons": {
-          "remove": "削除"
+          "add": "このデバイス経由でデバイスを追加",
+          "remove": "削除",
+          "manage": "Zigbee デバイスを管理",
+          "reconfigure": "再設定",
+          "view_network": "ネットワークを表示"
+        },
+        "services": {
+          "reconfigure": "ZHA デバイスを再設定（デバイス修復）。デバイスに問題がある場合はこれを使用してください。対象のデバイスが電池駆動の場合は、この操作を実行するときにデバイスが起動してコマンドを受け付けられる状態になっていることを確認してください。",
+          "updateDeviceName": "デバイスレジストリでこのデバイスのカスタム名を設定します。",
+          "remove": "Zigbee ネットワークからデバイスを削除します。",
+          "zigbee_information": "デバイスの Zigbee 情報を表示します。"
+        },
+        "confirmations": {
+          "remove_title": "デバイスを削除",
+          "remove_text": "このデバイスは Zigbee ネットワークから永久に削除されます。"
+        },
+        "zha_device_card": {
+          "device_name_placeholder": "デバイス名を変更"
         }
       },
       "enter_code": {
+        "title": "コードを入力",
         "input_label": "コード"
       },
       "tts-try": {
+        "header": "テキスト読み上げを試す",
         "message": "メッセージ",
+        "message_example": "こんにちは。どうお手伝いできますか？",
+        "message_placeholder": "音声で読み上げる文を入力してください。",
         "play": "再生"
       },
       "update_backup": {
+        "title": "バックアップを作成しますか？",
+        "text": "インストール前にバックアップを作成します。",
         "create": "作成"
       },
       "shortcuts": {
+        "title": "ショートカット",
+        "enable_shortcuts_hint": "キーボードショートカットを有効にするには、{user_profile}でショートカットを有効にしていることを確認してください。",
+        "enable_shortcuts_hint_user_profile": "ユーザープロフィール",
         "searching": {
-          "title": "検索中"
+          "title": "検索中",
+          "on_any_page": "任意のページで",
+          "on_pages_with_tables": "テーブルがあるページで",
+          "search": "クイック検索",
+          "search_command": "検索コマンド",
+          "search_entities": "エンティティを検索",
+          "search_devices": "デバイスを検索",
+          "search_in_table": "テーブル内を検索する"
         },
         "other": {
-          "title": "その他"
+          "title": "その他",
+          "my_link": "My Home Assistantリンクを取得",
+          "show_shortcuts": "キーボードショートカットを表示"
+        },
+        "keys": {
+          "del": "Del"
+        },
+        "shortcuts": {
+          "double_click": "ダブルクリック",
+          "click": "クリック",
+          "scroll_wheel": "スクロール",
+          "drag": "ドラッグ"
+        },
+        "assist": {
+          "title": "アシスト",
+          "open_assist": "アシストダイアログを開く"
+        },
+        "automation_script": {
+          "title": "オートメーション / スクリプト",
+          "copy": "選択した項目をクリップボードにコピーする",
+          "cut": "選択した項目を切り取り、クリップボードに入れる",
+          "delete": "選択した項目を削除する",
+          "paste": "クリップボードからオートメーション/スクリプトのYAMLをエディターに貼り付ける",
+          "save": "オートメーション/スクリプトを保存する",
+          "undo": "最後の変更を元に戻す",
+          "redo": "元に戻した最後の変更をやり直す"
+        },
+        "charts": {
+          "title": "チャート",
+          "drag_to_zoom": "チャートの一部を拡大する",
+          "scroll_to_zoom": "拡大または縮小する",
+          "double_click": "チャートの一部を拡大する",
+          "click_legend_solo": "チャートの凡例項目をクリックすると、その系列のみを表示します"
         }
+      },
+      "repair_flow": {
+        "form": {
+          "header": "問題を修復"
+        },
+        "loading": {
+          "loading_flow": "{integration} の修復を初期化しています。しばらくお待ちください"
+        },
+        "success": {
+          "description": "問題は修復されました！"
+        }
+      },
+      "mqtt_device_debug_info": {
+        "title": "{device} デバッグ情報",
+        "deserialize": "MQTT メッセージを JSON として解析してみる",
+        "entities": "エンティティ",
+        "no_entity_debug_info": "エンティティのデバッグ情報なし",
+        "no_trigger_debug_info": "トリガーのデバッグ情報なし",
+        "payload_display": "ペイロード表示",
+        "recent_messages": "{n} が最近受信した {n,plural,other{メッセージ}}",
+        "recent_tx_messages": "{n} が最近送信した {n,plural,other{メッセージ}}",
+        "show_as_yaml": "YAML として表示",
+        "triggers": "トリガー"
+      },
+      "unsupported": {
+        "title": "サポートされていないインストールを実行しています",
+        "description": "以下は、インストールで見つかった問題の一覧です。リンクを開いて、問題の解決方法を確認してください。",
+        "reasons": {
+          "apparmor": "ホスト上で AppArmor が有効になっていません",
+          "content_trust": "コンテンツトラスト検証が無効です",
+          "dbus": "DBUS",
+          "docker_configuration": "Docker 設定",
+          "docker_version": "Docker バージョン",
+          "job_conditions": "無視されたジョブ条件",
+          "lxc": "LXC",
+          "network_manager": "ネットワークマネージャー",
+          "os": "オペレーティングシステム",
+          "os_agent": "OS エージェント",
+          "privileged": "スーパーバイザーが特権モードではありません",
+          "software": "サポートされていないソフトウェアが検出されました",
+          "source_mods": "ソースの変更",
+          "systemd": "Systemd",
+          "systemd_resolved": "Systemd-Resolved"
+        }
+      },
+      "unhealthy": {
+        "title": "インストール状態が正常ではありません",
+        "description": "正常でない状態で実行すると問題が発生します。以下にインストールで見つかった問題の一覧を示します。リンクを開いて、問題の解決方法を確認してください。",
+        "reasons": {
+          "docker": "Docker環境が正しく動作していません",
+          "oserror_bad_message": "オペレーティングシステムエラー: メッセージが不正です",
+          "duplicate_os_installation": "Home Assistant OSのインストールが重複しています",
+          "privileged": "スーパーバイザーに特権がありません",
+          "supervisor": "スーパーバイザーを更新できませんでした",
+          "setup": "スーパーバイザーのセットアップに失敗しました",
+          "untrusted": "信頼されていないコンテンツを検出しました"
+        }
+      },
+      "join_beta_channel": {
+        "title": "ベータチャネルに参加",
+        "backup": "この機能を有効にする前に、データのバックアップを用意しておいてください。",
+        "warning": "ベータリリースはテスターおよび早期導入者向けで、不安定なコード変更を含む場合があります",
+        "release_items": "これには次のベータリリースが含まれます:",
+        "view_documentation": "ドキュメントを表示",
+        "join": "参加"
       }
     },
     "weekdays": {
@@ -2198,117 +2436,413 @@
       "sunday": "日曜日"
     },
     "login-form": {
-      "password": "パスワード"
+      "password": "パスワード",
+      "remember": "記憶する",
+      "log_in": "ログイン"
     },
     "notification_drawer": {
+      "click_to_configure": "{entity}を設定するにはボタンを押してください",
       "empty": "通知はありません",
       "title": "通知",
-      "close": "閉じる"
+      "close": "閉じる",
+      "dismiss_all": "すべて閉じる"
     },
     "notification_toast": {
-      "dismiss": "閉じる"
+      "action_failed": "操作 {service} の実行に失敗しました。",
+      "connection_lost": "接続が失われました。再接続中…",
+      "started": "Home Assistant が開始されました！",
+      "starting": "Home Assistant を開始しています。完了するまで、すべての機能を利用できるわけではありません。",
+      "wrapping_up_startup": "起動処理を終了しています。完了するまで、すべての機能を利用できるわけではありません。",
+      "integration_starting": "{integration} を開始しています。起動が完了するまで、すべての機能を利用できるわけではありません。",
+      "triggered": "{name} がトリガーされました",
+      "dismiss": "閉じる",
+      "no_matching_link_found": "{path} に対応するMyリンクが見つかりませんでした",
+      "new_version_available": "フロントエンドの新しいバージョンが利用可能です。このページは {seconds,plural,other{# 秒}} 後に更新されます。",
+      "new_version_available_reload": "フロントエンドの新しいバージョンが利用可能です。変更を保存または破棄すると適用されます。",
+      "update_now": "今すぐ更新",
+      "theme_save_failed": "ユーザープロフィールへのテーマ設定の保存に失敗しました。",
+      "theme_preferences_unavailable": "ユーザープロフィールのテーマ設定を読み込めません。",
+      "onboarding_survey": {
+        "message": "こんにちは！ 👋 Home Assistant をしばらくご利用いただいていますね。ご意見をぜひお聞かせください。ちょっとだけお時間をください！",
+        "action": "アンケートに回答"
+      }
     },
     "panel": {
       "app": {
+        "error_app_not_installed": "アプリがインストールされていません。まずインストールしてください。",
+        "error_app_no_ingress": "このアプリはイングレスに対応していません。",
+        "error_app_not_running": "アプリが実行されていません。今すぐ開始しますか？",
+        "start_app": "アプリを開始",
+        "app_starting": "アプリを開始しています。しばらくかかる場合があります...",
+        "error_starting_app": "アプリの開始エラー",
+        "error_creating_session": "イングレスセッションを作成できません",
+        "error_app_not_ready": "アプリは準備できていないようです。まだ起動中かもしれません。もう一度試しますか？",
         "retry": "再試行"
       },
       "home": {
         "editor": {
+          "title": "概要ページを編集",
+          "description": "概要ページの表示設定を構成します。",
+          "personalize": "カスタマイズ",
+          "personalize_description": "概要ページの上部をカスタマイズします。",
+          "suggested_entities": "推奨エンティティ",
+          "suggested_entities_description": "よく使うエンティティをお気に入りと一緒に表示します。",
+          "suggested_entities_disabled_description": "お気に入りでセクションがすでに埋まっています。推奨項目用のスペースを作るには、お気に入りを1つ削除してください。",
+          "save_failed": "概要ページの設定の保存に失敗しました",
+          "areas_hint": "{areas_page} 上で、家を最もよく表す順序で階とエリアを並べ替えられます。",
+          "areas_page": "エリアページ",
+          "welcome_message": "ウェルカムメッセージ",
+          "welcome_message_helper": "概要ページの上部にパーソナライズされた挨拶を表示します。",
+          "summaries": "サマリー",
+          "summaries_description": "概要ページのサマリーをカスタマイズします。",
+          "add_custom_shortcut": "ショートカットを追加",
+          "edit_shortcut": "ショートカットを編集",
           "shortcut": {
-            "label": "ラベル"
+            "path": "ナビゲーションパス",
+            "label": "ラベル",
+            "icon": "アイコン",
+            "color": "色"
           }
+        },
+        "new_overview_dialog": {
+          "title": "新しい概要へようこそ",
+          "description": "スマートホーム管理をより快適に利用できるよう、概要ダッシュボードが再設計されました。",
+          "whats_new": "新機能",
+          "automatic_organization": "自動整理",
+          "automatic_organization_description": "デバイスは現在、エリアと階ごとに自動的に整理されます。",
+          "favorites": "お気に入り",
+          "favorites_description": "最もよく使うエンティティを上部にピン留めして、すぐにアクセスできるようにします。",
+          "existing_dashboards": "既存のダッシュボード",
+          "existing_dashboards_description": "手動で作成したダッシュボードは引き続きサイドバーから利用できます。以前の形式が恋しいですか？ {dashboard_settings} で「概要（レガシー）」テンプレートを使って新しいダッシュボードを作成し、それをデフォルトに設定できます。",
+          "dashboard_settings": "ダッシュボード設定",
+          "ok_understood": "OK、了解"
+        },
+        "banner": {
+          "welcome_message": "新しい概要ダッシュボードへようこそ。",
+          "learn_more": "詳細"
         }
       },
       "security": {
         "editor": {
+          "title": "セキュリティと安全ページを編集",
+          "description": "セキュリティと安全の表示設定を構成します。",
+          "favorite_entities_description": "エンティティをページの上部にピン留めします。",
+          "active_alert_entities": "アクティブなアラートエンティティ",
+          "active_alert_entities_description": "注意が必要なエンティティを表示します。",
+          "add_alert_entity": "エンティティを追加",
           "severity": {
             "label": "重要度",
+            "alert": "アラート",
             "warning": "警告"
-          }
+          },
+          "load_failed": "セキュリティと安全ページの設定の読み込みに失敗しました",
+          "save_failed": "セキュリティと安全ページの設定の保存に失敗しました"
         }
       },
       "config": {
         "generic": {
           "headers": {
+            "entity_id": "エンティティ ID",
+            "domain": "ドメイン",
             "area": "地域",
+            "floor": "階",
             "category": "カテゴリ",
             "assistants": "アシスタント",
+            "editable": "編集可能",
             "modified_at": "変更",
             "created_at": "作成日",
             "actions": "操作"
           }
         },
+        "header": "Home Assistant の設定",
         "dashboard": {
           "tags": {
-            "main": "タグ"
+            "main": "タグ",
+            "secondary": "NFC タグと QR コードを設定します"
           },
           "people": {
-            "main": "人員"
+            "main": "人員",
+            "secondary": "自宅にアクセスできる人を管理します"
           },
           "system": {
-            "main": "システム"
+            "main": "システム",
+            "secondary": "バックアップを作成する、ログを確認する、またはシステムを再起動します"
           },
           "tools": {
-            "main": "ツール"
+            "main": "ツール",
+            "secondary": "システムを調査してデバッグします"
           },
           "about": {
-            "main": "会社概要"
+            "main": "会社概要",
+            "secondary": "バージョン情報、クレジットなど"
           },
           "cloud": {
             "secondary": "読み込み中..."
+          },
+          "devices": {
+            "main": "デバイスとサービス",
+            "secondary": "統合、デバイス、エンティティ、ヘルパー"
+          },
+          "automations": {
+            "main": "オートメーションとシーン",
+            "secondary": "オートメーション、シーン、スクリプト、ブループリント"
+          },
+          "backup": {
+            "main": "バックアップ",
+            "secondary": "Home Assistant の設定のバックアップを作成します"
+          },
+          "apps": {
+            "main": "アプリ",
+            "secondary": "Home Assistant の横で追加アプリケーションを実行します"
+          },
+          "marketplace": {
+            "main": "マーケットプレイス",
+            "secondary": "コミュニティで共有されている統合、ダッシュボードカード、テーマ、テンプレートをインストールします"
+          },
+          "dashboards": {
+            "main": "ダッシュボード",
+            "secondary": "自宅とのやり取り方法を整理します"
+          },
+          "connectivity": {
+            "main": "接続性",
+            "secondary": "デバイス用の通信プロトコルと無線機"
+          },
+          "voice_assistants": {
+            "main": "音声アシスタント",
+            "secondary": "音声アシスタントを管理します"
+          },
+          "energy": {
+            "main": "エネルギー",
+            "secondary": "エネルギーの発電量と消費量を監視します"
+          },
+          "areas": {
+            "main": "エリア、ラベル、ゾーン",
+            "secondary": "家の中および周辺の場所を管理します"
+          },
+          "companion": {
+            "main": "Companion アプリ",
+            "secondary": "センサー、ウィジェット、通知など"
+          },
+          "infrared": {
+            "main": "赤外線",
+            "secondary": "リモコン付きのあらゆる機器を操作します。"
+          },
+          "zwave_js": {
+            "main": "Z-Wave",
+            "secondary": "サブ GHz メッシュプロトコル"
+          },
+          "zha": {
+            "main": "Zigbee",
+            "secondary": "低消費電力メッシュネットワーク"
+          },
+          "matter": {
+            "main": "Matter",
+            "secondary": "ベンダー横断型のスマートホーム標準"
+          },
+          "mqtt": {
+            "main": "MQTT",
+            "secondary": "IoT デバイス向けに設計された軽量ネットワークプロトコル"
+          },
+          "thread": {
+            "main": "Thread",
+            "secondary": "Matter デバイスによく使用されるメッシュネットワーク"
+          },
+          "bluetooth": {
+            "main": "Bluetooth",
+            "secondary": "ローカルデバイス接続"
+          },
+          "radio_frequency": {
+            "main": "無線周波数",
+            "secondary": "無線方式のデバイスを操作します。"
+          },
+          "serial": {
+            "main": "シリアル",
+            "secondary": "シリアルポートと、それらを使用する統合およびアプリ"
+          },
+          "modbus": {
+            "main": "Modbus",
+            "secondary": "シリアルリンクまたはネットワークリンクを共有する産業用デバイス"
+          },
+          "knx": {
+            "main": "KNX",
+            "secondary": "ビルオートメーション標準"
+          },
+          "insteon": {
+            "main": "Insteon",
+            "secondary": "デュアルメッシュ式のホームオートメーション"
+          },
+          "lorawan": {
+            "main": "LoRaWAN",
+            "secondary": "長距離ワイヤレスデバイスと接続"
           }
         },
         "common": {
-          "copy_link": "リンクをコピー"
+          "learn_more": "詳細",
+          "show_url": "URL を表示",
+          "hide_url": "URL を非表示",
+          "copy_link": "リンクをコピー",
+          "quick_links": {
+            "devices": "{count} {count,plural,other{デバイス}}",
+            "entities": "{count} {count,plural,other{エンティティ}}",
+            "helpers": "{count} {count,plural,other{ヘルパー}}",
+            "automations": "{count} {count,plural,other{オートメーション}}",
+            "scenes": "{count} {count,plural,other{シーン}}",
+            "scripts": "{count} {count,plural,other{スクリプト}}"
+          },
+          "editor": {
+            "confirm_unsaved": "未保存の変更があります。本当に終了しますか？"
+          },
+          "multiselect": {
+            "failed": "{number} 項目の更新に失敗しました。"
+          },
+          "graph": {
+            "toggle_physics": "物理演算の切り替え",
+            "toggle_labels": "ラベルの切り替え"
+          }
         },
         "updates": {
           "caption": "更新情報",
-          "skipped": "スキップ"
+          "no_update_entities": {
+            "title": "更新を確認できません",
+            "description": "更新を提供する統合はありません。"
+          },
+          "description": "Home Assistant、アプリ、デバイスの更新を管理します",
+          "group_system": "Home Assistant",
+          "group_apps": "アプリ",
+          "update_all": "すべて更新",
+          "no_updates": "利用可能な更新なし",
+          "check_updates": "更新を確認",
+          "no_new_updates": "新しい更新は見つかりませんでした",
+          "updates_refreshed": "{count} {count,plural,other{更新}}の状態を更新しました",
+          "checking_updates": "更新を確認中...",
+          "title": "{count} {count,plural,other{更新}}",
+          "title_not_installable": "{count} はインストール不可 {count,plural,other{更新}}",
+          "title_skipped": "{count} はスキップ済み {count,plural,other{更新}}",
+          "unable_to_fetch": "更新を読み込めません",
+          "more_updates": "すべての更新を表示",
+          "show": "表示",
+          "show_skipped": "スキップ済みの更新を表示",
+          "join_beta": "ベータチャネルに参加",
+          "leave_beta": "ベータチャネルから退出",
+          "skipped": "スキップ",
+          "update_in_progress": "更新中",
+          "no_area": "エリアなし"
         },
         "repairs": {
           "caption": "修復作業",
+          "description": "Home Assistant インスタンスの問題を見つけて修正します",
+          "title": "{count} {count,plural,other{修復}}",
+          "no_repairs": "現在、保留中の修復はありません",
+          "more_repairs": "すべての修復を表示",
+          "show_ignored": "無視した修復を表示",
           "critical": "危機的",
           "error": "エラー",
           "warning": "警告",
+          "system_information": "システム情報",
+          "integration_startup_time": "統合の起動時間",
           "copy": "コピー",
+          "reported_by": "{integration} による報告",
+          "created_at_by": "{date} により {integration}",
           "dialog": {
             "title": "修復",
-            "fix": "修復"
+            "fix": "修復",
+            "learn": "詳細",
+            "ignore": "無視",
+            "unignore": "無視解除",
+            "breaks_in_version": "これはバージョン {version} で動作しなくなります。アップグレード前に対処してください。",
+            "ignored_in_version_short": "バージョン {version} で無視済み",
+            "ignored_in_version": "この問題はバージョン {version} で無視されました。"
           }
         },
         "floors": {
           "editor": {
+            "create_floor": "フロアを作成",
+            "update_floor": "フロアを更新",
             "delete": "削除",
             "name": "名前",
-            "level": "レベル"
+            "icon": "アイコン",
+            "level": "レベル",
+            "level_helper": "デフォルトのフロアアイコンを決定するために使用されます。フロアの順序には影響しません。",
+            "name_required": "名前は必須です",
+            "floor_id": "フロアID",
+            "unknown_error": "不明なエラー",
+            "aliases_section": "エイリアス",
+            "no_aliases": "設定済みのエイリアスなし",
+            "configured_aliases": "{count} で設定済み {count,plural,other{エイリアス}}",
+            "aliases_description": "エイリアスは、音声アシスタントがこのフロアを参照する際に使用する別名です。",
+            "areas_section": "エリア",
+            "areas_description": "このフロアにあるエリアを指定します。",
+            "add_area": "エリアを追加"
           }
         },
         "ai_task": {
-          "evaluate_header": "決定事項"
+          "header": "AI提案",
+          "description": "Home Assistant は生成AIを使用してタスクを支援できます。提案を取得するには、Home Assistant 全体で {button} アイコンの付いたボタンを探してください。この機能を使用するには、AIタスクエンティティを選択してください。",
+          "gen_data_header": "データ生成タスク",
+          "gen_data_description": "自動化名を提案します。",
+          "gen_image_header": "画像生成タスク",
+          "gen_image_description": "画像を生成します。",
+          "gen_data_settings": "データ生成設定",
+          "gen_image_settings": "画像生成設定",
+          "evaluate_header": "決定事項",
+          "evaluate_description": "質問を評価します。",
+          "evaluate_settings": "意思決定設定",
+          "allow_automatic_evaluation": "Home Assistant の機能で意思決定を使用",
+          "allow_automatic_evaluation_description": "Home Assistant が選択した意思決定モデルを自動的に使用して組み込み機能を改善できるようにします。"
         },
         "mcp": {
-          "configure": "設定"
+          "header": "Model Context Protocol",
+          "description": "下記のURLのいずれかをAIエージェントに追加してください。エージェント固有の手順については {documentation_link} を参照してください。",
+          "description_disabled": "AIエージェントを Home Assistant に接続する方法については {documentation_link} を参照してください。",
+          "documentation": "ドキュメント",
+          "disable_confirm_title": "Model Context Protocol サーバーを無効にしますか？",
+          "disable_confirm_text": "サーバーに接続されているAIエージェントは Home Assistant へのアクセスを失います。",
+          "your_api_header": "お客様のMCP API",
+          "apis_header": "個別のMCP API",
+          "copy_url": "URLをコピー",
+          "configure": "設定",
+          "error_load": "Model Context Protocol設定の読み込みに失敗しました",
+          "error_delete_entry": "Model Context Protocolサーバーの無効化に失敗しました",
+          "error_enable": "Model Context Protocolサーバーの有効化に失敗しました"
         },
         "apps": {
+          "caption": "アプリ",
+          "description": "アプリのインストールと管理",
+          "error_loading": "アプリの読み込みエラー",
           "state": {
+            "update_available": "更新利用可能",
             "updating": "更新中...",
             "installed": "インストール済み",
             "not_installed": "未インストール",
             "not_available": "利用不可"
           },
           "store": {
-            "repositories": "リポジトリ"
+            "title": "アプリストア",
+            "check_updates": "更新を確認",
+            "repositories": "リポジトリ",
+            "registries": "レジストリ認証情報",
+            "no_results_found": "{repository}で結果が見つかりませんでした"
           },
           "repositories": {
+            "maintainer": "メンテナー",
             "url": "URL",
+            "confirm_remove": "{name}を削除してもよろしいですか？",
             "add_title": "リポジトリを追加",
             "add": "追加",
-            "remove": "削除"
+            "remove": "削除",
+            "used": "インストール済みアプリで使用中",
+            "no_repositories": "アプリレポジトリは設定されていません"
           },
           "registries": {
+            "add_title": "レジストリを追加",
             "add": "追加",
             "username": "ユーザー名",
             "remove": "削除",
+            "confirm_remove": "{name}を削除してもよろしいですか？",
+            "no_registries": "レジストリは設定されていません",
+            "failed_to_add": "レジストリの追加に失敗しました",
+            "failed_to_remove": "レジストリの削除に失敗しました",
+            "registry": "レジストリ",
             "password": "パスワード"
           },
           "panel": {
@@ -2318,11 +2852,53 @@
             "log": "ログ"
           },
           "dashboard": {
+            "cpu_usage": "CPU使用率",
+            "ram_usage": "RAM使用率",
+            "controls": "操作",
+            "app_running": "アプリは実行中",
+            "app_stopped": "アプリは停止中",
+            "current_version": "現在のバージョン: {version}",
             "changelog": "変更履歴",
+            "hostname": "ホスト名",
+            "visit_app_page": "詳細については{name}ページをご覧ください。",
+            "action_error": {
+              "install": "アプリのインストールに失敗しました",
+              "start": "アプリの起動に失敗しました",
+              "stop": "アプリの停止に失敗しました",
+              "restart": "アプリの再起動に失敗しました",
+              "rebuild": "アプリの再ビルドに失敗しました",
+              "uninstall": "アプリのアンインストールに失敗しました",
+              "get_changelog": "変更履歴の取得に失敗しました",
+              "start_invalid_config": "設定が無効です",
+              "go_to_config": "設定に移動",
+              "validate_config": "アプリ設定の検証に失敗しました",
+              "view_supervisor_logs": "スーパーバイザーログを表示"
+            },
             "start": "開始",
             "stop": "停止",
+            "restart_dialog": {
+              "title": "{name}を再起動しますか？",
+              "text": "変更を有効にするには、アプリを再起動する必要があります。",
+              "restart": "再起動"
+            },
+            "restart": "再起動",
+            "rebuild": "再ビルド",
+            "uninstall_dialog": {
+              "title": "アプリをアンインストール",
+              "text": "{name}と、そのプライベートデータフォルダー内のすべての内容が永久に削除されます。データベース、認証情報、およびそこに保持されていたその他の内部状態も含まれます。",
+              "remove_config": "アプリの設定フォルダーも削除する（使用している場合）",
+              "uninstall": "アンインストール"
+            },
+            "uninstall": "アンインストール",
             "install": "インストール",
+            "open_web_ui": "Web UIを開く",
+            "failed_to_save": "保存に失敗しました: {error}",
+            "failed_to_reset": "リセットに失敗しました: {error}",
+            "failed_to_restart": "{name}の再起動に失敗しました",
+            "uninstalling": "アンインストール中...",
             "protection_mode": {
+              "title": "保護モードが無効です！",
+              "content": "このアプリの保護モードは無効です！これによりアプリはシステム全体への完全なアクセス権を得るため、アプリが侵害された場合にシステムへのリスクが高まります。保護モードは、自分が何をしているか分かっている場合にのみ無効にしてください。",
               "enable": "有効にする"
             },
             "capability": {
@@ -2334,280 +2910,1494 @@
                 "unknown": "不明"
               },
               "label": {
-                "host": "ホスト"
+                "rating": "評価",
+                "host": "ホスト",
+                "hardware": "ハードウェアアクセス",
+                "core": "Home Assistant",
+                "docker": "Docker",
+                "host_pid": "ホストPID",
+                "apparmor": "AppArmor",
+                "auth": "認証API",
+                "ingress": "イングレス",
+                "signed": "署名済み"
               },
               "role": {
+                "manager": "マネージャー",
+                "default": "デフォルト",
+                "homeassistant": "homeassistant",
+                "backup": "バックアップ",
                 "admin": "管理者"
+              },
+              "stages": {
+                "experimental": "実験的",
+                "deprecated": "非推奨"
+              },
+              "stage": {
+                "title": "アプリの段階",
+                "description": "このアプリには特定の段階分類があります。"
+              },
+              "rating": {
+                "title": "セキュリティ評価",
+                "description": "アプリのセキュリティ評価を1から{max}までの尺度で示します。数値が高いほど良いです。"
+              },
+              "host_network": {
+                "title": "ホストネットワーク",
+                "description": "このアプリはホストのネットワークスタックを使用します。"
+              },
+              "full_access": {
+                "title": "ハードウェアへの完全アクセス",
+                "description": "このアプリはハードウェアへ完全にアクセスできます。"
+              },
+              "homeassistant_api": {
+                "title": "Home Assistant API",
+                "description": "このアプリはHome Assistant APIにアクセスできます。"
+              },
+              "hassio_api": {
+                "title": "スーパーバイザーAPI",
+                "description": "このアプリはスーパーバイザーAPIにアクセスできます。"
+              },
+              "docker_api": {
+                "title": "Docker API",
+                "description": "このアプリはDocker APIにアクセスできます。"
+              },
+              "host_pid": {
+                "title": "ホストPID名前空間",
+                "description": "このアプリはホストPID名前空間にアクセスできます。"
+              },
+              "apparmor": {
+                "title": "AppArmor",
+                "description": "アプリのAppArmor状態を示します。"
+              },
+              "auth_api": {
+                "title": "認証API",
+                "description": "このアプリは認証APIにアクセスできます。"
+              },
+              "ingress": {
+                "title": "イングレス",
+                "description": "このアプリは安全なアクセスのためのイングレスをサポートしています。"
+              },
+              "signed": {
+                "title": "署名済み",
+                "description": "このアプリは暗号的に署名されています。"
+              }
+            },
+            "system_managed": {
+              "title": "システム管理",
+              "description": "このアプリはシステムによって管理されています。設定は自動的に構成され、変更は上書きされる場合があります。",
+              "take_control": "管理を引き継ぐ",
+              "badge": "システム管理"
+            },
+            "option": {
+              "boot": {
+                "title": "起動時に開始",
+                "description": "Home Assistantの起動時にこのアプリを自動的に開始します。"
+              },
+              "watchdog": {
+                "title": "ウォッチドッグ",
+                "description": "このアプリがクラッシュしたときに自動的に再起動します。"
+              },
+              "auto_update": {
+                "title": "自動更新",
+                "description": "新しいバージョンが利用可能になったときに、このアプリを自動的に更新します。"
+              },
+              "ingress_panel": {
+                "title": "サイドバーに表示",
+                "description": "サイドバーにこのアプリへのショートカットを表示します。"
+              },
+              "protected": {
+                "title": "保護モード",
+                "description": "アプリがシステムへ完全にアクセスできないようにします。"
+              }
+            },
+            "update_available": {
+              "update_name": "{name}を更新",
+              "no_update": "{name}は最新です。",
+              "description": "{name} {newest_version}が利用可能です。現在は{version}を実行中です。",
+              "updating": "{name}を{version}に更新中...",
+              "create_backup": {
+                "app": "更新前にバックアップを作成",
+                "app_description": "更新前に{version}のバックアップを作成します。",
+                "generic": "バックアップを作成"
               }
             }
           },
           "configuration": {
+            "no_configuration": "このアプリには設定オプションがありません。",
+            "reset_defaults": "デフォルトにリセット",
             "options": {
-              "header": "オプション"
+              "header": "オプション",
+              "edit_in_ui": "UIで編集",
+              "edit_in_yaml": "YAMLで編集",
+              "invalid_yaml": "YAMLが無効です",
+              "show_unused_optional": "未使用のオプション設定項目を表示"
             },
             "network": {
-              "header": "ネットワーク"
+              "header": "ネットワーク",
+              "introduction": "このアプリが使用するネットワークポートを設定します。",
+              "show_disabled": "無効なポートを表示",
+              "reset_defaults": "デフォルトにリセット"
             },
             "audio": {
-              "default": "デフォルト"
+              "header": "音声",
+              "input": "音声入力",
+              "output": "音声出力",
+              "default": "デフォルト",
+              "failed_to_load_hardware": "音声ハードウェアの取得に失敗しました",
+              "failed_to_save": "音声デバイスの設定に失敗しました"
+            },
+            "confirm": {
+              "reset_options": {
+                "title": "オプションをリセットしますか？",
+                "text": "すべてのオプションをデフォルト値にリセットしてもよろしいですか？"
+              }
             }
+          },
+          "info": {
+            "what_is_an_app": "アプリとは何ですか？",
+            "what_is_an_app_description": "アプリはHome Assistantと並行して実行され、ネットワーク監視、コードエディター、データベース管理など、追加機能を提供します。",
+            "why_not_available": "アプリストアではなくこのページが表示される理由",
+            "installation_hint": "アプリにはHome Assistantオペレーティングシステムが必要です。インストール方法の詳細はドキュメントをご覧ください。",
+            "learn_more": "詳細",
+            "dismiss": "次回から表示しない"
+          },
+          "installed": {
+            "search": "{number} {number,plural,other{アプリ}}を検索",
+            "no_apps": "まだアプリを1つもインストールしていません。ここをクリックして利用可能なアプリを閲覧してください。",
+            "add_app": "アプリをインストール",
+            "app_stopped": "アプリは停止中",
+            "app_update_available": "更新利用可能",
+            "app_running": "アプリは実行中"
+          },
+          "my": {
+            "add_repository_title": "アプリレポジトリを追加しますか？",
+            "add_repository_description": "このアプリには、現在認識されていないレポジトリが必要です。レポジトリ{repository}を追加しますか？",
+            "add_repository_store_description": "アプリレポジトリ{repository}を追加しますか？",
+            "error_repository_not_found": "このアプリのレポジトリが見つかりませんでした"
+          },
+          "documentation": {
+            "get_documentation": "ドキュメントの取得に失敗しました: {error}"
           }
         },
         "category": {
           "caption": "カテゴリ",
           "editor": {
-            "name": "名前"
+            "edit": "カテゴリを編集",
+            "delete": "カテゴリを削除",
+            "add": "カテゴリを追加",
+            "create": "カテゴリを作成",
+            "name": "名前",
+            "icon": "アイコン",
+            "unknown_error": "カテゴリの保存中に不明なエラーが発生しました",
+            "confirm_delete": "カテゴリを削除しますか？",
+            "confirm_delete_text": "これによりカテゴリが削除され、現在それに割り当てられているすべての項目の割り当てが解除されます。"
           },
           "filter": {
             "show_all": "すべてを表示"
+          },
+          "assign": {
+            "edit": "カテゴリを編集",
+            "assign": "カテゴリを割り当て",
+            "unknown_error": "カテゴリを割り当て中に不明なエラーが発生しました"
           }
         },
         "labels": {
+          "caption": "ラベル",
+          "description": "デバイスとエンティティをグループ化",
           "headers": {
             "name": "名前",
-            "description": "説明"
-          }
+            "description": "説明",
+            "icon": "アイコン",
+            "color": "色"
+          },
+          "add_label": "ラベルを作成",
+          "manage_labels": "ラベルを管理",
+          "no_labels": "ラベルはありません",
+          "introduction": "ラベルを使うと、エリア、デバイス、エンティティを整理できます。UIでのフィルタリングや、オートメーションの対象として使用できます。",
+          "introduction2": "ラベルを追加したいエリア、デバイス、またはエンティティに移動し、編集ボタンを押してラベルを割り当てます。",
+          "confirm_remove_title": "ラベルを削除しますか？",
+          "confirm_remove": "ラベル {label} を削除してもよろしいですか？すべてのエリア、デバイス、エンティティから削除されます。"
         },
         "areas": {
+          "caption": "エリア",
+          "description": "デバイスとエンティティをエリアにグループ化",
+          "edit_settings": "エリア設定",
+          "add_picture": "画像を追加",
+          "assigned_to_area": "このエリアに割り当て済み",
+          "targeting_area": "このエリアを対象としています",
           "data_table": {
-            "area": "地域"
+            "area": "地域",
+            "devices": "デバイス",
+            "entities": "エンティティ"
           },
           "editor": {
+            "create_area": "エリアを作成",
+            "update_area": "エリアを更新",
             "delete": "削除",
-            "name": "名前"
+            "name": "名前",
+            "icon": "アイコン",
+            "floor": "階",
+            "add_labels": "ラベルを追加",
+            "name_required": "名前は必須です",
+            "area_id": "エリアID",
+            "unknown_error": "不明なエラー",
+            "linked_entities_caption": "エンティティ",
+            "no_linked_entities": "このエリアに直接リンクされているエンティティはありません。",
+            "aliases_section": "エイリアス",
+            "no_aliases": "設定済みのエイリアスはありません",
+            "configured_aliases": "{count} で設定された {count,plural,other{エイリアス}}",
+            "aliases_description": "エイリアスは、音声アシスタントでこのエリアを参照する際に使用される別名です。",
+            "temperature_entity": "温度センサー",
+            "temperature_entity_description": "エリアの温度を表すセンサーです。",
+            "humidity_entity": "湿度センサー",
+            "humidity_entity_description": "エリアの湿度を表すセンサーです。",
+            "related_entities_section": "関連センサー"
           },
           "delete": {
-            "confirmation_title": "{name} を削除しますか？"
+            "confirmation_title": "{name} を削除しますか？",
+            "confirmation_text": "このエリアは完全に削除され、このエリアに属していたすべてのデバイスは未割り当てになります。"
+          },
+          "picker": {
+            "header": "エリア",
+            "introduction": "エリアはデバイスの配置場所を整理するために使用されます。この情報は Home Assistant 全体で利用され、インターフェース、権限、他のシステムとの連携の整理に役立ちます。",
+            "introduction2": "デバイスをエリアに配置するには、以下のリンクから統合ページに移動し、設定済みの統合をクリックしてデバイスカードを表示してください。",
+            "integrations_page": "統合ページ",
+            "no_areas": "まだエリアがありません！",
+            "other_areas": "その他のエリア",
+            "create_area": "エリアを作成",
+            "create_floor": "階を作成",
+            "area_reorder_failed": "エリアの並べ替えに失敗しました",
+            "area_move_failed": "エリアの移動に失敗しました",
+            "floor_reorder_failed": "階の並べ替えに失敗しました",
+            "reorder": "並べ替え",
+            "floor": {
+              "edit_floor": "階を編集",
+              "delete_floor": "階を削除",
+              "confirm_delete": "階を削除しますか？",
+              "confirm_delete_text": "階を削除すると、その階からすべてのエリアの割り当てが解除されます。"
+            }
+          },
+          "dialog": {
+            "reorder_areas_title": "エリアを並べ替え",
+            "reorder_floors_areas_title": "階とエリアを並べ替え",
+            "other_areas": "その他のエリア",
+            "reorder_failed": "順序の保存に失敗しました",
+            "empty_floor": "この階にはエリアがありません",
+            "empty_unassigned": "すべてのエリアが階に割り当てられています"
           }
         },
         "backup": {
+          "caption": "バックアップ",
+          "create": {
+            "title": "バックアップを作成",
+            "description": "現在の設定ディレクトリのバックアップを作成します。しばらく時間がかかります。",
+            "confirm": "作成"
+          },
+          "remove": {
+            "title": "バックアップを削除",
+            "description": "名前が {name} のバックアップを削除してもよろしいですか？"
+          },
+          "description": "最終バックアップ {relative_time}",
+          "description_no_backup": "バックアップを管理し、Home Assistant を以前の状態に復元します",
+          "create_backup": "バックアップを作成",
+          "creating_backup": "現在バックアップを作成中です",
+          "download_backup": "バックアップをダウンロード",
+          "remove_backup": "バックアップを削除",
+          "name": "バックアップ名",
           "path": "パス",
           "size": "サイズ",
+          "no_backups": "まだバックアップはありません。",
+          "settings": {
+            "header": "自動バックアップ",
+            "menu": {
+              "change_default_location": "既定のアクション場所を変更"
+            },
+            "schedule": {
+              "title": "バックアップサイクル",
+              "description": "Home Assistantがバックアップを管理し、古いバックアップも削除するスケジュール済みバックアップを作成します。",
+              "error_load": "Supervisor更新設定の読み込みエラー: {error}",
+              "error_save": "Supervisor更新設定の保存エラー: {error}"
+            },
+            "data": {
+              "title": "バックアップデータ"
+            },
+            "locations": {
+              "title": "場所",
+              "description": "この既定のバックアップが作成されるとき、バックアップはこれらの場所に保存されます。カスタムバックアップにはすべての場所を使用できます。",
+              "no_location": "場所が選択されていません",
+              "no_location_description": "バックアップを作成するには、少なくとも1つの場所を選択する必要があります。",
+              "more_locations": "さらに場所を確認",
+              "manage_network_storage": "ストレージを管理",
+              "ha_cloud_backup": "{home_assistant_cloud}バックアップ",
+              "ha_cloud_description": "暗号化されたバックアップを外部に保存します。ローカルバックアップにアクセスできなくなった場合に最適です。クラウドには最大5GBの1件のバックアップが保存され、古いバックアップは自動的に削除されます。"
+            },
+            "encryption_key": {
+              "title": "暗号化キー",
+              "description": "この暗号化キーは安全な場所に保管してください。バックアップにアクセスして復元する際に必要になります。緊急用キットファイルとしてダウンロードし、安全な場所に保管してください。暗号化により、バックアップはプライベートかつ安全に保たれます。"
+            },
+            "app_update_backup": {
+              "title": "アプリ更新バックアップ",
+              "description": "アプリとそのデータのバックアップを作成します。これにより、アプリの前のバージョンを保持しておけるので、必要に応じていつでもロールバックできます。",
+              "local_only": "このバックアップはこのシステム上にのみ保存されます。",
+              "retention_description": "古いバージョンでシステムがいっぱいにならないようにします。",
+              "error_load": "Supervisor 更新設定の読み込みエラー: {error}",
+              "error_save": "Supervisor 更新設定の保存エラー: {error}"
+            }
+          },
+          "locations": "ロケーション",
           "details": {
+            "header": "バックアップ",
+            "not_found": "見つかりません",
+            "not_found_description": "'‘{backupId}’' に一致するバックアップは見つかりません",
+            "error": "バックアップの詳細を取得できませんでした",
             "summary": {
+              "title": "バックアップ",
               "size": "サイズ",
-              "created": "作成日"
+              "created": "作成日",
+              "error": {
+                "title": "このバックアップは正常に作成されませんでした。一部のデータがありません。",
+                "failed_locations": "失敗した場所",
+                "failed_apps": "失敗したアプリ",
+                "failed_folders": "失敗したフォルダ"
+              }
             },
             "restore": {
+              "title": "復元する項目を選択",
               "action": "復元"
+            },
+            "locations": {
+              "title": "場所",
+              "backup_failed": "バックアップ失敗",
+              "encryption_turned_off": "暗号化無効",
+              "download": "この場所からダウンロード",
+              "unencrypted": "暗号化なし",
+              "encrypted": "暗号化済み"
             }
           },
           "created": "作成日",
           "backup_type": "タイプ",
           "type": {
             "manual": "手動",
-            "automatic": "自動"
+            "automatic": "自動",
+            "app_update": "アプリ更新"
           },
           "dialogs": {
             "generate": {
               "sync": {
+                "title": "同期",
+                "name": "バックアップ名",
+                "locations": "ロケーション",
+                "locations_description": "自動的にバックアップするロケーションを指定します。",
                 "locations_options": {
+                  "all": "すべて（{count}）",
                   "custom": "カスタム"
+                },
+                "ha_cloud_alert": {
+                  "title": "Home Assistant Cloud は同期できません",
+                  "description": "このバックアップを Home Assistant Cloud に同期するには、Home Assistant の設定データを追加してください。"
                 }
+              },
+              "data": {
+                "title": "バックアップデータ"
+              },
+              "actions": {
+                "create": "バックアップを作成"
               }
             },
             "restore": {
+              "title": "バックアップを復元",
+              "restore_failed": "バックアップの復元に失敗しました",
               "actions": {
                 "restore": "復元"
+              },
+              "confirm": {
+                "description": "バックアップが復元され、現在のデータはすべて上書きされます。バックアップのサイズによっては、しばらく時間がかかります。"
+              },
+              "encryption": {
+                "different_key": "バックアップは暗号化されています。バックアップを復号するには、暗号化キーを入力してください。",
+                "incorrect_key": "入力された暗号化キーが正しくありません。もう一度お試しください。",
+                "description": "このバックアップは、本システムに保存されているものとは異なる暗号化キーで暗号化されています。このバックアップ用の暗号化キーを入力してください。",
+                "warning": "このバックアップを復元した後、新規のバックアップはすべて、このバックアップの復元に使用されたのと同じキーで暗号化されます。",
+                "input_label": "暗号化キー"
+              },
+              "progress": {
+                "restarting": "Home Assistant を再起動中",
+                "restoring": "バックアップを復元中"
               }
             },
             "onboarding": {
               "setup": {
+                "title": "自動バックアップを設定",
                 "recommended_heading": "推奨",
-                "custom_heading": "カスタム"
+                "recommended_description": "毎日すべてをバックアップし、3日分のバックアップを保持します",
+                "custom_heading": "カスタム",
+                "custom_description": "バックアップの実行時期、保存先、対象を選択します"
+              },
+              "save_and_create": "保存してバックアップを作成",
+              "key": {
+                "title": "暗号化キー",
+                "description": "データのプライバシーとセキュリティを確保するため、すべてのバックアップは暗号化されています。このキーは安全な場所に保存することをお勧めします。この暗号化キーがないと、データを復元できません。"
+              },
+              "schedule": {
+                "title": "自動バックアップ",
+                "description": "Home Assistant がスケジュール済みバックアップを作成して古いバックアップも削除することで、バックアップを管理します。"
+              },
+              "data": {
+                "title": "バックアップ対象データ",
+                "description": "バックアップに含めるデータを選択します。後からいつでも変更できます。"
+              },
+              "locations": {
+                "title": "保存先",
+                "description": "自動バックアップ実行時、Home Assistant はこれらの保存先にアップロードします。手動バックアップではすべての保存先を利用できます。"
               }
             },
             "change_encryption_key": {
               "actions": {
+                "change": "暗号化キーを変更",
                 "done": "完了"
+              },
+              "current": {
+                "title": "現在の暗号化キーを保存",
+                "description": "この新しい暗号化キーの発行前に作成されたバックアップは、引き続き古いキーを使用します。すべてのバックアップにアクセスできるようにするため、古いキーを新しいキーと一緒に保存してください。"
+              },
+              "new": {
+                "title": "新しい暗号化キー",
+                "description": "今後のバックアップはすべて新しい暗号化キーを使用します。暗号化により、バックアップのプライバシーとセキュリティが確保されます。"
+              },
+              "done": {
+                "title": "暗号化キーを変更しました"
               }
             },
             "download": {
+              "decryption_unsupported_title": "復号不可",
+              "decryption_unsupported": "このバックアップの復号はサポートされていません。ダウンロードしたバックアップは暗号化されたままで、開くことはできません。復元するには暗号化キーが必要です。",
+              "error_check_title": "バックアップ確認エラー",
+              "error_check_description": "バックアップの確認中にエラーが発生しました。もう一度お試しください。エラーメッセージ: {error}",
+              "title": "バックアップをダウンロード",
+              "description": "このバックアップは現在のものとは異なる暗号化キーで暗号化されています。このバックアップの暗号化キーを入力してください。",
+              "download_backup_encrypted": "それでも {download_it_encrypted} できます。復元するには暗号化キーが必要です。",
+              "download_it_encrypted": "バックアップを暗号化したままダウンロード",
+              "encryption_key": "暗号化キー",
+              "incorrect_encryption_key": "暗号化キーが正しくありません",
+              "decryption_not_supported": "復号はサポートされていません",
               "download": "ダウンロード"
+            },
+            "local_backup_location": {
+              "title": "既定のローカルバックアップ場所を変更",
+              "description": "Home Assistant インスタンス上でローカルバックアップが保存される既定の場所を変更します。",
+              "note": "たとえば自動化内の Supervisor アクションを使ってバックアップを作成する場合、この場所が使用されます。",
+              "options": {
+                "default_backup_mount": {
+                  "name": "既定の場所"
+                }
+              }
+            },
+            "delete_selected": {
+              "title": "選択したバックアップを削除",
+              "text": "これらのバックアップは完全に削除されます。",
+              "failed": "選択したバックアップの削除に失敗しました"
+            },
+            "delete": {
+              "title": "バックアップを削除",
+              "text": "このバックアップは完全に削除されます。",
+              "failed": "バックアップの削除に失敗しました"
+            },
+            "upload": {
+              "title": "バックアップをアップロード",
+              "action": "バックアップをアップロード",
+              "input_label": "バックアップファイルを選択",
+              "supports_tar": ".tar ファイルに対応",
+              "unsupported": {
+                "title": "サポートされていないファイル形式",
+                "text": "Home Assistant バックアップファイル（.tar）を選択してください"
+              }
+            },
+            "new": {
+              "title": "今すぐバックアップ",
+              "options": "バックアップオプション",
+              "automatic": {
+                "title": "自動バックアップ",
+                "description": "設定済みのデータとロケーションでバックアップを作成します。"
+              },
+              "manual": {
+                "title": "手動バックアップ",
+                "description": "手動バックアップ用のデータとロケーションを選択します。"
+              }
+            },
+            "set_encryption_key": {
+              "key": {
+                "title": "暗号化キーを設定",
+                "description": "データのプライバシーとセキュリティを確保するため、すべてのバックアップは暗号化されています。このキーは安全な場所に保存することをお勧めします。バックアップの暗号化キーがないと、データを復元できません。"
+              },
+              "done": {
+                "title": "暗号化キーを設定しました"
+              },
+              "actions": {
+                "set": "暗号化キーを設定"
+              }
+            },
+            "show_encryption_key": {
+              "title": "暗号化キー",
+              "description": "暗号化キーは安全な場所に保存して、常にバックアップにアクセスできるようにしてください。"
             }
           },
           "data": {
+            "ha_settings": "Home Assistant設定",
+            "ha_settings_description": "システムを復元するのに必要な最小限のデータです。",
+            "ha_settings_included_description": "システムを復元するのに必要な最小限のデータです。自動バックアップデータには常に含まれます。",
             "history": "履歴",
+            "history_description": "センサーの履歴データで、エネルギーダッシュボードのデータも含みます。",
+            "media": "メディア",
+            "media_description": "たとえば、カメラの録画映像などです。",
+            "share_folder": "共有フォルダ",
+            "share_folder_desc": "カスタム構成や古い構成にアプリがよく使用するフォルダです。",
+            "local_apps": "ローカルアプリフォルダ",
+            "local_apps_description": "ローカルアプリのデータを含むフォルダです。",
+            "apps": "アプリ",
+            "apps_description": "含めるアプリを選択してください。",
             "apps_all": "すべて",
             "apps_none": "なし",
-            "apps_custom": "カスタム"
+            "apps_custom": "カスタム",
+            "estimated_size": "推定バックアップサイズ",
+            "estimated_size_disclaimer": "これはストレージ使用量と圧縮に基づく概算です。実際のバックアップサイズは変わります。",
+            "estimated_size_disclaimer_apps_custom": "この見積もりにはすべてのアプリが含まれており、個々のアプリのサイズは含まれていません。",
+            "estimated_size_loading": "サイズの見積もり中..."
           },
           "data_picker": {
-            "settings": "設定"
+            "settings": "設定",
+            "settings_and_history": "設定と履歴",
+            "media": "メディア",
+            "share_folder": "共有フォルダ",
+            "local_apps": "ローカルアプリフォルダ",
+            "apps": "アプリ",
+            "ssl": "SSL証明書"
           },
           "schedule": {
             "schedule": "スケジュール",
+            "backup_every": "バックアップ間隔",
+            "custom_schedule": "カスタムスケジュール",
             "time": "時間",
+            "custom_time": "カスタム時刻",
+            "custom_time_label": "バックアップ時刻:",
+            "custom_time_description": "最適な時刻は、Home Assistantによるデータベースのクリーンアップ完了後です。クリーンアップは{time}に行われます。",
+            "schedule_description": "バックアップを作成する頻度です。",
+            "schedule_time_description": "バックアップ作成の開始時刻です。デフォルトでは、Home Assistantが{time_range_start}から{time_range_end}までの間で最適な時刻を選びます。",
+            "tip": "{backup_create}アクションで、独自のカスタムバックアップ自動化を作成できます",
             "retention": "データ保持期間",
             "schedule_options": {
               "never": "決して",
-              "daily": "毎日"
+              "daily": "毎日",
+              "custom_days": "カスタム日数"
             },
             "time_options": {
+              "default": "システム最適",
               "custom": "カスタム"
             },
+            "custom_retention": "カスタム保持期間",
+            "custom_retention_label": "以下のみ保持",
+            "retention_description": "最大バックアップ数、または保持する日数に基づきます。",
             "retention_presets": {
+              "global": "グローバル設定を使用",
+              "copies_3": "バックアップ3件",
+              "forever": "無期限",
               "custom": "カスタム"
+            },
+            "retention_units": {
+              "copies": "バックアップ",
+              "days": "日"
+            },
+            "update_preference": {
+              "label": "更新時のバックアップ設定",
+              "supporting_text": "これは毎回調整できます",
+              "skip_backups": "バックアップをスキップ",
+              "backup_before_update": "更新前にバックアップ"
             }
           },
           "emergency_kit_file": {
-            "url": "URL:"
+            "title": "Home Assistantバックアップ緊急キット",
+            "description": "この緊急キットにはバックアップ暗号化キーが含まれています。Home Assistantのバックアップを復元するには、このキーが必要です。",
+            "date": "日付:",
+            "instance": "インスタンス:",
+            "url": "URL:",
+            "encryption_key": "暗号化キー:",
+            "more_info": "詳細については、{link}をご覧ください"
           },
           "encryption_key": {
+            "download_emergency_kit": "緊急キットをダウンロード",
+            "download_emergency_kit_description": "この暗号化キーは安全な場所に保存することをおすすめします。",
             "download_emergency_kit_action": "ダウンロード",
+            "download_old_emergency_kit": "古い緊急キットをダウンロード",
+            "show_encryption_key": "自分の暗号化キーを表示",
+            "show_encryption_key_description": "暗号化キーは非公開にしておいてください。",
             "show_encryption_key_action": "表示",
-            "change_encryption_key_action": "変更"
+            "change_encryption_key": "暗号化キーを変更",
+            "change_encryption_key_description": "今後のバックアップはすべてこの暗号化キーを使用します。",
+            "change_encryption_key_action": "変更",
+            "set_encryption_key": "暗号化キーを設定",
+            "set_encryption_key_description": "バックアップ用の暗号化キーを設定します。",
+            "set_encryption_key_action": "設定"
           },
           "overview": {
+            "header": "バックアップ",
+            "agent_error": "場所{name}でエラーが発生しました",
+            "create_backup_failed": "バックアップの作成に失敗しました",
+            "new_backup": "今すぐバックアップ",
             "progress": {
               "agent_status": {
-                "uploading": "アップロード中..."
+                "uploading": "アップロード中...",
+                "uploaded": "アップロード済み"
+              },
+              "heading": {
+                "create_backup": "バックアップ作成中",
+                "restore_backup": "バックアップ復元中",
+                "receive_backup": "バックアップ受信中"
+              },
+              "description": {
+                "create_backup": {
+                  "app_repositories": "アプリリポジトリをバックアップ中",
+                  "apps": "アプリをバックアップ中",
+                  "await_app_restarts": "アプリの再起動を待機中",
+                  "docker_config": "Docker設定をバックアップ中",
+                  "finishing_file": "バックアップファイルを完了中",
+                  "folders": "フォルダーをバックアップ中",
+                  "home_assistant": "Home Assistantをバックアップ中",
+                  "upload_to_agents": "ロケーションへアップロード中",
+                  "cleaning_up": "クリーンアップ中"
+                },
+                "restore_backup": {
+                  "app_repositories": "アプリリポジトリを復元中",
+                  "apps": "アプリを復元中",
+                  "await_app_restarts": "アプリの再起動を待機中",
+                  "await_home_assistant_restart": "Home Assistantの再起動を待機中",
+                  "check_home_assistant": "Home Assistantを確認中",
+                  "docker_config": "Docker設定を復元中",
+                  "download_from_agent": "ロケーションからダウンロード中",
+                  "folders": "フォルダーを復元中",
+                  "home_assistant": "Home Assistantを復元中",
+                  "remove_delta_apps": "デルタアプリを削除中"
+                },
+                "receive_backup": {
+                  "receive_file": "ファイル受信中",
+                  "upload_to_agents": "ロケーションへアップロード中"
+                }
+              },
+              "segments": {
+                "home_assistant": "Home Assistant",
+                "apps": "アプリ",
+                "media": "メディア",
+                "upload": "バックアップをアップロード中",
+                "cleaning_up": "クリーンアップ中"
               }
             },
             "settings": {
+              "title": "自動バックアップ",
+              "configure": "バックアップ設定を構成",
+              "schedule": "自動バックアップのスケジュールと保持",
+              "schedule_copies_all": "およびすべてのバックアップを保持",
+              "schedule_copies_backups": "および{count}{count,plural,other{バックアップ}}を保持",
+              "schedule_copies_days": "および{count}{count,plural,other{日}}を保持",
               "schedule_daily": "毎日 {time} に実行",
+              "schedule_days": "{days}ごとに{time}",
               "schedule_weekdays": "毎週平日の{time}に実行",
               "schedule_optimized_weekdays": "平日のみ",
-              "schedule_optimized_daily": "毎日"
+              "schedule_weekend": "毎週末{time}",
+              "schedule_optimized_weekend": "毎週末",
+              "schedule_optimized_daily": "毎日",
+              "schedule_optimized_days": "{days}ごと",
+              "schedule_never": "自動バックアップはスケジュールされていません",
+              "data": "Home Assistantデータが含まれます",
+              "data_settings_history": "設定と履歴",
+              "data_settings_only": "設定のみ",
+              "apps": "含まれるアプリ",
+              "apps_all": "すべてのアプリ",
+              "apps_many": "{count}{count,plural,other{アプリ}}",
+              "apps_none": "アプリなし",
+              "locations": "バックアップの保存先",
+              "locations_one": "{name}に保存",
+              "locations_many": "{count}の外部{count,plural,other{場所}}に保存",
+              "locations_local_only": "ローカルバックアップのみ",
+              "locations_none": "場所が設定されていません",
+              "system_optimal_time": "システム最適時刻",
+              "short_weekdays": {
+                "mon": "月",
+                "tue": "火",
+                "wed": "水",
+                "thu": "木",
+                "fri": "金",
+                "sat": "土",
+                "sun": "日"
+              }
+            },
+            "menu": {
+              "upload_backup": "バックアップをアップロード"
+            },
+            "onboarding": {
+              "title": "バックアップを設定",
+              "description": "バックアップは信頼性の高いスマートホームに不可欠です。スマートホームの設定に費やした労力を守るのに役立ち、最悪の事態になってもすぐに復旧できます。",
+              "setup": "バックアップを設定"
+            },
+            "summary": {
+              "no_automatic_backup": "自動バックアップは予定されていません",
+              "next_automatic_backup": "次回の自動バックアップは {day} に {time}",
+              "today": "今日",
+              "tomorrow": "明日",
+              "loading": "バックアップを読み込み中",
+              "last_backup_failed_heading": "前回の自動バックアップに失敗",
+              "last_backup_failed_description": "前回の自動バックアップ {relative_time} は成功しませんでした。",
+              "last_backup_failed_locations_description": "前回の自動バックアップで作成された {relative_time} は、すべてのロケーションに保存されませんでした。",
+              "last_backup_failed_apps_description": "前回の自動バックアップで作成された {relative_time} では、すべてのアプリをバックアップできませんでした。",
+              "last_backup_failed_folders_description": "前回の自動バックアップで作成された {relative_time} では、すべてのフォルダーをバックアップできませんでした。",
+              "last_backup_failed_apps_folders_description": "前回の自動バックアップで作成された {relative_time} では、すべてのアプリとフォルダーをバックアップできませんでした。",
+              "last_backup_failed_locations_apps_description": "前回の自動バックアップで作成された {relative_time} では、すべてのアプリをバックアップできず、すべてのロケーションにも保存されませんでした。",
+              "last_backup_failed_locations_folders_description": "前回の自動バックアップで作成された {relative_time} では、すべてのフォルダーをバックアップできず、すべてのロケーションにも保存されませんでした。",
+              "last_backup_failed_locations_apps_folders_description": "前回の自動バックアップで作成された {relative_time} では、すべてのアプリとフォルダーをバックアップできず、すべてのロケーションにも保存されませんでした。",
+              "last_successful_backup_description": "最後に成功した自動バックアップは {relative_time} で、{count} {count,plural,other{ロケーション}}に保存されました。",
+              "no_backup_heading": "自動バックアップなし",
+              "no_backup_description": "まだ自動バックアップはありません。",
+              "backup_too_old_heading": "{count} {count,plural,other{日}}分、バックアップがありません",
+              "backup_success_heading": "バックアップ完了",
+              "additional_backup_description": "{date}以降、自動バックアップが1回も成功していません。データ損失を防ぐため、追加のバックアップがスケジュールされています。"
+            },
+            "backups": {
+              "title": "マイバックアップ",
+              "automatic": "{count}自動{count,plural,other{バックアップ}}",
+              "manual": "{count}手動{count,plural,other{バックアップ}}",
+              "app_update": "{count}アプリ更新{count,plural,other{バックアップ}}",
+              "total_size": "{size}合計",
+              "show_all": "すべてのバックアップを表示"
+            },
+            "app_update_backup": {
+              "title": "アプリ更新バックアップ",
+              "description": "アプリ更新時のバックアップ動作"
             }
           },
           "location": {
             "header": "場所",
+            "save_error": "設定の保存エラー: {error}",
+            "retention_for_this_system": "このシステムの保持期間",
+            "retention_for_location": "{location} の保持期間",
+            "not_found": "見つかりません",
+            "not_found_description": "'‘{backupId}’' に一致する場所は見つかりません",
+            "error": "場所の詳細を取得できませんでした",
             "configuration": {
-              "title": "設定"
+              "title": "設定",
+              "cloud_description": "Home Assistant Cloud バックアップではバックアップは1つだけ保存されます。最も古いバックアップは削除されます。"
             },
             "encryption": {
+              "title": "暗号化",
+              "description": "データをプライベートかつ安全に保つため、すべてのバックアップはデフォルトで暗号化されます。",
+              "location_encrypted": "この場所へのバックアップは暗号化されます",
+              "location_unencrypted": "この場所へのバックアップは暗号化されません",
+              "location_encrypted_description": "暗号化キーでバックアップを暗号化することで、データはプライベートかつ安全になります。",
+              "location_encrypted_cloud_description": "Home Assistant Cloud はプライバシー重視のクラウドです。そのため、暗号化されたバックアップのみを受け付け、当社はお客様の暗号化キーを保存しません。",
+              "location_encrypted_cloud_learn_more": "詳細",
+              "location_unencrypted_description": "バックアップはプライベートかつ安全に保ってください。",
               "encryption_turn_on": "有効にする",
-              "encryption_turn_off": "オフにする"
+              "encryption_turn_off": "オフにする",
+              "encryption_turn_off_confirm_title": "暗号化を無効にしますか？",
+              "encryption_turn_off_confirm_text": "確認後、この場所に対して作成されるバックアップは暗号化されなくなります。バックアップは引き続きプライベートかつ安全に保ってください。",
+              "encryption_turn_off_confirm_action": "暗号化を無効にする",
+              "warning_encryption_turn_off": "暗号化無効",
+              "warning_encryption_turn_off_description": "バックアップは暗号化されなくなります。"
             }
+          },
+          "picker": {
+            "search": "バックアップを検索"
+          },
+          "agents": {
+            "cloud_agent_description": "注: 保持設定に関係なく最新のバックアップのみを保存し、最大サイズは5GBです。",
+            "cloud_agent_no_subcription": "現在、有効な Home Assistant Cloud サブスクリプションはありません。",
+            "network_mount_agent_description": "追加ストレージ",
+            "unavailable_agents": "利用不可の保存先",
+            "no_agents": "保存先が設定されていません",
+            "encryption_turned_off": "暗号化はオフです",
+            "local_agent": "このシステム",
+            "retention_all": "すべてのバックアップを保持",
+            "retention_backups": "{count} {count,plural,other{バックアップ}}を保持",
+            "retention_days": "{count} {count,plural,other{日}}を保持"
+          },
+          "backups": {
+            "header": "マイバックアップ",
+            "delete_selected": "選択したものを削除"
+          },
+          "app_update_backups": {
+            "header": "アプリ更新バックアップ"
           }
         },
         "tag": {
           "caption": "タグ",
+          "description": "NFCタグ、QRコードなどがスキャンされたときにオートメーションをトリガーします",
+          "learn_more": "タグについて詳しく",
+          "no_tags": "タグなし",
+          "add_tag": "タグを追加",
+          "never_scanned": "スキャンされたことがありません",
+          "confirm_delete_title": "タグを削除しますか？",
+          "confirm_delete": "タグ '‘{tag}’' は完全に削除されます。",
+          "delete_selected": "選択したものを削除",
+          "confirm_delete_selected_title": "選択したタグを削除しますか？",
+          "confirm_delete_selected": "{count,plural,other{選択した {count} 個のタグは完全に削除されます。}}",
+          "delete_failed_title": "削除失敗",
+          "delete_failed": "一部のタグを削除できませんでした。詳細はシステムログを確認してください。",
+          "automation_title": "タグ {name} がスキャンされました",
+          "qr_code_image": "タグ {name} のQRコード",
           "headers": {
+            "icon": "アイコン",
             "name": "名前",
             "last_scanned": "最終スキャン",
-            "write": "書き込む"
+            "write": "書き込む",
+            "tag_id": "タグID"
           },
           "write": "書き込む",
           "create_automation": "自動化処理を作成",
           "detail": {
+            "new_tag": "新しいタグ",
+            "tag_details": "タグの詳細",
             "name": "名前",
             "description": "説明",
+            "tag_id": "タグID",
+            "tag_id_placeholder": "空のままにすると自動生成されます",
+            "use_custom_id": "カスタムタグIDを使用",
+            "custom_id_warning": "タグIDは物理タグに書き込まれ、後から変更できません。ランダムなUUIDのほうが通常は安全です。IDがタグの機能から切り離されたままになるからです。タグの名前はいつでも変更でき、同じ物理タグを別のHome Assistantインスタンスで全く別の用途に再利用できます。IDがもう当てはまらない意味を持たずに済みます。",
             "delete": "削除",
             "update": "更新",
-            "create": "作成"
-          }
+            "create": "作成",
+            "create_and_write": "作成して書き込む",
+            "usage": "タグをスキャンするとオートメーションをトリガーできます。NFCタグ、QRコード、その他あらゆる種類のタグを使用できます。このタグをプログラマブルNFCタグに書き込むには、当社の{companion_link}を使用するか、下のQRコードをコピーして印刷してください。",
+            "companion_apps": "コンパニオンアプリ"
+          },
+          "load_failed": "タグの読み込み中に不明なエラーが発生しました。"
         },
         "tools": {
           "tabs": {
             "events": {
               "title": "イベント数",
-              "type": "イベント種別"
+              "description": "イベントバス上でイベントを発火させます。",
+              "documentation": "イベントのドキュメント",
+              "type": "イベント種別",
+              "data": "イベントデータ（YAML、任意）",
+              "fire_event": "イベントを発火",
+              "event_fired": "イベント{name}が{time}に発火しました",
+              "active_listeners": "アクティブなリスナー",
+              "count_listeners": "({count} {count,plural,other{リスナー}})",
+              "listen_to_events": "イベントを監視",
+              "filter_events": "イベントをフィルタリング",
+              "filter_helper": "フィルター文字列を含むイベントのみキャプチャします。",
+              "filter_ignored": "{count}のイベントは無視されました。",
+              "listening_to": "監視中: ",
+              "subscribe_to": "購読するイベント",
+              "start_listening": "監視を開始",
+              "stop_listening": "監視を停止",
+              "clear_events": "イベントをクリア",
+              "alert_event_type": "イベントタイプは必須項目です",
+              "notification_event_fired": "イベント{type}を正常に発火しました！",
+              "subscribe_failed": "イベント{error}への購読に失敗しました",
+              "unknown_error": "不明なエラー",
+              "oldest_event": "最古のイベント",
+              "older_event": "より古いイベント",
+              "newer_event": "より新しいイベント",
+              "newest_event": "最新のイベント",
+              "waiting_for_events": "イベントを待っています…",
+              "subscribe_prompt": "ここにイベントを表示するには、上でイベントタイプを購読してください。",
+              "buffer_disclaimer": "最新の{count}件のイベントを表示しています。新しいイベントが到着すると、古いイベントは破棄されます。\n\nヒント: より具体的なイベントタイプを購読するか、フィルターで結果を絞り込んでください。"
             },
             "actions": {
               "title": "操作",
+              "description": "アクションツールを使用すると、Home Assistantで利用可能な任意のアクションを実行できます。",
+              "call_service": "アクションを実行",
               "response": "応答",
-              "column_description": "説明"
+              "column_parameter": "パラメータ",
+              "column_description": "説明",
+              "column_example": "例",
+              "fill_example_data": "例データを入力",
+              "yaml_mode": "YAMLモード",
+              "ui_mode": "UIモード",
+              "yaml_parameters": "YAMLモードでのみ利用可能なパラメータ",
+              "all_parameters": "利用可能なすべてのパラメータ",
+              "accepts_target": "このアクションはターゲットを受け付けます。例: `entity_id: light.bed_light`",
+              "no_template_ui_support": "UIはテンプレートをサポートしていませんが、YAMLエディターは引き続き使用できます。",
+              "copy_clipboard_template": "テンプレートとしてクリップボードにコピー",
+              "open_media": "メディアを開く",
+              "errors": {
+                "ui": {
+                  "no_action": "アクションが選択されていません。アクションを選択してください。",
+                  "invalid_action": "選択したアクションは無効です。有効なアクションを選択してください。",
+                  "no_target": "このアクションにはターゲットが必要です。ピッカーからターゲットを選択してください。",
+                  "missing_required_field": "このアクションにはフィールド {key} が必要です。{key} に有効な値を入力してください。"
+                },
+                "yaml": {
+                  "invalid_yaml": "アクションのYAMLに構文エラーがあります。構文を修正してください。",
+                  "no_action": "アクションが定義されていません。'action:' キーを定義してください。",
+                  "invalid_action": "定義されたアクションは無効です。domain.action 形式でアクションを指定してください。",
+                  "no_target": "このアクションにはターゲットが必要です。'target:' または 'data:' の下にターゲット 'entity_id'、'device_id'、または 'area_id' を定義してください。",
+                  "missing_required_field": "このアクションにはフィールド {key} が必要です。このフィールドは 'data:' の下で指定する必要があります。"
+                }
+              }
             },
             "states": {
-              "state": "状態"
+              "title": "状態",
+              "description1": "Home Assistant 内でエンティティの現在の状態表現を設定します。",
+              "description2": "エンティティがデバイスに属している場合でも、そのデバイスとの実際の通信は行われません。",
+              "entity": "エンティティ",
+              "state": "状態",
+              "attributes": "属性",
+              "state_attributes": "状態属性（YAML、任意）",
+              "set_state": "状態を設定",
+              "current_entities": "現在のエンティティ状態",
+              "filter_entities": "エンティティをフィルタ",
+              "filter_states": "状態をフィルタ",
+              "filter_attributes": "属性をフィルタ",
+              "no_entities": "エンティティなし",
+              "more_info": "詳細",
+              "alert_entity_field": "エンティティは必須フィールドです",
+              "copy_id": "IDをクリップボードにコピー"
             },
             "templates": {
               "title": "テンプレート",
-              "result": "結果"
+              "description": "テンプレートを使用すると、Home Assistant のデータから動的なコンテンツを生成できます。たとえば、点灯中の照明を一覧表示する通知や、複数の他のエンティティから値を計算するセンサーなどです。",
+              "engine_info": "Home Assistant は Jinja テンプレートエンジンを使用しており、エンティティ、エリア、デバイスなどを操作するための関数が追加されています。以下のエディターでテンプレートを記述すると、状態が変化するにつれて結果がリアルタイムで更新されます。",
+              "learn_more": "詳細",
+              "about": "テンプレートについて",
+              "editor": "テンプレートエディター",
+              "result": "結果",
+              "result_placeholder": "テンプレートの結果はここに表示されます。",
+              "layout_stacked": "ドラッグしてサイズ変更、クリックして積み重ね表示",
+              "layout_side_by_side": "ドラッグしてサイズ変更、クリックして横並び表示",
+              "reset": "デモテンプレートにリセット",
+              "confirm_reset": "現在のテンプレートをデモテンプレートに戻しますか？",
+              "confirm_clear": "現在のテンプレートを消去しますか？",
+              "result_type": "結果の型",
+              "docs_introduction": "テンプレート入門",
+              "docs_introduction_description": "ステップバイステップガイドはこちらから始めてください。",
+              "docs_states": "状態の操作",
+              "docs_states_description": "テンプレート内でエンティティの状態と属性を読み取ります。",
+              "docs_debugging": "テンプレートのデバッグ",
+              "docs_debugging_description": "テンプレート内の問題を見つけて修正します。",
+              "docs_functions": "テンプレート関数リファレンス",
+              "docs_functions_description": "利用可能なすべての関数、フィルター、テストを検索します。",
+              "unknown_error_template": "テンプレートのレンダリング中に不明なエラーが発生しました",
+              "time": "このテンプレートは毎分の開始時に更新されます。",
+              "all_listeners": "このテンプレートはすべての状態変更イベントを監視します。",
+              "no_listeners": "このテンプレートはいずれのイベントも監視せず、自動的に更新されません。",
+              "listeners": "このテンプレートは次の状態変更イベントを監視します：",
+              "entity": "エンティティ",
+              "domain": "ドメイン",
+              "keyboard_tip": "自動補完をサポートする関数内にカーソルがあるときは、{autocomplete} を押して自動補完を実行してください。"
             },
             "debug_console": {
+              "title": "デバッグコンソール",
+              "intro": "この Python コンソールは Home Assistant 自体の中で実行されます。開発用であり、実行中のインスタンスのライブな内部状態をデバッグするためのものです。",
+              "event_loop": "コードはイベントループ内で実行されるため、ブロッキング呼び出しは完了するまで Home Assistant をフリーズさせます。",
+              "placeholder": "Pythonコード。実行するにはEnter、改行するにはShift+Enter。",
+              "clear": "コンソールをクリア",
+              "stop": "実行中のコードを停止",
+              "output": "コンソール出力",
+              "evaluate_property": "{property} を評価",
+              "prompt": "Pythonコード",
+              "output_truncated": "出力が切り詰められており、先頭の行のみ表示されています。",
+              "disabled": "デバッグコンソールは有効になっていません。有効にするには、configuration.yaml ファイルに debug_console を追加して Home Assistant を再起動してください。",
+              "failed": "デバッグコンソールに接続できませんでした。",
+              "truncated": "{count} 件の項目のみ表示されます。",
+              "paste_blocked": "貼り付けはブロックされています。理解していない、または自分で確認していないコードは貼り付けないでください。ここにコードを貼り付けるよう求めてくる人は、あなたの Home Assistant を乗っ取ったり、データを盗もうとしている可能性があります。貼り付けを許可するには、{phrase} と入力してEnterを押してください。",
+              "paste_phrase": "貼り付けを許可",
+              "paste_allowed": "これで貼り付けが許可されました。",
               "warning": {
+                "title": "デバッグコンソールを使用する前に",
+                "intro": "デバッグコンソールは Home Assistant 自体の中でPythonコードを実行し、ライブの内部データに完全にアクセスできます。開発およびデバッグ用です。",
+                "understand": "リスクを理解しており、自分で理解しているコードのみ実行します",
                 "go_back": "戻る",
-                "continue": "続行"
+                "continue": "続行",
+                "continue_in": "{seconds} で続行",
+                "risks": {
+                  "access": "コードは Home Assistant と同じアクセス権限で実行されます。設定、パスワード、トークンを含むすべてのものを読み取ったり変更したりできます。",
+                  "safety": "安全チェックはありません。コードはデータを変更または削除でき、ブロッキングコードは完了するまで Home Assistant をフリーズさせます。",
+                  "scams": "ここでコードを実行または貼り付けるよう求めてくる人は、あなたの Home Assistant を乗っ取ったり、データを盗もうとしている可能性があります。",
+                  "logged": "実行した内容はすべて Home Assistant のログに書き込まれます。"
+                }
               }
             },
             "yaml": {
+              "title": "YAML",
               "section": {
                 "reloading": {
+                  "all": "すべてのYAML設定",
+                  "heading": "YAML設定の再読み込み",
+                  "introduction": "Home Assistant の一部の要素は、再起動不要で再読み込みできます。以下のオプションのいずれかを選択すると、現在のYAML設定がアンロードされ、新しい設定が読み込まれます。",
+                  "reload": "{domain}",
+                  "core": "位置とカスタマイズ",
+                  "group": "グループ、グループエンティティ、通知サービス",
                   "automation": "自動化",
+                  "script": "スクリプト",
+                  "scene": "シーン",
                   "person": "人員",
-                  "zone": "ゾーン"
+                  "zone": "ゾーン",
+                  "input_boolean": "入力ブール値",
+                  "input_button": "入力ボタン",
+                  "input_text": "入力テキスト",
+                  "input_number": "入力数値",
+                  "input_datetime": "入力日時",
+                  "input_select": "入力選択肢",
+                  "template": "テンプレートエンティティ",
+                  "universal": "ユニバーサルメディアプレーヤーエンティティ",
+                  "rest": "RESTエンティティと通知サービス",
+                  "command_line": "コマンドラインエンティティ",
+                  "filter": "フィルターエンティティ",
+                  "statistics": "統計エンティティ",
+                  "generic": "汎用IPカメラエンティティ",
+                  "generic_thermostat": "汎用サーモスタットエンティティ",
+                  "homekit": "HomeKit",
+                  "min_max": "最小/最大エンティティ",
+                  "history_stats": "履歴統計エンティティ",
+                  "trend": "トレンドエンティティ",
+                  "ping": "Pingバイナリセンサーエンティティ",
+                  "filesize": "ファイルサイズエンティティ",
+                  "telegram": "Telegram通知サービス",
+                  "smtp": "SMTP通知サービス",
+                  "mqtt": "手動設定済みの MQTT エンティティ",
+                  "rpi_gpio": "Raspberry Pi GPIOエンティティ",
+                  "timer": "タイマー",
+                  "themes": "テーマ"
                 },
                 "server_management": {
-                  "stop": "停止"
+                  "heading": "Home Assistant",
+                  "restart": "再起動",
+                  "stop": "停止",
+                  "confirm_stop": "Home Assistant を停止してもよろしいですか？",
+                  "restart_error": "Home Assistant の再起動に失敗しました"
+                },
+                "validation": {
+                  "heading": "確認して再起動",
+                  "introduction": "再起動の前に、設定の基本的な検証が自動的に行われます。この基本検証により、YAML設定に Home Assistant または任意の統合の開始を妨げるエラーがないことが確認されます。再起動せずに基本検証のみを行うこともできます。",
+                  "check_config": "設定を確認",
+                  "valid": "設定によって Home Assistant の開始が妨げられることはありません！",
+                  "invalid": "設定が無効です！",
+                  "warnings": "設定の警告",
+                  "errors": "設定のエラー"
                 }
               }
             },
             "statistics": {
               "title": "統計",
+              "entity": "エンティティ",
+              "no_issue": "問題なし",
+              "delete_selected": "選択した統計情報を削除",
+              "adjust_sum": "合計を調整",
               "data_table": {
+                "select_all_issues": "問題があるものをすべて選択",
                 "name": "名前",
+                "statistic_id": "統計ID",
+                "statistics_unit": "統計単位",
                 "source": "ソース",
                 "issue": "課題"
               },
               "issue": "課題",
               "mean_type": {
-                "0": "なし"
+                "0": "なし",
+                "1": "算術",
+                "2": "円周"
               },
               "fix_issue": {
+                "fix": "問題を修正",
+                "clearing_failed": "統計情報のクリアに失敗しました",
+                "clearing_timeout_title": "クリアがまだ完了していません",
+                "clearing_timeout_text": "統計情報のクリアに予想以上の時間がかかっており、問題が消えるまでにもっと時間がかかる可能性があります。",
+                "fix_all": "すべて修正",
                 "info": "情報",
                 "adjust_sum": {
+                  "title": "統計を調整",
+                  "no_statistics_found": "この期間の統計は見つかりません。",
+                  "info_text_1": "特定の時点で統計が正しくならないことがあります。これにより、きれいなグラフが台無しになることがあります！下で時間を選択して、問題のある瞬間を見つけ、データを調整してください。",
+                  "pick_a_time": "時間を選択",
+                  "statistic": "統計:",
                   "start": "開始",
                   "end": "終了",
-                  "adjust": "調整"
+                  "new_value": "新しい値",
+                  "adjust": "調整",
+                  "outliers": "外れ値",
+                  "sum_adjusted": "統計合計を調整しました",
+                  "error_sum_adjusted": "合計の調整中にエラーが発生しました: {message}",
+                  "error_loading_statistics": "統計の読み込み中にエラーが発生しました: {message}"
+                },
+                "no_support": {
+                  "title": "問題を修正",
+                  "info_text_1": "この問題の修正はまだサポートされていません。"
+                },
+                "no_state": {
+                  "title": "エンティティにステートがありません",
+                  "info_text_1": "'‘{name}’' ({statistic_id}) には現在ステートがありません。これが孤立したエンティティなら、データベースからその長期統計情報を削除するとよいでしょう。",
+                  "info_text_2": "データベースから {statistic_id} の長期統計情報を永久に削除しますか？"
+                },
+                "entity_not_recorded": {
+                  "title": "エンティティは記録されていません",
+                  "info_text_1": "'‘{name}’' ({statistic_id}) のステート変更は記録されていないため、このエンティティの長期統計情報を追跡できません。",
+                  "info_text_2": "おそらくこのエンティティを除外したか、いくつかのエンティティのみを含めたのでしょう。",
+                  "info_text_3_link": "詳細はRecorderのドキュメントを参照してください。"
+                },
+                "entity_no_longer_recorded": {
+                  "title": "エンティティはもう記録されていません",
+                  "info_text_1": "過去に'‘{name}’' ({statistic_id})の統計を生成しましたが、このエンティティの状態変化はもう記録されていないため、これ以降は長期統計を追跡できません。",
+                  "info_text_2": "おそらくこのエンティティを除外したか、エンティティをいくつか追加したばかりです。",
+                  "info_text_3_link": "詳細はRecorderドキュメントを参照してください。",
+                  "info_text_4": "過去に記録された長期統計をもう保持したくない場合は、今すぐ削除できます。"
+                },
+                "state_class_removed": {
+                  "title": "エンティティにはもうステートクラスがありません",
+                  "info_text_1": "過去に'‘{name}’' ({statistic_id})の統計を生成しましたが、このエンティティにはもうステートクラスがないため、これ以降は長期統計を追跡できません。",
+                  "info_text_2": "このエンティティにサポートされているステートクラスが設定されるまで、統計は生成できません。",
+                  "info_text_3": "以前はインテグレーションによってステートクラスが提供されていた場合、これはバグである可能性があります。問題を報告してください。",
+                  "info_text_4": "以前に自分でステートクラスを設定した場合は、修正してください。",
+                  "info_text_4_link": "さまざまなステートクラスとそれぞれの使用タイミングは、開発者ドキュメントで確認できます。",
+                  "info_text_5": "ステートクラスが恒久的に削除された場合は、データベースからその長期統計を削除するとよいでしょう。",
+                  "info_text_6": "{statistic_id}の長期統計をデータベースから恒久的に削除しますか？"
+                },
+                "units_changed": {
+                  "title": "単位が変更されました",
+                  "update": "履歴統計値の単位を'‘{metadata_unit}’'から'‘{state_unit}’'に、変換せずに更新します。",
+                  "clear": "このエンティティの古い統計データをすべて削除します",
+                  "how_to_fix": "この問題をどのように解決しますか？",
+                  "info_text_1": "'‘{name}’' ({statistic_id})の単位が'‘{current_unit}’'に変更されましたが、これは以前に保存された単位'‘{previous_unit}’'に変換できません。",
+                  "info_text_2": "履歴統計値の単位が間違っている場合は、古い値の単位を更新できます。値自体は更新されません。",
+                  "info_text_3": "それ以外の方法として、履歴統計値をすべて削除してやり直すこともできます。"
+                },
+                "mean_type_changed": {
+                  "title": "平均タイプが変更されました",
+                  "info_text_1": "'‘{name}’' ({statistic_id})の平均タイプが'‘{metadata_mean_type}’'から'‘{state_mean_type}’'に変更されました。",
+                  "info_text_2": "古い統計を削除するか、平均タイプを再び古い統計データと一致させるまで、統計は生成できません。",
+                  "info_text_3": "{statistic_id}の長期統計をデータベースから恒久的に削除しますか？"
                 }
+              },
+              "issues": {
+                "units_changed": "このエンティティの単位が '‘{metadata_unit}’' から '‘{state_unit}’' に変更されました。",
+                "mean_type_changed": "このエンティティの平均タイプが '‘{metadata_mean_type}’' から '‘{state_mean_type}’' に変更されました。",
+                "state_class_removed": "このエンティティにはもうステートクラスがありません",
+                "entity_not_recorded": "このエンティティは記録対象から除外されています。",
+                "entity_no_longer_recorded": "このエンティティはもう記録されていません。",
+                "no_state": "このエンティティには利用可能なステートがありません。"
+              },
+              "multi_delete": {
+                "title": "選択した統計情報を削除",
+                "info_text": "データベースから長期統計情報 {statistic_count,plural,other{{statistic_count} 個のエンティティのもの}} を永久に削除しますか？"
+              },
+              "clear_range": {
+                "title": "時間範囲内の統計を削除",
+                "info_text": "{name}の開始時刻から終了時刻までの統計を削除します。グラフから誤った測定値を除去するために使用してください。削除した統計は復元できません。",
+                "invalid_range": "終了時刻は開始時刻より後でなければなりません。",
+                "no_statistics_found": "この期間の統計は見つかりません。",
+                "deleted": "統計を削除しました"
+              }
+            },
+            "assist": {
+              "tab": "アシスト",
+              "title": "文パーサー",
+              "description": "文を入力して、Home Assistantによる解析結果を確認します。各行は個別の文として処理されます。インテントはお使いのインスタンス上では実行されません。",
+              "parse_sentences": "文を解析",
+              "sentences": "文",
+              "download_results": "結果をダウンロード",
+              "no_match": "一致するインテントなし"
+            },
+            "debug": {
+              "title": "デバッグツール",
+              "debug_connection": {
+                "title": "接続のデバッグ",
+                "description": "ブラウザのコンソールで、サーバーへのリクエストとサーバーからのレスポンスを確認します。"
+              },
+              "safe_area_tool": {
+                "title": "セーフエリアのデバッグ",
+                "description": "デバイスが使用できない画面部分（ノッチやカメラ用切り欠きなど）をシミュレートするフローティングツールを表示します。このブラウザにのみ適用されます。"
+              },
+              "disable_view_transition": {
+                "title": "ビュー遷移を無効化",
+                "description": "ブラウザ開発者ツールを使用しているときのブラウザクラッシュを防ぐため、アニメーション付きのビュー遷移を無効化します。"
+              },
+              "entity_diagnostic": {
+                "title": "エンティティ診断",
+                "description": "診断詳細を表示するエンティティを選択してください。"
+              },
+              "viewport_environment": {
+                "title": "デバイスとブラウザの環境",
+                "description": "CSS環境値、メディア機能、ビューポート関連値のスナップショットです。"
               }
             }
           }
         },
         "energy": {
+          "caption": "エネルギー",
+          "description": "エネルギーの発電量と消費量を監視します",
+          "new_device_info": "新しいデバイスのセットアップ後、エネルギーダッシュボードに新しいデータが表示されるまで最大2時間かかります。",
           "customise": {
+            "toolbar_action": "カードをカスタマイズ",
+            "title": "エネルギーをカスタマイズ",
+            "saved": "エネルギーダッシュボードを更新しました",
+            "save_failed": "エネルギーカスタマイズの保存に失敗しました",
+            "unavailable": "必要なエネルギー源またはデバイスが設定されていないため、このカードは表示されません。",
             "groups": {
               "overview": "概要",
               "now": "現在"
             }
           },
+          "delete_source": "このソースを削除してもよろしいですか？",
+          "delete_integration": "この統合を削除してもよろしいですか？提供するエンティティも削除されます",
           "grid": {
+            "title": "電力網",
+            "sub": "電力網から消費するエネルギー量を設定し、エネルギーを発電している場合は電力網へ戻すエネルギー量も設定します。これにより、Home Assistant は住宅全体のエネルギー使用量を追跡できます。",
+            "learn_more": "開始方法の詳細",
+            "grid_connections": "電力網接続",
+            "add_connection": "電力網接続を追加",
+            "edit_connection": "電力網接続を編集",
+            "delete_connection": "電力網接続を削除",
+            "grid_carbon_footprint": "電力網の炭素フットプリント",
+            "remove_co2_signal": "Electricity Maps連携を削除",
+            "add_co2_signal": "Electricity Maps連携を追加",
             "dialog": {
-              "cost_number_label": "価格"
+              "header": "電力網接続を設定",
+              "energy": "エネルギー",
+              "energy_from_grid": "電力網からの受電エネルギー",
+              "energy_from_helper": "{unit}のいずれかで電力網からの受電量を測定するセンサーを選択してください。",
+              "energy_to_grid": "電力網への送電エネルギー",
+              "energy_to_helper": "{unit}のいずれかで電力網への送電量を測定するセンサーを選択してください。",
+              "import_cost": "コスト追跡",
+              "import_cost_para": "Home Assistantが受電エネルギーのコストをどのように追跡するかを選択してください。",
+              "no_cost_tracking": "コストを追跡しない",
+              "cost_stat": "合計コストを追跡するエンティティを使用",
+              "cost_stat_label": "合計コストのエンティティ",
+              "cost_entity": "現在価格を持つエンティティを使用",
+              "cost_entity_label": "現在価格のエンティティ",
+              "cost_number": "固定価格を使用",
+              "cost_number_label": "価格",
+              "export_compensation": "送電補償",
+              "export_compensation_para": "電力網へエネルギーを送電すると、返金を受けますか？",
+              "no_compensation_tracking": "補償を追跡しない",
+              "compensation_stat": "合計補償額を追跡するエンティティを使用",
+              "compensation_stat_label": "合計補償額のエンティティ",
+              "compensation_entity": "現在レートを持つエンティティを使用",
+              "compensation_entity_label": "現在レートのエンティティ",
+              "compensation_number": "固定レートを使用",
+              "compensation_number_label": "レート",
+              "power": "電力測定",
+              "type_inverted_description": "正の値は電力網への送電を示し、負の値は電力網からの受電を示します。",
+              "power_stat": "電力センサー",
+              "power_helper": "{unit}のいずれかで電力網の電力を測定するセンサーを選択してください。",
+              "power_from": "電力網からの受電電力",
+              "power_to": "電力網への送電電力"
             },
             "flow_dialog": {
               "from": {
+                "no_cost": "コストを追跡しない",
+                "cost_stat": "合計コストを追跡するエンティティを使用",
+                "cost_stat_input": "合計コストのエンティティ",
+                "cost_entity": "現在価格を持つエンティティを使用",
+                "cost_entity_input": "現在価格のエンティティ",
+                "cost_number": "固定価格を使用",
                 "cost_number_input": "価格"
               }
             }
           },
           "battery": {
+            "title": "家庭用バッテリー蓄電",
+            "sub": "バッテリーシステムをお持ちの場合は、バッテリーに蓄えられたエネルギーとバッテリーから使用されたエネルギーの量を監視するよう設定できます。",
+            "learn_more": "開始方法の詳細",
+            "battery_systems": "バッテリーシステム",
+            "edit_battery_system": "バッテリーシステムを編集",
+            "delete_battery_system": "バッテリーシステムを削除",
+            "add_battery_system": "バッテリーシステムを追加",
             "dialog": {
-              "type_standard": "標準"
+              "header": "バッテリーシステムを設定",
+              "energy_helper_into": "{unit} のいずれかで、バッテリーに流入する電力を測定するセンサーを選択してください。",
+              "energy_helper_out": "{unit} のいずれかで、バッテリーから流出する電力を測定するセンサーを選択してください。",
+              "energy_into_battery": "バッテリーに充電されたエネルギー",
+              "energy_out_of_battery": "バッテリーから放電されたエネルギー",
+              "state_of_charge": "バッテリー充電状態センサー",
+              "state_of_charge_helper": "バッテリー充電状態を % で報告するセンサー。",
+              "capacity": "バッテリー容量",
+              "capacity_helper": "使用可能なバッテリー容量（kWh）。複数の異なるサイズのバッテリーがある場合に、合成充電状態に重み付けするために使用します。",
+              "power": "バッテリー出力",
+              "power_helper": "{unit} のいずれかで、バッテリーへの流入電力とバッテリーからの流出電力を測定するセンサーを選択してください。正の値はバッテリー放電を示し、負の値はバッテリー充電を示します。",
+              "sensor_type": "電力測定の種類",
+              "sensor_type_para": "電力センサーはエネルギー流量（ワット）を示し、エネルギーセンサーは総使用量（kWh）を示します。電力センサーを追加するとリアルタイム監視が可能になります。",
+              "type_none": "電力センサーなし",
+              "type_standard": "標準",
+              "type_inverted": "反転",
+              "type_inverted_description": "正の値は充電を示し、負の値は放電を示します。",
+              "type_two_sensors": "2つのセンサー",
+              "power_from": "放電出力",
+              "power_to": "充電出力",
+              "helper_sensor_note": "Home Assistant がこのオプション用のヘルパーセンサーエンティティを作成します。",
+              "helper_sensor_in_use": "現在、ヘルパー {entity} を使用しています"
+            }
+          },
+          "tabs": {
+            "electricity": "電力",
+            "gas": "ガス",
+            "water": "水"
+          },
+          "solar": {
+            "title": "太陽光パネル",
+            "sub": "Home Assistantが太陽光パネルを監視し、その性能に関する洞察を提供します。",
+            "learn_more": "開始方法の詳細",
+            "solar_production": "太陽光発電量",
+            "edit_solar_production": "太陽光発電量を編集",
+            "delete_solar_production": "太陽光発電量を削除",
+            "add_solar_production": "太陽光発電量を追加",
+            "stat_production": "太陽光エネルギー発電量",
+            "stat_return_to_grid": "電力網へ送電した太陽光エネルギー",
+            "stat_predicted_production": "太陽光エネルギー発電量の予測",
+            "dialog": {
+              "header": "太陽光パネルを設定",
+              "entity_para": "{unit}のいずれかで太陽光発電量を測定するセンサーを選択してください。",
+              "solar_production_energy": "太陽光発電量エネルギー",
+              "solar_production_power": "太陽光発電量電力",
+              "solar_production_forecast": "太陽光発電量予報",
+              "solar_production_forecast_description": "太陽光発電量予報情報を追加すると、今日の予想発電量をすぐに確認できます。",
+              "dont_forecast_production": "発電量を予報しない",
+              "forecast_production": "発電量を予報",
+              "add_forecast": "予報を追加"
+            }
+          },
+          "gas": {
+            "title": "ガス消費量",
+            "sub": "Home Assistant にガス使用量を監視させましょう。",
+            "learn_more": "開始方法の詳細",
+            "gas_consumption": "ガス消費量",
+            "edit_gas_source": "ガス源を編集",
+            "delete_gas_source": "ガス源を削除",
+            "add_gas_source": "ガス源を追加",
+            "dialog": {
+              "header": "ガス消費量を設定",
+              "paragraph": "ガス消費量は、自宅に流れ込むガスの体積として、またはガスに含まれるエネルギー量として測定されます。",
+              "entity_para": "{unit} のいずれかで、ガス消費量を測定するセンサーを選択してください。",
+              "note_para": "注: ガスの体積を測定するセンサーと、ガスに含まれるエネルギー量を測定するセンサーの両方を追加することはできません。",
+              "cost_para": "Home Assistant が消費したガスのコストをどのように追跡するかを選択してください。",
+              "cost_entity_helper": "`{currency}/(valid {class} unit)` 単位（`{currency}/{unit1}` や `{currency}/{unit2}` など）を持つ任意のエンティティを使用でき、自動的に変換されます。",
+              "cost_entity_helper_energy": "エネルギー",
+              "cost_entity_helper_volume": "体積",
+              "gas_usage": "ガス消費量",
+              "gas_flow_rate": "ガス流量",
+              "flow_rate_para": "{unit} のいずれかで、ガス流量を測定するセンサーを任意で選択してください。"
+            }
+          },
+          "water": {
+            "title": "水消費量",
+            "sub": "Home Assistant に水使用量を監視させましょう。",
+            "learn_more": "開始方法の詳細",
+            "water_consumption": "水消費量",
+            "edit_water_source": "水源を編集",
+            "delete_water_source": "水源を削除",
+            "add_water_source": "水源を追加",
+            "dialog": {
+              "header": "水消費量を設定",
+              "paragraph": "水消費量とは、自宅に流れ込む水の体積のことです。",
+              "entity_para": "{unit} のいずれかで、水消費量を測定するセンサーを選択してください。",
+              "cost_para": "Home Assistant が消費した水のコストをどのように追跡するかを選択してください。",
+              "cost_entity_helper": "`{currency}/(valid water unit)` 単位（`{currency}/gal` や `{currency}/m³` など）を持つ任意のエンティティを使用でき、自動的に変換されます。",
+              "water_usage": "水消費量",
+              "water_flow_rate": "水流量",
+              "flow_rate_para": "{unit} のいずれかで、水流量を測定するセンサーを任意で選択してください。"
+            }
+          },
+          "device_consumption": {
+            "title": "個々の電気機器",
+            "sub": "個々の機器のエネルギー使用量を追跡することで、Home Assistant はエネルギー使用量を機器別に内訳表示できます。",
+            "learn_more": "開始方法の詳細",
+            "add_stat": "エネルギー追跡対象のエンティティを選択",
+            "selected_stat": "エネルギー追跡対象:",
+            "devices": "デバイス",
+            "add_device": "デバイスを追加",
+            "dialog": {
+              "header": "デバイスを追加",
+              "display_name": "表示名",
+              "device_consumption_energy": "デバイスのエネルギー消費量",
+              "device_consumption_power": "デバイスの電力消費量",
+              "selected_stat_intro": "{unit} のいずれかで、デバイスの電力使用量を測定するセンサーを選択してください。",
+              "included_in_device": "上位デバイス",
+              "included_in_device_helper": "このデバイスが別のデバイス（スマートブレーカーで計測されるスマートスイッチなど）によってすでにカウントされている場合、上位デバイスを選択するとエネルギーの重複追跡を防げます。",
+              "no_upstream_devices": "適格な上位デバイスなし"
+            }
+          },
+          "device_consumption_water": {
+            "title": "個々の水デバイス",
+            "sub": "個々のデバイスの水使用量を追跡することで、Home Assistant がデバイー別に水使用量を内訳できます。",
+            "learn_more": "開始方法の詳細",
+            "devices": "デバイス",
+            "add_device": "デバイスを追加",
+            "dialog": {
+              "header": "水デバイスを追加",
+              "display_name": "表示名",
+              "device_consumption_water": "デバイスの水消費量",
+              "device_consumption_water_flow_rate": "デバイスの水流量",
+              "selected_stat_intro": "{unit} のいずれかで、デバイスの水消費量を測定する水センサーを選択してください。",
+              "included_in_device": "上位デバイス",
+              "included_in_device_helper": "このデバイスが別のデバイス（主水道供給で計測される水道メーターなど）によってすでにカウントされている場合、上位デバイスを選択すると水の重複追跡を防げます。",
+              "no_upstream_devices": "適格な上位デバイスなし"
             }
           }
         },
         "helpers": {
+          "caption": "ヘルパー",
+          "description": "オートメーション構築を支援する要素",
           "types": {
             "input_text": "テキスト",
             "input_number": "数値",
+            "input_select": "ドロップダウン",
+            "input_boolean": "トグル",
             "input_button": "ボタン",
+            "input_datetime": "日付および/または時刻",
+            "counter": "カウンター",
+            "timer": "タイマー",
             "schedule": "スケジュール"
           },
           "picker": {
             "headers": {
+              "icon": "アイコン",
               "name": "名前",
               "type": "タイプ"
-            }
+            },
+            "create_helper": "ヘルパーを作成",
+            "no_helpers": "まだヘルパーがありません！",
+            "search": "{number} {number,plural,other{ヘルパー}}を検索",
+            "error_information": "エラー情報",
+            "delete_confirm_title": "ヘルパーを削除しますか？",
+            "delete_confirm_text": "{name} を削除してもよろしいですか？",
+            "delete_failed": "ヘルパーの削除に失敗しました",
+            "no_category_support": "このヘルパーにはカテゴリを割り当てられません",
+            "no_category_entity_reg": "ヘルパーにカテゴリを割り当てるには、一意のIDが必要です。"
           },
           "dialog": {
-            "create": "作成"
+            "create": "作成",
+            "create_helper": "ヘルパーを作成",
+            "create_platform": "{platform} を作成"
           }
         },
         "core": {
+          "caption": "ホーム情報",
+          "description": "名前、場所、地域設定",
           "section": {
             "core": {
+              "header": "一般設定",
+              "introduction": "場所、ネットワーク、分析を管理します。",
               "core_config": {
+                "edit_requires_storage": "設定はUIでは変更できません。'homeassistant' キーの下の 'configuration.yaml' に設定が保存されているためです。",
                 "location_name": "名前",
+                "latitude": "緯度",
+                "longitude": "経度",
+                "elevation": "海抜",
+                "elevation_meters": "メートル",
                 "time_zone": "タイムゾーン",
                 "language": "言語",
                 "country": "国",
+                "unit_system": "単位系",
                 "unit_system_us_customary": "米国慣習単位",
                 "unit_system_metric": "メートル法",
+                "us_customary_example": "華氏度、ポンド",
+                "metric_example": "摂氏度、キログラム",
+                "find_currency_value": "ISOコードを探す",
                 "save_button": "保存",
+                "currency": "通貨",
+                "edit_location": "場所を編集",
+                "edit_location_description": "場所はゾーン設定で変更できます",
+                "update_units_label": "すべてのセンサーの単位を更新",
+                "update_units_text_1": "単位系が変更されたため、距離や速度など一部のセンサーの単位を更新できます。",
+                "update_units_text_2": "センサーの単位のうち、UIから編集済みのもの、またはUIから編集できないものは更新されません。",
+                "update_units_text_3": "注: 温度センサーの単位は常に更新されます。",
+                "update_units_confirm_title": "センサーの単位が更新されます",
+                "update_units_confirm_text": "単位系が変更されたため、距離や速度など一部のセンサーの単位が更新されます。",
                 "update_units_confirm_update": "更新"
               },
               "location_card": {
@@ -2615,73 +4405,219 @@
               },
               "regional_settings_card": {
                 "header": "リージョン"
+              },
+              "home_name_card": {
+                "header": "ホーム名"
               }
             }
           }
         },
         "lovelace": {
+          "caption": "ダッシュボード",
+          "description": "自宅を操作するためのカスタマイズしたカードセットを作成します",
           "dashboards": {
+            "default_dashboard": "これがデフォルトのダッシュボードです",
+            "caption": "ダッシュボード",
             "picker": {
               "headers": {
+                "icon": "アイコン",
                 "title": "タイトル",
+                "conf_mode": "設定方法",
                 "default": "デフォルト",
+                "require_admin": "管理者のみ",
+                "sidebar": "サイドバー内",
+                "filename": "ファイル名",
                 "url": "未処理",
                 "type": "タイプ"
               },
               "open": "未処理",
               "edit": "編集",
-              "delete": "削除"
+              "delete": "削除",
+              "add_dashboard": "ダッシュボードを追加",
+              "set_as_default": "デフォルトに設定",
+              "load_failed": "ダッシュボードの読み込み中に不明なエラーが発生しました。",
+              "type": {
+                "user_created": "ユーザー作成",
+                "built_in": "組み込み"
+              }
             },
+            "confirm_delete_title": "{dashboard_title} を削除しますか？",
+            "confirm_delete_text": "このダッシュボードは完全に削除されます。",
+            "cant_edit_yaml": "YAML で作成されたダッシュボードは UI から編集できません。configuration.yaml で変更してください。",
+            "cant_edit_lovelace": "概要ダッシュボードのタイトルとアイコンは変更できません。より多くのカスタマイズオプションを利用するには、新しいダッシュボードを作成できます。",
             "detail": {
+              "edit_dashboard": "ダッシュボードを編集",
+              "new_dashboard": "新しいダッシュボードを追加",
+              "show_sidebar": "サイドバーに追加",
+              "icon": "アイコン",
               "title": "タイトル",
+              "title_required": "タイトルは必須です。",
               "url": "URL",
+              "url_error_msg": "URL には - を含める必要があり、スペースや特殊文字を含めることはできません。ただし _ と - は使用できます。",
+              "require_admin": "管理者のみ",
               "delete": "削除",
               "update": "更新",
-              "create": "作成"
+              "create": "作成",
+              "set_default": "デフォルトに設定",
+              "remove_default": "デフォルトから外す",
+              "set_default_confirm_title": "デフォルトのダッシュボードに設定しますか？",
+              "set_default_confirm_text": "Home Assistant を開いたときに、このダッシュボードがすべてのユーザーに表示されます。",
+              "set_default_confirm_note": "プロフィールで特定のダッシュボードを選択しているユーザーには影響しません。このダッシュボードを使用するには、そのユーザーが「自動（システム設定を使用）」に戻す必要があります。",
+              "set_default_admin_only_title": "デフォルトに設定できません",
+              "set_default_admin_only_text": "このダッシュボードは管理者のみに設定されています。デフォルトに設定する前に、この制限を無効にしてください。"
+            },
+            "conf_mode": {
+              "yaml": "YAML ファイル",
+              "storage": "UI 制御"
+            },
+            "dialog_new": {
+              "header": "ダッシュボードを追加",
+              "create_empty": "一から新しいダッシュボード",
+              "create_empty_description": "一から空のダッシュボードで開始します",
+              "default": "デフォルトダッシュボード",
+              "default_description": "デバイスをエリア別にグループ化して表示します",
+              "search_dashboards": "ダッシュボードを検索",
+              "strategy": {
+                "map": {
+                  "description": "人とデバイスを地図上に表示します"
+                },
+                "iframe": {
+                  "title": "ウェブページ",
+                  "description": "ウェブページをダッシュボードとして統合します"
+                },
+                "overview-legacy": {
+                  "title": "概要（レガシー）",
+                  "description": "すべてのエンティティと、それらが属するエリアの概要を表示します"
+                }
+              },
+              "heading": {
+                "default": "ダッシュボード",
+                "custom": "コミュニティダッシュボード"
+              }
+            },
+            "panel_detail": {
+              "edit_panel": "パネルを編集",
+              "reset_to_default": "デフォルトにリセット",
+              "require_admin_helper": "このダッシュボードがデフォルトに設定されているため、有効にできません"
             }
           },
           "resources": {
             "caption": "リソース",
+            "unavailable": "リソース利用不可",
+            "unavailable_safe_mode": "セーフモードではリソースを利用できません",
             "picker": {
               "headers": {
                 "url": "URL",
                 "type": "タイプ",
                 "delete": "削除"
-              }
+              },
+              "no_resources": "リソースなし",
+              "add_resource": "リソースを追加"
             },
+            "confirm_delete_title": "リソースを削除しますか？",
+            "confirm_delete_text": "{url} は完全に削除されます。",
+            "refresh_header": "更新しますか？",
+            "refresh_body": "削除を完了するにはページを更新する必要があります。今すぐ更新しますか？",
+            "cant_edit_yaml": "リソースは YAML モードになっているため、UI から管理できません。configuration.yaml で管理してください。",
             "detail": {
+              "new_resource": "新しいリソースを追加",
+              "edit_resource": "リソースを編集",
+              "warning_header": "注意！",
+              "warning_text": "リソースの追加は危険を伴う場合があります。リソースの出所を把握し、信頼できることを確認してください。悪意のあるリソースはシステムに深刻な被害を与える可能性があります。",
               "url": "URL",
+              "url_error_msg": "URL は必須項目です",
+              "type": "リソースの種類",
               "delete": "削除",
               "update": "更新",
               "create": "作成"
+            },
+            "types": {
+              "css": "スタイルシート",
+              "html": "HTML（非推奨）",
+              "js": "JavaScript ファイル（非推奨）",
+              "module": "JavaScript モジュール"
             }
           }
         },
         "url": {
+          "caption": "Home Assistant URL",
+          "description": "Home Assistant からデータを取得する必要があるとき（たとえばテキスト読み上げやその他のホスト型メディアを再生するとき）に、Home Assistant が他のデバイスと共有すべきウェブサイトアドレスを設定します。",
+          "internal_url_label": "ローカルネットワーク",
           "external_url_label": "インターネット",
-          "internal_url_automatic": "自動"
+          "external_use_ha_cloud": "Home Assistant Cloud を使用",
+          "manage_ha_cloud": "Home Assistant Cloud を管理",
+          "external_get_ha_cloud": "どこにいても Home Assistant に接続するための迅速で安全な方法をお探しなら、今日 Home Assistant Cloud の試用版を開始してください。ご購入はすべて Home Assistant の開発を支援します。",
+          "ha_cloud_remote_not_enabled": "現在、Home Assistant Cloud のリモート接続は有効になっていません。",
+          "internal_url_automatic": "自動",
+          "internal_url_https_error_title": "ローカルネットワーク URL が無効です",
+          "internal_url_https_error_description": "Home Assistant で HTTPS 証明書を設定しています。つまり、内部 URL は証明書の対象となるドメインに設定する必要があります。",
+          "internal_url_automatic_description": "設定済みのネットワーク設定を使用",
+          "internal_url_placeholder": "{protocol}://192.168.1.100{port}",
+          "external_url_placeholder": "{protocol}://example.duckdns.org{port}",
+          "invalid_url": "URL が無効です"
         },
         "hardware": {
+          "caption": "ハードウェア",
           "overview": "概要",
+          "description": "ハブと接続されているハードウェアを設定します",
+          "reboot_moved_title": "再起動とシャットダウンが移動されました",
+          "reboot_moved_description": "再起動とシャットダウンの操作はシステムページに移動されました。",
+          "reboot_moved_link": "システムページへ移動",
+          "processor": "プロセッサ",
+          "memory": "メモリ",
+          "generic_hardware": "汎用ハードウェア",
           "documentation": "ドキュメント",
           "configure": "設定",
           "system_hardware": {
+            "failed_to_get": "利用可能なハードウェアの取得に失敗しました",
+            "title": "システムハードウェア",
+            "search": "ハードウェアを検索",
             "name": "名前",
-            "id": "ID"
-          }
+            "subsystem": "サブシステム",
+            "device_path": "デバイスパス",
+            "id": "ID",
+            "attributes": "属性"
+          },
+          "documentation_description": "デバイスに関する追加情報を確認します",
+          "loading_system_data": "プロセッサとメモリのデータを読み込み中…"
         },
         "info": {
           "caption": "会社概要",
+          "installation_method": "インストール方法",
+          "external_app_version": "コンパニオンアプリ",
+          "copy_menu": "コピーメニュー",
+          "copy_raw": "生テキスト",
+          "copy_github": "GitHub 用",
+          "description": "バージョン、読み込まれた統合機能、ドキュメントへのリンク",
+          "home_assistant_logo": "Home Assistant ロゴ",
+          "developed_by": "多くの素晴らしい人々によって開発されています。",
+          "license": "Apache 2.0 ライセンスの下で公開されています",
+          "source": "ソース:",
+          "server": "server",
+          "frontend": "frontend-ui",
+          "built_using": "使用して構築:",
+          "icons_by": "アイコン提供:",
+          "frontend_version_label": "フロントエンド",
+          "proud_part_of": "誇りを持って参加している:",
+          "custom_uis": "カスタム UI:",
+          "system_health_error": "システムヘルスコンポーネントが読み込まれていません。'system_health:' を configuration.yaml に追加してください",
           "documentation": "ドキュメント",
           "issues": "問題点",
+          "setup_time": "セットアップ時間",
           "system_health": {
-            "manage": "管理"
+            "manage": "管理",
+            "more_info": "詳細"
           },
           "items": {
             "change_log": "変更履歴",
+            "thanks": "感謝",
+            "merch": "グッズ",
             "feature": "機能要望",
-            "help": "ヘルプ"
-          }
+            "bug": "バグ報告",
+            "help": "ヘルプ",
+            "license": "ライセンス"
+          },
+          "shortcuts": "ショートカット"
         },
         "zwave_js": {
           "navigation": {
@@ -2798,88 +4734,365 @@
           }
         },
         "logs": {
+          "caption": "ログ",
+          "description": "ログを表示して検索し、問題を診断します",
+          "details": "ログの詳細 ({level})",
+          "search": "ログを検索",
+          "failed_get_logs": "{provider} ログの取得に失敗しました、{error}",
+          "no_issues_search": "検索語 '‘{term}’' に一致する問題は見つかりませんでした",
+          "load_logs": "ログを読み込む",
+          "nr_of_lines": "行数",
+          "loading_log": "ログを読み込み中…",
+          "no_errors": "エラーは報告されていません",
+          "no_issues": "新しい問題はありません！",
           "clear": "クリア",
           "refresh": "更新",
+          "copy": "ログエントリをコピー",
+          "log_provider": "ログプロバイダー",
+          "multiple_messages": "メッセージは {time} に初めて発生し、{counter} 回表示されます",
+          "custom_integration": "カスタム統合",
+          "error_from_custom_integration": "このログエントリはカスタム統合からのものです。",
+          "show_full_logs": "生ログを表示",
+          "show_condensed_logs": "簡潔ログを表示",
+          "select_number_of_lines": "ダウンロードする行数を選択",
           "lines": "行数",
+          "download_logs": "ログをダウンロード",
+          "log_file_disabled_title": "ログファイル無効",
+          "scroll_down_button": "新規ログ - クリックしてスクロール",
           "live": "稼働中",
+          "provider_not_found": "ログプロバイダーが見つかりません",
+          "provider_not_available": "'‘{provider}’' のログはお使いのシステムでは利用できません。",
+          "haos_boots_title": "HAOS 起動時のログ",
+          "show_haos_boots": "HAOS 起動を表示",
+          "hide_haos_boots": "HAOS 起動を非表示",
+          "full_width": "全幅",
+          "wrap_lines": "行折り返し",
           "current": "現在",
           "previous": "前へ",
+          "startups_ago": "{boot} 回前の起動",
           "detail": {
-            "source": "ソース"
+            "logger": "ロガー",
+            "source": "ソース",
+            "documentation": "ドキュメント",
+            "issues": "問題",
+            "first_occurred": "初回発生",
+            "number_of_occurrences": "{count} {count,plural,other{回}}",
+            "last_logged": "最終ログ記録",
+            "report_issue": {
+              "frontend": {
+                "introduction": "このログエントリはブラウザ（または Home Assistant アプリ）によって報告されました。",
+                "report": "Home Assistant のユーザーインターフェースに関係していると思う場合は、{report_link}。",
+                "guidance": "コア、カスタム統合、またはカスタムフロントエンドモジュールも関係している可能性があります。詳細な案内については {guide_link} を参照してください。",
+                "link_text": "フロントエンドリポジトリで報告する"
+              },
+              "guide_link_text": "報告ガイド",
+              "core": {
+                "introduction": "このログエントリは Home Assistant コアによって報告されました。",
+                "report": "バグを示していると思う場合は、{report_link}。",
+                "guidance": "詳細な案内については {guide_link} を参照してください。",
+                "link_text": "コアリポジトリで報告する"
+              },
+              "custom": {
+                "introduction": "このログエントリはカスタム統合である {integration} からのものです。",
+                "report": "バグを示していると思う場合は、{report_link} できます。",
+                "link_text": "その問題追跡システムで報告する"
+              },
+              "custom_fallback": {
+                "introduction": "このログエントリはカスタム統合である {integration} からのものです。その問題追跡システムは利用できません。",
+                "report": "Home Assistant コアのバグを示していると思う場合は、{report_link}。",
+                "guidance": "詳細な案内については {guide_link} を参照してください。"
+              }
+            }
+          },
+          "level": {
+            "critical": "クリティカル",
+            "error": "エラー",
+            "warning": "警告",
+            "info": "情報",
+            "debug": "デバッグ"
+          },
+          "log_file_disabled": {
+            "environment": "Home Assistant は HA_DISABLE_LOG_FILE が設定されているためログファイルを書き込んでいません。生ログ表示とログダウンロードは利用できません。"
+          },
+          "log_file_disabled_debug_download": {
+            "environment": "デバッグログは無効になっていますが、HA_DISABLE_LOG_FILE が設定されており Home Assistant がログファイルを書き込んでいないため、ログファイルはダウンロードされませんでした。"
           }
         },
         "voice_assistants": {
           "assistants": {
             "caption": "アシスタント",
             "pipeline": {
+              "add_assistant": "アシスタントを追加",
+              "assist_devices": "{number} アシスト {number,plural,other{デバイス}}",
               "delete": {
-                "confirm_title": "{name} を削除しますか？"
+                "confirm_title": "{name} を削除しますか？",
+                "confirm_text": "{name} は完全に削除されます。",
+                "error_preferred": "優先アシスタントは削除できません"
               },
+              "start_conversation": "会話を開始",
               "devices": {
+                "title": "アシストデバイス",
+                "device": "デバイス",
                 "pipeline": "アシスタント",
                 "area": "地域"
               },
               "detail": {
                 "update_assistant_action": "更新",
+                "add_assistant_title": "アシスタントを追加",
                 "add_assistant_action": "作成",
+                "try_tts": "音声を試す",
+                "debug": "デバッグ",
+                "set_as_preferred": "優先に設定",
+                "add_streaming_wake_word": "ストリーミングウェイクワードを追加",
+                "no_cloud_message": "クラウド音声サービスを使用するには、有効なクラウドサブスクリプションが必要です。",
                 "no_cloud_action": "購読する",
                 "form": {
-                  "language": "言語"
+                  "conversation_engine": "会話エージェント",
+                  "prefer_local_intents": "コマンドはローカルで処理することを優先",
+                  "prefer_local_intents_description": "コマンドはまずローカルの会話エージェントに送信されます。ローカルエージェントがコマンドを処理しない場合、選択されたエージェントに送信されます。",
+                  "language": "言語",
+                  "stt_engine": "音声認識",
+                  "tts_engine": "音声合成",
+                  "tts_voice": "音声",
+                  "wake_word_entity": "ウェイクワードエンジン",
+                  "wake_word_id": "ウェイクワード"
                 },
                 "steps": {
                   "config": {
-                    "title": "設定"
+                    "title": "設定",
+                    "description": "アシスタントに名前を付けて言語を選択してください。この言語によっては、以下で地域別のバリアントを選べる場合があります。"
+                  },
+                  "conversation": {
+                    "title": "会話エージェント",
+                    "description": "会話エージェントはアシスタントの頭脳であり、受信したテキストコマンドを処理します。"
+                  },
+                  "stt": {
+                    "title": "音声認識",
+                    "description": "音声でアシスタントを操作する場合、音声認識エンジンが音声コマンドをテキストに変換します。"
+                  },
+                  "tts": {
+                    "title": "音声合成",
+                    "description": "音声でアシスタントを操作する場合、音声合成エンジンが会話テキスト応答を音声に変換します。"
+                  },
+                  "wakeword": {
+                    "title": "ストリーミングウェイクワードエンジン",
+                    "description": "デバイスがストリーミングウェイクワードエンジンをサポートしている場合、この単語を言うことでAssistを起動できます。",
+                    "note": "最近のほとんどのデバイスはデバイス上のウェイクワードエンジンをサポートしており、その設定はデバイスページで行います。"
                   }
                 }
+              },
+              "duplicate": {
+                "error_pipeline_not_found": "パイプラインが見つかりません",
+                "name": "{name} (コピー)"
               }
             },
             "cloud": {
-              "sign_in": "ログイン"
+              "title": "{home_assistant_cloud}で最高のアシスタントを手に入れよう",
+              "and_more": "その他多数",
+              "try_one_month": "1か月無料でお試し",
+              "sign_in": "ログイン",
+              "features": {
+                "assistants": {
+                  "title": "Google Assistant と Amazon Alexa",
+                  "text": "Google Assistant対応またはAlexa対応の任意のデバイスから、すべてのHome Assistantデバイスを操作できます。"
+                },
+                "speech": {
+                  "title": "Assist向けの優れた音声オプション",
+                  "text": "ニューラルネットワーク駆動の音声認識および音声合成サービスを使って、ご自宅に個性を持たせ、アシスタントに話しかけてもらいましょう。"
+                },
+                "remote_access": {
+                  "title": "リモートアクセス",
+                  "text": "Home Assistantの開発を支援しながら、システムへ安全にリモートアクセスできます。"
+                }
+              }
+            },
+            "current_device": {
+              "title": "このデバイス",
+              "description": "このデバイス専用の音声アシスタント設定を構成します。",
+              "open_settings": "デバイス設定を開く"
             }
           },
           "debug": {
+            "header": "デバッグアシスタント",
+            "no_runs_found": "実行履歴がありません",
+            "older_run": "古い実行",
+            "newer_run": "新しい実行",
+            "start_debug_run": "デバッグ実行を開始",
+            "no_events": "この実行にはイベントがありませんでした。",
+            "play_audio": "音声を再生",
+            "raw": "生データ",
             "run": "実行",
             "error": {
+              "code": "エラーコード",
+              "fetch_events": "イベントの取得に失敗しました",
+              "fetch_runs": "パイプライン実行履歴の取得に失敗しました",
+              "playing_audio": "音声再生エラー",
+              "showing_run": "実行表示エラー",
               "title": "エラー"
             },
             "stages": {
+              "engine": "エンジン",
               "input": "入力",
               "language": "言語",
               "model": "モデル",
+              "natural_language_processing": "自然言語処理",
               "output": "出力",
               "pipeline": "パイプライン",
-              "timestamp": "タイムスタンプ"
+              "prefer_local": "ローカル処理を優先",
+              "processed_locally": "ローカルで処理済み",
+              "response_type": "応答タイプ",
+              "speech_to_text": "音声認識",
+              "text_to_speech": "音声合成",
+              "timestamp": "タイムスタンプ",
+              "voice": "音声",
+              "wake_word": "ウェイクワード"
             },
+            "stop_audio": "音声を停止",
             "pipeline": {
-              "send": "送信"
+              "header": "Assistパイプライン",
+              "run_text_pipeline": "テキストパイプラインを実行",
+              "run_audio_pipeline": "オーディオパイプラインを実行",
+              "run_audio_with_wake": "ウェイクワード検出付きでオーディオパイプラインを実行",
+              "send": "送信",
+              "continue_listening": "ウェイクワードを聞き続ける",
+              "continue_talking": "話し続ける",
+              "continue_conversation": "会話を続ける",
+              "input_text": "テキスト入力",
+              "error_starting": "パイプラインの開始エラー"
             }
           },
           "expose": {
+            "caption": "公開",
             "headers": {
-              "name": "名前"
+              "icon": "アイコン",
+              "name": "名前",
+              "aliases": "エイリアス"
+            },
+            "aliases": "{count} エイリアス",
+            "expose": "公開",
+            "unexpose": "非公開",
+            "add": "エンティティを公開",
+            "expose_confirm_title": "選択したエンティティを公開しますか？",
+            "expose_confirm_text": "{entities} 個のエンティティを {assistants} に公開しますか？",
+            "unexpose_confirm_title": "選択したエンティティの公開を停止しますか？",
+            "unexpose_confirm_text": "{entities} 個のエンティティを {assistants} への公開から停止しますか？",
+            "manually_configured": "YAMLで設定済み、UIでは編集不可",
+            "not_supported": "このアシスタントではサポートされていません",
+            "expose_new_entities": "新しいエンティティを公開",
+            "expose_new_entities_info": "新しいエンティティを公開しますか？セキュリティデバイスとして分類されていない対応デバイスを公開します。",
+            "expose_dialog": {
+              "header": "エンティティを公開",
+              "expose_to": "{assistants} へ",
+              "expose_entities": "{count} {count,plural,other{エンティティ}} を公開"
             }
           },
           "satellite_wizard": {
             "skip": "スキップ",
+            "not_available": "音声アシスタントは利用できません。",
             "update": {
-              "title": "更新中"
+              "title": "更新中",
+              "checking": "更新を確認中",
+              "secondary": "最新の更新内容が適用されていることを確認しています。数分かかる場合があります。"
             },
             "check": {
+              "title": "こんにちは！",
+              "secondary": "次の数ステップで、音声アシスタントをカスタマイズします。",
+              "failed_title": "音声アシスタントは Home Assistant に接続できません",
+              "failed_secondary": "音声を再生するには、音声アシスタントデバイスがファイルを取得するために Home Assistant に接続する必要があります。テストの結果、デバイスは Home Assistant サーバーに到達できないことがわかりました。",
+              "help": "助けて",
               "retry": "再試行"
             },
             "pipeline": {
+              "title": "音声の処理方法を選択してください",
               "performance": {
+                "header": "低スペックシステムでのパフォーマンス",
                 "low": "低",
                 "high": "高"
               },
+              "unsupported": "未サポート",
               "unsupported_language": {
-                "language_picker": "言語"
+                "header": "お使いの言語はサポートされていません",
+                "secondary": "お使いの言語 {language} はまだサポートされていません。続行するには別の言語を選択できます。",
+                "language_picker": "言語",
+                "contribute": "{language} 向けの音声イニシアチブに貢献する"
+              },
+              "commands": {
+                "header": "言語サポート",
+                "low": "改善が必要",
+                "ready": "使用可能",
+                "high": "完全にサポート"
+              },
+              "options": {
+                "cloud": {
+                  "label": "Home Assistant Cloud",
+                  "description": "音声処理を高速でプライベートなクラウドにオフロードします。最高の精度と最も幅広い言語サポートを提供します。Home Assistant Cloud は音声処理を含むサブスクリプションサービスです。"
+                },
+                "focused_local": {
+                  "label": "集中型ローカル処理",
+                  "description": "一般的なホーム制御フレーズの限定リストにのみ対応しており、あらゆるシステムで音声をローカルかつオフラインで処理できます。"
+                },
+                "full_local": {
+                  "label": "完全ローカル処理",
+                  "description": "音声処理はすべてローカルで行われ、十分な速度と精度を得るには高い処理能力が必要です。"
+                }
               }
             },
             "success": {
+              "title": "アシスト準備完了！",
+              "secondary": "ここで最終的なカスタマイズを行えます。設定ページの音声アシスタントセクションで、いつでもこれらの設定を変更できます。",
               "test_wakeword": "テスト",
               "edit_pipeline": "編集",
-              "done": "完了"
+              "try_tts": "試す",
+              "done": "完了",
+              "failed_rename": "音声衛星の名前変更に失敗しました: {error}"
+            },
+            "wake_word": {
+              "title": "「{wakeword}」と言ってデバイスを起動してください",
+              "secondary": "デバイスが起動したら、セットアップを続けます。",
+              "title_2": "もう一度「{wakeword}」と言ってください",
+              "secondary_2": "ウェイクワードがあなたにとって機能することを確認するためです。",
+              "change_wake_word": "ウェイクワードを変更",
+              "time_out": "ウェイクワードが聞こえませんでした。デバイスはミュートになっていますか？",
+              "muted": "デバイスはミュートになっています",
+              "muted_description": "続行するには、デバイスのミュートを解除してください。"
+            },
+            "change_wake_word": {
+              "title": "ウェイクワードを変更",
+              "secondary": "デバイスを起動してコマンドの聞き取りを開始するために使用できるフレーズは次のとおりです。"
+            },
+            "area": {
+              "title": "エリアを選択",
+              "secondary": "音声アシスタントが自分の位置を把握すると、周囲のデバイスをより適切に操作できます。これにより、「照明をつけて」などの短いコマンドで部屋のデバイスを操作できます。",
+              "no_selection": "エリアを選択してください"
+            },
+            "cloud": {
+              "title": "Home Assistant Cloud の力"
+            },
+            "local": {
+              "title": "アプリのインストール",
+              "secondary": "ローカル音声処理用にシステムを準備しています。",
+              "failed_title": "アプリのインストールに失敗しました",
+              "failed_secondary": "音声認識およびテキスト読み上げ用のアプリを自動的にインストールできませんでした。インストール方法についてはドキュメントを参照してください。",
+              "not_supported_title": "お使いのシステムではアプリのインストールはサポートされていません",
+              "not_supported_secondary": "お使いのシステムでは、ローカルのTTSおよびSTTプロバイダーを自動的にインストールすることはサポートされていません。ローカルのTTSおよびSTTプロバイダーの設定方法についてはドキュメントを参照してください。",
+              "full_local_pipeline": "完全ローカルアシスタント",
+              "focused_local_pipeline": "焦点型ローカルアシスタント",
+              "state": {
+                "installing_piper": "Piper をインストール中",
+                "starting_piper": "Piper を起動中",
+                "setup_piper": "Piper のセットアップ中",
+                "installing_faster-whisper": "Whisper をインストール中",
+                "starting_faster-whisper": "Whisper を起動中",
+                "setup_faster-whisper": "Whisper のセットアップ中",
+                "installing_speech-to-phrase": "Speech-to-Phrase をインストール中",
+                "starting_speech-to-phrase": "Speech-to-Phrase を起動中",
+                "setup_speech-to-phrase": "Speech-to-Phrase のセットアップ中",
+                "creating_pipeline": "アシスタントを作成中"
+              },
+              "errors": {
+                "failed_create_entry": "{app} のエントリの作成に失敗しました",
+                "could_not_find_entities": "ローカルのTTSおよびSTTエンティティが見つかりませんでした"
+              }
             }
           }
         },
@@ -2916,55 +5129,243 @@
         },
         "automation": {
           "caption": "自動化",
+          "description": "ご自宅用のカスタム動作ルールを作成します",
           "trace": {
+            "select_trace": "トレースを選択",
+            "download_trace": "トレースをダウンロード",
             "edit_automation": "自動化処理を編集",
+            "older_trace": "古いトレース",
+            "newer_trace": "新しいトレース",
+            "previous_tracked_node": "前の追跡ノード",
+            "next_tracked_node": "次の追跡ノード",
+            "no_traces_found": "トレースが見つかりません",
+            "trace_no_longer_available": "選択したトレースはもう利用できません",
+            "enter_downloaded_trace": "ダウンロードしたトレースを入力",
             "graph": {
+              "node_label": "{description}, {state}",
               "state": {
+                "executed": "実行済み",
+                "not_executed": "未実行",
                 "passed": "合格",
-                "failed": "失敗"
+                "failed": "失敗",
+                "passed_and_failed": "合格および失敗",
+                "not_triggered": "トリガーされなかった",
+                "error": "エラー",
+                "disabled": "無効",
+                "repeated": "{count} 回繰り返された"
               }
             },
             "path": {
-              "error": "エラー: {error}"
+              "choose": "詳細を確認するには、左側でステップを選択してください。",
+              "default_action_executed": "一致するオプションがなかったため、デフォルトのアクションが実行されました。",
+              "no_further_execution": "このステップは実行されなかったため、それ以上のトレース情報は利用できません。",
+              "disabled_step": "このステップは無効化されており、実行中にスキップされたため、それ以上のトレース情報は利用できません。",
+              "iteration": "反復 {number}",
+              "executed": "実行済み: {time}",
+              "view_child_trace": "{name} のトレースを表示",
+              "error": "エラー: {error}",
+              "template_errors": "テンプレートエラー:",
+              "result": "結果:",
+              "step_not_executed": "このステップは実行されませんでした。",
+              "not_triggered": "このトリガーは関連する変更を評価しましたが、オートメーションをトリガーしませんでした。理由は以下の結果に示されています。",
+              "no_logbook_entries": "このステップについてはアクティビティが見つかりません。",
+              "no_variables_changed": "変数は変更されませんでした",
+              "unable_to_find_config": "設定を見つけられません"
             },
             "messages": {
+              "no_action_executed": "{name}: アクションは実行されませんでした",
+              "default_action_executed": "{name}: デフォルトアクションが実行されました",
+              "action_executed": "{action} アクションが実行されました",
+              "option_executed": "オプション {option} が実行されました",
               "error": "エラー: {error}",
-              "if": "条件"
+              "execute_in_parallel": "並列で実行",
+              "if": "条件",
+              "choose": "選択",
+              "still_running": "実行中",
+              "debugged": "デバッグ済み",
+              "finished": "終了: {time} (実行時間: {executiontime} 秒)",
+              "aborted": "中断: {time} (実行時間: {executiontime} 秒)",
+              "cancelled": "キャンセル: {time} (実行時間: {executiontime} 秒)",
+              "stopped_failed_conditions": "停止: 条件が失敗したため ({time}、実行時間: {executiontime} 秒)",
+              "stopped_failed_single": "停止: 単一の実行のみ許可されているため ({time}、実行時間: {executiontime} 秒)",
+              "stopped_failed_max_runs": "停止: 並列実行の最大数に達したため ({time}、実行時間: {executiontime} 秒)",
+              "stopped_error": "停止: エラーが発生したため ({time}、実行時間: {executiontime} 秒)",
+              "stopped_unknown_reason": "停止: 不明な理由 {reason} により ({time}、実行時間: {executiontime} 秒)",
+              "evaluated_not_triggered": "{time} で変更を評価しました",
+              "not_triggered": "{time} でトリガーされませんでした。トリガーステップの詳細を選択して、その理由を確認してください。",
+              "disabled": "(無効)",
+              "triggered_by": "{triggeredBy, select, \n alias {{alias} によってトリガーされました}\n other {トリガーされました} \n} {triggeredPath, select, \n trigger {{trigger} によって}\n other {手動で} \n} {time}",
+              "path_error": "パス {path} を抽出できません。トレースをダウンロードして、バグとして報告してください。",
+              "not_all_entries_are_related_automation_note": "表示されているアクティビティのすべてがこのオートメーションに関係しているわけではありません。",
+              "not_all_entries_are_related_script_note": "表示されているアクティビティのすべてがこのスクリプトに関係しているわけではありません。"
+            },
+            "tabs": {
+              "details": "ステップの詳細",
+              "timeline": "トレースのタイムライン",
+              "logbook": "関連アクティビティ",
+              "automation_config": "自動化設定",
+              "step_config": "ステップ設定",
+              "changed_variables": "変更された変数",
+              "blueprint_config": "ブループリント設定",
+              "script_config": "スクリプト設定"
+            },
+            "picker": {
+              "still_running": "実行中",
+              "debugged": "デバッグ済み",
+              "finished": "終了 (実行時間: {executiontime}s)",
+              "aborted": "中断 (実行時間: {executiontime}s)",
+              "cancelled": "キャンセル (実行時間: {executiontime}s)",
+              "stopped_failed_conditions": "停止: 条件が失敗したため",
+              "stopped_failed_single": "停止: 単一の実行のみ許可されているため",
+              "stopped_failed_max_runs": "停止: 並列実行の最大数に達したため",
+              "stopped_error": "停止: エラー発生 ({error}、実行時間: {executiontime}s)",
+              "stopped_unknown_reason": "停止: 不明な理由 (実行時間: {executiontime}s)",
+              "not_triggered": "トリガーされませんでした"
             }
           },
           "picker": {
+            "header": "自動化エディター",
+            "introduction": "自動化エディターでは、自動化を作成および編集できます。Home Assistant が正しく設定されていることを確認するための手順については、以下のリンクから説明をお読みください。",
+            "learn_more": "自動化についてさらに詳しく",
+            "pick_automation": "編集する自動化を選択",
+            "no_automations": "自動化が見つかりませんでした",
             "add_automation": "自動化処理を作成",
+            "only_editable": "automations.yaml 内の自動化のみ編集できます。",
+            "dev_only_editable": "一意のIDが割り当てられている自動化のみデバッグできます。",
             "edit_automation": "自動化処理を編集",
+            "dev_automation": "自動化をデバッグ",
+            "show_info_automation": "自動化の情報を表示",
             "show_settings": "設定",
+            "delete_confirm_title": "自動化を削除しますか？",
+            "delete_confirm_text": "{name} は永久に削除されます。",
             "disabled": "無効",
+            "filtered_by_blueprint": "ブループリント: {name}",
+            "edit_category": "カテゴリを編集",
+            "assign_category": "カテゴリを割り当て",
+            "no_category_support": "この自動化にはカテゴリを割り当てられません",
+            "no_category_entity_reg": "自動化にカテゴリを割り当てるには、一意のIDが必要です。",
+            "search": "{number} {number,plural,other{自動化}} を検索",
             "headers": {
+              "toggle": "有効/無効",
               "name": "名前",
               "trigger": "トリガー",
               "actions": "操作",
-              "state": "状態"
+              "state": "状態",
+              "icon": "アイコン"
             },
             "state": "状態",
             "bulk_action": "アクション",
             "bulk_actions": {
+              "move_category": "カテゴリへ移動",
+              "no_category": "カテゴリなし",
+              "add_label": "ラベルを追加",
               "enable": "有効にする",
               "disable": "無効にする"
-            }
+            },
+            "empty_header": "自動化を開始",
+            "empty_text_1": "自動化により、Home Assistant がご自宅内外で起きる出来事に自動的に応答します。",
+            "empty_text_2": "自動化は、オプションの条件付きで「トリガー発生時にはアクション実行」という形でトリガーとアクションをつなぎます。例: 「日没し、かつ {user} が在宅の場合、照明をオンにする」。",
+            "migrate_automation": "自動化を移行しますか？",
+            "migrate_automation_description": "この自動化を移行すると、UIから編集できるようになります。移行して保存した後、設定から古い自動化を手動で削除する必要があります。この自動化を移行しますか？"
           },
           "dialog_new": {
             "header": "自動化処理を作成",
+            "create_empty": "新しい自動化を作成",
+            "create_empty_description": "空の自動化から一から始める",
+            "no_blueprints_match_search": "一致するブループリントはありません",
+            "create_blueprint": "ブループリントから作成",
+            "create_blueprint_description": "コミュニティブループリントを探す",
             "blueprint_source": {
-              "author": "{author}によって作成されました。"
-            }
+              "author": "{author}によって作成されました。",
+              "local": "あなたによるもの",
+              "community": "コミュニティによるもの",
+              "homeassistant": "Home Assistant によるもの"
+            },
+            "discover_blueprint_tip": "さらにコミュニティブループリントを探す"
           },
           "editor": {
+            "disabled": "自動化は無効です",
+            "read_only": "この自動化はUIから編集できません。automations.yaml ファイルに保存されていないか、IDがありません。",
+            "unavailable": "自動化は利用できません",
+            "migrate": "移行",
+            "take_control": "制御を取得",
+            "confirm_take_control": "自動化設定のプレビューを表示しています。制御を取得しますか？",
+            "run": "アクションを実行",
+            "show_trace": "トレース",
+            "show_info": "詳細",
+            "default_name": "新しい自動化",
+            "missing_name": "名前がない自動化は保存できません",
+            "traces_not_available": "履歴を追跡するには自動化にIDが必要です。トレースで利用できるようにするには、自動化にIDを追加してください。",
+            "load_error_not_editable": "automations.yaml 内の自動化のみ編集できます。",
+            "load_error_not_deletable": "automations.yaml 内の自動化のみ削除できます。",
+            "load_error_unknown": "自動化の読み込みエラー ({err_no})。",
+            "leave": {
+              "unsaved_new_title": "新しい自動化を保存しますか？",
+              "unsaved_new_text": "変更を保存するか、この自動化を削除できます。この操作は取り消せません。",
+              "unsaved_confirm_title": "変更を保存しますか？",
+              "unsaved_confirm_text": "この自動化に変更を加えました。変更を保存するか、破棄して終了できます。この操作は取り消せません。"
+            },
+            "unsaved_confirm_title": "エディターを終了しますか？",
+            "unsaved_confirm_text": "保存されていない変更は失われます。",
+            "automation_alias": "自動化名",
+            "automation_settings": "自動化設定",
+            "collapse_all": "すべて折りたたむ",
+            "expand_all": "すべて展開",
+            "icon": "アイコン",
+            "change_mode": "モードを変更",
+            "edit_yaml": "YAMLで編集",
+            "edit_ui": "ビジュアルエディタで編集",
+            "sidebar_label": "項目エディタ",
+            "copy_to_clipboard": "クリップボードにコピー",
+            "unknown_entity": "不明なエンティティ",
+            "edit_unknown_device": "不明なデバイスにはエディタを使用できません",
+            "switch_ui_yaml_error": "現在、オートメーションにYAMLエラーがあり、解析できません。UIモードに切り替えると、保留中の変更が失われる可能性があります。保留中の変更を失わないようにするには、続行する前にキャンセルを押してエラーを修正してください。確信がある場合は続行してください。",
+            "type_automation": "オートメーション",
+            "type_script": "スクリプト",
+            "type_scene": "シーン",
+            "type_scene_plural": "シーン",
+            "new_automation_setup_failed_title": "新規{type}のセットアップがタイムアウトしました",
+            "new_automation_setup_failed_text": "新しい{type}は保存されましたが、セットアップ待機がタイムアウトしました。これはconfiguration.yamlの解析エラーが原因である可能性があります。ツールパネルで設定を確認してください。この問題が解決され、{types}が再読み込みされるまで、{type}は表示されません。エリア、カテゴリ、ラベルの変更は保存されず、再適用する必要があります。",
+            "new_automation_setup_keep_waiting": "サーバーからの応答を引き続き待つこともできます。この{type}の処理に通常より時間がかかっているだけかもしれません。",
+            "new_automation_setup_timedout_success": "サーバーから応答があり、これで正常にセットアップされました。このダイアログを閉じてかまいません。",
+            "item_pasted": "{item}を貼り付けました",
+            "ctrl": "Ctrl",
+            "del": "Del",
+            "targets": "ターゲット",
+            "select_target": "ターゲットを選択",
+            "time_sun": "時刻と太陽",
+            "unassigned_entities": "未割り当てエンティティ",
+            "unassigned_devices": "未割り当てデバイス",
+            "load_target_items_failed": "次の項目のターゲット項目の読み込みに失敗しました: ",
+            "other_areas": "その他のエリア",
+            "helpers": "ヘルパー",
             "triggers": {
+              "name": "トリガー",
               "header": "実行日時",
+              "description": "トリガーとは、自宅内または周辺で発生する特定のイベントのことです。たとえば、「日没時」などです。ここに追加されたトリガーはすべて、オートメーションを開始します。",
+              "learn_more": "トリガーについて詳しく",
+              "triggered": "トリガー発生",
               "add": "トリガーを追加",
               "id": "Trigger ID",
               "optional": "オプション",
+              "edit_id": "IDを編集",
+              "re_order": "並べ替え",
               "rename": "名前を変更",
+              "cut": "切り取り",
               "copy": "コピー",
+              "paste": "貼り付け",
+              "change_alias": "トリガー名を変更",
+              "alias": "トリガー名",
+              "unsupported_platform": "プラットフォーム {platform} はビジュアルエディタに対応していません",
+              "type_select": "トリガー種類",
+              "triggering_event_detail": "トリガーイベントの詳細",
               "trigger": "トリガー",
+              "copied_to_clipboard": "トリガーをクリップボードにコピーしました",
+              "cut_to_clipboard": "トリガーをクリップボードに切り取りました",
+              "trigger_index_tooltip": "このトリガーの位置。『Triggered by』条件で参照するために使用します",
+              "trigger_index_aria_label": "トリガー {number}",
+              "select": "トリガーを選択",
+              "no_items_for_target": "利用可能なトリガーなし：",
               "groups": {
                 "time": {
                   "label": "時間"
@@ -2974,65 +5375,256 @@
                 },
                 "integrations": {
                   "label": "インテグレーション"
+                },
+                "device": {
+                  "label": "デバイス"
+                },
+                "entity": {
+                  "label": "エンティティ"
+                },
+                "sun": {
+                  "label": "太陽"
                 }
               },
               "type": {
                 "calendar": {
-                  "label": "カレンダー"
+                  "label": "カレンダー",
+                  "start": "イベント開始",
+                  "end": "イベント終了",
+                  "offset": "オフセット（任意）",
+                  "before": "前",
+                  "after": "後",
+                  "description": {
+                    "picker": "カレンダーイベントの開始または終了時にトリガーされます。",
+                    "full": "{offsetChoice, select, \n before { {offset} の前です}\n after { {offset} の後です}\n other {}\n} カレンダーイベント{eventChoice, select, \n start { 開始}\n end { 終了}\n other { 開始または終了}\n}{hasCalendar, select, \n true { {calendar} 内で}\n other {}\n}"
+                  }
                 },
                 "device": {
-                  "trigger": "トリガー"
+                  "label": "デバイス",
+                  "trigger": "トリガー",
+                  "description": {
+                    "picker": "デバイスに何かが起きたときにトリガーされます。始めるのに最適です。"
+                  }
                 },
                 "geo_location": {
+                  "label": "地理的位置",
                   "source": "ソース",
                   "zone": "ゾーン",
-                  "event": "イベント"
+                  "event": "イベント",
+                  "enter": "進入",
+                  "leave": "退出",
+                  "description": {
+                    "picker": "地理的位置プラットフォームによって作成されたエンティティがゾーン内に現れたり、ゾーンから消えたりしたときにトリガーされます。",
+                    "full": "次の場合、{source} {event,select,enter{に入る} leave{から出る} other{}} {zone} {numberOfZones,plural,other{ゾーン}}"
+                  }
                 },
                 "event": {
-                  "event_type": "イベント種別"
+                  "label": "手動イベント受信",
+                  "event_type": "イベント種別",
+                  "event_data": "イベントデータ",
+                  "context_users": "次によってトリガーされたイベントに限定",
+                  "context_user_picked": "イベントを発行したユーザー",
+                  "context_user_pick": "ユーザーを選択",
+                  "description": {
+                    "picker": "イベントを受信したときにトリガーされます（イベントは Home Assistant 全体で使われる構成要素です）。",
+                    "full": "{eventTypes} イベントが発行されたとき"
+                  }
                 },
                 "homeassistant": {
-                  "start": "開始"
+                  "label": "Home Assistant",
+                  "event": "イベント:",
+                  "start": "開始",
+                  "description": {
+                    "picker": "Home Assistant の起動時またはシャットダウン時にトリガーされます。",
+                    "started": "Home Assistant が起動したとき",
+                    "shutdown": "Home Assistant がシャットダウンしたとき"
+                  },
+                  "shutdown": "シャットダウン"
                 },
                 "numeric_state": {
+                  "label": "数値状態が閾値を超過",
+                  "above": "以上",
+                  "below": "以下",
+                  "lower_limit": "下限",
+                  "upper_limit": "上限",
+                  "value_template": "値テンプレート",
+                  "type_value": "固定数値",
+                  "type_input": "エンティティの値",
                   "for_type": {
                     "choices": {
                       "duration": "所要時間",
                       "template": "テンプレート"
                     }
+                  },
+                  "description": {
+                    "picker": "エンティティの状態（または属性の値）の数値が指定したしきい値を超えたときにトリガーします。",
+                    "crossed_above": "{attribute, select, \n undefined {数値状態} \n other {{attribute}}\n} が {above} を上回って通過{duration, select, \n undefined {} \n other { {duration} に対して}\n}",
+                    "crossed_below": "{attribute, select, \n undefined {数値状態} \n other {{attribute}}\n} が {below} を下回って通過{duration, select, \n undefined {} \n other { {duration} に対して}\n}",
+                    "crossed_above_below": "{attribute, select, \n undefined {数値状態} \n other {{attribute}}\n} が {above} を上回って通過し、かつ {below} を下回って通過{duration, select, \n undefined {} \n other { {duration} に対して}\n}"
                   }
                 },
                 "persistent_notification": {
+                  "label": "永続通知",
+                  "notification_id": "通知ID",
+                  "update_type": "更新タイプ",
                   "update_types": {
-                    "current": "現在のもの"
+                    "added": "追加",
+                    "removed": "削除",
+                    "current": "現在のもの",
+                    "updated": "更新"
+                  },
+                  "description": {
+                    "picker": "永続通知が追加または削除されたときにトリガーします。",
+                    "full": "永続通知が更新されたとき"
                   }
                 },
                 "tag": {
-                  "label": "タグ"
+                  "label": "タグ",
+                  "description": {
+                    "picker": "タグがスキャンされたときにトリガーします（タグは通常Companionアプリで作成されます）。",
+                    "full": "タグがスキャンされたとき",
+                    "known_tag": "タグ {tag_name} をスキャンしたとき"
+                  }
                 },
                 "template": {
-                  "label": "テンプレート"
+                  "label": "テンプレート",
+                  "value_template": "値テンプレート",
+                  "for": "少なくとも",
+                  "description": {
+                    "picker": "テンプレートがtrueと評価されたときにトリガーします。",
+                    "full": "テンプレートがfalseからtrueに変わったとき{hasDuration, select, \n true { {duration} の間} \n other {}\n }"
+                  }
                 },
                 "time": {
+                  "type_value": "固定時刻",
+                  "type_input": "日付/時刻ヘルパーまたはタイムスタンプクラスセンサーの値",
                   "label": "時間",
-                  "mode": "モード"
+                  "at": "時刻",
+                  "entity": "タイムスタンプ付きエンティティ",
+                  "offset_by": "{offset} だけオフセット",
+                  "mode": "モード",
+                  "weekday": "曜日",
+                  "description": {
+                    "picker": "特定の時刻、または特定の日付にトリガーします。",
+                    "full": "時刻が {time} と等しいとき{hasWeekdays, select, \n true { {weekdays} の日} \n other {}\n}"
+                  }
                 },
                 "time_pattern": {
-                  "minutes": "分"
+                  "label": "時刻パターン",
+                  "help": "値の前に「/」を付けると、その数値で割り切れるときに毎回一致します。「*」を使うと、どの値にも一致します。",
+                  "hours": "時間",
+                  "minutes": "分",
+                  "seconds": "秒",
+                  "description": {
+                    "picker": "定義された間隔で定期的にトリガーします。",
+                    "initial": "時刻パターンが一致したとき",
+                    "invalid": "{parts} の時刻パターンが無効です",
+                    "full": "トリガー {secondsChoice,select,every{の毎秒 } every_interval{毎 {seconds} 秒の } on_the_xth{の {secondsWithOrdinal} 秒に } other{}} {minutesChoice,select,every{の毎分 } every_interval{毎 {minutes} 分の } has_seconds{の {minutesWithOrdinal} 分に } on_the_xth{の {minutesWithOrdinal} 分に } other{}} {hoursChoice,select,every{毎時} every_interval{毎 {hours} 時間} has_seconds_or_minutes{の {hoursWithOrdinal} 時} on_the_xth{の {hoursWithOrdinal} 時} other{}}",
+                    "ordinal": "{part,selectordinal,other{#番目}}"
+                  }
                 },
                 "webhook": {
-                  "label": "ウェブフック"
+                  "copy_url": "URLをクリップボードにコピー",
+                  "label": "ウェブフック",
+                  "local_only": "ローカルネットワークからのみアクセス可能",
+                  "webhook_id": "Webhook ID",
+                  "webhook_id_helper": "このIDはパスワードのように扱ってください。秘密にして、推測されにくいものにしてください。",
+                  "webhook_settings": "Webhook設定",
+                  "description": {
+                    "picker": "Home Assistant がWebhookエンドポイントへのWebリクエストを受信したときにトリガーされます。",
+                    "full": "Webhookペイロードを受信したとき"
+                  }
                 },
                 "zone": {
-                  "label": "ゾーン"
+                  "label": "ゾーン",
+                  "entity": "位置情報付きエンティティ",
+                  "enter": "入る",
+                  "leave": "出る",
+                  "description": {
+                    "picker": "誰か（または何か）がゾーンに入るか出るときにトリガーされます。",
+                    "full": "{entity} が {zone} {numberOfZones,plural,other{ゾーン}} に {event,select,enter{入る} leave{出る} other{}} したとき"
+                  }
                 },
                 "list": {
-                  "label": "一覧"
+                  "label": "一覧",
+                  "description": {
+                    "no_trigger": "任意のトリガーが一致したとき",
+                    "full": "{count} {count,plural,other{トリガー}} のいずれかがトリガーされたとき"
+                  }
+                },
+                "state": {
+                  "label": "状態変更",
+                  "attribute": "属性（任意）",
+                  "from": "から（任意）",
+                  "for": "少なくとも",
+                  "to": "まで（任意）",
+                  "any_state_ignore_attributes": "任意の状態（属性変更を無視）",
+                  "description": {
+                    "picker": "エンティティの状態（または属性）が変更されたときにトリガーされます。",
+                    "changed": "{hasAttribute, select, \n true {{attribute}} \n other {状態}\n}{anyChange, select, \n true { または任意の属性} \n other {}\n} が変更{fromChoice, select, \n fromUsed { {fromString} から}\n null { 任意の状態から} \n other {}\n}{toChoice, select, \n toUsed { {toString} まで} \n null { 任意の状態まで} \n other {}\n}{hasDuration, select, \n true { {duration} の間} \n other {}\n}"
+                  }
+                },
+                "mqtt": {
+                  "label": "MQTT",
+                  "topic": "トピック",
+                  "payload": "ペイロード（任意）",
+                  "description": {
+                    "picker": "指定された MQTT トピックで特定のメッセージを受信したときにトリガーされます。",
+                    "full": "MQTT メッセージを受信したとき"
+                  }
+                },
+                "sun": {
+                  "label": "太陽",
+                  "sunrise": "日の出",
+                  "sunset": "日の入り",
+                  "offset": "オフセット（秒またはHH:MM:SS、任意）",
+                  "description": {
+                    "picker": "太陽が沈むとき、または昇るときにトリガーします。",
+                    "sets": "太陽が沈むとき{hasDuration, select, \n true { {duration} だけオフセット} \n other {}\n }",
+                    "rises": "太陽が昇るとき{hasDuration, select, \n true { {duration} だけオフセット} \n other {}\n }"
+                  }
+                },
+                "conversation": {
+                  "label": "文",
+                  "no_punctuation": "文には句読点を使用しないでください",
+                  "add_sentence": "文を追加",
+                  "delete": "文を削除",
+                  "confirm_delete": "この文を削除してもよろしいですか？",
+                  "description": {
+                    "picker": "音声アシスタントからの文にAssistが一致したときにトリガーします。",
+                    "empty": "文が話されたとき",
+                    "single": "文「{sentence}」が話されたとき",
+                    "multiple": "文「{sentence}」または{count,plural,other{他 {count} 件}}が話されたとき"
+                  }
                 }
+              },
+              "empty_search": {
+                "global": "{term}のトリガーとターゲットは見つかりません",
+                "item": "{term}のトリガーは見つかりません"
               }
             },
             "conditions": {
+              "name": "条件",
+              "header": "かつ、もし",
+              "description": "ここに追加されたすべての条件が満たされて初めて、オートメーションが実行されます。条件は任意の時点で満たされることも満たされないこともあります。例: '‘{user} が在宅中の場合''。ビルディングブロックを使って、より複雑な条件を作成できます。",
+              "learn_more": "条件について詳しく",
+              "add": "条件を追加",
+              "add_building_block": "ビルディングブロックを追加",
               "test": "テスト",
+              "testing_error": "条件が通りませんでした",
+              "testing_pass": "条件が通りました",
+              "invalid_condition": "条件の設定が無効です",
+              "validation_failed": "条件の検証に失敗しました",
+              "test_failed": "条件のテスト中にエラーが発生しました",
+              "change_alias": "条件の名前を変更",
+              "alias": "条件名",
+              "unsupported_condition": "条件 {condition} はビジュアルエディターでサポートされていません",
+              "type_select": "条件タイプ",
+              "condition": "条件",
+              "copied_to_clipboard": "条件をクリップボードにコピーしました",
+              "cut_to_clipboard": "条件をクリップボードに切り取りました",
+              "select": "条件を選択",
+              "no_items_for_target": "対象に対する条件は利用できません",
               "groups": {
                 "time": {
                   "label": "時間"
@@ -3042,41 +5634,196 @@
                 },
                 "integrations": {
                   "label": "インテグレーション"
+                },
+                "device": {
+                  "label": "デバイス"
+                },
+                "entity": {
+                  "label": "エンティティ"
+                },
+                "sun": {
+                  "label": "太陽"
+                },
+                "building_blocks": {
+                  "label": "ビルディングブロック"
                 }
               },
               "type": {
                 "state": {
-                  "label": "状態"
+                  "label": "状態",
+                  "for_unavailable_with_attribute": "属性で照合する場合は利用できません。",
+                  "description": {
+                    "picker": "エンティティ（または属性）が特定の状態にあるかどうかを確認します。",
+                    "is": "{hasAttribute, select, \n true {{attribute}} \n other {状態}\n} は {states}{hasDuration, select, \n true { {duration} 用}\n other {}\n}"
+                  }
                 },
                 "sun": {
-                  "between": "間"
+                  "description": {
+                    "picker": "太陽が地平線より上または下にあるかどうかを確認します。",
+                    "between": "{afterChoice, select, \n sunrise { 日の出}\n sunset { 日の入り}\n other {}\n}{afterOffsetChoice, select, \n offset { {afterOffset}}\n other {}\n} と {beforeChoice, select, \n sunrise { 日の出}\n sunset { 日の入り}\n other {}\n}{beforeOffsetChoice, select, \n offset { {beforeOffset}}\n other {}\n} の間",
+                    "before": "{beforeChoice, select, \n sunrise { 日の出}\n sunset { 日の入り}\n other {}\n}{beforeOffsetChoice, select, \n offset { {beforeOffset}}\n other {}\n} より前",
+                    "after": "{afterChoice, select, \n sunrise { 日の出}\n sunset { 日の入り}\n other {}\n}{afterOffsetChoice, select, \n offset { {afterOffset}}\n other {}\n} より後"
+                  },
+                  "before": "前",
+                  "after": "後",
+                  "between": "間",
+                  "before_offset": "前オフセット（任意）",
+                  "after_offset": "後オフセット（任意）",
+                  "sunrise": "日の出",
+                  "sunset": "日の入り"
                 },
                 "trigger": {
+                  "label": "トリガー元",
+                  "no_triggers": "このオートメーションにはトリガーがありません。先にトリガーを追加してください。",
+                  "no_triggers_selected": "トリガーが選択されていません。",
                   "id": "トリガー",
-                  "duplicate_ids_fix": "修正"
+                  "missing_trigger": "トリガーがありません",
+                  "missing_triggers": "この条件は、もう存在しないトリガーを参照しています。解除して削除してください。",
+                  "duplicate_ids": "一部のトリガーで同じトリガーIDが使われています。トリガーをグループ化するためにトリガーIDを再利用しないでください。代わりにここで複数のトリガーを選択してください。",
+                  "duplicate_ids_fix": "修正",
+                  "assign_unique_ids_title": "重複するトリガーIDを修正しますか？",
+                  "assign_unique_ids_description": "使用済みIDを共有するトリガーには一意のIDが割り当てられ、それを使用している条件は一致するように更新されます。何にも使われていないIDは削除されます。trigger.idを直接使用するテンプレートやアクションは、更新が必要な場合があります。",
+                  "description": {
+                    "picker": "オートメーションが特定のトリガーによって起動されたかどうかを確認します。",
+                    "summary": "次のトリガーで起動された場合"
+                  }
+                },
+                "and": {
+                  "label": "かつ",
+                  "description": {
+                    "picker": "複数の条件が真であるかどうかをテストします。",
+                    "no_conditions": "複数の条件が一致した場合",
+                    "full": "{count} {count,plural,other{条件が一致}} した場合"
+                  }
+                },
+                "device": {
+                  "label": "デバイス",
+                  "condition": "条件",
+                  "description": {
+                    "picker": "デバイスが提供する条件のセット。始めるのに最適な方法です。"
+                  }
+                },
+                "not": {
+                  "label": "否定",
+                  "description": {
+                    "picker": "条件が真でないかどうかを確認します。",
+                    "no_conditions": "条件が一致しない場合",
+                    "one_condition": "1つの条件が一致しない場合",
+                    "full": "{count}個の条件のいずれも一致しない場合"
+                  }
+                },
+                "numeric_state": {
+                  "label": "数値状態",
+                  "description": {
+                    "picker": "エンティティの状態（または属性の値）の数値が、指定されたしきい値より上または下にあるかどうかを確認します。",
+                    "is_above": "{attribute, select, \n undefined {数値状態} \n other {{attribute}}\n} は {above} より上です",
+                    "is_below": "{attribute, select, \n undefined {数値状態} \n other {{attribute}}\n} は {below} より下です",
+                    "is_above_below": "{attribute, select, \n undefined {数値状態} \n other {{attribute}}\n} は {above} より上で、{below} より下です"
+                  }
+                },
+                "or": {
+                  "label": "OR",
+                  "description": {
+                    "picker": "いずれかの条件が真であるかどうかを確認します。",
+                    "no_conditions": "いずれかの条件が一致する場合",
+                    "full": "{count}個の{count,plural,other{条件}}のいずれかが一致する場合"
+                  }
+                },
+                "template": {
+                  "description": {
+                    "picker": "テンプレートが真として評価されるかどうかを確認します。",
+                    "full": "テンプレートが true と等しい値を出力する場合"
+                  }
+                },
+                "time": {
+                  "after": "後",
+                  "before": "前",
+                  "weekday": "曜日",
+                  "description": {
+                    "picker": "現在時刻が指定時刻より前または後であるかどうかを確認します。",
+                    "full": "{hasTime, select, \n after {時刻が {time_after} より後です}\n before {時刻が {time_before} より前です}\n after_before {時刻が {time_after} より後で、{time_before} より前です}\n after_before_or {時刻が {time_after} より後または {time_before} より前です} \n other {}\n }{hasTimeAndDay, select, \n true { かつ }\n other {}\n}{hasDay, select, \n true { 曜日が {day} です}\n other {}\n}"
+                  }
+                },
+                "zone": {
+                  "description": {
+                    "picker": "誰か（または何か）がゾーン内にいるかどうかを確認します。",
+                    "full": "{entity} {numberOfEntities,plural,other{が}} {zone} {numberOfZones,plural,other{つのゾーン}}内にいる場合"
+                  }
                 }
+              },
+              "empty_search": {
+                "global": "{term} に対する条件、ブロック、ターゲットは見つかりませんでした",
+                "item": "{term} に対する条件は見つかりませんでした"
+              },
+              "live_test_state": {
+                "invalid": "条件が無効です",
+                "unknown": "条件の状態が不明です"
+              },
+              "duration_priming": {
+                "entity_not_recorded": "選択したエンティティのうち1つ以上が記録されていないため、その履歴は使用できません。再起動またはリロード後、この条件が真になるのは、エンティティが一致する状態に完全な期間だけとどまった場合のみです。",
+                "history_capped": "確認される履歴は最後の {hours} 時間分のみです。より長い期間の場合、再起動またはリロード後、この条件が真になるのは、エンティティが一致する状態に完全な期間だけとどまった場合のみです。"
               }
             },
             "actions": {
               "name": "操作",
+              "header": "次に実行",
+              "description": "ここに追加したすべてのアクションは、オートメーションの実行時に順番に実行されます。アクションは通常、お住まいのエリア、デバイス、エンティティの1つを制御します。たとえば、「照明を点ける」などです。ビルディングブロックを使って、より複雑なアクションのシーケンスを作成できます。",
+              "learn_more": "アクションについてさらに詳しく",
+              "add": "アクションを追加",
+              "add_building_block": "ビルディングブロックを追加",
+              "invalid_action": "無効なアクション",
+              "run": "アクションを実行",
+              "running_action": "アクション実行中",
+              "run_action_error": "アクション実行時のエラー",
+              "run_action_success": "アクションは正常に実行されました",
+              "change_alias": "アクション名を変更",
+              "alias": "アクション名",
               "enable": "有効にする",
               "disable": "無効にする",
               "disabled": "無効",
+              "unsupported_action": "このアクションはビジュアルエディターではサポートされていません",
+              "type_select": "アクションタイプ",
+              "continue_on_error": "エラー時も続行",
+              "continue_on_error_description": "このアクションが失敗しても、次のアクションは実行されます。",
               "action": "アクション",
+              "copied_to_clipboard": "アクションをクリップボードにコピーしました",
+              "cut_to_clipboard": "アクションをクリップボードに切り取りました",
+              "select": "アクションを選択",
+              "no_items_for_target": "のアクションは利用できません",
               "groups": {
                 "generic": {
                   "label": "一般エラー"
                 },
                 "integrations": {
                   "label": "インテグレーション"
+                },
+                "device_id": {
+                  "label": "デバイス"
+                },
+                "building_blocks": {
+                  "label": "ビルディングブロック"
                 }
               },
               "type": {
                 "delay": {
-                  "delay": "所要時間"
+                  "label": "時間経過を待つ（遅延）",
+                  "delay": "所要時間",
+                  "description": {
+                    "picker": "アクションのシーケンスを続行する前に、しばらく待ちます。",
+                    "full": "{duration}遅延",
+                    "duration_string": "{string}の間",
+                    "duration_template": "テンプレートに基づく",
+                    "duration_unknown": "期間"
+                  }
                 },
                 "device_id": {
-                  "action": "アクション"
+                  "label": "デバイス",
+                  "action": "アクション",
+                  "description": {
+                    "picker": "デバイス上で何かを行います。始めるのに最適な方法です。",
+                    "no_device": "デバイスアクション",
+                    "perform_device_action": "{device}でアクションを実行"
+                  }
                 },
                 "repeat": {
                   "label": "繰り返し",
@@ -3084,22 +5831,200 @@
                   "type": {
                     "count": {
                       "label": "件数"
+                    },
+                    "while": {
+                      "label": "〜の間",
+                      "conditions": "〜の間の条件"
+                    },
+                    "until": {
+                      "label": "〜まで",
+                      "conditions": "〜までの条件"
+                    },
+                    "for_each": {
+                      "label": "各",
+                      "items": "リスト内の各項目について"
                     }
+                  },
+                  "description": {
+                    "picker": "一連のアクションを繰り返します。",
+                    "full": "アクション{chosenAction}を繰り返す",
+                    "count": "{count} {count,plural,other{回}}",
+                    "while_count": "{count} {count,plural,other{条件が一致する間}} ",
+                    "until_count": "{count} {count,plural,other{条件が一致するまで}} ",
+                    "for_each": "各項目について: {items}"
                   }
                 },
                 "choose": {
-                  "sequence": "操作"
+                  "label": "選択",
+                  "default": "既定のアクション",
+                  "add_default": "既定のアクションを追加",
+                  "option": "オプション{number}",
+                  "add_option": "オプションを追加",
+                  "remove_option": "オプションを削除",
+                  "change_alias": "オプション名を変更",
+                  "alias": "オプション名",
+                  "delete_confirm_title": "オプションを削除しますか？",
+                  "option_description_additional": " {numberOfAdditionalConditions,plural,other{および{numberOfAdditionalConditions}のその他の条件}}",
+                  "conditions": "条件",
+                  "sequence": "操作",
+                  "option_label": "オプション",
+                  "default_option_label": "既定のアクション",
+                  "option_description": "条件に基づいてアクションを選択",
+                  "default_option_description": "他のオプションが一致しない場合に実行する任意のアクション",
+                  "description": {
+                    "picker": "条件に基づいて実行内容を選択します（if-then に似ていますが、より強力です）。",
+                    "full": "{number,plural,other{{number} 個のオプションから選択}}",
+                    "no_action": "オプションを選択してください"
+                  }
                 },
                 "if": {
+                  "label": "if-then",
+                  "description": {
+                    "picker": "条件付きで何かを実行します。",
+                    "if": "条件付きでアクションを実行する",
+                    "if_else": "条件付きでアクションを実行し、別のアクションをデフォルトとして実行する"
+                  },
                   "if": "条件",
-                  "then": "その後"
+                  "then": "その後",
+                  "else": "else",
+                  "add_else": "else を追加"
                 },
                 "stop": {
-                  "label": "停止"
+                  "label": "停止",
+                  "stop": "停止理由",
+                  "response_variable": "応答として使用する変数の名前",
+                  "error": "予期しないエラーにより停止",
+                  "description": {
+                    "picker": "アクションのシーケンスを停止します。",
+                    "full": "停止 {hasReason, select, \n true {理由: {reason}} \n other {}\n }"
+                  }
                 },
                 "unknown": {
                   "label": "不明"
+                },
+                "service": {
+                  "label": "アクションを実行",
+                  "response_variable": "レスポンス変数",
+                  "has_optional_response": "このアクションはレスポンスを返すことがあります。レスポンスを使用する場合は、レスポンスを保存する変数の名前を入力してください。",
+                  "has_response": "このアクションはレスポンスを返します。レスポンスを保存する変数の名前を入力してください。",
+                  "description": {
+                    "picker": "以前は call service として知られていました。",
+                    "service_based_on_template": "{targets}上のテンプレートに基づいてアクションを実行",
+                    "service_based_on_name": "{targets}上で'‘{name}’'のアクションを実行",
+                    "service_name": "{targets}上の{name}",
+                    "service_based_on_template_no_targets": "テンプレートに基づいてアクションを実行",
+                    "service_based_on_name_no_targets": "'‘{name}’'のアクションを実行",
+                    "service": "アクションを実行",
+                    "target_template": "テンプレート化された{name}",
+                    "target_every_entity": "すべてのエンティティ",
+                    "target_unknown_entity": "不明なエンティティ",
+                    "target_unknown_device": "不明なデバイス",
+                    "target_unknown_area": "不明なエリア",
+                    "target_unknown_floor": "不明なフロア",
+                    "target_unknown_label": "不明なラベル"
+                  }
+                },
+                "play_media": {
+                  "label": "メディアを再生",
+                  "description": {
+                    "picker": "メディアプレーヤーでメディアを再生します。",
+                    "full": "再生{hasMedia,select,true{{media}} other{メディア}}で{hasMediaPlayer,select,true{{mediaPlayer}} other{メディアプレーヤー}}"
+                  }
+                },
+                "wait_template": {
+                  "label": "テンプレートを待機",
+                  "wait_template": "待機テンプレート",
+                  "timeout": "タイムアウト（任意）",
+                  "continue_timeout": "タイムアウト時に続行",
+                  "description": {
+                    "picker": "テンプレートがtrueと評価されるまで待機して、一連のアクションを実行します。",
+                    "full": "テンプレートがtrueと評価されるまで待機"
+                  }
+                },
+                "wait_for_trigger": {
+                  "label": "トリガーを待機",
+                  "description": {
+                    "picker": "トリガーを待機して、一連のアクションを実行します。",
+                    "wait_for_a_trigger": "トリガーを待機",
+                    "wait_for_triggers": "{count,plural,other{{count}トリガーのいずれか}}を待機"
+                  }
+                },
+                "condition": {
+                  "label": "条件",
+                  "description": {
+                    "picker": "条件をテストします（条件が満たされない場合はシーケンスを停止します）。"
+                  }
+                },
+                "event": {
+                  "label": "手動イベントを発火",
+                  "description": {
+                    "picker": "イベントを手動で発火します（イベントはHome Assistant全体で使用される構成要素です）。",
+                    "full": "イベント{name}を手動で発火",
+                    "template": "テンプレートに基づく"
+                  }
+                },
+                "repeat_count": {
+                  "label": "複数回繰り返す",
+                  "description": {
+                    "picker": "一連のアクションを固定回数繰り返します。"
+                  }
+                },
+                "repeat_while": {
+                  "label": "〜の間繰り返す",
+                  "description": {
+                    "picker": "条件が満たされている限り、一連のアクションを繰り返します。シーケンスを実行するたびの前に条件がチェックされます。"
+                  }
+                },
+                "repeat_until": {
+                  "label": "〜まで繰り返す",
+                  "description": {
+                    "picker": "条件が満たされるまで、一連のアクションを繰り返します。シーケンスを実行するたびの後に条件がチェックされます。"
+                  }
+                },
+                "repeat_for_each": {
+                  "label": "各項目ごとに繰り返す",
+                  "description": {
+                    "picker": "リストの各要素について、一連のアクションを繰り返します。"
+                  }
+                },
+                "sequence": {
+                  "label": "順次実行",
+                  "description": {
+                    "picker": "一連のアクションを順番に実行します。",
+                    "full": "{number} {number,plural,other{アクション}}を順番に実行する"
+                  }
+                },
+                "parallel": {
+                  "label": "並列実行",
+                  "description": {
+                    "picker": "アクションを並列で実行します。",
+                    "full": "{number} {number,plural,other{アクション}}を並列で実行する"
+                  }
+                },
+                "variables": {
+                  "label": "変数を定義",
+                  "description": {
+                    "picker": "後でシーケンス内で使用する変数を定義します。",
+                    "full": "変数 {names} を定義する"
+                  }
+                },
+                "check_condition": {
+                  "description": {
+                    "full": "テスト: {condition}"
+                  }
+                },
+                "set_conversation_response": {
+                  "label": "会話応答を設定",
+                  "description": {
+                    "picker": "自動化が会話トリガーによって起動された場合、会話の応答を設定します。",
+                    "template": "会話応答をテンプレートに設定する",
+                    "full": "会話応答を '‘{response}’' に設定する"
+                  }
                 }
+              },
+              "empty_search": {
+                "global": "{term}のアクション、ブロック、ターゲットは見つかりません",
+                "item": "{term}のアクションは見つかりません"
               }
             },
             "alias": "名前",
@@ -3111,92 +6036,384 @@
             "show_more": "さらに表示",
             "services": "サービス",
             "generic": "一般エラー",
+            "deprecated_migrated": {
+              "title": "非推奨オプションを更新済み",
+              "description": "この自動化では非推奨オプションが使用されていましたが、新しい相当するオプションに自動的に更新されました。変更を適用するには、自動化を保存してください。"
+            },
             "description": {
-              "label": "説明"
+              "label": "説明",
+              "placeholder": "任意の説明",
+              "add": "説明を追加"
             },
             "row_options": {
-              "for": "{duration} のため"
+              "for": "{duration} のため",
+              "offset_before": "{offset} 前",
+              "offset_after": "{offset} 後",
+              "timeout": "タイムアウト {duration}"
             },
             "note": {
-              "label": "備考"
+              "label": "備考",
+              "edit": "メモを編集",
+              "add": "メモを追加"
             },
             "modes": {
               "label": "モード",
-              "queued": "キュー待ち"
+              "learn_more": "モードについて確認",
+              "single": "シングル",
+              "single_description": "新しい実行を開始しない。警告を発する。",
+              "restart": "再起動",
+              "restart_description": "前の実行を停止した後、新しい実行を開始する。",
+              "queued": "キュー待ち",
+              "queued_description": "以前の実行がすべて完了した後、新しい実行を開始する。",
+              "parallel": "並列",
+              "parallel_description": "前回の実行と並行して、新規の独立した実行を開始します。"
             },
             "target_summary": {
-              "template": "テンプレート"
+              "no_target": "ターゲット未設定",
+              "targets": "{count} {count,plural,other{ターゲット}}",
+              "invalid": "無効なターゲット",
+              "all_entities": "すべてのエンティティ",
+              "none_entities": "エンティティなし",
+              "template": "テンプレート",
+              "device_replaced": "置き換えられたデバイス",
+              "device_replaced_description": "このデバイスは1つ以上の新しいデバイスに置き換えられました。これらを使用するよう、このオートメーションを更新してください。",
+              "types": {
+                "floor": "フロア"
+              }
+            },
+            "paste_toast_message": "クリップボードから自動化を貼り付けました",
+            "paste_invalid_yaml": "貼り付けた値は有効な YAML ではありません",
+            "paste_invalid_config": "貼り付けた自動化はビジュアルエディターで編集できません",
+            "blueprint": {
+              "header": "ブループリント",
+              "blueprint_to_use": "使用するブループリント",
+              "no_blueprints": "ブループリントはありません",
+              "no_inputs": "このブループリントには入力がありません。"
+            },
+            "max": {
+              "queued": "キュー長",
+              "parallel": "並行実行の最大数"
+            },
+            "tabs": {
+              "target": "ターゲット別",
+              "type": "種類別"
+            },
+            "empty_section_search": {
+              "block": "{term}のブロックは見つかりません",
+              "entity": "{term}のエンティティは見つかりません",
+              "device": "{term}のデバイスは見つかりません",
+              "area": "{term}のエリアまたはフロアは見つかりません",
+              "label": "{term}のラベルは見つかりません"
+            },
+            "show_more_search": {
+              "trigger": "{count}件のトリガーをさらに表示...",
+              "condition": "{count}件の条件をさらに表示...",
+              "action": "{count}件のアクションをさらに表示...",
+              "entity": "{count}件のエンティティをさらに表示...",
+              "device": "{count}件のデバイスをさらに表示..."
+            },
+            "dialog": {
+              "add_description": "説明を追加",
+              "add_icon": "アイコンを追加",
+              "add_category": "カテゴリを追加",
+              "add_labels": "ラベルを追加",
+              "add_area": "エリアを追加"
+            },
+            "paste_confirm": {
+              "title": "貼り付けた自動化",
+              "text": "自動化をどのように貼り付けますか？"
             }
           }
         },
         "blueprint": {
+          "caption": "ブループリント",
+          "description": "ブループリントを管理",
           "overview": {
+            "header": "ブループリントエディター",
+            "introduction": "ブループリント設定では、ブループリントをインポートして管理できます。",
+            "learn_more": "ブループリントの使用について詳しく",
+            "error": "{path} を読み込めませんでした",
+            "blueprint_in_use_title": "このブループリントは使用中のため、削除できません",
+            "blueprint_in_use_text": "削除する前に、このブループリントを使用している下記の {type} をすべて削除してください。{list}",
+            "blueprint_in_use_view_automation": "オートメーションを表示",
+            "blueprint_in_use_view_script": "スクリプトを表示",
+            "confirm_delete_title": "ブループリントを削除しますか？",
+            "confirm_delete_text": "{name} は完全に削除されます。",
+            "add_blueprint": "ブループリントをインポート",
             "create_automation": "自動化処理を作成",
             "headers": {
               "name": "名前",
               "type": "タイプ",
+              "file_name": "ファイル名",
               "usage_count": "現在使用中"
             },
             "types": {
               "automation": "自動化",
               "script": "スクリプト"
+            },
+            "create_script": "スクリプトを作成",
+            "view_automation": "このブループリントを使用しているオートメーションを表示",
+            "view_script": "このブループリントを使用しているスクリプトを表示",
+            "delete_blueprint": "ブループリントを削除",
+            "share_blueprint": "ブループリントを共有",
+            "share_blueprint_no_url": "ブループリントを共有できません: ソースURLがありません",
+            "re_import_blueprint": "ブループリントを再インポート",
+            "re_import_blueprint_no_url": "ブループリントを再インポートできません: ソースURLがありません",
+            "re_import_confirm_title": "ブループリントを再インポート",
+            "re_import_confirm_action": "再インポート",
+            "re_import_error_source_not_found": "ブループリントを再インポートできません: ソースが見つかりません。",
+            "re_import_error_save": "ブループリントを再インポートできません: {error}。",
+            "re_import_success": "{name} は正常に再インポートされました。",
+            "discover_more": "さらにブループリントを探す",
+            "types_plural": {
+              "automation": "オートメーション",
+              "script": "スクリプト"
             }
           },
           "add": {
-            "import_btn": "プレビュー"
+            "header": "ブループリントをインポート",
+            "import_header": "ブループリント '‘{name}’'",
+            "import_introduction": "以下のアドレスを貼り付けて、GitHub およびコミュニティフォーラムから他のユーザーのブループリントをインポートします。",
+            "community_forums": "コミュニティフォーラムでブループリントを表示",
+            "url": "ブループリントのアドレス",
+            "raw_blueprint": "ブループリントの内容",
+            "importing": "ブループリントを読み込中…",
+            "import_btn": "プレビュー",
+            "saving": "ブループリントをインポート中…",
+            "save_btn": "ブループリントをインポート",
+            "save_btn_override": "ブループリントを上書き",
+            "override_title": "このブループリントは既に存在します",
+            "override_description": "インポートすると、既存のブループリントが上書きされます。更新されたブループリントが互換性を持たない場合、オートメーションが壊れる可能性があります。オートメーションは手動で調整する必要があります。",
+            "error_no_url": "ブループリントのアドレスを入力してください。",
+            "source_warning_title": "このブループリントのソースを確認してください",
+            "source_warning_description": "このブループリントは GitHub または公式の Home Assistant ウェブサイトからインポートされたものではありません。このソースを信頼できる場合のみ続行してください。",
+            "unsupported_blueprint": "このブループリントはサポートされていません",
+            "file_name": "ブループリントのパス"
           }
         },
         "script": {
+          "caption": "スクリプト",
+          "description": "一連のアクションを実行",
           "picker": {
+            "header": "スクリプトエディター",
+            "introduction": "スクリプトエディターでは、スクリプトを作成および編集できます。Home Assistant が正しく設定されていることを確認するための手順を読むには、以下のリンクを開いてください。",
+            "learn_more": "スクリプトについて詳しく",
+            "no_scripts": "スクリプトが見つかりませんでした",
+            "add_script": "スクリプトを作成",
+            "run_script": "スクリプトを実行",
             "run": "実行",
             "headers": {
               "name": "名前",
-              "state": "状態"
-            }
+              "state": "状態",
+              "icon": "アイコン"
+            },
+            "no_category_support": "このスクリプトにはカテゴリを割り当てられません",
+            "no_category_entity_reg": "スクリプトにカテゴリを割り当てるには、一意のIDが必要です。",
+            "empty_header": "最初のスクリプトを作成しましょう",
+            "empty_text": "スクリプトとは、ダッシュボードやオートメーションから実行できる、または音声でトリガーできる一連のアクションです。たとえば、遅延後に寝室の照明を徐々に点灯させてブラインドを開ける「起床ルーチン」スクリプトなどです。",
+            "search": "{number} {number,plural,other{スクリプト}}を検索",
+            "migrate_script": "スクリプトを移行しますか？",
+            "migrate_script_description": "このスクリプトを移行すると、UIから編集できるようになります。移行して保存した後、古いスクリプトを設定ファイルから手動で削除する必要があります。このスクリプトを移行しますか？"
           },
           "editor": {
             "alias": "名前",
+            "icon": "アイコン",
+            "introduction": "スクリプトを使って、一連のアクションを実行します。",
+            "confirm_take_control": "スクリプト設定のプレビューを表示しています。操作を開始しますか？",
+            "read_only": "このスクリプトは ''scripts.yaml'' ファイルに保存されていないため、UIから編集できません。",
+            "unavailable": "スクリプトは利用できません",
+            "migrate": "移行",
             "field": {
+              "key": "フィールドキー",
               "description": "説明",
               "required": "必須",
-              "default": "デフォルト"
+              "default": "デフォルト",
+              "selector": "セレクター",
+              "yaml_error": "フィールドのYAML形式が無効です。",
+              "key_not_null": "フィールドキーは空にできません。",
+              "key_not_unique": "フィールドキーは他のフィールドと同じ値にできません。",
+              "fields": "フィールド",
+              "link_help_fields": "フィールドについて詳しく",
+              "add_fields": "フィールドを追加",
+              "add_field": "フィールドを追加",
+              "field": "フィールド",
+              "label": "フィールド",
+              "field_selector": "フィールドセレクター"
+            },
+            "header": "スクリプト: {name}",
+            "default_name": "新規スクリプト",
+            "load_error_not_editable": "scripts.yaml内のスクリプトのみ編集可能です。",
+            "load_error_not_deletable": "scripts.yaml内のスクリプトのみ削除できます。",
+            "load_error_unknown": "スクリプトの読み込みエラー ({err_no})。",
+            "delete_confirm_title": "スクリプトを削除しますか？",
+            "delete_confirm_text": "{name}は完全に削除されます。",
+            "sequence": "シーケンス",
+            "sequence_sentence": "このスクリプトのアクションの順序です。",
+            "link_available_actions": "利用可能なアクションについて詳しく",
+            "paste_toast_message": "クリップボードからスクリプトを貼り付けました",
+            "paste_invalid_yaml": "貼り付けた値は有効なYAMLではありません",
+            "paste_invalid_config": "貼り付けたスクリプトはビジュアルエディターで編集できません",
+            "deprecated_migrated": {
+              "description": "このスクリプトは非推奨のオプションを使用していましたが、新しい同等のオプションに自動的に更新されました。変更を適用するには、スクリプトを保存してください。"
+            },
+            "max": {
+              "queued": "キュー長",
+              "parallel": "並列実行最大数"
+            },
+            "leave": {
+              "unsaved_new_title": "新規スクリプトを保存しますか？",
+              "unsaved_new_text": "変更を保存するか、このスクリプトを削除できます。この操作は取り消せません。",
+              "unsaved_confirm_title": "変更を保存しますか？",
+              "unsaved_confirm_text": "このスクリプトに変更を加えました。変更を保存するか、破棄して終了できます。この操作は取り消せません。"
+            },
+            "paste_confirm": {
+              "title": "貼り付けたスクリプト",
+              "text": "スクリプトの貼り付け方法を選んでください。"
             }
           },
           "trace": {
+            "edit_script": "スクリプトを編集",
             "loading": "読み込み中"
+          },
+          "dialog_new": {
+            "header": "スクリプトを作成",
+            "create_empty": "新しいスクリプトを作成",
+            "create_empty_description": "空のスクリプトから一から始める"
           }
         },
         "scene": {
+          "caption": "シーン",
+          "description": "デバイスの状態をキャプチャし、後で簡単に呼び出せます",
+          "activated": "シーン {name} を有効化しました。",
           "picker": {
+            "header": "シーンエディター",
+            "introduction": "シーンエディターでは、シーンを作成および編集できます。以下のリンクを開いて手順を確認し、Home Assistant が正しく設定されていることを確認してください。",
+            "learn_more": "シーンについて詳しく",
+            "pick_scene": "編集するシーンを選択",
+            "no_scenes": "シーンが見つかりませんでした",
+            "add_scene": "シーンを作成",
+            "only_editable": "scenes.yamlで定義されたシーのみ編集可能です。",
+            "edit_scene": "シーンを編集",
             "apply": "適用",
+            "delete_scene": "シーンを削除",
+            "delete_confirm_title": "シーンを削除しますか？",
+            "delete_confirm_text": "{name}は完全に削除されます。",
+            "duplicate_scene": "シーンを複製",
             "headers": {
               "state": "状態",
-              "name": "名前"
-            }
+              "name": "名前",
+              "last_activated": "最終有効化",
+              "icon": "アイコン"
+            },
+            "no_category_support": "このシーンにはカテゴリーを割り当てられません",
+            "no_category_entity_reg": "シーンにカテゴリーを割り当てるには、一意のIDが必要です。",
+            "empty_header": "最初のシーンを作成しましょう",
+            "empty_text": "シーンはエンティティの状態をキャプチャし、後で同じシーンを再体験できるようにします。たとえば、「テレビ視聴」シーンでは、リビングルームの照明を暗くし、暖色白に設定してテレビをオンにします。",
+            "search": "{number} {number,plural,other{シーン}}を検索"
           },
           "editor": {
+            "review_mode": "レビューモード",
+            "review_mode_detail": "シーンの詳細を調整したり、デバイスやエンティティを削除したりできます。完全に編集するにはライブ編集に切り替えてください。ライブ編集ではシーンが適用されます。",
+            "live_edit": "ライブ編集",
+            "live_edit_detail": "ライブ編集では、このシーンへのすべての変更がデバイスとエンティティにリアルタイムで適用されます。",
+            "enter_live_mode_unsaved": "ライブ編集に進む前に、現在の変更を保存してください。",
+            "save_before_live": "保存してライブ編集",
+            "switch_to_review_mode": "レビューモードに切り替え",
+            "default_name": "新規シーン",
+            "load_error_not_editable": "scenes.yaml内のシーのみ編集可能です。",
+            "load_error_unknown": "シーンの読み込みエラー ({err_no})。",
             "save": "保存",
             "rename": "名前を変更",
+            "missing_name": "名前が必要です",
+            "unsaved_confirm_title": "エディタを終了しますか？",
+            "unsaved_confirm_text": "保存されていない変更は失われます。",
             "name": "名前",
-            "area": "地域"
+            "icon": "アイコン",
+            "area": "地域",
+            "devices": {
+              "header": "デバイス",
+              "introduction": "シーンに含めたいデバイスを追加してください。各デバイスのすべてのエンティティを、このシーンで希望する状態に設定してください。",
+              "introduction_review": "シーンに含めたいデバイスを追加するには、ライブ編集モードに切り替えてください。",
+              "add": "デバイスを追加",
+              "delete": "デバイスを削除"
+            },
+            "entities": {
+              "header": "エンティティ",
+              "introduction": "個々のエンティティをここに追加できます。",
+              "introduction_review": "シーンに個々のエンティティを追加するには、ライブ編集モードに切り替えてください。",
+              "without_device": "エンティティ",
+              "add": "エンティティを追加",
+              "delete": "エンティティを削除"
+            }
           }
         },
         "cloud": {
+          "description_login": "ログイン済み、接続中",
+          "description_not_login": "ログインしていません",
+          "description_features": "外出先から自宅を操作し、Alexa および Google Assistant と連携できます",
           "login": {
+            "title": "クラウドログイン",
+            "hero_title": "あなたの住まいのためのツール、オープンホームへの支援",
+            "hero_lead": "Home Assistant をより活用できる簡単で安全かつプライベートな方法であり、その開発に資金を提供する最も簡単な方法です。",
+            "trial_note": "1か月間無料でお試しいただけます。事前に支払い情報は不要です。",
+            "partner_note": "このサービスは、パートナーである {nabu_casa_link} によって運営されています。同社は Home Assistant の創設者によって設立された会社です。",
+            "feature_remote_title": "どこからでもアクセス",
+            "feature_remote_body": "自宅を離れているときでも、安全かつプライベートに Home Assistant にアクセスできます。ルーターの設定、ポートフォワーディング、複雑なVPNは不要です。",
+            "feature_backup_title": "バックアップを安全に保管",
+            "feature_backup_body": "最新の Home Assistant バックアップが自動的に安全な場所に保存され、あなたの秘密鍵でのみアクセス可能です。ワンクリックでシステム全体を復元できます。",
+            "feature_voice_control_title": "Alexa と Google Home を簡単に利用",
+            "feature_voice_control_body": "Home Assistant への移行を容易にし、Google スピーカーと Alexa スピーカーですべてのデバイスを操作できます。設定は数時間ではなく数分で完了します。",
+            "feature_voice_quality_title": "高速で正確な音声操作",
+            "feature_voice_quality_body": "Home Assistant を基盤とする、あなた専用のプライベート音声アシスタント向けに、より多くの言語と高い精度を提供します。",
+            "feature_companion_title": "安全なアプリ接続",
+            "feature_companion_body": "モバイル端末上の Home Assistant アプリが自宅との安全な接続を確立し、位置情報とセンサーデータを暗号化します。",
+            "feature_support_title": "Home Assistant を支援",
+            "feature_support_body": "サブスクリプションによりオープンホーム財団に直接資金が提供され、Home Assistant の独立性が保たれ、広告やデータ収集から解放されます。",
             "sign_in": "ログイン",
+            "sign_in_lead": "Nabu Casa アカウントにサインインしてください。",
             "email": "メール",
+            "email_error_msg": "メールアドレスが無効です",
             "password": "パスワード",
+            "password_error_msg": "パスワードは最低8文字必要です",
             "totp_code_prompt_title": "二要素認証",
-            "cancel": "キャンセル"
+            "totp_code": "TOTP コード",
+            "cancel": "キャンセル",
+            "submit": "送信",
+            "forgot_password": "パスワードをお忘れですか？",
+            "alert_password_change_required": "ログインする前にパスワードを変更する必要があります。",
+            "alert_email_confirm_necessary": "ログインする前にメールアドレスを確認する必要があります。",
+            "alert_mfa_code_required": "二要素認証コードを入力する必要があります。",
+            "alert_mfa_expired_or_not_started": "多要素認証の有効期限が切れているか、開始されていません。もう一度お試しください。",
+            "alert_totp_code_invalid": "二要素認証コードが無効です。"
           },
           "forgot_password": {
-            "email": "メール"
+            "title": "パスワードをお忘れですか",
+            "subtitle": "パスワードをお忘れですか",
+            "instructions": "メールアドレスを入力すると、パスワードをリセットするためのリンクをお送りします。",
+            "email": "メール",
+            "email_error_msg": "メールアドレスが無効です",
+            "send_reset_email": "リセットメールを送信",
+            "check_your_email": "パスワードをリセットする方法についての手順をメールでご確認ください。"
           },
           "register": {
+            "headline": "無料トライアルを開始",
+            "information": "Home Assistant Cloud で1か月間の無料トライアルを始めるには、アカウントを作成してください。支払い情報は不要です。",
+            "terms_notice": "アカウントを作成することで、当社の {terms} および {privacy_policy} に同意したことになります。",
+            "link_terms_conditions": "利用規約",
             "link_privacy_policy": "プライバシーポリシー",
             "create_account": "アカウントを作成",
             "email_address": "メールアドレス",
-            "password": "パスワード"
+            "email_error_msg": "メールアドレスが無効です",
+            "password": "パスワード",
+            "password_error_msg": "パスワードは最低8文字必要です",
+            "start_trial": "トライアルを開始",
+            "sign_in_instead": "代わりにサインイン",
+            "check_your_email": "メールを確認してください",
+            "confirm_email_body": "先ほど {email} へ送信したメール内の確認リンクを開いてください。",
+            "waiting_for_confirmation": "確認待ちです。自動的にサインインします。",
+            "checking_confirmation": "確認内容を確認中…",
+            "auto_login_failed": "自動サインインできませんでした。メールを確認してからサインインしてください。",
+            "nothing_arrived": "届いていませんか？迷惑メールフォルダーを確認するか、{resend_link} をご確認ください。"
           },
           "account": {
             "email": "メール",
@@ -4385,7 +7602,54 @@
             "title": "エラー"
           }
         }
+      },
+      "my": {
+        "not_supported": "このリダイレクトは Home Assistant インスタンスではサポートされていません。サポートされているリダイレクトと導入されたバージョンについては {link} を確認してください。",
+        "component_not_loaded": "このリダイレクトは Home Assistant インスタンスではサポートされていません。このリダイレクトを使用するには統合 {integration} が必要です。",
+        "no_supervisor": "このリダイレクトは Home Assistant インストールではサポートされていません。Home Assistant OS インストール方法が必要です。詳細については {docs_link} を参照してください。",
+        "not_app": "このリダイレクトは、Home Assistant Companion アプリがインストールされているモバイル端末からのみ利用できます。{link}。",
+        "url_error": "指定された URL は無効です。",
+        "documentation": "ドキュメント",
+        "download_app": "アプリをダウンロードするにはここをクリックしてください",
+        "faq_link": "Home Assistant の FAQ",
+        "error": "不明なエラーが発生しました"
       }
+    },
+    "errors": {
+      "config": {
+        "visual_editor_not_supported": "ビジュアルエディターはサポートされていません",
+        "visual_editor_not_supported_reason_type": "この種類の要素ではビジュアルエディターを利用できません。",
+        "edit_in_yaml_supported": "YAMLを使用して設定を編集することは引き続き可能です。",
+        "configuration_error": "設定エラー",
+        "configuration_warning": "設定警告",
+        "configuration_error_reason": "設定が無効です。詳細についてはログを確認してください。",
+        "no_type_provided": "型が指定されていません。",
+        "editor_not_supported": "この設定ではビジュアルエディターはサポートされていません",
+        "key_missing": "必須キー '‘{key}’' がありません。",
+        "key_not_expected": "キー '‘{key}’' は想定されていないか、ビジュアルエディターではサポートされていません。",
+        "key_wrong_type": "'‘{key}’' に指定された値はビジュアルエディターではサポートされていません。({type_correct}) はサポートされていますが、({type_wrong}) が受け取られました。",
+        "no_template_editor_support": "テンプレートはビジュアルエディターではサポートされていません",
+        "media_query_not_supported": "このメディアクエリはビジュアルエディターではサポートされていません。",
+        "location_locations_combined": "ゾーン名（場所）は target または match_mode と組み合わせることはできません。"
+      },
+      "supervisor": {
+        "title": "Supervisorパネルを読み込めませんでした！",
+        "wait": "開始したばかりの場合は、Supervisor に起動するための十分な時間を与えたことを確認してください。",
+        "ask": "助けを求める",
+        "reboot": "ホストを再起動してみてください。",
+        "observer": "オブザーバーを確認してください。",
+        "system_health": "システムヘルスを確認してください。"
+      }
+    },
+    "sidebar": {
+      "external_app_configuration": "アプリ設定",
+      "sidebar_toggle": "サイドバー切り替え",
+      "edit_sidebar": "サイドバー編集",
+      "edit_subtitle": "すべてのデバイスで同期済み",
+      "migrate_to_user_data": "これにより、ログイン中のすべてのデバイスでサイドバーが変更されます。各デバイスごとにサイドバーを作成するには、そのデバイスでは別のユーザーを使用してください。",
+      "default": "デフォルト",
+      "reset_to_defaults": "デフォルトにリセット",
+      "reset_confirmation": "サイドバーをデフォルト設定にリセットしてもよろしいですか？すべてのパネルの元の順序と表示状態が復元されます。"
     }
   },
   "landing-page": {
