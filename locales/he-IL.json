@@ -7,7 +7,11 @@
       "loading": "טוען",
       "refresh": "רענן",
       "cancel": "בטל",
+      "upload_file_too_large": "הקובץ שהועלה {name} גדול מדי",
+      "upload_image_too_large": "התמונה שהועלתה {name} גדולה מדי",
+      "unknown_error": "שגיאה לא ידועה",
       "delete": "מחק",
+      "delete_all": "מחיקת הכול",
       "download": "הורדה",
       "duplicate": "כפילות",
       "remove": "הסר",
@@ -16,17 +20,23 @@
       "update": "עדכן",
       "hide": "הסתר",
       "close": "סגור",
+      "dismiss_alert": "סגירת התראה",
       "clear": "נקה",
+      "leave": "יציאה",
+      "stay": "הישארות",
       "next": "הבא",
       "back": "חזור",
       "undo": "לבטל",
       "redo": "בצע שוב",
+      "move": "הזזה",
       "save": "שמור",
       "apply": "יישום",
       "add": "הוסף",
       "auto": "אוטומטי",
       "create": "צור",
       "edit": "ערוך",
+      "edit_item": "עריכת {name}",
+      "submit": "שליחה",
       "rename": "שנה שם",
       "reset": "אפס",
       "ok": "תקין",
@@ -35,28 +45,41 @@
       "not_now": "לא עכשיו",
       "skip": "דלג",
       "menu": "תפריט",
+      "overflow_menu": "תפריט גלישה",
       "help": "עזרה",
+      "successfully_saved": "נשמר בהצלחה",
+      "successfully_deleted": "נמחק בהצלחה",
+      "deleting_failed": "מחיקה נכשלה",
       "error_required": "נדרש",
       "copied": "הועתק",
       "copied_clipboard": "הועתק ללוח העריכה",
       "name": "שם",
       "optional": "אופציונלי",
       "default": "ברירת מחדל",
+      "dont_save": "אל תשמור",
       "copy": "העתק",
       "show": "הצג",
       "replace": "החלף",
+      "append": "הוספה",
+      "supports_markdown": "תומך ב־{markdown_help_link}",
+      "markdown": "Markdown",
       "none": "אין",
       "first": "ראשון",
       "last": "אחרון"
     },
     "components": {
       "safe_area_tool": {
+        "title": "אזור בטוח",
         "top": "מעל",
         "presets": {
           "none": "אין",
           "portrait": "אנכי",
           "landscape": "אופקי"
-        }
+        },
+        "bottom": "תחתון",
+        "left": "שמאלי",
+        "right": "ימני",
+        "highlight": "הדגשה"
       },
       "input": {
         "clear": "נקה",
@@ -65,35 +88,81 @@
       },
       "selectors": {
         "serial_port": {
+          "enter_manually": "הזנה ידנית",
+          "device_in_area": "{device}, {area}",
+          "used_by": "משמש על ידי {integrations}",
           "type": {
-            "unnamed": "אחר"
+            "recommended": "מומלץ עבור {integration}",
+            "serial_proxy": "פרוקסיי טור",
+            "integration": "מסופק על ידי אינטגרציה",
+            "usb": "USB",
+            "embedded": "מובנה",
+            "unnamed": "אחר",
+            "not_recommended": "לא מומלץ"
           }
         },
         "duration": {
-          "duration": "משך זמן"
+          "duration": "משך זמן",
+          "offset": {
+            "none": "ללא הזזה",
+            "before": "לפני",
+            "after": "אחרי"
+          },
+          "summary": {
+            "offset_negative": "{duration} לפני",
+            "offset_positive": "{duration} אחרי",
+            "signed_negative": "-{duration}",
+            "signed_positive": "+{duration}"
+          }
         },
         "period": {
           "periods": {
-            "none": "אין"
+            "none": "אין",
+            "tomorrow": "מחר",
+            "next_week": "שבוע הבא",
+            "next_month": "חודש הבא",
+            "next_7d": "7 הימים הבאים",
+            "next_30d": "30 הימים הבאים"
           }
         },
         "selector": {
+          "options": "אפשרויות בורר",
           "type": "סוג",
+          "multiple": "מרובה",
           "mode": "מצב",
           "types": {
             "action": "פעולה",
             "area": "אזור",
+            "attribute": "מאפיין",
+            "boolean": "בוליאני",
+            "color_temp": "טמפרטורת צבע",
+            "condition": "תנאי",
             "date": "תאריך",
+            "datetime": "תאריך ושעה",
+            "device": "התקן",
             "duration": "משך זמן",
+            "entity": "ישות",
+            "icon": "סמל",
             "location": "מיקום",
+            "media": "מדיה",
             "number": "מספר",
+            "object": "אובייקט",
+            "color_rgb": "צבע RGB",
             "select": "בחירה",
             "state": "מצב",
             "target": "יעד",
             "template": "תבנית",
             "text": "טקסט",
             "theme": "עיצוב",
-            "time": "זמן"
+            "time": "זמן",
+            "manual": "הזנה ידנית"
+          },
+          "duration_mode": {
+            "options": {
+              "positive": "חיוביים בלבד",
+              "signed": "חיוביים או שליליים",
+              "offset": "לפני או אחרי"
+            }
           }
         },
         "text": {
@@ -103,260 +172,695 @@
         "numeric_threshold": {
           "unit": "יחידה",
           "number": "מספר",
+          "entity": "ישות",
           "from": "מתאריך",
-          "to": "עד תאריך"
+          "to": "עד תאריך",
+          "row_label": {
+            "above": "מעל {value}",
+            "below": "מתחת ל־{value}",
+            "between": "בין {from} ל־{to}",
+            "outside": "מחוץ ל־{from} ו־{to}"
+          },
+          "crossed": {
+            "type": "מפעיל כאשר הערך עובר",
+            "above": "מעל",
+            "below": "מתחת",
+            "between": "בטווח",
+            "outside": "מחוץ לטווח"
+          },
+          "changed": {
+            "type": "מפעיל כאשר הערך משתנה",
+            "any": "כל שינוי",
+            "above": "מעל",
+            "below": "מתחת",
+            "between": "בטווח",
+            "outside": "מחוץ לטווח"
+          },
+          "is": {
+            "type": "בודק אם הערך הוא",
+            "above": "מעל",
+            "below": "מתחת",
+            "between": "בטווח",
+            "outside": "מחוץ לטווח"
+          }
         },
         "automation_behavior": {
           "trigger": {
             "options": {
               "first": {
-                "label": "ראשון"
+                "label": "ראשון",
+                "row_label": "הראשון מ־",
+                "description": "מפעיל בפעם הראשונה שבה יעד כלשהו משתנה"
               },
               "all": {
-                "label": "הכל"
+                "label": "הכל",
+                "row_label": "כולם מ־",
+                "description": "מפעיל פעם אחת לאחר שכל היעדים השתנו"
+              },
+              "each": {
+                "label": "כל אחד",
+                "row_label": "כל אחד מ־",
+                "description": "מפעיל פעם אחת עבור כל יעד שמשתנה"
               }
             }
           },
           "condition": {
             "options": {
               "any": {
-                "label": "כל סביבה"
+                "label": "כל סביבה",
+                "row_label": "כל אחד מ־",
+                "description": "נכון אם יעד כלשהו תואם את המצב הרצוי"
               },
               "all": {
-                "label": "הכל"
+                "label": "הכל",
+                "row_label": "כולם מ־",
+                "description": "נכון אם כל היעדים תואמים את המצב הרצוי"
               }
             }
           }
+        },
+        "media": {
+          "pick_media_player": "בחירת נגן מדיה",
+          "browse_not_supported": "נגן המדיה אינו תומך בדפדוף במדיה.",
+          "pick_media": "בחירת מדיה",
+          "browse_media": "דפדוף במדיה",
+          "manual": "הזנת מזהה מדיה ידנית",
+          "media_content_id": "מזהה תוכן מדיה",
+          "media_content_type": "סוג תוכן מדיה",
+          "media_content_id_detail": "מזהה התוכן שיש לנגן. תלוי בפלטפורמה.",
+          "media_content_type_detail": "סוג התוכן שיש לנגן, כגון תמונה, מוזיקה, תוכנית טלוויזיה, וידאו, פרק, ערוץ או רשימת השמעה."
+        },
+        "file": {
+          "upload_failed": "העלאה נכשלה",
+          "unknown_file": "קובץ לא ידוע"
+        },
+        "image": {
+          "image": "תמונה",
+          "select_image_with_label": "בחירת {label}",
+          "upload": "העלאת תמונה",
+          "url": "נתיב מקומי או כתובת URL אינטרנטית"
+        },
+        "background": {
+          "yaml_info": "תמונת הרקע מוגדרת דרך עורך YAML."
+        },
+        "template": {
+          "yaml_warning": "נראה שאתם כותבים YAML לשדה התבנית הזה (נמצא '‘{string}’'), וזה כנראה לא נכון. שדה זה מיועד לתבניות בלבד (לדוגמה, '{{ states(sensor.test) > 0 }}’).",
+          "learn_more": "מידע נוסף על תבניות"
         }
       },
       "logbook": {
+        "entries_not_found": "לא נמצאה פעילות.",
+        "automation_triggered": "הופעל",
         "script_ran": "רץ",
+        "view_trace": "הצג עקבות",
+        "numeric_state_of": "מצב מספרי של",
+        "state_of": "מצב של",
+        "event": "אירוע",
+        "time": "זמן",
+        "time_pattern": "תבנית זמן",
+        "homeassistant_stopping": "Home Assistant מפסיק לפעול",
+        "homeassistant_starting": "Home Assistant מתחיל לפעול",
         "cause": {
-          "scheduled": "מתוזמן"
+          "by": "על ידי {name}",
+          "by_automation": "על ידי אוטומציה: {name}",
+          "by_script": "לפי תסריט: {name}",
+          "by_state_change": "לפי שינוי מצב: {name}",
+          "scheduled": "מתוזמן",
+          "via": "דרך {name}"
         },
+        "retrieval_error": "לא ניתן לטעון פעילות",
         "messages": {
+          "detected_event_no_type": "אירוע זוהה",
+          "pressed": "נלחץ",
+          "activated": "הופעל",
           "scanned": "נסרק",
           "updated": "עודכן",
-          "ran": "רץ"
+          "sent": "נשלח",
+          "detected": "זוהה",
+          "transcribed": "הוקלד",
+          "spoke": "דיבר",
+          "responded": "הגיב",
+          "ran": "רץ",
+          "command_sent": "פקודה נשלחה"
         }
       },
       "related-items": {
+        "no_related_found": "לא נמצאו פריטים קשורים.",
         "integration": "אינטגרציה",
+        "device": "התקן",
         "area": "אזור",
-        "automation": "אוטומציות"
+        "entity": "ישויות",
+        "group": "קבוצות",
+        "scene": "סצנות",
+        "script": "סקריפטים",
+        "automation": "אוטומציות",
+        "blueprint": "תוכנית"
       },
       "entity": {
         "entity-picker": {
+          "choose_entity": "בחר ישות",
+          "entity": "ישות",
+          "add": "הוסף ישות",
           "edit": "ערוך",
-          "clear": "נקה"
+          "clear": "נקה",
+          "no_entities": "אין לך ישויות",
+          "no_match": "לא נמצאו ישויות עבור {term}",
+          "show_entities": "הצג ישויות",
+          "new_entity": "יוצר ישות חדשה",
+          "placeholder": "בחר ישות",
+          "create_helper": "צור {domain, select, \n undefined {} \n other {{domain} }\n }עוזר חדש",
+          "unknown": "נבחרה ישות לא ידועה"
         },
         "entity-name-picker": {
           "types": {
-            "area": "אזור"
+            "floor": "קומה",
+            "area": "אזור",
+            "device": "התקן",
+            "entity": "ישות",
+            "area_missing": "לא הוקצתה אזור",
+            "floor_missing": "לא הוקצתה קומה",
+            "device_missing": "אין התקן קשור"
           },
+          "mode_composed": "מורכב",
           "mode_custom": "מותאם אישית",
-          "add": "הוסף"
+          "add": "הוסף",
+          "search": "חפש שם",
+          "custom_name": "שם מותאם אישית",
+          "no_more_parts": "אין עוד מה להוסיף"
         },
         "entity-state-picker": {
-          "state": "מצב"
+          "state": "מצב",
+          "add_custom_state": "הוסף מצב מותאם אישית"
         },
         "entity-state-content-picker": {
-          "add": "הוסף"
+          "add": "הוסף",
+          "custom_attribute": "תכונה מותאמת אישית"
+        },
+        "entity-attribute-picker": {
+          "attribute": "תכונה",
+          "show_attributes": "הצג תכונות"
         }
       },
       "target-picker": {
+        "add_target": "הוסף יעד",
         "remove": "הסר",
+        "remove_floor_id": "הסר קומה",
+        "remove_area_id": "הסר אזור",
+        "remove_device_id": "הסר התקן",
+        "remove_entity_id": "הסר ישות",
+        "remove_label_id": "הסר תווית",
+        "floor_not_found": "הקומה לא נמצאה",
+        "area_not_found": "האזור לא נמצא",
+        "device_not_found": "ההתקן לא נמצא",
+        "entity_not_found": "הישות לא נמצאה",
+        "label_not_found": "התווית לא נמצאה",
+        "device_replaced_headline": "התקן הוחלף",
+        "device_replaced": "הוחלף ב־{count} {count,plural,one{התקן} two{התקנים} other{התקנים}}",
+        "device_replaced_by_one": "הוחלף ב־{device}",
         "replace_update": "עדכן",
+        "devices_count": "{count} {count,plural,one{התקן} two{התקנים} other{התקנים}}",
+        "entities_count": "{count} {count,plural,one{ישות} two{ישויות} other{ישויות}}",
+        "entities_count_filtered": "{count}/{total} {total,plural,one{ישות} two{ישויות} other{ישויות}}",
+        "target_details": "פרטי יעד",
+        "no_targets": "אין יעדים",
+        "no_target_found": "לא נמצא יעד עבור {term}",
         "type": {
           "area": "אזור",
-          "label": "תווית"
+          "areas": "אזורים",
+          "device": "התקן",
+          "devices": "התקנים",
+          "entity": "ישות",
+          "entities": "ישויות",
+          "label": "תווית",
+          "labels": "תוויות",
+          "floor": "קומה"
         }
       },
       "time-format-picker": {
         "formats": {
+          "relative": "יחסי",
           "total": "סך הכול",
+          "datetime": "תאריך ושעה",
           "time": "זמן",
           "date": "תאריך"
+        },
+        "style": "סגנון פורמט זמן",
+        "styles": {
+          "short": "קצר",
+          "long": "ארוך"
         }
       },
       "filter-entity-types": {
         "caption": "סוג",
-        "expand": "הרחב"
+        "no_device_class": "אין סוג",
+        "expand": "הרחב",
+        "collapse": "כווץ"
       },
       "subpage-data-table": {
+        "filters": "מסננים",
+        "show_results": "הצג {number} תוצאות",
         "clear_filter": "נקה מסנן",
+        "close_filter": "סגור מסננים",
+        "exit_selection_mode": "צא ממצב בחירה",
+        "enter_selection_mode": "היכנס למצב בחירה",
+        "sort_by": "מיין לפי {sortColumn}",
+        "group_by": "קבץ לפי {groupColumn}",
+        "dont_group_by": "אל תקבץ",
+        "collapse_all_groups": "כווץ הכול",
+        "expand_all_groups": "פרוש הכול",
         "select": "בחירה",
-        "select_all": "בחר הכל"
+        "selected": "נבחר {selected}",
+        "select_all": "בחר הכל",
+        "select_none": "אל תבחר דבר",
+        "settings": "התאם טבלה"
       },
       "timezone-picker": {
-        "time_zone": "אזור זמן"
+        "time_zone": "אזור זמן",
+        "no_match": "לא נמצאו אזורי זמן עבור {term}",
+        "no_timezones": "אין אזורי זמן זמינים"
       },
       "pipeline-picker": {
-        "pipeline": "עוזר"
+        "pipeline": "עוזר",
+        "preferred": "עוזר מועדף ({preferred})",
+        "last_used": "העוזר האחרון ששימש"
       },
       "theme-picker": {
-        "theme": "עיצוב"
+        "theme": "עיצוב",
+        "no_theme": "אין ערכת נושא"
       },
       "language-picker": {
-        "language": "שפה"
+        "language": "שפה",
+        "no_match": "לא נמצאו שפות עבור {term}",
+        "no_languages": "אין שפות זמינות"
       },
       "tts-picker": {
+        "tts": "המרת טקסט לדיבור",
         "none": "אין"
       },
       "tts-voice-picker": {
+        "voice": "קול",
         "none": "אין"
       },
       "user-picker": {
-        "user": "משתמש"
+        "no_match": "לא נמצאו משתמשים עבור {term}",
+        "user": "משתמש",
+        "add_user": "הוסף משתמש",
+        "unknown": "נבחר משתמש לא ידוע"
       },
       "label-picker": {
-        "label": "תווית"
+        "label": "תווית",
+        "labels": "תוויות",
+        "add_new_suggestion": "הוסף תווית חדשה '‘{name}’'",
+        "add_new": "הוסף תווית חדשה…",
+        "add": "הוסף תווית",
+        "no_labels": "אין תוויות זמינות",
+        "no_match": "לא נמצאו תוויות עבור {term}",
+        "failed_create_label": "לא הצליח ליצור תווית."
       },
       "floor-picker": {
-        "clear": "נקה"
+        "clear": "נקה",
+        "show_floors": "הצג קומות",
+        "floor": "קומה",
+        "add_new_suggestion": "הוסף קומה חדשה '‘{name}’'",
+        "add_new": "הוסף קומה חדשה…",
+        "no_floors": "אין קומות זמינות",
+        "no_match": "לא נמצאו קומות עבור {term}",
+        "failed_create_floor": "לא הצליח ליצור קומה.",
+        "unknown": "נבחרה קומה לא ידועה"
       },
       "mount-picker": {
-        "mount": "מיקום"
+        "mount": "מיקום",
+        "use_datadisk": "השתמש בדיסק נתונים לגיבוי",
+        "error": {
+          "no_supervisor": "אחסון אינו נתמך בהתקנה שלך.",
+          "fetch_mounts": "אירעה שגיאה בטעינת המיקומים."
+        }
       },
       "stt-picker": {
+        "stt": "המרת דיבור לטקסט",
         "none": "אין"
       },
       "related-filter-menu": {
-        "filter": "סנן"
+        "filter": "סנן",
+        "filter_by_entity": "סנן לפי ישות",
+        "filter_by_device": "סנן לפי התקן",
+        "filter_by_area": "סנן לפי אזור",
+        "filtered_by_entity": "ישות: {entity_name}",
+        "filtered_by_device": "התקן: {device_name}",
+        "filtered_by_area": "אזור: {area_name}"
       },
       "file-upload": {
-        "uploading": "מעלה..."
+        "uploading": "מעלה...",
+        "uploading_name": "מעלה {name}",
+        "label": "הוסף קובץ",
+        "secondary": "או שחרר את הקובץ כאן",
+        "unsupported_format": "פורמט לא נתמך; אנא בחר תמונה ב-JPEG, PNG או GIF."
       },
       "relative_time": {
         "never": "לא מעולם"
       },
       "history_charts": {
+        "history_disabled": "אינטגרציית היסטוריה מושבתה",
+        "loading_history": "טוען היסטוריית מצב…",
+        "no_history_found": "לא נמצאה היסטוריית מצב.",
+        "error": "לא ניתן לטעון את ההיסטוריה",
         "duration": "משך זמן",
+        "source_history": "מקור: היסטוריה",
+        "source_stats": "מקור: סטטיסטיקות לטווח ארוך",
         "zoom_reset": "איפוס הגדלה",
         "expand_legend": "עוד",
+        "collapse_legend": "פחות",
+        "toggle_visibility": "הצג/הסתר",
+        "chart": "גרף",
         "time": "זמן",
         "value": "ערך",
         "category": "קטגוריה"
       },
       "map": {
-        "location": "מיקום"
+        "error": "לא ניתן לטעון את המפה",
+        "editing_unavailable": "גרירת סמנים ושינוי גודל אזורים אינם זמינים במפה זו.",
+        "location": "מיקום",
+        "radius": "רדיוס במטרים",
+        "radius_of": "רדיוס של {name} במטרים"
       },
       "service-picker": {
-        "action": "פעולה"
+        "action": "פעולה",
+        "no_match": "לא נמצאו פעולות תואמות",
+        "unknown": "נבחרה פעולה לא ידועה"
       },
       "siren": {
+        "more_controls": "בקרות נוספות",
+        "tone": "טון",
         "duration": "משך זמן",
         "volume": "עוצמת קול"
       },
       "media-browser": {
         "tts": {
           "message": "הודעה",
+          "example_message": "שלום {name}, באפשרותך להשמיע כל טקסט בכל נגן מדיה נתמך!",
           "language": "שפה",
-          "action_pick": "בחירה"
+          "gender": "מגדר",
+          "gender_male": "זכר",
+          "gender_female": "נקבה",
+          "action_play": "אמור",
+          "action_pick": "בחירה",
+          "set_as_default": "הגדר כאפשרויות ברירת מחדל",
+          "faild_to_store_defaults": "כשל בשמירת ברירות המחדל: {error}",
+          "selected_voice_id": "מזהה הקול הנבחר",
+          "copy_voice_id": "העתק מזהה הקול"
         },
+        "pick": "בחר",
         "play": "הפעלה",
+        "play-media": "השמע מדיה",
+        "pick-media": "בחר מדיה",
+        "filter_media_type": "סנן לפי סוג מדיה",
+        "no_items": "אין פריטים",
+        "not_shown": "{count} {count,plural,one{פריט} two{פריטים} other{פריטים}} אינו תואם לנגן הנבחר כעת; {count,plural,one{הוא} two{הם} other{הם}} מוסתר",
+        "choose_player": "בחר נגן",
+        "media-player-browser": "מדיה",
+        "web-browser": "דפדפן אינטרנט",
+        "media_player": "נגן מדיה",
+        "audio_not_supported": "הדפדפן שלך אינו תומך באלמנט האודיו.",
+        "video_not_supported": "הדפדפן שלך אינו תומך באלמנט הווידאו.",
+        "media_not_supported": "נגן המדיה של הדפדפן שלך אינו תומך בסוג מדיה זה",
+        "media_browsing_error": "שגיאת גלישת מדיה",
+        "learn_adding_local_media": "למידע נוסף על הוספת מדיה ב-{documentation}.",
+        "local_media_files": "הנח את קבצי הווידאו, האודיו והתמונות שלך בתיקיית המדיה כדי שתוכל לדפדף בהם ולהשמיע אותם בדפדפן או בנגני מדיה נתמכים.",
+        "documentation": "תיעוד",
+        "no_local_media_found": "לא נמצאה מדיה מקומית",
+        "no_media_folder": "נראה שעדיין לא יצרת תיקיית מדיה.",
+        "setup_local_help": "עיין ב-{documentation} כדי ללמוד כיצד להגדיר מדיה מקומית.",
+        "media_player_unavailable": "נגן המדיה שנבחר אינו זמין.",
         "auto": "אוטומטי",
+        "grid": "רשת",
         "list": "רשימה",
         "file_management": {
+          "title": "ניהול מדיה",
           "manage": "ניהול",
-          "deselect_all": "בטל בחירה של הכל"
+          "no_items": "לא נמצאו פריטי מדיה",
+          "folders_not_supported": "לא ניתן לנהל תיקיות דרך הממשק.",
+          "highlight_button": "לחץ כאן כדי להעלות את המדיה הראשונה שלך",
+          "upload_failed": "העלאה נכשלה: {reason}",
+          "add_media": "הוסף מדיה",
+          "uploading": "מעלים את {count} {count,plural,one{קובץ} two{קבצים} other{קבצים}}",
+          "confirm_delete": "האם ברצונך למחוק את {count} {count,plural,one{קובץ} two{קבצים} other{קבצים}}?",
+          "delete": "מחק את {count}",
+          "deleting": "מוחקים את {count}",
+          "deselect_all": "בטל בחירה של הכל",
+          "tip_storage_panel": "אחסון"
         },
         "class": {
+          "album": "אלבום",
           "app": "אפליקציה",
+          "artist": "אמן",
+          "channel": "ערוץ",
+          "composer": "מלחין",
+          "contributing_artist": "אמן תורם",
           "directory": "ספרייה",
+          "episode": "פרק",
+          "game": "משחק",
+          "genre": "ז'אנר",
+          "image": "תמונה",
+          "movie": "סרט",
+          "music": "מוזיקה",
+          "playlist": "רשימת השמעה",
+          "podcast": "פודקאסט",
+          "season": "עונה",
+          "track": "רצועה",
+          "tv_show": "תוכנית טלוויזיה",
           "url": "כתובת URL",
           "video": "וידאו"
+        },
+        "search": {
+          "search_placeholder": "חפש {name}",
+          "no_results": "לא נמצאו תוצאות"
         }
       },
       "todo": {
         "item": {
+          "summary": "שם משימה",
           "description": "תיאור",
-          "add": "הוסף פריט"
+          "add": "הוסף פריט",
+          "delete": "מחק פריט",
+          "edit": "ערוך פריט",
+          "save": "שמור פריט",
+          "due": "תאריך יעד",
+          "completed_time": "הושלם ב־{datetime}",
+          "not_all_required_fields": "לא כל השדות החובה מולאו",
+          "confirm_delete": {
+            "delete": "מחק פריט",
+            "prompt": "האם ברצונך למחוק את הפריט הזה?"
+          }
         }
       },
       "qr-scanner": {
+        "select_camera": "בחר מצלמה",
+        "not_supported": "הדפדפן שלך אינו תומך בסריקת קודי QR.",
+        "manual_input": "ניתן לסרוק את קוד ה-QR באמצעות סורק QR אחר ולהדביק את הקוד בשדה הקלט שלהלן",
+        "enter_qr_code": "הזן ערך קוד QR",
         "retry": "נסה שוב",
+        "wrong_code": "קוד הברקוד שסרקת שגוי! {format}: {rawValue}, אנחנו צריכים קוד QR.",
+        "no_camera_found": "לא נמצאה מצלמה",
         "app": {
+          "title": "סרוק קוד QR",
+          "description": "מצא את הקוד במכשיר שלך",
           "alternativeOptionLabel": "אפשרויות נוספות"
         }
       },
       "state-content-picker": {
         "state": "מצב",
         "name": "שם",
-        "last_updated": "עודכן לאחרונה"
+        "last_changed": "שונה לאחרונה",
+        "last_updated": "עודכן לאחרונה",
+        "remaining_time": "זמן שנותר",
+        "install_status": "מצב התקנה",
+        "device_name": "שם מכשיר",
+        "parent_device_name": "שם המכשיר האב",
+        "area_name": "שם אזור",
+        "floor_name": "שם קומה"
       },
       "suggest_with_ai": {
         "label": "הצע",
-        "suggesting_2": "מציע…"
+        "suggesting_1": "מנתח…",
+        "suggesting_2": "מציע…",
+        "suggesting_3": "מקסים…",
+        "done": "הושלם!",
+        "error": "כשל!"
       },
       "config-entry-picker": {
         "config_entry": "אינטגרציה"
       },
       "conversation-agent-picker": {
-        "none": "אין"
+        "conversation_agent": "סוכן שיחה",
+        "none": "אין",
+        "settings": "הגדרות סוכן"
       },
       "country-picker": {
-        "country": "מדינה"
+        "country": "מדינה",
+        "no_match": "לא נמצאו מדינות עבור {term}",
+        "no_countries": "אין מדינות זמינות"
       },
       "device-picker": {
         "clear": "נקה",
+        "toggle": "הפעל/כבה",
+        "show_devices": "הצג התקנים",
+        "no_devices": "אין התקנים זמינים",
+        "no_match": "לא נמצאו התקנים עבור {term}",
+        "device": "התקן",
+        "parent_device": "התקן אב",
+        "unnamed_device": "התקן ללא שם",
+        "no_area": "אין אזור",
+        "placeholder": "בחר התקן",
+        "unknown": "נבחר התקן לא ידוע",
+        "device_replaced": "התקן שהוחלף",
+        "device_replaced_by_one": "ההתקן הזה כבר לא קיים. הוא הוחלף ב־{device}.",
+        "device_replaced_by_one_integration": "ההתקן הזה כבר לא קיים. הוא הוחלף ב־{device} מ־{integration}.",
+        "device_replaced_by_multiple": "ההתקן הזה כבר לא קיים. הוא הוחלף ב־{count} התקנים; בחר כאן את ההתקן שישמש.",
         "replace_update": "עדכן",
+        "replace_choose": "בחר",
         "replaced_dialog": {
+          "title": "החלף התקן",
+          "description": "ההתקן הזה הוחלף במספר התקנים. בחר איזה מהם לשימוש.",
           "recommended": "מומלץ"
         }
       },
       "category-picker": {
         "clear": "נקה",
+        "show_categories": "הצג קטגוריות",
         "categories": "קטגוריות",
         "category": "קטגוריה",
+        "add_category": "הוסף קטגוריה",
+        "add_new_suggestion": "הוסף קטגוריה חדשה '‘{name}’'",
+        "add_new": "הוסף קטגוריה חדשה…",
+        "no_categories": "אין קטגוריות זמינות",
+        "no_match": "לא נמצאו קטגוריות עבור {term}",
+        "unknown": "נבחרה קטגוריה לא ידועה",
         "add_dialog": {
+          "title": "הוסף קטגוריה חדשה",
+          "text": "הזן את שם הקטגוריה החדשה.",
           "name": "שם",
-          "add": "הוסף"
+          "add": "הוסף",
+          "failed_create_category": "לא הצליח ליצור קטגוריה."
         }
       },
       "area-picker": {
         "clear": "נקה",
-        "area": "אזור"
+        "show_areas": "הצג אזורים",
+        "area": "אזור",
+        "add_new_suggestion": "הוסף אזור חדש '‘{name}’'",
+        "add_new": "הוסף אזור חדש…",
+        "no_areas": "אין אזורים זמינים",
+        "no_match": "לא נמצאו אזורים עבור {term}",
+        "failed_create_area": "לא הצליח ליצור אזור.",
+        "unknown": "נבחר אזור לא ידוע"
       },
       "app-picker": {
-        "app": "אפליקציה"
+        "app": "אפליקציה",
+        "error": {
+          "no_supervisor": "האפליקציות אינן נתמכות בהתקנה שלך.",
+          "fetch_apps": "אירעה שגיאה בטעינת האפליקציות."
+        }
       },
       "color-picker": {
+        "default": "ברירת מחדל",
+        "state": "צבע מצב",
+        "none": "ללא צבע",
+        "custom_color": "צבע מותאם",
+        "no_colors_found": "לא נמצאו צבעים תואמים",
         "colors": {
           "primary": "ראשי",
+          "accent": "דגש",
+          "primary-text": "טקסט ראשי",
+          "secondary-text": "טקסט משני",
           "disabled": "מושבת",
           "inactive": "לא פעיל",
-          "teal": "טיאל"
+          "red": "אדום",
+          "pink": "וורוד",
+          "purple": "סגול",
+          "deep-purple": "סגול כהה",
+          "indigo": "אינדיגו",
+          "blue": "כחול",
+          "light-blue": "כחול בהיר",
+          "cyan": "ציאן",
+          "teal": "טיאל",
+          "green": "ירוק",
+          "light-green": "ירוק בהיר",
+          "lime": "ליים",
+          "yellow": "צהוב",
+          "amber": "אמבר",
+          "orange": "כתום",
+          "deep-orange": "כתום כהה",
+          "brown": "חום",
+          "light-grey": "אפור בהיר",
+          "grey": "אפור",
+          "dark-grey": "אפור כהה",
+          "blue-grey": "אפור-כחול",
+          "black": "שחור",
+          "white": "לבן"
         }
       },
       "date-range-picker": {
         "start_date": "תאריך התחלה",
         "end_date": "תאריך סיום",
         "select": "בחירה",
+        "select_date_range": "בחר פרק זמן",
+        "time_from": "זמן מתחילה",
+        "time_to": "זמן עד",
         "ranges": {
           "today": "היום",
           "yesterday": "אתמול",
+          "now-1h": "השעה האחרונה",
+          "now-12h": "12 השעות האחרונות",
+          "now-24h": "24 השעות האחרונות",
           "this_week": "השבוע",
+          "this_quarter": "רבעון זה",
+          "this_month": "חודש זה",
           "now-7d": "7 הימים האחרונים",
-          "now-30d": "30 הימים האחרונים"
+          "now-30d": "30 הימים האחרונים",
+          "now-365d": "365 הימים האחרונים",
+          "this_year": "שנה זו",
+          "now-12m": "12 החודשים האחרונים"
         }
       },
       "data-table": {
         "search": "חיפוש",
+        "no-data": "אין נתונים",
+        "no_match_filter": "אין שורות התואמות למסננים הנוכחיים",
+        "filtering_by": "מסנן לפי",
+        "hidden": "{number} מוסתר",
         "clear": "נקה",
+        "ungrouped": "לא מקובץ",
+        "collapse": "כווץ",
         "expand": "הרחב",
         "settings": {
-          "done": "הושלם"
-        }
+          "header": "התאמה אישית",
+          "hide": "הסתר עמודה {title}",
+          "show": "הצג עמודה {title}",
+          "done": "הושלם",
+          "restore": "שחזר ברירות מחדל"
+        },
+        "load_error": "כשל בטעינת הנתונים"
       },
       "calendar": {
         "label": "לוח שנה",
+        "my_calendars": "הלוחות שלי",
+        "create_calendar": "צור לוח",
         "today": "היום",
+        "event_retrieval_error": "לא ניתן היה לאחזר אירועים עבור הלוחות",
         "event": {
+          "add": "הוסף אירוע",
+          "delete": "מחק אירוע",
+          "edit": "ערוך אירוע",
+          "save": "שמור אירוע",
+          "all_day": "כל היום",
           "start": "התחל",
+          "invalid_duration": "משך האירוע אינו תקף. אנא בדוק את תאריכי ההתחלה והסיום.",
+          "not_all_required_fields": "לא כל השדות החובה מולאו",
+          "end_auto_adjusted": "סיום האירוע הותאם כדי למנוע משך שלילי",
           "repeat": {
             "label": "חזור",
             "freq": {
+              "none": "ללא חזרה",
               "label": "חזור",
               "yearly": "שנתי",
               "monthly": "חודשי",
@@ -366,7 +870,35 @@
             "end": {
               "label": "סיים",
               "never": "לא מעולם",
+              "after": "אחרי",
               "on": "מופעל"
+            },
+            "interval": {
+              "label": "מרווח חזרה",
+              "monthly": "חודשים",
+              "weekly": "שבועות",
+              "daily": "ימים"
+            },
+            "monthly": {
+              "label": "חזרה חודשית"
+            },
+            "weekly": {
+              "weekday": {
+                "su": "יום ראשון",
+                "mo": "יום שני",
+                "tu": "יום שלישי",
+                "we": "יום רביעי",
+                "th": "יום חמישי",
+                "fr": "יום שישי",
+                "sa": "יום שבת"
+              }
+            },
+            "end_on": {
+              "label": "סיום בתאריך"
+            },
+            "end_after": {
+              "label": "סיום אחרי",
+              "ocurrences": "הופעות"
             }
           },
           "end": "סיים",
@@ -374,220 +906,1087 @@
           "description": "תיאור",
           "location": "מיקום",
           "rrule": {
+            "every": "כל",
+            "years": "שנים",
             "year": "שנה",
+            "months": "חודשים",
             "month": "חודש",
+            "weeks": "שבועות",
             "week": "שבוע",
+            "weekdays": "ימי שבוע",
+            "weekday": "יום בשבוע",
+            "days": "ימים",
             "day": "יום",
+            "until": "עד",
+            "for": "למשך",
+            "in": "בתוך",
             "on": "ביום",
+            "on the": "ב־",
             "and": "ועוד",
             "or": "או",
-            "at": "בשעה"
+            "at": "בשעה",
+            "last": "אחרון",
+            "time": "זמן",
+            "times": "פעמים"
+          },
+          "tentative": "זמני",
+          "recurrence_range": {
+            "this_event": "רק האירוע הזה",
+            "this_and_future": "האירוע הזה וכל האירועים העתידיים"
+          },
+          "confirm_delete": {
+            "delete": "מחק אירוע",
+            "prompt": "האם ברצונך למחוק את האירוע הזה?",
+            "recurring_prompt": "אילו אירועים ברצונך למחוק?"
+          },
+          "confirm_update": {
+            "update": "עדכן אירוע",
+            "recurring_prompt": "אילו אירועים ברצונך לעדכן?"
           }
         }
       },
       "attributes": {
+        "expansion_header": "תכונות",
         "names": {
-          "attribution": "ייחוס"
+          "assumed_state": "מצב משוער",
+          "attribution": "ייחוס",
+          "device_class": "מחלקת מכשיר",
+          "entity_picture": "תמונת ישות",
+          "friendly_name": "שם ידידותי",
+          "icon": "סמל",
+          "supported_features": "תכונות נתמכות",
+          "unit_of_measurement": "יחידת מידה"
         }
+      },
+      "form": {
+        "validation_failed": "אימות הטופס נכשל."
+      },
+      "currency-picker": {
+        "currency": "מטבע",
+        "no_match": "לא נמצאו מטבעות עבור {term}",
+        "no_currencies": "אין מטבעות זמינים"
+      },
+      "blueprint-picker": {
+        "select_blueprint": "בחר תוכנית"
+      },
+      "device-class-picker": {
+        "device_class": "סוג התקן",
+        "add": "הוסף סוג התקן",
+        "no_device_classes": "אין סוגי התקנים זמינים",
+        "no_match": "לא נמצאו סוגי התקנים עבור {term}"
+      },
+      "area-filter": {
+        "title": "אזורים",
+        "no_areas": "אין אזורים",
+        "area_count": "{count} {count,plural,one{אזור} two{אזורים} other{אזורים}}",
+        "all_areas": "כל האזורים",
+        "show": "הצג {area}",
+        "hide": "הסתר {area}"
+      },
+      "statistic-picker": {
+        "statistic": "סטטיסטיקה",
+        "placeholder": "בחר סטטיסטיקה",
+        "no_statistics": "אין סטטיסטיקות זמינות",
+        "no_match": "לא נמצאו סטטיסטיקות עבור {term}",
+        "no_state": "ישות ללא מצב",
+        "missing_entity": "מדוע הישות שלי לא מופיעה ברשימה?",
+        "learn_more": "מידע נוסף על סטטיסטיקות",
+        "unknown": "נבחרה סטטיסטיקה לא ידועה"
+      },
+      "picture-upload": {
+        "label": "הוסף תמונה",
+        "clear_picture": "נקה תמונה",
+        "current_image_alt": "תמונה נוכחית",
+        "supported_formats": "נתמכות תמונות JPEG, PNG או GIF.",
+        "unsupported_format": "פורמט לא נתמך; אנא בחר תמונה ב-JPEG, PNG או GIF.",
+        "secondary": "שחרר את הקובץ כאן או {select_media}",
+        "select_media": "בחר מתוך מדיה"
+      },
+      "grid-size-picker": {
+        "reset_default": "אפס לממד ברירת מחדל",
+        "columns": "מספר עמודות",
+        "rows": "מספר שורות"
+      },
+      "statistics_charts": {
+        "loading_statistics": "טוען סטטיסטיקות…",
+        "no_statistics_found": "לא נמצאו סטטיסטיקות.",
+        "statistic_types": {
+          "min": "מינימום",
+          "max": "מקסימום",
+          "mean": "ממוצע",
+          "state": "מצב",
+          "sum": "סכום",
+          "change": "שינוי"
+        }
+      },
+      "service-control": {
+        "required": "שדה זה חובה",
+        "target": "יעדים",
+        "action_data": "נתוני פעולה",
+        "integration_doc": "תיעוד האינטגרציה",
+        "script_variables": "משתני סקריפט"
+      },
+      "web-rtc-player": {
+        "not_supported": "WebRTC אינו נתמך בדפדפן זה.",
+        "start_failed": "כשל בהפעלת זרם WebRTC: {message}",
+        "connect_failed": "כשל בחיבור זרם WebRTC: {message}"
+      },
+      "secure_connection_required": {
+        "microphone": "הדפדפן שלך חוסם את המיקרופון מכיוון שהחיבור ל-Home Assistant אינו מאובטח באמצעות HTTPS.",
+        "camera": "הדפדפן שלך חוסם את המצלמה מכיוון שהחיבור ל-Home Assistant אינו מאובטח באמצעות HTTPS.",
+        "push_notifications": "הדפדפן שלך חוסם התראות דחיפה מכיוון שהחיבור ל-Home Assistant אינו מאובטח באמצעות HTTPS.",
+        "learn_more": "השתמש באפליקציה Home Assistant, או ב-{documentation_link} כדי ללמוד כיצד להגדיר חיבור מאובטח.",
+        "documentation_link": "קרא את התיעוד"
+      },
+      "climate-control": {
+        "temperature_up": "הגבר טמפרטורה",
+        "temperature_down": "הפחת טמפרטורה"
+      },
+      "yaml-editor": {
+        "syntax_error": "שגיאת תחביר YAML",
+        "error": "שגיאה בניתוח YAML: {reason}",
+        "error_location": "שורה: {line}, עמודה: {column}",
+        "enter_fullscreen": "היכנס למסך מלא",
+        "exit_fullscreen": "צא ממסך מלא",
+        "find_and_replace": "חפש והחלף",
+        "test_on": "הפעל בדיקה",
+        "test_off": "כבה בדיקה"
+      },
+      "state-class-picker": {
+        "state_class": "מחלקת מצב",
+        "add": "הוסף מחלקת מצב",
+        "no_state_classes": "אין מחלקות מצב זמינות",
+        "no_match": "לא נמצאו מחלקות מצב עבור {term}"
+      },
+      "unit-of-measurement-picker": {
+        "unit_of_measurement": "יחידת מידה",
+        "no_units": "אין יחידות זמינות",
+        "no_match": "לא נמצאו יחידות עבור {term}",
+        "custom_unit": "השתמש ביחידה מותאמת אישית"
+      },
+      "multi-textfield": {
+        "add_item": "הוסף {item}"
+      },
+      "items-display-editor": {
+        "show": "הצג {label}",
+        "hide": "הסתר {label}"
+      },
+      "form-optional-actions": {
+        "add": "הוסף אינטראקציה"
+      },
+      "combo-box": {
+        "no_match": "לא נמצאו פריטים תואמים",
+        "no_items": "אין פריטים זמינים",
+        "unknown_item": "פריט לא ידוע",
+        "search_or_custom": "חיפוש | הוסף פריט מותאם אישית",
+        "add_custom_item": "הוסף פריט מותאם אישית"
+      },
+      "navigation-picker": {
+        "add_custom_path": "הוסף נתיב מותאם אישית",
+        "related": "קשור",
+        "views": "תצוגות",
+        "area_settings": "{area} - הגדרות",
+        "other_routes": "נתיבים אחרים"
       }
     },
     "dialogs": {
       "vacuum_segment_mapping": {
-        "area_label": "אזור"
+        "title": "מיפוי קטעי שואב אבק לאזורים",
+        "no_segments": "אין קטעים זמינים",
+        "area_label": "אזור",
+        "description": "הגדר אילו אזורים תואמים לכל קטע של שואב האבק",
+        "orphaned_header": "קטעים שכבר אינם בשואב האבק",
+        "orphaned_description": "אזורים אלה מופו לקטעים ששואב האבק כבר לא מדווח עליהם. הסר אותם כדי לשמור על המיפוי מעודכן.",
+        "orphaned_remove": "הסר מיפוי עבור {name}"
       },
       "http_pending_config": {
+        "title": "אשר תצורת שרת HTTP חדשה",
+        "description": "Home Assistant הופעל מחדש עם הגדרות שרת HTTP חדשות. אשר כדי לשמור אותן, או בטל כדי לבטל את השינוי.",
+        "auto_revert": "ההגדרות יוחזרו אוטומטית בעוד {time}.",
+        "reverted": "Home Assistant ביטל את הגדרות שרת HTTP.",
+        "changes_label": "הגדרות שהשתנו:",
         "not_set": "לא הוגדר",
         "confirm": "אשר",
-        "close": "סגור"
+        "revert": "בטל",
+        "close": "סגור",
+        "confirm_error": "לא הצלחנו לאשר את התצורה החדשה: {error}",
+        "revert_error": "לא הצלחנו לבטל את התצורה: {error}"
       },
       "quick-bar": {
+        "ask_assist": "שאל את Assist: {query}",
         "commands_title": "פקודות",
         "navigate_title": "ניווט",
         "commands": {
           "types": {
             "reload": "טען מחדש",
-            "navigation": "ניווט"
+            "navigation": "ניווט",
+            "app_settings": "הגדרות אפליקציה",
+            "home_assistant_control": "מפסיק את כל האוטומציות והסקריפטים הפועלים"
+          },
+          "home_assistant_control": {
+            "perform_action": "{action} Home Assistant"
+          },
+          "navigation": {
+            "energy": "תצורת אנרגיה",
+            "hardware": "חומרה",
+            "apps": "אפליקציות",
+            "app_store": "חנות אפליקציות",
+            "app_info": "מידע {app}"
           }
-        }
+        },
+        "filter_placeholder": "חפש ישויות",
+        "filter_placeholder_devices": "חפש התקנים",
+        "title": "חפש Home Assistant",
+        "nothing_found": "לא נמצא דבר!"
       },
       "voice_command": {
+        "title": "Assist",
+        "did_not_hear": "Home Assistant לא שמע דבר",
+        "did_not_understand": "לא ממש הבנתי",
+        "found": "מצאתי עבורך את הדברים הבאים:",
+        "error": "אופס, אירעה שגיאה",
+        "conversation_no_control": "העוזר הזה לא יכול לשלוט בבית שלך.",
+        "how_can_i_help": "איך אוכל לעזור?",
+        "input_label": "הזן בקשה",
+        "send_text": "שלח טקסט",
+        "start_listening": "התחל להקשיב",
+        "manage_assistants": "נהל עוזרים",
+        "microphone_permission_denied": "Home Assistant אין לו הרשאה להשתמש במיקרופון שלך. אפשר גישה למיקרופון בהגדרות הדפדפן ונסה שוב.",
+        "microphone_not_found": "לא נמצa מיקרופון. חבר מיקרופון ונסה שוב.",
+        "microphone_in_use": "לא ניתן היה להפעיל את המיקרופון שלך. ייתכן שהוא בשימוש על ידי אפליקציה אחרת.",
+        "microphone_unknown": "לא ניתן היה להפעיל את המיקרופון שלך.",
+        "error_playing_audio": "לא ניתן היה להשמיע את התגובה",
+        "error_starting_pipeline": "Assist לא הצליח להתחיל",
+        "unknown_error_load_assist": "טעינת צינור Assist נכשלה",
+        "not_found_error_load_assist": "לא ניתן למצוא את צינור Assist",
         "show_details": "הצג פרטים"
       },
       "date-picker": {
+        "title": "בחר תאריך",
         "today": "היום",
         "clear": "נקה"
       },
       "more_info_control": {
         "settings": "הגדרות",
+        "edit": "ערוך ישות",
         "details": "פרטים",
+        "entity": "ישות",
         "state": "מצב",
         "context": "הקשר",
+        "floor": "קומה",
+        "entity_id": "מזהה",
+        "copy_value": "העתק {label}: {value}",
+        "labels": "תוויות",
+        "toggle_yaml_mode": "החלף למצב YAML",
+        "back_to_info": "חזור למידע",
         "info": "מידע",
+        "related": "קשור",
+        "attributes": "מאפיינים",
         "history": "היסטוריה",
+        "aggregate": "מצטבר ל-5 דקות",
         "logbook": "פעילות חיובית",
+        "last_changed": "שונה לאחרונה",
         "last_updated": "עודכן לאחרונה",
         "show_more": "הצג עוד",
         "exit_edit_mode": "צא ממצב עריכה",
         "edit_domain": {
-          "automation": "ערוך אוטומציה"
+          "automation": "ערוך אוטומציה",
+          "script": "ערוך סקריפט",
+          "scene": "ערוך סצנה",
+          "person": "ערוך אדם"
         },
         "add_to": {
-          "automations_heading": "אוטומציות"
+          "title": "הוסף {target} ל…",
+          "item": "הוסף ל…",
+          "automations_heading": "אוטומציות",
+          "scripts_heading": "סקריפטים",
+          "app_actions": "פעולות אפליקציה",
+          "no_actions": "אין פעולות זמינות",
+          "action_failed": "לא הצלחנו לבצע את הפעולה {error}",
+          "action_options": {
+            "automation_trigger": "צור כטריגר חדש",
+            "automation_condition": "צור כתנאי חדש",
+            "automation_action": "צור כפעולה חדשה",
+            "script_action": "צור כפעולה חדשה",
+            "scene": "צור כסצנה חדשה"
+          }
         },
         "sun": {
-          "rising": "עולה"
+          "azimuth": "אזימוט",
+          "elevation": "זווית גובה",
+          "rising": "עולה",
+          "setting": "הגדרה"
         },
         "update": {
+          "release_announcement": "קרא את הודעת השחרור",
           "skip": "דלג",
+          "clear_skipped": "נקה דילוגים",
           "install": "התקנה",
-          "update": "עדכן"
+          "update": "עדכן",
+          "auto_update_enabled_title": "לא ניתן לדלג על הגרסה",
+          "auto_update_enabled_text": "עדכונים אוטומטיים עבור פריט זה הופעלו; לכן, לא ניתן לדלג עליו. ניתן להתקין עדכון זה עכשיו או לחכות ש־Home Assistant יעשה זאת באופן אוטומטי.",
+          "install_failed": "לא ניתן היה להתחיל את העדכון: {error}",
+          "backup_in_progress": {
+            "create_backup": "Home Assistant יוצר גיבוי, ולכן העדכונים מושהים עד לסיום. ניתן לעדכן לאחר מכן. {backups_link}",
+            "receive_backup": "Home Assistant מעלה גיבוי, ולכן העדכונים מושהים עד לסיום. ניתן לעדכן לאחר מכן. {backups_link}",
+            "restore_backup": "Home Assistant משחזר גיבוי, ולכן העדכונים מושהים עד לסיום. ניתן לעדכן לאחר מכן. {backups_link}",
+            "backups_link": "הצג גיבויים"
+          },
+          "create_backup": {
+            "automatic": "גיבוי אוטומטי לפני עדכון",
+            "automatic_description_last": "הגיבוי האוטומטי האחרון {relative_time}.",
+            "automatic_description_none": "עדיין אין גיבוי אוטומטי.",
+            "manual": "צור גיבוי ידני לפני עדכון",
+            "manual_description": "כולל הגדרות והיסטוריה של Home Assistant.",
+            "app": "שמור גיבוי של הגרסה האחרונה",
+            "app_description": "לשחזור קל לגרסה {version}",
+            "generic": "צור גיבוי"
+          }
         },
         "vacuum": {
           "status": "סטטוס",
+          "commands": "פקודות שואב אבק:",
+          "fan_speed": "מהירות מאוורר",
           "start": "התחל",
           "pause": "השהה",
           "stop": "לעצור",
+          "clean_spot": "ניקוי נקודה",
+          "locate": "איתור",
           "return_home": "חזרה לדף הבית",
-          "configure": "הגדרה"
+          "start_pause": "התחלה/השהיה",
+          "clean_areas": "ניקוי אזורים",
+          "cleaning": "ניקוי",
+          "by_area": "לפי אזור",
+          "start_cleaning_areas": "התחל ניקוי",
+          "no_areas_header": "אין אזורים ממופים",
+          "no_areas_text": "מיפה את הקטעים של שואב האבק שלך לאזורים בביתך כדי להתחיל לנקות לפי אזור.",
+          "no_areas_text_non_admin": "בקש ממנהל למפות את הקטעים של שואב האבק שלך לאזורים.",
+          "configure_area_mapping": "הגדר מיפוי אזורים",
+          "configure": "הגדרה",
+          "clean_areas_order_hint": "ייתכן ששואב האבק שלך אינו תומך בסדר שבו האזורים מנוקים.",
+          "other_areas": "אזורים אחרים"
         },
         "cover": {
+          "edit_mode": "ערוך מועדפים",
+          "reset_favorites": "אפס מועדפים",
+          "reset_favorites_text": "האם ברצונך לאפס את כל המועדפים של כיסוי זה לברירת המחדל?",
+          "copy_favorites": "העתק מועדפים ל...",
+          "copy_favorites_helper": "בחר כיסוי אחד או יותר שיקבלו את המועדפים שהועתקו מכיסוי זה. הכיסויים חייבים לתמוך באותם בקרי מיקום.",
           "favorite_position": {
-            "delete_confirm_action": "מחק"
+            "set": "הגדר מיקום ל־{value}",
+            "edit": "הגדר מיקום ל־{value}",
+            "delete": "מחק מיקום מועדף {number}",
+            "delete_confirm_title": "מחיקת מיקום מועדף?",
+            "delete_confirm_text": "מיקום מועדף זה יימחק לצמיתות.",
+            "delete_confirm_action": "מחק",
+            "add": "הוסף מיקום מועדף חדש",
+            "edit_title": "ערוך מיקום מועדף",
+            "add_title": "הוסף מיקום מועדף"
           },
           "favorite_tilt_position": {
-            "delete_confirm_action": "מחק"
+            "set": "הגדר מיקום הטיה ל־{value}",
+            "edit": "הגדר מיקום הטיה ל־{value}",
+            "delete": "מחק מיקום הטיה מועדף {number}",
+            "delete_confirm_title": "מחיקת מיקום הטיה מועדף?",
+            "delete_confirm_text": "מיקום הטיה מועדף זה יימחק לצמיתות.",
+            "delete_confirm_action": "מחק",
+            "add": "הוסף מיקום הטיה מועדף חדש",
+            "edit_title": "ערוך מיקום הטיה מועדף",
+            "add_title": "הוסף מיקום הטיה מועדף"
+          },
+          "switch_mode": {
+            "button": "החלף למצב כפתור",
+            "position": "החלף למצב מיקום"
           }
         },
         "light": {
+          "edit_mode": "ערוך צבעים מועדפים",
+          "reset_favorites": "אפס צבעים מועדפים",
+          "reset_favorites_text": "האם ברצונך לאפס את כל צבעי המועדפים של התאורה הזו לברירת המחדל?",
+          "copy_favorites": "העתק מועדפים ל...",
+          "copy_favorites_helper": "בחר תאורה אחת או יותר שתקבלנה את המועדפים שהועתקו מהתאורה הזו (חייבות לתמוך באותם מצבי צבע).",
+          "toggle": "הפעלה/כיבוי",
+          "color": "צבע",
           "color_temp": "טמפרטורה",
+          "set_white": "הגדר ללבן",
+          "select_effect": "בחר אפקט",
           "color_picker": {
+            "title": "שנה צבע",
             "mode": {
+              "color": "צבע",
               "color_temp": "טמפרטורה"
             }
           },
           "favorite_color": {
-            "delete_confirm_action": "מחק"
+            "set": "הגדר צבע מועדף {number}",
+            "edit": "ערוך צבע מועדף {number}",
+            "delete": "מחק צבע מועדף {number}",
+            "delete_confirm_title": "מחיקת צבע מועדף?",
+            "delete_confirm_text": "צבע המועדף הזה יימחק לצמיתות.",
+            "delete_confirm_action": "מחק",
+            "add": "הוסף צבע מועדף חדש",
+            "edit_title": "ערוך צבע מועדף",
+            "add_title": "הוסף צבע מועדף"
           }
         },
         "climate": {
-          "temperature": "טמפרטורה"
+          "temperature": "טמפרטורה",
+          "humidity": "לחות"
         },
         "lawn_mower": {
           "activity": "פעילות חיובית",
+          "commands": "פקודות מכסחת דשא:",
+          "start_mowing": "התחל גזירה",
           "pause": "השהה",
-          "stop": "לעצור"
+          "stop": "לעצור",
+          "dock": "חזור לתחנת הטעינה"
+        },
+        "script": {
+          "last_action": "פעולה אחרונה",
+          "last_triggered": "הופעל לאחרונה"
+        },
+        "updater": {
+          "title": "הוראות עדכון"
+        },
+        "remote": {
+          "activity": "פעילות נוכחית"
+        },
+        "restored": {
+          "no_longer_provided": "ישות זו כבר לא מסופקת על ידי האינטגרציה {integration}. אם הישות כבר לא בשימוש, מחק אותה בהגדרות."
+        },
+        "person": {
+          "create_zone": "צור אזור ממיקום נוכחי"
+        },
+        "zone": {
+          "graph_unit": "אנשים באזור"
+        },
+        "fan": {
+          "set_forward_direction": "הגדר כיוון קדימה",
+          "set_reverse_direction": "הגדר כיוון הפוך",
+          "turn_on_oscillating": "הפעל נדנוד",
+          "turn_off_oscillating": "כבה נדנוב"
+        },
+        "valve": {
+          "reset_favorites_text": "האם ברצונך לאפס את כל המועדפים של השסתום הזה לברירת המחדל?",
+          "copy_favorites_helper": "בחר שסתומים אחד או יותר שיקבלו את המועדפים שהועתקו מהשסתום הזה."
+        },
+        "camera": {
+          "download_snapshot": "הורד צילום מסך",
+          "failed_to_download": "לא הצלחתי להוריד את צילום המסך. אנא בדוק את היומנים למידע נוסף."
+        },
+        "timer": {
+          "edit_mode": "ערוך הגדרות מוגדרות מראש",
+          "reset_favorites": "הסר את כל ההגדרות המוגדרות מראש",
+          "reset_favorites_text": "האם ברצונך להסיר את כל ההגדרות המוגדרות מראש של הטיימר הזה?",
+          "copy_favorites": "העתק הגדרות מוגדרות מראש ל...",
+          "copy_favorites_helper": "בחר טיימרים אחד או יותר שיקבלו את ההגדרות המוגדרות מראש שהועתקו מהטיימר הזה.",
+          "preset": {
+            "set": "התחל טיימר ל-{value}",
+            "edit": "ערוך הגדרה מוגדרת מראש {value}",
+            "delete": "מחק הגדרה מוגדרת מראש {number}",
+            "delete_confirm_title": "מחיקת הגדרה מוגדרת מראש?",
+            "delete_confirm_text": "ההגדרה המוגדרת מראש הזו תימחק לצמיתות.",
+            "add": "הוסף הגדרה מוגדרת מראש חדשה",
+            "edit_title": "ערוך הגדרה מוגדרת מראש",
+            "add_title": "הוסף הגדרה מוגדרת מראש",
+            "duration_error": "משך הזמן חייב להיות לפחות שנייה אחת."
+          }
         }
       },
       "entity_registry": {
         "settings": "הגדרות",
+        "control": "בקרה",
+        "related": "קשור",
+        "no_unique_id": "הישות הזו ('‘{entity_id}’') אין לה מזהה ייחודי, ולכן לא ניתן לנהל את ההגדרות שלה מהממשק המשתמש. ראה את {faq_link} לפרטים נוספים.",
+        "faq": "תיעוד",
         "editor": {
           "name": "שם",
+          "use_device_name": "השתמש בשם ההתקן",
+          "change_device_name_link": "שנה את שם ההתקן",
+          "restore_name": "שחזר שם ברירת מחדל",
+          "icon": "סמל",
+          "icon_error": "סמלים צריכים להיות בפורמט 'prefix:iconname', כמו 'mdi:home'",
+          "default_code": "קוד ברירת מחדל",
+          "default_code_error": "הקוד אינו תואם את פורמט הקוד",
+          "calendar_color": "צבע לוח שנה",
+          "associated_zone": "אזור קשור",
+          "entity_id": "מזהה ישות",
+          "copy_entity_id": "העתק מזהה ישות",
+          "restore_entity_id": "שחזר מזהה ישות",
+          "unit_of_measurement": "יחידת מידה",
+          "precipitation_unit": "יחידת משקעים",
+          "precision": "דיוק תצוגה",
+          "precision_default": "ברירת מחדל ({value})",
+          "pressure_unit": "יחידת לחץ ברומטרי",
+          "temperature_unit": "יחידת טמפרטורה",
+          "visibility_unit": "יחידת נראות",
+          "wind_speed_unit": "יחידת מהירות רוח",
+          "device_class": "הצג כ",
+          "switch_as_x": "הצג מתג כ",
+          "unavailable": "ישות זו אינה זמינה.",
+          "entity_status": "מצב הישות",
+          "change_area": "שנה אזור",
           "enabled_label": "מופעל",
           "disabled_label": "מושבת",
+          "enabled_cause": "לא ניתן לשנות מצב. מושבת על ידי {cause}.",
+          "visible_label": "גלוי",
+          "hidden_cause": "מוסתר על ידי {cause}.",
+          "device_disabled": "המכשיר של ישות זו מושבת.",
+          "entity_disabled": "ישות זו מושבתה.",
           "enable_entity": "הפעל",
+          "open_device_settings": "פתח הגדרות מכשיר",
+          "switch_as_x_confirm": "מפסק זה יוסתר וייווסף {domain} חדש. התצורות הקיימות שלך שמשתמשות במפסק ימשיכו לפעול.",
+          "switch_as_x_remove_confirm": "{domain} זה יוסר והמפסק המקורי יהיה גלוי שוב. התצורות הקיימות שלך שמשתמשות ב-{domain} לא יפעלו עוד!",
+          "switch_as_x_change_confirm": "{domain_1} זה יוסר ויוחלף ב-{domain_2} חדש. התצורות הקיימות שלך שמשתמשות ב-{domain_1} לא יפעלו עוד!",
+          "enabled_description": "ישויות מושבתות לא יתווספו ל-Home Assistant.",
+          "enabled_delay_confirm": "הישויות המופעלות יתווספו ל-Home Assistant בעוד {delay} שניות",
+          "enabled_restart_confirm": "הפעל מחדש את Home Assistant כדי לסיים את הפעלת הישויות",
+          "hidden_explanation": "ישויות מוסתרות לא ייכללו בלוחות מחוונים שממולאים אוטומטית, וגם לא כאשר ייאזכרו האזור, המכשיר או התווית שלהן. היסטורייתן עדיין תתועד, ועדיין ניתן יהיה לפעול איתן באמצעות פעולות.",
           "delete": "מחק",
           "device_classes": {
             "binary_sensor": {
+              "door": "דלת",
+              "garage_door": "דלת מוסך",
+              "window": "חלון",
+              "opening": "פתיחה",
+              "battery": "סוללה",
+              "battery_charging": "טעינת סוללה",
+              "carbon_monoxide": "פחמן חד-חמצני",
+              "cold": "קור",
+              "connectivity": "חיבוריות",
+              "gas": "גז",
+              "glass_break": "שבירת זכוכית",
+              "heat": "חום",
               "light": "בהיר",
+              "lock": "מנעול",
+              "moisture": "לחות",
+              "motion": "תנועה",
+              "moving": "נע",
+              "occupancy": "תפוסה",
+              "plug": "תקע",
+              "power": "הספק",
+              "presence": "נוכחות",
               "problem": "בעיה",
               "running": "בתהליך",
+              "safety": "בטיחות",
               "smoke": "בדיקת עשן",
               "sound": "צליל",
-              "update": "עדכן"
+              "tamper": "התערבות",
+              "update": "עדכן",
+              "vibration": "רעידה"
             },
             "cover": {
-              "gate": "שער"
+              "door": "דלת",
+              "garage": "דלת מוסך",
+              "gate": "שער",
+              "window": "חלון",
+              "shade": "צללה",
+              "awning": "סוכך",
+              "blind": "תריס",
+              "curtain": "וילון",
+              "damper": "דמפר",
+              "shutter": "תריס מתכתי"
+            },
+            "switch": {
+              "outlet": "שקע"
             }
           },
-          "update": "עדכן"
+          "confirm_delete_title": "מחיקת ישות",
+          "confirm_delete": "מחיקת \"{entity_name}\" היא פעולה בלתי הפיכה. האם אתה בטוח שברצונך להמשיך?",
+          "confirm_delete_related": "ישות זו היא חלק מ-{items}. אם תמחק אותה, תצטרך לעדכן אותם ידנית.",
+          "update": "עדכן",
+          "note": "הערה: ייתכן שזה עדיין לא יעבוד עם כל האינטגרציות.",
+          "use_device_area": "השתמש באזור של המכשיר",
+          "use_device_area_confirm_title": "להשתמש באזור של המכשיר?",
+          "use_device_area_confirm_text": "ישות זו נמצאת ב-{area}. מכיוון שאין לה שם משלה, היא תשתמש באזור של המכשיר שלה במקום.",
+          "use_device_area_required": "ישות ללא שם משלה תמיד משתמשה באזור של המכשיר שלה. ניתן {link} בהגדרות המכשיר.",
+          "change_device_settings": "ניתן {link} בהגדרות המכשיר",
+          "change_device_area_link": "שינוי אזור המכשיר",
+          "configure_state": "אפשרויות {integration}",
+          "configure_state_secondary": "הגדרות ספציפיות עבור {integration}",
+          "no_aliases": "הגדר כינויים וחשוף הגדרות עבור עוזרי קול",
+          "invert": {
+            "label": "הפוך מצב",
+            "descriptions": {
+              "cover": "הצג כפתוח כאשר המתג כבוי",
+              "lock": "הצג כנעול כאשר המפסק כבוי"
+            }
+          },
+          "confirm_delete_count": {
+            "automation": "{count} {count,plural,one{אוטומציה} two{אוטומציות} other{אוטומציות}}",
+            "script": "{count} {count,plural,one{סקריפט} two{סקריפטים} other{סקריפטים}}",
+            "group": "{count} {count,plural,one{קבוצה} two{קבוצות} other{קבוצות}}",
+            "scene": "{count} {count,plural,one{סצנה} two{סצנות} other{סצנות}}"
+          },
+          "stream": {
+            "preload_stream": "טעינה מוקדמת של זרם מצלמה",
+            "preload_stream_description": "זה משאיר את זרם המצלמה פתוח ברקע כדי שיוצג מהר יותר. אזהרה! זה דורש משאבים רבים מהמכשיר.",
+            "stream_orientation": "כיוון זרם המצלמה",
+            "stream_orientation_description": "הטרנספורמציית הכיוון שתשמש עבור זרם המצלמה.\nאזהרה: עיבוד כיוון הזרם מתבצע על מכשיר Home Assistant ועלול להשפיע על ביצועי המערכת. ככל האפשר, הגדר אפשרות זו ישירות במצלמה שלך.",
+            "stream_orientation_1": "ללא טרנספורמציית כיוון",
+            "stream_orientation_2": "השתקפות",
+            "stream_orientation_3": "סיבוב 180",
+            "stream_orientation_4": "היפוך",
+            "stream_orientation_5": "סיבוב שמאלה והיפוך",
+            "stream_orientation_6": "סיבוב שמאלה",
+            "stream_orientation_7": "סיבוב ימינה והיפוך",
+            "stream_orientation_8": "סיבוב ימינה"
+          }
         }
       },
       "recreate_entity_ids": {
-        "new": "חדש"
+        "confirm_rename_title": "האם אתה בטוח שברצונך ליצור מחדש את מזהי הישויות שלך?",
+        "confirm_rename_warning": "זה לא ישנה שום תצורה (כגון אוטומציות, סקריפטים, סצנות, לוחות מחוונים) שמשתמשת כרגע בישויות האלה! תצטרך לערוך אותן בעצמך ידנית כדי להשתמש במזהי הישויות החדשים!",
+        "will_rename": "{count} {count,plural,one{מזהה ישות} two{מזהי ישויות} other{מזהי ישויות}} יימסרו מחדש",
+        "new": "חדש",
+        "old": "ישן",
+        "cant_rename": "{count} {count,plural,one{מזהה ישות} two{מזהי ישויות} other{מזהי ישויות}} לא ניתן ליצור מחדש מכיוון שהם אינם זמינים",
+        "wont_change": "{count} {count,plural,one{מזהה ישות} two{מזהי ישויות} other{מזהי ישויות}} לא ישתנו",
+        "update_entity_error": "עדכון מזהה הישות של {entityId} נכשל",
+        "confirm_no_renamable_entity_ids": "אין מזהי ישויות שניתן למסור מחדש"
       },
       "label-detail": {
+        "new_label": "תווית חדשה",
         "name": "שם",
+        "icon": "סמל",
+        "color": "צבע",
         "description": "תיאור"
       },
       "logbook_detail": {
+        "title": "פרטי פעילות",
         "state": "מצב",
         "event": "אירוע",
         "time": "זמן",
-        "what_happened": "מה קרה"
+        "what_happened": "מה קרה",
+        "no_known_cause": "לא תועדה סיבה לפעילות זו.",
+        "action_used": "פעולה שנעשתה: {name}"
       },
       "restart": {
+        "heading": "אתחול מחדש של Home Assistant",
         "more_options": "אפשרויות נוספות",
+        "backup_in_progress": "כרגע מתבצע גיבוי. הפעולה תימשך אוטומטית לאחר שתהליך הגיבוי יסתיים.",
+        "upload_in_progress": "כרגע מתבצעת העלאת גיבוי. הפעולה תימשך אוטומטית לאחר שתהליך ההעלאה יסתיים.",
+        "restore_in_progress": "כרגע מתבצעת שחזור גיבוי. הפעולה תימשך אוטומטית לאחר שתהליך השחזור יסתיים.",
+        "wait_for_backup": "המתן עד לסיום יצירת הגיבוי",
+        "error_backup_state": "אירעה שגיאה בעת קבלת מצב הגיבוי הנוכחי. שגיאה: {error}",
+        "wait_for_upload": "המתן עד לסיום העלאת הגיבוי",
+        "wait_for_restore": "המתן עד לסיום שחזור הגיבוי",
+        "interrupt_automations": "האוטומציות והסקריפטים הבאים פועלים כרגע ויופרעו:",
+        "no_interrupt_automations": "אין אוטומציות או סקריפטים הפועלים כרגע.",
         "stop": {
+          "confirm_title": "לעצור את Home Assistant?",
+          "confirm_description": "Home Assistant ייעצר.",
           "confirm_action": "לעצור"
+        },
+        "reload": {
+          "title": "טעינה מחדש מהירה",
+          "description": "טוען תצורות YAML חדשות ללא אתחול מחדש.",
+          "reloading": "טוען תצורה מחדש",
+          "failed": "לא הצליח לטעון תצורה מחדש"
+        },
+        "restart": {
+          "title": "הפעלה מחדש של Home Assistant",
+          "description": "מפסיקה את כל האוטומציות והסקריפטים הפועלים.",
+          "confirm_title": "להפעיל מחדש את Home Assistant?",
+          "confirm_description": "כל האינטגרציות ייטענו מחדש.",
+          "confirm_action": "הפעלה מחדש",
+          "confirm_action_backup": "לחכות ולהפעיל מחדש",
+          "failed": "לא הצליח להפעיל מחדש את Home Assistant"
+        },
+        "reboot": {
+          "title": "אתחול מחדש של המערכת",
+          "description": "מבצע אתחול מחדש של המערכת שבה פועל Home Assistant ושל כל האפליקציות.",
+          "confirm_title": "לאתחל מחדש את המערכת?",
+          "confirm_description": "פעולה זו תבצע אתחול מחדש של המערכת כולה, כולל Home Assistant וכל האפליקציות.",
+          "confirm_action": "אתחול מחדש",
+          "action_toast": "מבצעים אתחול מחדש של המערכת",
+          "confirm_action_backup": "לחכות ולאתחל מחדש",
+          "failed": "לא הצליח לאתחל מחדש את המערכת"
+        },
+        "shutdown": {
+          "title": "כיבוי המערכת",
+          "description": "מכבה את המערכת שבה פועל Home Assistant וכל האפליקציות.",
+          "confirm_title": "לכבות את המערכת?",
+          "confirm_description": "פעולה זו תכבה את המערכת כולה, כולל Home Assistant וכל האפליקציות.",
+          "confirm_action": "כיבוי",
+          "confirm_action_backup": "לחכות ולכבות",
+          "action_toast": "מכבים את המערכת",
+          "failed": "לא הצליח לכבות את המערכת"
+        },
+        "restart-safe-mode": {
+          "title": "הפעלה מחדש של Home Assistant במצב בטוח",
+          "description": "מפעיל מחדש את Home Assistant בלי לטעון אינטגרציות מותאמות אישית ומודולי ממשק משתמש קהילתיים.",
+          "confirm_title": "להפעיל מחדש את Home Assistant במצב בטוח?",
+          "confirm_description": "פעולה זו תפעיל מחדש את Home Assistant בלי לטעון אינטגרציות מותאמות אישית ומודולי ממשק משתמש קהילתיים.",
+          "confirm_action": "הפעלה מחדש",
+          "confirm_action_backup": "לחכות ולהפעיל מחדש",
+          "failed": "לא הצליח להפעיל מחדש את Home Assistant"
         }
       },
       "aliases": {
+        "heading": "כינויים של {name}",
         "label": "כינוי",
+        "remove": "הסרת כינוי",
         "save": "שמור",
-        "update": "עדכן"
+        "add": "הוספת כינוי",
+        "no_aliases": "עדיין לא נוספו כינויים",
+        "update": "עדכן",
+        "unknown_error": "שגיאה לא ידועה"
       },
       "helper_settings": {
+        "platform_not_loaded": "האינטגרציה {platform} לא טעונה. יש להוסיף אותה לתצורה על ידי הוספת 'default_config:' או ‘{platform}:'.",
+        "yaml_not_editable": "אי אפשר לערוך את ההגדרות של ישות זו מהממשק. רק ישויות שהוגדרו דרך הממשק ניתנות לתצורה מהממשק.",
+        "required_error_msg": "שדה חובה",
         "generic": {
-          "name": "שם"
+          "name": "שם",
+          "icon": "אייקון"
         },
         "input_boolean": {
+          "initial": "בכל פעם ש־Home Assistant מתחיל",
+          "initial_helper": "שינוי זה לא משפיע על המתג כרגע.",
+          "restore": "שחזור המצב הקודם",
           "turn_on": "הפעל",
           "turn_off": "כיבוי"
         },
         "input_datetime": {
           "date": "תאריך",
-          "time": "זמן"
+          "time": "זמן",
+          "datetime": "תאריך ושעה",
+          "mode": "מה ברצונך להזין?"
         },
         "input_text": {
           "min": "אורך מינימלי",
+          "max": "אורך מקסימלי",
+          "mode": "מצב תצוגה",
           "text": "טקסט",
-          "password": "סיסמה"
+          "password": "סיסמה",
+          "pattern_label": "תבנית Regex",
+          "pattern_helper": "משמשת לאימות בצד הלקוח"
         },
         "input_select": {
           "options": "אפשרויות",
+          "no_options": "עדיין אין אפשרויות.",
           "add": "הוסף"
         },
         "timer": {
-          "duration": "משך זמן"
+          "duration": "משך זמן",
+          "restore": "שחזור המצב והזמן כאשר Home Assistant מתחיל"
         },
         "schedule": {
+          "delete": "למחוק פריט?",
+          "confirm_delete": "האם ברצונך למחוק פריט זה?",
+          "edit_schedule_block": "עריכת בלוק לוח זמנים",
           "start": "התחל",
-          "end": "סיים"
+          "end": "סיים",
+          "data": "נתונים נוספים"
+        },
+        "input_number": {
+          "min": "ערך מינימלי",
+          "max": "ערך מקסימלי",
+          "mode": "מצב תצוגה",
+          "box": "שדה קלט",
+          "slider": "מחוון",
+          "step": "גודל צעד",
+          "unit_of_measurement": "יחידת מידה"
+        },
+        "counter": {
+          "minimum": "ערך מינימלי",
+          "maximum": "ערך מקסימלי",
+          "initial": "ערך התחלתי",
+          "restore": "שחזור הערך הידוע האחרון כאשר Home Assistant מתחיל",
+          "step": "גודל צעד"
         }
       },
       "options_flow": {
         "form": {
           "header": "אפשרויות"
+        },
+        "loading": {
+          "loading_flow": "נא להמתין בזמן שאפשרויות {integration} מואתחלות"
+        },
+        "success": {
+          "description": "האפשרויות נשמרו בהצלחה."
         }
       },
       "config_entry_system_options": {
+        "title": "אפשרויות מערכת עבור {integration}",
+        "enable_new_entities_label": "הפעל ישויות שנוספו לאחרונה",
+        "enable_new_entities_description": "אם ישויות שזוהו לאחרונה עבור {integration} צריכות להיות מופעלות אוטומטית.",
+        "enable_polling_label": "הפעל סקירה מחזורית של שינויים",
+        "enable_polling_description": "אם Home Assistant צריך לסקור מחזורית באופן אוטומטי את הישויות {integration} כדי לבדוק שינויי מצב.",
+        "restart_home_assistant": "יש להפעיל מחדש את Home Assistant כדי שהשינויים שלך ייכנסו לתוקף.",
         "update": "עדכן"
       },
       "zha_reconfigure_device": {
+        "heading": "איפוס תצורה של התקן",
+        "configuring_alt": "בהגדרה",
+        "introduction": "אפס תצורה של התקן ברשת Zigbee שלך. השתמש בתכונה זו אם ההתקן שלך אינו פועל כראוי.",
+        "battery_device_warning": "תצטרך להעיר התקנים המופעלים בסוללה לפני שתתחיל בתהליך איפוס התצורה. עיין במדריך של ההתקן לקבלת הוראות כיצד להעיר את ההתקן.",
+        "run_in_background": "אפשר לסגור את החלון הזה, ואיפוס התצורה יימשך ברקע.",
+        "start_reconfiguration": "התחל איפוס תצורה",
+        "in_progress": "ההתקן נמצא באיפוס תצורה. ייתכן שזה ייקח זמן מה.",
+        "configuration_failed": "איפוס התצורה של ההתקן נכשל. ייתכן שמידע נוסף זמין ביומנים.",
+        "configuration_complete": "איפוס התצורה של ההתקן הושלם.",
         "button_show": "הצג פרטים",
-        "button_hide": "הסתיר פרטים"
+        "button_hide": "הסתיר פרטים",
+        "cluster_header": "צבירה",
+        "bind_header": "קישור",
+        "reporting_header": "דיווח",
+        "attribute": "תכונה",
+        "min_max_change": "מינימום/מקסימום/שינוי"
       },
       "zha_device_info": {
+        "manuf": "מאת {manufacturer}",
+        "no_area": "אין אזור",
+        "device_signature": "חתימת התקן Zigbee",
+        "device_children": "ילדי התקן Zigbee",
+        "quirk": "קווירק",
         "last_seen": "נצפה לאחרונה",
+        "power_source": "מקור כוח",
         "unknown": "לא ידוע",
         "buttons": {
-          "remove": "הסר"
+          "add": "הוסף התקנים דרך ההתקן הזה",
+          "remove": "הסר",
+          "manage": "נהל את התקן Zigbee",
+          "reconfigure": "אפס תצורה",
+          "view_network": "הצג רשת"
+        },
+        "services": {
+          "reconfigure": "אפס תצורה של התקן ZHA (ריפוי התקן). השתמש בזה אם יש לך בעיות עם ההתקן. אם ההתקן המדובר הוא התקן המופעל בסוללה, ודא שהוא ער ומקבל פקודות כאשר אתה משתמש בפעולה זו.",
+          "updateDeviceName": "הגדר שם מותאם אישית להתקן הזה במרשם ההתקנים.",
+          "remove": "הסר התקן מרשת Zigbee.",
+          "zigbee_information": "הצג את המידע של Zigbee עבור ההתקן."
+        },
+        "confirmations": {
+          "remove_title": "הסרת התקן",
+          "remove_text": "ההתקן הזה יוסר לצמיתות מרשת Zigbee."
+        },
+        "zha_device_card": {
+          "device_name_placeholder": "שנה שם התקן"
         }
       },
       "enter_code": {
+        "title": "הזן קוד",
         "input_label": "קוד"
       },
       "tts-try": {
+        "header": "נסה המרת טקסט לדיבור",
         "message": "הודעה",
+        "message_example": "שלום. איך אוכל לעזור?",
+        "message_placeholder": "הזן משפט להגייה.",
         "play": "הפעלה"
       },
       "update_backup": {
+        "title": "ליצור גיבוי?",
+        "text": "פעולה זו תיצור גיבוי לפני ההתקנה.",
         "create": "צור"
       },
       "shortcuts": {
+        "title": "קיצורי דרך",
+        "enable_shortcuts_hint": "כדי שקיצורי המקלדת יפעלו, ודא שאתה מאפשר אותם ב-{user_profile} שלך.",
+        "enable_shortcuts_hint_user_profile": "פרופיל משתמש",
         "other": {
-          "title": "אחר"
+          "title": "אחר",
+          "my_link": "לקבל קישור My Home Assistant",
+          "show_shortcuts": "להציג קיצורי מקלדת"
+        },
+        "keys": {
+          "del": "Del"
+        },
+        "shortcuts": {
+          "double_click": "לחיצה כפולה",
+          "click": "לחיצה",
+          "scroll_wheel": "גלילה",
+          "drag": "גרירה"
+        },
+        "searching": {
+          "title": "חיפוש",
+          "on_any_page": "בכל עמוד",
+          "on_pages_with_tables": "בעמודים עם טבלאות",
+          "search": "חיפוש מהיר",
+          "search_command": "פקודות חיפוש",
+          "search_entities": "חיפוש ישויות",
+          "search_devices": "חיפוש התקנים",
+          "search_in_table": "לחפש בטבלאות"
+        },
+        "assist": {
+          "title": "סיוע",
+          "open_assist": "פתיחת חלון סיוע"
+        },
+        "automation_script": {
+          "title": "אוטומציות / סקריפטים",
+          "copy": "להעתיק את הפריט הנבחר ללוח העריכה",
+          "cut": "לגזור את הפריט הנבחר ולהניח אותו בלוח העריכה",
+          "delete": "למחוק את הפריט הנבחר",
+          "paste": "להדביק אוטומציה/סקריפט YAML מלוח העריכה לעורך",
+          "save": "לשמור אוטומציה/סקריפט",
+          "undo": "לבטל את השינוי האחרון",
+          "redo": "לבצע מחדש את השינוי הבוטל האחרון"
+        },
+        "charts": {
+          "title": "תרשימים",
+          "drag_to_zoom": "להגדיל חלק מתרשים",
+          "scroll_to_zoom": "להגדיל או להקטין",
+          "double_click": "להגדיל חלק מהתרשים",
+          "click_legend_solo": "בפריט באגדת התרשים כדי להציג רק את הסדרה הזו"
         }
+      },
+      "codemirror": {
+        "open_documentation": "פתח תיעוד"
+      },
+      "safe_mode": {
+        "title": "מצב בטוח",
+        "text": "Home Assistant פועל במצב בטוח; אינטגרציות מותאמות ואובייקטי פרונטאנד קהילתיים אינם זמינים. הפעל מחדש את Home Assistant כדי לצאת ממצב בטוח."
+      },
+      "matter-add-device": {
+        "add_device": "הוסף מכשיר",
+        "add_device_failed": "לא הצליח להוסיף את המכשיר",
+        "commissioning": {
+          "header": "הוסף מכשיר Matter",
+          "note": "מתבצעת הוספת המכשיר; זה עשוי לקחת דקה או שתיים."
+        },
+        "main": {
+          "header": "הוסף מכשיר Matter",
+          "question": "האם המכשיר שלך כבר נוסף לבקר Matter אחר?",
+          "answer_new": "לא. הוא חדש.",
+          "answer_new_description": "המכשיר שלי חדש לגמרי או אופסס ליצרן.",
+          "answer_existing": "כן. הוא כבר בשימוש.",
+          "answer_existing_description": "המכשיר שלי מחובר לבקר אחר."
+        },
+        "new": {
+          "note": "עליך להשתמש באפליקציית Home Assistant Companion בטלפון הנייד כדי להוסיף מכשירי Matter.",
+          "download_app": "התקן אותה מ-Google Play Store או מ-App Store אם אין לך אותה. אם אתה כבר משתמש באפליקציית iOS, ודא שה-iPhone או ה-iPad שלך מריץים iOS 16 או גרסה חדשה יותר."
+        },
+        "existing": {
+          "question": "לאיזה בקר הוא מחובר?",
+          "answer_google_home": "Google Home",
+          "answer_apple_home": "Apple Home",
+          "answer_generic": "בקרים אחרים"
+        },
+        "google_home": {
+          "header": "שיתוף מ-Google Home",
+          "step_1": "מצא את המכשיר שלך באפליקציית Google Home. הקש על סמל ההגדרות כדי לפתוח את הגדרות המכשיר, ואז הקש על מידע המכשיר.",
+          "step_2": "הקש על {linked_matter_apps_services}.",
+          "step_3": "הקש על {link_apps_services} ובחר {home_assistant} מהרשימה.",
+          "linked_matter_apps_services": "אפליקציות ושירותים מקושרים של Matter",
+          "link_apps_services": "קשר אפליקציות ושירותים",
+          "no_home_assistant": "לא מוצא את Home Assistant ברשימה",
+          "redirect": "תועבר לאפליקציית Home Assistant. אנא פעל לפי ההוראות."
+        },
+        "google_home_fallback": {
+          "header": "העתק קוד צימוד",
+          "step_3": "הקש על {link_apps_services} ובחר {use_pairing_code} מהרשימה",
+          "use_pairing_code": "השתמש בקוד צימוד",
+          "pairing_code": "קוד צימוד",
+          "code_instructions": "הדבק את הקוד שקיבלת זה עתה מהבקר האחר."
+        },
+        "apple_home": {
+          "header": "העתק קוד הגדרה",
+          "step_1": "מצא את המכשיר שלך ב-Apple Home ופתח את {accessory_settings}.",
+          "step_2": "גלול עד הסוף והקש על {turn_on_pairing_mode}.",
+          "step_3": "כעת תראה את קוד ההגדרה.",
+          "accessory_settings": "הגדרות אביזר",
+          "turn_on_pairing_mode": "הפעל מצב צימוד",
+          "setup_code": "קוד הגדרה",
+          "code_instructions": "הדבק את הקוד שקיבלת זה עתה מהבקר האחר."
+        },
+        "generic": {
+          "header": "הזן קוד הגדרה",
+          "code_instructions": "חפש את מצב השיתוף באפליקציה של הבקר שלך והפעל אותו. תקבל קוד הגדרה; הזן אותו למטה.",
+          "setup_code": "קוד הגדרה"
+        },
+        "device_added": {
+          "header": "המכשיר נוסף",
+          "finish": "סיים",
+          "skip": "דלג וסיים"
+        }
+      },
+      "generic": {
+        "default_confirmation_title": "האם אתה בטוח?"
+      },
+      "image_cropper": {
+        "crop": "גזור",
+        "crop_image": "תמונה לגזירה",
+        "use_original": "השתמש במקורי"
+      },
+      "voice-settings": {
+        "expose_header": "חשיפה",
+        "aliases_header": "כינויים",
+        "aliases_description": "הכינויים הם השמות שעוזרי הקול משתמשים בהם עבור ישות זו.",
+        "aliases_description_assist": "Assist משתמש בכל הכינויים באופן שווה.",
+        "aliases_description_alexa": "Amazon Alexa משתמש רק בכינוי הראשון.",
+        "aliases_description_google": "Google Assistant משתמש בכינוי הראשון כשם העיקרי ובשאר הכינויים כאפשרויות חלופיות.",
+        "aliases_no_unique_id": "כינויים אינם נתמכים עבור ישויות ללא מזהה ייחודי. ראה את {faq_link} לפרטים נוספים.",
+        "entity_name_alias_description": "שם ברירת מחדל. כאשר מופעל, הוא משמש ככינוי הראשון.",
+        "ask_pin": "לבקש קוד PIN",
+        "manual_config": "מנוהל ב-configuration.yaml",
+        "unsupported": "לא נתמך",
+        "view_entity": "מידע נוסף על הישות"
+      },
+      "repair_flow": {
+        "form": {
+          "header": "תיקון בעיה"
+        },
+        "loading": {
+          "loading_flow": "נא להמתין בזמן שתיקון {integration} מואתחל"
+        },
+        "success": {
+          "description": "הבעיה תוקנה!"
+        }
+      },
+      "mqtt_device_debug_info": {
+        "title": "מידע ניפוי שגיאות של {device}",
+        "deserialize": "נסה לפרש הודעות MQTT כ-JSON",
+        "entities": "ישויות",
+        "no_entity_debug_info": "אין מידע ניפוי שגיאות של ישות",
+        "no_trigger_debug_info": "אין מידע ניפוי שגיאות של טריגר",
+        "payload_display": "תצוגת עומס",
+        "recent_messages": "{n} {n,plural,one{הודעה} two{הודעות} other{הודעות}} שהתקבלו לאחרונה",
+        "recent_tx_messages": "{n} {n,plural,one{הודעה} two{הודעות} other{הודעות}} שנשלחו לאחרונה",
+        "show_as_yaml": "הצג כ-YAML",
+        "triggers": "טריגרים"
+      },
+      "unsupported": {
+        "title": "אתה מריץ התקנה שאינה נתמכת",
+        "description": "להלן רשימה של בעיות שנמצאו בהתקנה שלך; פתח את הקישורים כדי ללמוד כיצד תוכל לפתור את הבעיות.",
+        "reasons": {
+          "apparmor": "AppArmor אינו מופעל על המארח",
+          "content_trust": "אימות אמון תוכן מושבת",
+          "dbus": "DBUS",
+          "docker_configuration": "תצורת Docker",
+          "docker_version": "גרסת Docker",
+          "job_conditions": "תנאי משימות מתעלמים",
+          "lxc": "LXC",
+          "network_manager": "מנהל רשת",
+          "os": "מערכת הפעלה",
+          "os_agent": "סוכן OS",
+          "privileged": "ה-Supervisor אינו מוענק פריבילגיות",
+          "software": "זוהה תוכנה שאינה נתמכת",
+          "source_mods": "שינויים במקור",
+          "systemd": "Systemd",
+          "systemd_resolved": "Systemd-Resolved"
+        }
+      },
+      "unhealthy": {
+        "title": "ההתקנה שלך אינה תקינה",
+        "description": "הפעלת התקנה לא תקינה תגרום לבעיות. להלן רשימת הבעיות שנמצאו בהתקנה שלך; פתח את הקישורים כדי ללמוד כיצד ניתן לפתור את הבעיות.",
+        "reasons": {
+          "docker": "סביבת Docker אינה פועלת כראוי",
+          "oserror_bad_message": "שגיאת מערכת הפעלה: הודעה פגומה",
+          "duplicate_os_installation": "התקנה כפולה של Home Assistant OS",
+          "privileged": "ה-Supervisor אינו מוענק לו מעמד מיוחס",
+          "supervisor": "לא ניתן היה לעדכן את ה-Supervisor",
+          "setup": "הגדרת ה-Supervisor נכשלה",
+          "untrusted": "זוהה תוכן לא מהימן"
+        }
+      },
+      "join_beta_channel": {
+        "title": "הצטרף לערוץ הבטא",
+        "backup": "ודא שיש לך גיבויים של הנתונים לפני שתפעיל תכונה זו.",
+        "warning": "מהדורות בטא מיועדות לבודקים ולאמצים מוקדמים, ועשויות לכלול שינויי קוד לא יציבים",
+        "release_items": "זה כולל מהדורות בטא עבור:",
+        "view_documentation": "צפה בתיעוד",
+        "join": "הצטרף"
       }
     },
     "panel": {
@@ -2012,13 +3411,57 @@
         }
       },
       "app": {
+        "error_app_not_installed": "האפליקציה אינה מותקנת. אנא התקן אותה תחילה.",
+        "error_app_no_ingress": "אפליקציה זו אינה תומכת ב-ingress.",
+        "error_app_not_running": "האפליקציה אינה פועלת. האם ברצונך להפעיל אותה עכשיו?",
+        "start_app": "הפעל אפליקציה",
+        "app_starting": "האפליקציה מתחילה; זה עשוי לקחת זמן מה...",
+        "error_starting_app": "שגיאה בהפעלת האפליקציה",
+        "error_creating_session": "לא ניתן ליצור הפעלה של ingress",
+        "error_app_not_ready": "נראה שהאפליקציה אינה מוכנה; ייתכן שהיא עדיין מתחילה. האם ברצונך לנסות שוב?",
         "retry": "נסה שוב"
       },
       "home": {
         "editor": {
+          "title": "ערוך דף סקירה",
+          "description": "הגדר את העדפות התצוגה של דף הסקירה שלך.",
+          "personalize": "התאמה אישית",
+          "personalize_description": "התאם אישית את החלק העליון של דף הסקירה שלך.",
+          "suggested_entities": "ישויות מוצעות",
+          "suggested_entities_description": "הצג ישויות שאתה משתמש בהן לעתים קרובות לצד המועדפות עליך.",
+          "suggested_entities_disabled_description": "המועדפות שלך כבר ממלאות את הקטע. הסר מועדפת כדי לפנות מקום להצעות.",
+          "save_failed": "כשל בשמירת תצורת דף הסקירה",
+          "areas_hint": "ניתן לסדר מחדש את הקומות והאזורים שלך בסדר שמשקף בצורה הטובה ביותר את הבית שלך ב-{areas_page}.",
+          "areas_page": "דף אזורים",
+          "welcome_message": "הודעת ברכה",
+          "welcome_message_helper": "הצג את הברכה המותאמת אישית בחלק העליון של דף הסקירה שלך.",
+          "summaries": "סיכומים",
+          "summaries_description": "התאם אישית את הסיכומים של דף הסקירה שלך.",
+          "add_custom_shortcut": "הוסף קיצור דרך",
+          "edit_shortcut": "ערוך קיצור דרך",
           "shortcut": {
-            "label": "תווית"
+            "path": "נתיב ניווט",
+            "label": "תווית",
+            "icon": "סמל",
+            "color": "צבע"
           }
+        },
+        "new_overview_dialog": {
+          "title": "ברוכים הבאים לסקירה החדשה שלך",
+          "description": "לוח הסקירה עוצב מחדש כדי להעניק לך חוויה טובה יותר בניהול הבית החכם שלך.",
+          "whats_new": "מה חדש",
+          "automatic_organization": "ארגון אוטומטי",
+          "automatic_organization_description": "המכשירים שלך מאורגנים כעת אוטומטית לפי אזור וקומה.",
+          "favorites": "מועדפים",
+          "favorites_description": "נעץ את הישויות שבהן אתה משתמש הכי הרבה בחלק העליון לגישה מהירה.",
+          "existing_dashboards": "לוחות המחוונים הקיימים שלך",
+          "existing_dashboards_description": "לוחות המחוונים הידניים שלך עדיין זמינים בסרגל הצד. מתגעגעים לפורמט הישן? ניתן ליצור לוח מחוונים חדש באמצעות תבנית \"סקירה (מורשת)\" ב-{dashboard_settings} ולקבוע אותו כברירת מחדל.",
+          "dashboard_settings": "הגדרות לוח מחוונים",
+          "ok_understood": "אוקיי, הבנתי"
+        },
+        "banner": {
+          "welcome_message": "ברוכים הבאים ללוח הסקירה החדש.",
+          "learn_more": "למידע נוסף"
         }
       },
       "profile": {
@@ -2105,10 +3548,19 @@
       },
       "security": {
         "editor": {
+          "title": "ערוך דף אבטחה ובטיחות",
+          "description": "הגדר את העדפות התצוגה של האבטחה והבטיחות שלך.",
+          "favorite_entities_description": "נעץ ישויות בחלק העליון של הדף.",
+          "active_alert_entities": "ישויות התראה פעילות",
+          "active_alert_entities_description": "הצג כל ישות שדורשת תשומת לב.",
+          "add_alert_entity": "הוסף ישות",
           "severity": {
             "label": "חומרת הבעיה",
+            "alert": "התראה",
             "warning": "אזהרה"
-          }
+          },
+          "load_failed": "כשל בטעינת תצורת דף האבטחה והבטיחות",
+          "save_failed": "כשל בשמירת תצורת דף האבטחה והבטיחות"
         }
       },
       "lovelace": {
@@ -2763,6 +4215,10 @@
             "title": "שגיאה"
           }
         }
+      },
+      "my": {
+        "not_supported": "הפנייה זו אינה נתמכת על ידי מופע ה-Home Assistant שלך. בדוק ב-{link} את ההפניות הנתמכות ואת הגרסה שבה הוצגו.",
+        "component_not_loaded": "הפנייה זו אינה נתמכת על ידי מופע ה-Home Assistant שלך. עליך את האינטגרציה {integration} כדי להשתמש בהפנייה זו."
       }
     },
     "init": {
@@ -2971,8 +4427,13 @@
         },
         "day": "יום",
         "night": "לילה",
+        "forecast": "תחזית",
+        "forecast_daily": "תחזית יומית",
+        "forecast_hourly": "תחזית לשעה",
+        "forecast_twice_daily": "תחזית פעמיים ביום",
         "daily": "יומי",
         "hourly": "שעתי",
+        "twice_daily": "פעמיים ביום",
         "high": "גבוה",
         "low": "נמוך",
         "cardinal_direction": {
@@ -2984,7 +4445,14 @@
           "nne": "צפון-צפון-מזרח",
           "nw": "צפון-מערב",
           "nnw": "צפון-צפון-מערב",
-          "s": "דרום"
+          "s": "דרום",
+          "se": "דרום-מזרח",
+          "sse": "דרום-דרום-מזרח",
+          "ssw": "דרום-דרום-מערב",
+          "sw": "דרום-מערב",
+          "w": "מערב",
+          "wnw": "מערב-מערב-צפון-מערב",
+          "wsw": "מערב-מערב-דרום-מערב"
         }
       },
       "area": {
@@ -3076,18 +4544,131 @@
       "sunday": "ראשון"
     },
     "login-form": {
-      "password": "סיסמה"
+      "password": "סיסמה",
+      "remember": "זכור",
+      "log_in": "התחבר"
     },
     "notification_drawer": {
+      "click_to_configure": "לחץ על הכפתור כדי לתצור {entity}",
       "empty": "אין התראות",
       "title": "התראות",
-      "close": "סגור"
+      "close": "סגור",
+      "dismiss_all": "סגור הכול"
     },
     "notification_toast": {
-      "dismiss": "הסתר"
+      "action_failed": "נכשלה ביצוע הפעולה {service}.",
+      "connection_lost": "החיבור אבד. מתחבר מחדש…",
+      "started": "Home Assistant התחיל!",
+      "starting": "Home Assistant מתחיל. לא הכול יהיה זמין עד שהוא יסתיים.",
+      "wrapping_up_startup": "מסיים את תהליך ההפעלה. לא הכול יהיה זמין עד שהוא יסתיים.",
+      "integration_starting": "מתחילים את {integration}. לא הכול יהיה זמין עד שתהליך ההפעלה יסתיים.",
+      "triggered": "הופעל {name}",
+      "dismiss": "הסתר",
+      "no_matching_link_found": "לא נמצא קישור My תואם עבור {path}",
+      "new_version_available": "גרסה חדשה של הממשק הקדמי זמינה. הדף הזה יתעדכן בעוד {seconds,plural,one{# שנייה} two{# שניות} other{# שניות}}.",
+      "new_version_available_reload": "גרסה חדשה של הממשק הקדמי זמינה. היא תיושם לאחר שתשמור או תבטל את השינויים שלך.",
+      "update_now": "עדכן עכשיו",
+      "theme_save_failed": "לא ניתן לשמור את הגדרות הערכה בפרופיל המשתמש שלך.",
+      "theme_preferences_unavailable": "לא ניתן לטעון את הגדרות הערכה של פרופיל המשתמש.",
+      "onboarding_survey": {
+        "message": "שלום! 👋 אתה משתמש ב-Home Assistant כבר זמן מה. נשמח לשמוע את דעתך. רק דקה קצרה!",
+        "action": "מלא את הסקר"
+      }
     },
     "backup": {
       "upload_backup": "העלה גיבוי"
+    },
+    "card_features": {
+      "area_controls": {
+        "light": {
+          "on": "הדלקת אורות באזור",
+          "off": "כיבוי אורות באזור"
+        },
+        "fan": {
+          "on": "הפעלת מאווררים באזור",
+          "off": "כיבוי מאווררים באזור"
+        },
+        "switch": {
+          "on": "הפעלת מפסקים באזור",
+          "off": "כיבוי מפסקים באזור"
+        },
+        "cover-awning": {
+          "on": "פתיחת סוככים באזור",
+          "off": "סגירת סוככים באזור"
+        },
+        "cover-blind": {
+          "on": "פתיחת תריסים באזור",
+          "off": "סגירת תריסים באזור"
+        },
+        "cover-curtain": {
+          "on": "פתיחת וילונות באזור",
+          "off": "סגירת וילונות באזור"
+        },
+        "cover-damper": {
+          "on": "פתיחת דמפרים באזור",
+          "off": "סגירת דמפרים באזור"
+        },
+        "cover-door": {
+          "on": "פתיחת דלתות באזור",
+          "off": "סגירת דלתות באזור"
+        },
+        "cover-garage": {
+          "on": "פתיחת דלת מוסך",
+          "off": "סגירת דלת מוסך"
+        },
+        "cover-gate": {
+          "on": "פתיחת שערים באזור",
+          "off": "סגירת שערים באזור"
+        },
+        "cover-shade": {
+          "on": "פתיחת צלליות באזור",
+          "off": "סגירת צלליות באזור"
+        },
+        "cover-shutter": {
+          "on": "פתיחת תריסי סגירה באזור",
+          "off": "סגירת תריסי סגירה באזור"
+        },
+        "cover-window": {
+          "on": "פתיחת חלונות באזור",
+          "off": "סגירת חלונות באזור"
+        }
+      }
+    },
+    "errors": {
+      "config": {
+        "visual_editor_not_supported": "עורך חזותי לא נתמך",
+        "visual_editor_not_supported_reason_type": "העורך החזותי אינו זמין עבור סוג הרכיב הזה.",
+        "edit_in_yaml_supported": "עדיין ניתן לערוך את התצורה שלך באמצעות YAML.",
+        "configuration_error": "שגיאת תצורה",
+        "configuration_warning": "אזהרת תצורה",
+        "configuration_error_reason": "התצורה אינה תקפה. בדוק את הלוגים למידע נוסף.",
+        "no_type_provided": "לא סופק סוג.",
+        "editor_not_supported": "העורך החזותי אינו נתמך עבור התצורה הזו",
+        "key_missing": "מפתח חובה '‘{key}’' חסר.",
+        "key_not_expected": "המפתח '‘{key}’' אינו צפוי או אינו נתמך על ידי העורך החזותי.",
+        "key_wrong_type": "הערך שסופק עבור '‘{key}’' אינו נתמך על ידי העורך החזותי. אנו תומכים ב-({type_correct}) אך התקבל ({type_wrong}).",
+        "no_template_editor_support": "תבניות אינן נתמכות בעורך החזותי",
+        "media_query_not_supported": "שאילתת המדיה הזו אינה נתמכת על ידי העורך החזותי.",
+        "location_locations_combined": "שמות אזורים (מיקומים) אינם יכולים להיות משולבים עם target או match_mode."
+      },
+      "supervisor": {
+        "title": "לא ניתן לטעון את לוח הממשק של Supervisor!",
+        "wait": "אם זה עתה התחלת, ודא שנתת ל-Supervisor מספיק זמן להתחיל.",
+        "ask": "בקש עזרה.",
+        "reboot": "נסה לאתחל מחדש את המארח.",
+        "observer": "בדוק את ה-observer.",
+        "system_health": "בדוק את בריאות המערכת."
+      }
+    },
+    "sidebar": {
+      "external_app_configuration": "הגדרות אפליקציה",
+      "sidebar_toggle": "החלפת סרגל הצד",
+      "edit_sidebar": "ערוך סרגל צד",
+      "edit_subtitle": "מסונכרן בכל המכשירים",
+      "migrate_to_user_data": "פעולה זו תשנה את סרגל הצד בכל המכשירים שאליהם אתה מחובר. כדי ליצור סרגל צד נפרד לכל מכשיר, עליך להשתמש במשתמש אחר עבור אותו מכשיר.",
+      "default": "ברירת מחדל",
+      "reset_to_defaults": "איפוס לברירות מחדל",
+      "reset_confirmation": "האם אתה בטוח שברצונך לאפס את סרגל הצד לתצורת ברירת המחדל שלו? פעולה זו תשחזר את הסדר והנראות המקוריים של כל הפאנלים."
     }
   },
   "panel": {

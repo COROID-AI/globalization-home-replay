@@ -102,30 +102,67 @@
           }
         },
         "duration": {
-          "duration": "Duración"
+          "duration": "Duración",
+          "offset": {
+            "none": "Sin desplazamiento",
+            "before": "Antes",
+            "after": "Después"
+          },
+          "summary": {
+            "offset_negative": "{duration} antes",
+            "offset_positive": "{duration} después",
+            "signed_negative": "-{duration}",
+            "signed_positive": "+{duration}"
+          }
         },
         "period": {
           "periods": {
-            "none": "Ninguno"
+            "none": "Ninguno",
+            "tomorrow": "Mañana",
+            "next_week": "La próxima semana",
+            "next_month": "El próximo mes",
+            "next_7d": "Los próximos 7 días",
+            "next_30d": "Los próximos 30 días"
           }
         },
         "selector": {
+          "options": "Opciones del selector",
           "type": "Tipo",
+          "multiple": "Múltiples",
           "mode": "Modo",
           "types": {
             "action": "Acción",
             "area": "Área",
+            "attribute": "Atributo",
+            "boolean": "Booleano",
+            "color_temp": "Temperatura de color",
+            "condition": "Condición",
             "date": "Fecha",
+            "datetime": "Fecha y hora",
+            "device": "Dispositivo",
             "duration": "Duración",
+            "entity": "Entidad",
+            "icon": "Icono",
             "location": "Ubicación",
+            "media": "Medios",
             "number": "Número",
+            "object": "Objeto",
+            "color_rgb": "Color RGB",
             "select": "Seleccionar",
             "state": "Estado",
             "target": "Objetivo",
             "template": "Plantilla",
             "text": "Texto",
             "theme": "Tema",
-            "time": "Hora"
+            "time": "Hora",
+            "manual": "Entrada manual"
+          },
+          "duration_mode": {
+            "options": {
+              "positive": "Solo positivos",
+              "signed": "Positivos o negativos",
+              "offset": "Antes o después"
+            }
           }
         },
         "text": {
@@ -135,27 +172,69 @@
         "numeric_threshold": {
           "unit": "Unidad",
           "number": "Número",
+          "entity": "Entidad",
           "from": "Desde",
-          "to": "Hasta"
+          "to": "Hasta",
+          "row_label": {
+            "above": "por encima de {value}",
+            "below": "por debajo de {value}",
+            "between": "entre {from} y {to}",
+            "outside": "fuera de {from} y {to}"
+          },
+          "crossed": {
+            "type": "Se activa cuando el valor pasa",
+            "above": "Por encima",
+            "below": "Por debajo",
+            "between": "Dentro del rango",
+            "outside": "Fuera del rango"
+          },
+          "changed": {
+            "type": "Se activa cuando el valor cambia",
+            "any": "Cualquier cambio",
+            "above": "Por encima",
+            "below": "Por debajo",
+            "between": "Dentro del rango",
+            "outside": "Fuera del rango"
+          },
+          "is": {
+            "type": "Comprobar si el valor es",
+            "above": "Por encima",
+            "below": "Por debajo",
+            "between": "Dentro del rango",
+            "outside": "Fuera del rango"
+          }
         },
         "automation_behavior": {
           "trigger": {
             "options": {
               "first": {
-                "label": "Primera"
+                "label": "Primera",
+                "row_label": "el primero de",
+                "description": "Se activa la primera vez que cambia algún destino"
               },
               "all": {
-                "label": "Todos"
+                "label": "Todos",
+                "row_label": "todos los de",
+                "description": "Se activa una vez que todos los destinos hayan cambiado"
+              },
+              "each": {
+                "label": "Cada uno",
+                "row_label": "cada uno de",
+                "description": "Se activa una vez por cada destino que cambie"
               }
             }
           },
           "condition": {
             "options": {
               "any": {
-                "label": "Cualquiera"
+                "label": "Cualquiera",
+                "row_label": "cualquiera de",
+                "description": "Es verdadero si algún destino coincide con el estado deseado"
               },
               "all": {
-                "label": "Todos"
+                "label": "Todos",
+                "row_label": "todos los de",
+                "description": "Es verdadero si todos los destinos coinciden con el estado deseado"
               }
             }
           }
@@ -167,236 +246,621 @@
           "browse_media": "Explorar contenidos multimedia",
           "manual": "Introducir manualmente el ID del contenido multimedia",
           "media_content_id": "ID del contenido multimedia",
-          "media_content_type": "Tipo de contenido multimedia"
+          "media_content_type": "Tipo de contenido multimedia",
+          "media_content_id_detail": "El ID del contenido que se va a reproducir. Depende de la plataforma.",
+          "media_content_type_detail": "El tipo de contenido que se va a reproducir, como imagen, música, programa de televisión, vídeo, episodio, canal o lista de reproducción."
+        },
+        "file": {
+          "upload_failed": "Error al subir",
+          "unknown_file": "Archivo desconocido"
+        },
+        "image": {
+          "image": "imagen",
+          "select_image_with_label": "Seleccionar {label}",
+          "upload": "Subir imagen",
+          "url": "Ruta local o URL web"
+        },
+        "background": {
+          "yaml_info": "La imagen de fondo se configura mediante el editor YAML."
+        },
+        "template": {
+          "yaml_warning": "Parece que podría estar escribiendo YAML en este campo de plantilla (se ha visto '‘{string}’'), lo cual probablemente sea incorrecto. Este campo está pensado solo para plantillas (por ejemplo, '{{ states(sensor.test) > 0 }}’).",
+          "learn_more": "Más información sobre plantillas"
         }
       },
       "logbook": {
+        "entries_not_found": "No se ha encontrado actividad.",
+        "automation_triggered": "Activado",
         "script_ran": "Ejecutado",
+        "view_trace": "Ver traza",
+        "numeric_state_of": "estado numérico de",
+        "state_of": "estado de",
+        "event": "evento",
+        "time": "hora",
+        "time_pattern": "patrón de hora",
+        "homeassistant_stopping": "Home Assistant deteniéndose",
+        "homeassistant_starting": "Home Assistant iniciándose",
         "cause": {
-          "scheduled": "Programado"
+          "by": "Por {name}",
+          "by_automation": "Por automatización: {name}",
+          "by_script": "Por script: {name}",
+          "by_state_change": "Por cambio de estado: {name}",
+          "scheduled": "Programado",
+          "via": "Vía {name}"
         },
+        "retrieval_error": "No se pudo cargar la actividad",
         "messages": {
+          "detected_event_no_type": "Evento detectado",
+          "pressed": "Pulsado",
+          "activated": "Activado",
           "scanned": "Analizado",
           "updated": "Actualizado",
-          "ran": "Ejecutado"
+          "sent": "Enviado",
+          "detected": "Detectado",
+          "transcribed": "Transcrito",
+          "spoke": "Habló",
+          "responded": "Respondió",
+          "ran": "Ejecutado",
+          "command_sent": "Comando enviado"
         }
       },
       "related-items": {
+        "no_related_found": "No se encontraron elementos relacionados.",
         "integration": "Integración",
+        "device": "Dispositivo",
         "area": "Área",
-        "automation": "Automatizaciones"
+        "entity": "Entidades",
+        "group": "Grupos",
+        "scene": "Escenas",
+        "script": "Scripts",
+        "automation": "Automatizaciones",
+        "blueprint": "Plan"
       },
       "entity": {
         "entity-picker": {
+          "choose_entity": "Elegir entidad",
+          "entity": "Entidad",
+          "add": "Añadir entidad",
           "edit": "Editar",
-          "clear": "Borrar"
+          "clear": "Borrar",
+          "no_entities": "No tienes ninguna entidad",
+          "no_match": "No se encontraron entidades para {term}",
+          "show_entities": "Mostrar entidades",
+          "new_entity": "Crea una entidad nueva",
+          "placeholder": "Selecciona una entidad",
+          "create_helper": "Crear un nuevo {domain, select, \n undefined {} \n other {{domain} }\n }asistente",
+          "unknown": "Entidad desconocida seleccionada"
         },
         "entity-name-picker": {
           "types": {
-            "area": "Área"
+            "floor": "Planta",
+            "area": "Área",
+            "device": "Dispositivo",
+            "entity": "Entidad",
+            "area_missing": "Sin área asignada",
+            "floor_missing": "Sin planta asignada",
+            "device_missing": "Sin dispositivo relacionado"
           },
+          "mode_composed": "Compuesto",
           "mode_custom": "Personalizado",
-          "add": "Añadir"
+          "add": "Añadir",
+          "search": "Buscar nombre",
+          "custom_name": "Nombre personalizado",
+          "no_more_parts": "No queda nada más que añadir"
         },
         "entity-state-picker": {
-          "state": "Estado"
+          "state": "Estado",
+          "add_custom_state": "Añadir estado personalizado"
         },
         "entity-state-content-picker": {
-          "add": "Añadir"
+          "add": "Añadir",
+          "custom_attribute": "Atributo personalizado"
+        },
+        "entity-attribute-picker": {
+          "attribute": "Atributo",
+          "show_attributes": "Mostrar atributos"
         }
       },
       "target-picker": {
+        "add_target": "Añadir destino",
         "remove": "Eliminar",
+        "remove_floor_id": "Quitar planta",
+        "remove_area_id": "Quitar área",
+        "remove_device_id": "Quitar dispositivo",
+        "remove_entity_id": "Quitar entidad",
+        "remove_label_id": "Quitar etiqueta",
+        "floor_not_found": "Planta no encontrada",
+        "area_not_found": "Área no encontrada",
+        "device_not_found": "Dispositivo no encontrado",
+        "entity_not_found": "Entidad no encontrada",
+        "label_not_found": "Etiqueta no encontrada",
+        "device_replaced_headline": "Dispositivo reemplazado",
+        "device_replaced": "Reemplazado por {count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+        "device_replaced_by_one": "Reemplazado por {device}",
         "replace_update": "Actualizar",
+        "devices_count": "{count} {count,plural,one{dispositivo} many{dispositivos} other{dispositivos}}",
+        "entities_count": "{count} {count,plural,one{entidad} many{entidades} other{entidades}}",
+        "entities_count_filtered": "{count}/{total} {total,plural,one{entidad} many{entidades} other{entidades}}",
+        "target_details": "Detalles del destino",
+        "no_targets": "No hay destinos",
+        "no_target_found": "No se encontró ningún destino para {term}",
         "type": {
           "area": "Área",
-          "label": "Etiqueta"
+          "areas": "Áreas",
+          "device": "Dispositivo",
+          "devices": "Dispositivos",
+          "entity": "Entidad",
+          "entities": "Entidades",
+          "label": "Etiqueta",
+          "labels": "Etiquetas",
+          "floor": "Planta"
         }
       },
       "time-format-picker": {
         "formats": {
+          "relative": "Relativo",
+          "total": "Total",
+          "datetime": "Fecha y hora",
           "time": "Hora",
           "date": "Fecha"
+        },
+        "style": "Estilo de formato de hora",
+        "styles": {
+          "short": "Corto",
+          "long": "Largo"
         }
       },
       "filter-entity-types": {
         "caption": "Tipo",
-        "expand": "Expandir"
+        "no_device_class": "Sin tipo",
+        "expand": "Expandir",
+        "collapse": "Contraer"
       },
       "subpage-data-table": {
+        "filters": "Filtros",
+        "show_results": "Mostrar {number} resultados",
         "clear_filter": "Borrar filtro",
+        "close_filter": "Cerrar filtros",
+        "exit_selection_mode": "Salir del modo de selección",
+        "enter_selection_mode": "Entrar en el modo de selección",
+        "sort_by": "Ordenar por {sortColumn}",
+        "group_by": "Agrupar por {groupColumn}",
+        "dont_group_by": "No agrupar",
+        "collapse_all_groups": "Contraer todo",
+        "expand_all_groups": "Expandir todo",
         "select": "Seleccionar",
-        "select_all": "Seleccionar todo"
+        "selected": "Seleccionado {selected}",
+        "select_all": "Seleccionar todo",
+        "select_none": "No seleccionar nada",
+        "settings": "Personalizar tabla"
       },
       "timezone-picker": {
-        "time_zone": "Zona horaria"
+        "time_zone": "Zona horaria",
+        "no_match": "No se encontraron zonas horarias para {term}",
+        "no_timezones": "No hay zonas horarias disponibles"
       },
       "pipeline-picker": {
-        "pipeline": "Asistente"
+        "pipeline": "Asistente",
+        "preferred": "Asistente preferido ({preferred})",
+        "last_used": "Último asistente utilizado"
       },
       "theme-picker": {
-        "theme": "Tema"
+        "theme": "Tema",
+        "no_theme": "Sin tema"
       },
       "language-picker": {
-        "language": "Idioma"
+        "language": "Idioma",
+        "no_match": "No se encontraron idiomas para {term}",
+        "no_languages": "No hay idiomas disponibles"
       },
       "tts-picker": {
+        "tts": "Síntesis de voz",
         "none": "Ninguno"
       },
       "tts-voice-picker": {
+        "voice": "Voz",
         "none": "Ninguno"
       },
       "user-picker": {
-        "user": "Usuario"
+        "no_match": "No se encontraron usuarios para {term}",
+        "user": "Usuario",
+        "add_user": "Añadir usuario",
+        "unknown": "Usuario desconocido seleccionado"
       },
       "label-picker": {
-        "label": "Etiqueta"
+        "label": "Etiqueta",
+        "labels": "Etiquetas",
+        "add_new_suggestion": "Añadir nueva etiqueta '‘{name}’'",
+        "add_new": "Añadir nueva etiqueta…",
+        "add": "Añadir etiqueta",
+        "no_labels": "No hay etiquetas disponibles",
+        "no_match": "No se encontraron etiquetas para {term}",
+        "failed_create_label": "No se pudo crear la etiqueta."
       },
       "floor-picker": {
-        "clear": "Borrar"
+        "clear": "Borrar",
+        "show_floors": "Mostrar plantas",
+        "floor": "Planta",
+        "add_new_suggestion": "Añadir nueva planta '‘{name}’'",
+        "add_new": "Añadir nueva planta…",
+        "no_floors": "No hay plantas disponibles",
+        "no_match": "No se encontraron plantas para {term}",
+        "failed_create_floor": "No se pudo crear la planta.",
+        "unknown": "Planta desconocida seleccionada"
       },
       "mount-picker": {
-        "mount": "Ubicación"
+        "mount": "Ubicación",
+        "use_datadisk": "Usar disco de datos para copias de seguridad",
+        "error": {
+          "no_supervisor": "El almacenamiento no es compatible con tu instalación.",
+          "fetch_mounts": "Se ha producido un error al cargar las ubicaciones."
+        }
       },
       "stt-picker": {
+        "stt": "Voz a texto",
         "none": "Ninguno"
       },
       "related-filter-menu": {
-        "filter": "Filtrar"
+        "filter": "Filtrar",
+        "filter_by_entity": "Filtrar por entidad",
+        "filter_by_device": "Filtrar por dispositivo",
+        "filter_by_area": "Filtrar por área",
+        "filtered_by_entity": "entidad: {entity_name}",
+        "filtered_by_device": "dispositivo: {device_name}",
+        "filtered_by_area": "área: {area_name}"
       },
       "file-upload": {
-        "uploading": "Subiendo..."
+        "uploading": "Subiendo...",
+        "uploading_name": "Subiendo {name}",
+        "label": "Añadir archivo",
+        "secondary": "O arrastra tu archivo aquí",
+        "unsupported_format": "Formato no compatible; elige una imagen JPEG, PNG o GIF."
       },
       "relative_time": {
         "never": "Nunca"
       },
       "history_charts": {
+        "history_disabled": "Integración de historial desactivada",
+        "loading_history": "Cargando historial de estados…",
+        "no_history_found": "No se ha encontrado historial de estados.",
+        "error": "No se puede cargar el historial",
         "duration": "Duración",
+        "source_history": "Origen: historial",
+        "source_stats": "Origen: Estadísticas a largo plazo",
         "zoom_reset": "Restablecer zoom",
         "expand_legend": "Más",
+        "collapse_legend": "Menos",
+        "toggle_visibility": "Alternar visibilidad",
+        "chart": "Gráfico",
         "time": "Hora",
         "value": "Valor",
         "category": "Categoría"
       },
       "map": {
-        "location": "Ubicación"
+        "error": "No se puede cargar el mapa",
+        "editing_unavailable": "Arrastrar marcadores y cambiar el tamaño de las zonas no está disponible en este mapa.",
+        "location": "Ubicación",
+        "radius": "Radio en metros",
+        "radius_of": "Radio de {name} en metros"
       },
       "service-picker": {
-        "action": "Acción"
+        "action": "Acción",
+        "no_match": "No se encontraron acciones coincidentes",
+        "unknown": "Se seleccionó una acción desconocida"
       },
       "siren": {
+        "more_controls": "Más controles",
+        "tone": "Tono",
         "duration": "Duración",
         "volume": "Volumen"
       },
       "media-browser": {
         "tts": {
           "message": "Mensaje",
+          "example_message": "Hola {name}, ¡puedes reproducir cualquier texto en cualquier reproductor multimedia compatible!",
           "language": "Idioma",
-          "action_pick": "Seleccionar"
+          "gender": "Género",
+          "gender_male": "Masculino",
+          "gender_female": "Femenino",
+          "action_play": "Decir",
+          "action_pick": "Seleccionar",
+          "set_as_default": "Establecer como opciones predeterminadas",
+          "faild_to_store_defaults": "No se pudieron almacenar los valores predeterminados: {error}",
+          "selected_voice_id": "ID de voz seleccionado",
+          "copy_voice_id": "Copiar ID de voz"
         },
+        "pick": "Seleccionar",
         "play": "Reproducir",
+        "play-media": "Reproducir multimedia",
+        "pick-media": "Seleccionar multimedia",
+        "filter_media_type": "Filtrar por tipo de multimedia",
+        "no_items": "Sin elementos",
+        "not_shown": "{count} {count,plural,one{elemento} many{elementos} other{elementos}} incompatible con el reproductor seleccionado actualmente; {count,plural,one{está} many{están} other{están}} oculto",
+        "choose_player": "Elegir reproductor",
+        "media-player-browser": "Multimedia",
+        "web-browser": "Navegador web",
+        "media_player": "Reproductor multimedia",
+        "audio_not_supported": "Tu navegador no admite el elemento de audio.",
+        "video_not_supported": "Tu navegador no admite el elemento de vídeo.",
+        "media_not_supported": "El reproductor multimedia de tu navegador no admite este tipo de multimedia",
+        "media_browsing_error": "Error al explorar multimedia",
+        "learn_adding_local_media": "Más información sobre cómo añadir multimedia en {documentation}.",
+        "local_media_files": "Coloca tus archivos de vídeo, audio e imagen en el directorio multimedia para poder explorarlos y reproducirlos en el navegador o en reproductores multimedia compatibles.",
+        "documentation": "documentación",
+        "no_local_media_found": "No se encontró multimedia local",
+        "no_media_folder": "Parece que aún no has creado un directorio multimedia.",
+        "setup_local_help": "Consulta {documentation} para saber cómo configurar la multimedia local.",
+        "media_player_unavailable": "El reproductor multimedia seleccionado no está disponible.",
         "auto": "Automático",
+        "grid": "Cuadrícula",
         "list": "Lista",
         "file_management": {
+          "title": "Gestión de multimedia",
           "manage": "Gestionar",
-          "deselect_all": "Deseleccionar todo"
+          "no_items": "No se encontraron elementos multimedia",
+          "folders_not_supported": "No se pueden gestionar las carpetas desde la interfaz.",
+          "highlight_button": "Haz clic aquí para subir tu primer elemento multimedia",
+          "upload_failed": "Error al subir: {reason}",
+          "add_media": "Añadir multimedia",
+          "uploading": "Subiendo {count} {count,plural,one{archivo} many{archivos} other{archivos}}",
+          "confirm_delete": "¿Quieres eliminar {count} {count,plural,one{archivo} many{archivos} other{archivos}}?",
+          "delete": "Eliminar {count}",
+          "deleting": "Eliminando {count}",
+          "deselect_all": "Deseleccionar todo",
+          "tip_storage_panel": "almacenamiento"
         },
         "class": {
+          "album": "Álbum",
           "app": "Aplicación",
+          "artist": "Artista",
+          "channel": "Canal",
+          "composer": "Compositor",
+          "contributing_artist": "Artista colaborador",
           "directory": "Biblioteca",
+          "episode": "Episodio",
+          "game": "Juego",
+          "genre": "Género",
+          "image": "Imagen",
+          "movie": "Película",
+          "music": "Música",
+          "playlist": "Lista de reproducción",
+          "podcast": "Podcast",
+          "season": "Temporada",
+          "track": "Pista",
+          "tv_show": "Serie de TV",
           "url": "URL",
           "video": "Vídeo"
+        },
+        "search": {
+          "search_placeholder": "Buscar {name}",
+          "no_results": "No se encontraron resultados"
         }
       },
       "todo": {
         "item": {
+          "summary": "Nombre de la tarea",
           "description": "Descripción",
-          "add": "Agregar ítem"
+          "add": "Agregar ítem",
+          "delete": "Eliminar elemento",
+          "edit": "Editar elemento",
+          "save": "Guardar elemento",
+          "due": "Fecha límite",
+          "completed_time": "Completado {datetime}",
+          "not_all_required_fields": "No se han rellenado todos los campos obligatorios",
+          "confirm_delete": {
+            "delete": "Eliminar elemento",
+            "prompt": "¿Quieres eliminar este elemento?"
+          }
         }
       },
       "qr-scanner": {
+        "select_camera": "Seleccionar cámara",
+        "not_supported": "Tu navegador no admite el escaneo de códigos QR.",
+        "manual_input": "Puedes escanear el código QR con otro lector de códigos QR y pegar el código en el campo de entrada de abajo.",
+        "enter_qr_code": "Introduce el valor del código QR",
         "retry": "Reintentar",
+        "wrong_code": "¡Código de barras incorrecto escaneado! {format}: {rawValue}, necesitamos un código QR.",
+        "no_camera_found": "No se ha encontrado ninguna cámara",
         "app": {
+          "title": "Escanear código QR",
+          "description": "Busca el código en tu dispositivo",
           "alternativeOptionLabel": "Más opciones"
         }
       },
       "state-content-picker": {
         "state": "Estado",
         "name": "Nombre",
-        "last_updated": "Última actualización"
+        "last_changed": "Última modificación",
+        "last_updated": "Última actualización",
+        "remaining_time": "Tiempo restante",
+        "install_status": "Estado de instalación",
+        "device_name": "Nombre del dispositivo",
+        "parent_device_name": "Nombre del dispositivo principal",
+        "area_name": "Nombre del área",
+        "floor_name": "Nombre de la planta"
       },
       "suggest_with_ai": {
         "label": "Sugerir",
-        "suggesting_2": "Sugiriendo…"
+        "suggesting_1": "Analizando…",
+        "suggesting_2": "Sugiriendo…",
+        "suggesting_3": "Encantando…",
+        "done": "¡Listo!",
+        "error": "¡Fallo!"
       },
       "config-entry-picker": {
         "config_entry": "Integración"
       },
       "conversation-agent-picker": {
-        "none": "Ninguno"
+        "conversation_agent": "Agente de conversación",
+        "none": "Ninguno",
+        "settings": "Ajustes del agente"
       },
       "country-picker": {
-        "country": "País"
+        "country": "País",
+        "no_match": "No se encontraron países para {term}",
+        "no_countries": "No hay países disponibles"
       },
       "device-picker": {
         "clear": "Borrar",
+        "toggle": "Alternar",
+        "show_devices": "Mostrar dispositivos",
+        "no_devices": "No hay dispositivos disponibles",
+        "no_match": "No se encontraron dispositivos para {term}",
+        "device": "Dispositivo",
+        "parent_device": "Dispositivo principal",
+        "unnamed_device": "Dispositivo sin nombre",
+        "no_area": "Sin área",
+        "placeholder": "Seleccionar un dispositivo",
+        "unknown": "Dispositivo desconocido seleccionado",
+        "device_replaced": "Dispositivo sustituido",
+        "device_replaced_by_one": "Este dispositivo ya no existe. Fue sustituido por {device}.",
+        "device_replaced_by_one_integration": "Este dispositivo ya no existe. Fue sustituido por {device} de {integration}.",
+        "device_replaced_by_multiple": "Este dispositivo ya no existe. Fue sustituido por {count} dispositivos; seleccione aquí cuál usar.",
         "replace_update": "Actualizar",
+        "replace_choose": "Elegir",
         "replaced_dialog": {
+          "title": "Sustituir dispositivo",
+          "description": "Este dispositivo fue sustituido por varios dispositivos. Elija cuál usar.",
           "recommended": "Recomendado"
         }
       },
       "category-picker": {
         "clear": "Borrar",
+        "show_categories": "Mostrar categorías",
         "categories": "Categorías",
         "category": "Categoría",
+        "add_category": "Añadir categoría",
+        "add_new_suggestion": "Añadir nueva categoría '‘{name}’'",
+        "add_new": "Añadir nueva categoría…",
+        "no_categories": "No hay categorías disponibles",
+        "no_match": "No se encontraron categorías para {term}",
+        "unknown": "Categoría desconocida seleccionada",
         "add_dialog": {
+          "title": "Añadir nueva categoría",
+          "text": "Introduzca el nombre de la nueva categoría.",
           "name": "Nombre",
-          "add": "Añadir"
+          "add": "Añadir",
+          "failed_create_category": "No se pudo crear la categoría."
         }
       },
       "area-picker": {
         "clear": "Borrar",
-        "area": "Área"
+        "show_areas": "Mostrar áreas",
+        "area": "Área",
+        "add_new_suggestion": "Añadir nueva área '‘{name}’'",
+        "add_new": "Añadir nueva área…",
+        "no_areas": "No hay áreas disponibles",
+        "no_match": "No se encontraron áreas para {term}",
+        "failed_create_area": "No se pudo crear el área.",
+        "unknown": "Área desconocida seleccionada"
       },
       "app-picker": {
-        "app": "Aplicación"
+        "app": "Aplicación",
+        "error": {
+          "no_supervisor": "Las aplicaciones no son compatibles con tu instalación.",
+          "fetch_apps": "Se ha producido un error al cargar las aplicaciones."
+        }
       },
       "color-picker": {
+        "default": "predeterminado",
+        "state": "Color de estado",
+        "none": "Sin color",
+        "custom_color": "Color personalizado",
+        "no_colors_found": "No se han encontrado colores coincidentes",
         "colors": {
           "primary": "Principal",
+          "accent": "Acento",
+          "primary-text": "Texto principal",
+          "secondary-text": "Texto secundario",
           "disabled": "Deshabilitado",
           "inactive": "Inactivo",
-          "teal": "Verde azulado"
+          "red": "Rojo",
+          "pink": "Rosa",
+          "purple": "Morado",
+          "deep-purple": "Morado oscuro",
+          "indigo": "Índigo",
+          "blue": "Azul",
+          "light-blue": "Azul claro",
+          "cyan": "Cian",
+          "teal": "Verde azulado",
+          "green": "Verde",
+          "light-green": "Verde claro",
+          "lime": "Limón",
+          "yellow": "Amarillo",
+          "amber": "Ámbar",
+          "orange": "Naranja",
+          "deep-orange": "Naranja oscuro",
+          "brown": "Marrón",
+          "light-grey": "Gris claro",
+          "grey": "Gris",
+          "dark-grey": "Gris oscuro",
+          "blue-grey": "Gris azulado",
+          "black": "Negro",
+          "white": "Blanco"
         }
       },
       "date-range-picker": {
         "start_date": "Fecha de inicio",
         "end_date": "Fecha de finalización",
         "select": "Seleccionar",
+        "select_date_range": "Seleccionar período de tiempo",
+        "time_from": "Hora de inicio",
+        "time_to": "Hora de fin",
         "ranges": {
           "today": "Hoy",
           "yesterday": "Ayer",
+          "now-1h": "Última hora",
+          "now-12h": "Últimas 12 horas",
+          "now-24h": "Últimas 24 horas",
           "this_week": "Esta semana",
+          "this_quarter": "Este trimestre",
+          "this_month": "Este mes",
           "now-7d": "Últimos 7 días",
-          "now-30d": "Últimos 30 días"
+          "now-30d": "Últimos 30 días",
+          "now-365d": "Últimos 365 días",
+          "this_year": "Este año",
+          "now-12m": "Últimos 12 meses"
         }
       },
       "data-table": {
         "search": "Búsqueda",
+        "no-data": "Sin datos",
+        "no_match_filter": "No hay filas que coincidan con los filtros actuales",
+        "filtering_by": "Filtrado por",
+        "hidden": "{number} oculto",
         "clear": "Borrar",
+        "ungrouped": "Sin agrupar",
+        "collapse": "Contraer",
         "expand": "Expandir",
         "settings": {
-          "done": "Finalizado"
-        }
+          "header": "Personalizar",
+          "hide": "Ocultar columna {title}",
+          "show": "Mostrar columna {title}",
+          "done": "Finalizado",
+          "restore": "Restaurar valores predeterminados"
+        },
+        "load_error": "No se pudieron cargar los datos"
       },
       "calendar": {
         "label": "Calendario",
+        "my_calendars": "Mis calendarios",
+        "create_calendar": "Crear calendario",
         "today": "Hoy",
+        "event_retrieval_error": "No se han podido recuperar los eventos de los calendarios",
         "event": {
+          "add": "Añadir evento",
+          "delete": "Eliminar evento",
+          "edit": "Editar evento",
+          "save": "Guardar evento",
+          "all_day": "Todo el día",
           "start": "Iniciar",
+          "invalid_duration": "La duración del evento no es válida. Comprueba la fecha de inicio y de fin.",
+          "not_all_required_fields": "No se han rellenado todos los campos obligatorios",
+          "end_auto_adjusted": "Se ha ajustado el final del evento para evitar una duración negativa",
           "repeat": {
             "label": "Repetir",
             "freq": {
+              "none": "Sin repetición",
               "label": "Repetir",
               "yearly": "Anual",
               "monthly": "Mensual",
@@ -406,7 +870,35 @@
             "end": {
               "label": "Finalizar",
               "never": "Nunca",
+              "after": "Después",
               "on": "Activado"
+            },
+            "interval": {
+              "label": "Intervalo de repetición",
+              "monthly": "meses",
+              "weekly": "semanas",
+              "daily": "días"
+            },
+            "monthly": {
+              "label": "Repetir mensualmente"
+            },
+            "weekly": {
+              "weekday": {
+                "su": "Dom",
+                "mo": "Lun",
+                "tu": "Mar",
+                "we": "Mié",
+                "th": "Jue",
+                "fr": "Vie",
+                "sa": "Sáb"
+              }
+            },
+            "end_on": {
+              "label": "Finalizar el"
+            },
+            "end_after": {
+              "label": "Finalizar después de",
+              "ocurrences": "ocurrencias"
             }
           },
           "end": "Finalizar",
@@ -414,222 +906,1087 @@
           "description": "Descripción",
           "location": "Ubicación",
           "rrule": {
+            "every": "cada",
+            "years": "años",
             "year": "año",
+            "months": "meses",
             "month": "mes",
+            "weeks": "semanas",
             "week": "semana",
+            "weekdays": "días de la semana",
+            "weekday": "día de la semana",
+            "days": "días",
             "day": "día",
+            "until": "hasta",
+            "for": "durante",
+            "in": "en",
             "on": "el",
+            "on the": "el",
             "and": "y",
             "or": "o",
-            "at": "a las"
+            "at": "a las",
+            "last": "último",
+            "time": "hora",
+            "times": "veces"
+          },
+          "tentative": "Tentativo",
+          "recurrence_range": {
+            "this_event": "Solo este evento",
+            "this_and_future": "Este y todos los eventos futuros"
+          },
+          "confirm_delete": {
+            "delete": "Eliminar evento",
+            "prompt": "¿Quieres eliminar este evento?",
+            "recurring_prompt": "¿Qué eventos quieres eliminar?"
+          },
+          "confirm_update": {
+            "update": "Actualizar evento",
+            "recurring_prompt": "¿Qué eventos quieres actualizar?"
           }
         }
       },
       "attributes": {
+        "expansion_header": "Atributos",
         "names": {
-          "attribution": "Atribución"
+          "assumed_state": "Estado asumido",
+          "attribution": "Atribución",
+          "device_class": "Clase de dispositivo",
+          "entity_picture": "Imagen de la entidad",
+          "friendly_name": "Nombre amigable",
+          "icon": "Icono",
+          "supported_features": "Funciones compatibles",
+          "unit_of_measurement": "Unidad de medida"
         }
       },
       "form": {
         "validation_failed": "Error en la validación del formulario."
+      },
+      "currency-picker": {
+        "currency": "Moneda",
+        "no_match": "No se encontraron monedas para {term}",
+        "no_currencies": "No hay monedas disponibles"
+      },
+      "blueprint-picker": {
+        "select_blueprint": "Seleccionar un plan"
+      },
+      "device-class-picker": {
+        "device_class": "Clase de dispositivo",
+        "add": "Añadir clase de dispositivo",
+        "no_device_classes": "No hay clases de dispositivo disponibles",
+        "no_match": "No se encontraron clases de dispositivo para {term}"
+      },
+      "area-filter": {
+        "title": "Áreas",
+        "no_areas": "Sin áreas",
+        "area_count": "{count} {count,plural,one{área} many{áreas} other{áreas}}",
+        "all_areas": "Todas las áreas",
+        "show": "Mostrar {area}",
+        "hide": "Ocultar {area}"
+      },
+      "statistic-picker": {
+        "statistic": "Estadística",
+        "placeholder": "Selecciona una estadística",
+        "no_statistics": "No hay estadísticas disponibles",
+        "no_match": "No se han encontrado estadísticas para {term}",
+        "no_state": "Entidad sin estado",
+        "missing_entity": "¿Por qué no aparece mi entidad en la lista?",
+        "learn_more": "Más información sobre las estadísticas",
+        "unknown": "Estadística seleccionada desconocida"
+      },
+      "picture-upload": {
+        "label": "Añadir imagen",
+        "clear_picture": "Borrar imagen",
+        "current_image_alt": "Imagen actual",
+        "supported_formats": "Admite imágenes JPEG, PNG o GIF.",
+        "unsupported_format": "Formato no compatible; elige una imagen JPEG, PNG o GIF.",
+        "secondary": "Arrastra tu archivo aquí o {select_media}",
+        "select_media": "seleccionar desde los medios"
+      },
+      "grid-size-picker": {
+        "reset_default": "Restablecer tamaño predeterminado",
+        "columns": "Número de columnas",
+        "rows": "Número de filas"
+      },
+      "statistics_charts": {
+        "loading_statistics": "Cargando estadísticas…",
+        "no_statistics_found": "No se encontraron estadísticas.",
+        "statistic_types": {
+          "min": "mín.",
+          "max": "máx.",
+          "mean": "media",
+          "state": "estado",
+          "sum": "suma",
+          "change": "cambio"
+        }
+      },
+      "service-control": {
+        "required": "Este campo es obligatorio",
+        "target": "Destinos",
+        "action_data": "Datos de la acción",
+        "integration_doc": "Documentación de la integración",
+        "script_variables": "Variables del script"
+      },
+      "web-rtc-player": {
+        "not_supported": "WebRTC no es compatible con este navegador.",
+        "start_failed": "No se pudo iniciar la transmisión WebRTC: {message}",
+        "connect_failed": "No se pudo conectar la transmisión WebRTC: {message}"
+      },
+      "secure_connection_required": {
+        "microphone": "Tu navegador bloquea el micrófono porque tu conexión con Home Assistant no está protegida mediante HTTPS.",
+        "camera": "Tu navegador bloquea la cámara porque tu conexión con Home Assistant no está protegida mediante HTTPS.",
+        "push_notifications": "Tu navegador bloquea las notificaciones push porque tu conexión con Home Assistant no está protegida mediante HTTPS.",
+        "learn_more": "Usa la aplicación Home Assistant o {documentation_link} para saber cómo configurar una conexión segura.",
+        "documentation_link": "leer la documentación"
+      },
+      "climate-control": {
+        "temperature_up": "Aumentar temperatura",
+        "temperature_down": "Disminuir temperatura"
+      },
+      "yaml-editor": {
+        "syntax_error": "Error de sintaxis de YAML",
+        "error": "Error al analizar YAML: {reason}",
+        "error_location": "línea: {line}, columna: {column}",
+        "enter_fullscreen": "Entrar en pantalla completa",
+        "exit_fullscreen": "Salir de pantalla completa",
+        "find_and_replace": "Buscar y reemplazar",
+        "test_on": "Activar prueba",
+        "test_off": "Desactivar prueba"
+      },
+      "state-class-picker": {
+        "state_class": "Clase de estado",
+        "add": "Añadir clase de estado",
+        "no_state_classes": "No hay clases de estado disponibles",
+        "no_match": "No se han encontrado clases de estado para {term}"
+      },
+      "unit-of-measurement-picker": {
+        "unit_of_measurement": "Unidad de medida",
+        "no_units": "No hay unidades disponibles",
+        "no_match": "No se han encontrado unidades para {term}",
+        "custom_unit": "Usar unidad personalizada"
+      },
+      "multi-textfield": {
+        "add_item": "Añadir {item}"
+      },
+      "items-display-editor": {
+        "show": "Mostrar {label}",
+        "hide": "Ocultar {label}"
+      },
+      "form-optional-actions": {
+        "add": "Añadir interacción"
+      },
+      "combo-box": {
+        "no_match": "No se han encontrado elementos coincidentes",
+        "no_items": "No hay elementos disponibles",
+        "unknown_item": "Elemento desconocido",
+        "search_or_custom": "Buscar | Añadir elemento personalizado",
+        "add_custom_item": "Añadir elemento personalizado"
+      },
+      "navigation-picker": {
+        "add_custom_path": "Añadir ruta personalizada",
+        "related": "Relacionados",
+        "views": "Vistas",
+        "area_settings": "{area} - Configuración",
+        "other_routes": "Otras rutas"
       }
     },
     "dialogs": {
       "vacuum_segment_mapping": {
-        "area_label": "Área"
+        "title": "Asignar segmentos de aspiradora a áreas",
+        "no_segments": "No hay segmentos disponibles",
+        "area_label": "Área",
+        "description": "Configura qué áreas corresponden a cada segmento de la aspiradora",
+        "orphaned_header": "Segmentos que ya no están en la aspiradora",
+        "orphaned_description": "Estas áreas estaban asignadas a segmentos que la aspiradora ya no informa. Elimínalas para mantener la asignación actualizada.",
+        "orphaned_remove": "Eliminar asignación para {name}"
       },
       "http_pending_config": {
+        "title": "Confirmar nueva configuración del servidor HTTP",
+        "description": "Home Assistant se ha reiniciado con la nueva configuración del servidor HTTP. Confirme para conservarla o revierta para deshacer el cambio.",
+        "auto_revert": "La configuración se revertirá automáticamente en {time}.",
+        "reverted": "Home Assistant ha revertido la configuración del servidor HTTP.",
+        "changes_label": "Configuración modificada:",
         "not_set": "No establecido",
         "confirm": "Confirmar",
-        "close": "Cerrar"
+        "revert": "Revertir",
+        "close": "Cerrar",
+        "confirm_error": "No se ha podido confirmar la nueva configuración: {error}",
+        "revert_error": "No se ha podido revertir la configuración: {error}"
       },
       "quick-bar": {
+        "ask_assist": "Preguntar a Assist: {query}",
         "commands_title": "Comandos",
         "navigate_title": "Navegar",
         "commands": {
           "types": {
             "reload": "Recargar",
-            "navigation": "Navegar"
+            "navigation": "Navegar",
+            "app_settings": "Ajustes de la aplicación",
+            "home_assistant_control": "Interrumpe todas las automatizaciones y scripts en ejecución"
+          },
+          "home_assistant_control": {
+            "perform_action": "{action} Home Assistant"
+          },
+          "navigation": {
+            "energy": "Configuración de energía",
+            "hardware": "Hardware",
+            "apps": "Aplicaciones",
+            "app_store": "Tienda de aplicaciones",
+            "app_info": "Información de {app}"
           }
-        }
+        },
+        "filter_placeholder": "Buscar entidades",
+        "filter_placeholder_devices": "Buscar dispositivos",
+        "title": "Buscar Home Assistant",
+        "nothing_found": "¡Nada encontrado!"
       },
       "voice_command": {
+        "title": "Assist",
+        "did_not_hear": "Home Assistant no ha oído nada",
+        "did_not_understand": "No he entendido bien eso",
+        "found": "He encontrado lo siguiente para usted:",
+        "error": "Vaya, se ha producido un error",
+        "conversation_no_control": "Este asistente no puede controlar su hogar.",
+        "how_can_i_help": "¿En qué puedo ayudarle?",
+        "input_label": "Introduzca una solicitud",
+        "send_text": "Enviar texto",
+        "start_listening": "Empezar a escuchar",
+        "manage_assistants": "Gestionar asistentes",
+        "microphone_permission_denied": "Home Assistant no tiene permiso para usar su micrófono. Permita el acceso al micrófono en la configuración de su navegador e inténtelo de nuevo.",
+        "microphone_not_found": "No se ha encontrado ningún micrófono. Conecte un micrófono e inténtelo de nuevo.",
+        "microphone_in_use": "No se ha podido iniciar su micrófono. Es posible que esté en uso por otra aplicación.",
+        "microphone_unknown": "No se ha podido iniciar su micrófono.",
+        "error_playing_audio": "No se ha podido reproducir la respuesta",
+        "error_starting_pipeline": "No se ha podido iniciar Assist",
+        "unknown_error_load_assist": "Se ha producido un error al cargar la canalización de Assist",
+        "not_found_error_load_assist": "No se puede encontrar la canalización de Assist",
         "show_details": "Mostrar detalles"
       },
       "date-picker": {
+        "title": "Seleccionar fecha",
         "today": "Hoy",
         "clear": "Borrar"
       },
       "more_info_control": {
         "settings": "Configuración",
+        "edit": "Editar entidad",
         "details": "Detalles",
+        "entity": "Entidad",
         "state": "Estado",
         "context": "Contexto",
+        "floor": "Planta",
+        "entity_id": "ID",
+        "copy_value": "Copiar {label}: {value}",
+        "labels": "Etiquetas",
+        "toggle_yaml_mode": "Alternar modo YAML",
+        "back_to_info": "Volver a la información",
         "info": "Información",
+        "related": "Relacionado",
+        "attributes": "Atributos",
         "history": "Historial",
+        "aggregate": "Agregado cada 5 minutos",
         "logbook": "Actividad",
+        "last_changed": "Última modificación",
         "last_updated": "Última actualización",
         "show_more": "Mostrar más",
         "exit_edit_mode": "Salir del modo de edición",
         "add_to": {
-          "automations_heading": "Automatizaciones"
+          "title": "Añadir {target} a…",
+          "item": "Añadir a…",
+          "automations_heading": "Automatizaciones",
+          "scripts_heading": "Scripts",
+          "app_actions": "Acciones de la aplicación",
+          "no_actions": "No hay acciones disponibles",
+          "action_failed": "No se ha podido realizar la acción {error}",
+          "action_options": {
+            "automation_trigger": "Crear como nuevo disparador",
+            "automation_condition": "Crear como nueva condición",
+            "automation_action": "Crear como nueva acción",
+            "script_action": "Crear como nueva acción",
+            "scene": "Crear como nueva escena"
+          }
         },
         "sun": {
-          "rising": "En aumento"
+          "azimuth": "Acimut",
+          "elevation": "Elevación",
+          "rising": "En aumento",
+          "setting": "Ajuste"
         },
         "update": {
+          "release_announcement": "Leer el anuncio de la versión",
           "skip": "Omitir",
+          "clear_skipped": "Borrar omitidos",
           "install": "Instalar",
-          "update": "Actualizar"
+          "update": "Actualizar",
+          "auto_update_enabled_title": "No se puede omitir la versión",
+          "auto_update_enabled_text": "Se han habilitado las actualizaciones automáticas para este elemento; por lo tanto, no se puede omitir. Puedes instalar esta actualización ahora o esperar a que Home Assistant la realice automáticamente.",
+          "install_failed": "No se ha podido iniciar la actualización: {error}",
+          "backup_in_progress": {
+            "create_backup": "Home Assistant está creando una copia de seguridad, así que las actualizaciones están en pausa hasta que termine. Podrás actualizar cuando haya finalizado. {backups_link}",
+            "receive_backup": "Home Assistant está subiendo una copia de seguridad, así que las actualizaciones están en pausa hasta que termine. Podrás actualizar cuando haya finalizado. {backups_link}",
+            "restore_backup": "Home Assistant está restaurando una copia de seguridad, así que las actualizaciones están en pausa hasta que termine. Podrás actualizar cuando haya finalizado. {backups_link}",
+            "backups_link": "Ver copias de seguridad"
+          },
+          "create_backup": {
+            "automatic": "Copia de seguridad automática antes de la actualización",
+            "automatic_description_last": "Última copia de seguridad automática {relative_time}.",
+            "automatic_description_none": "Aún no hay copia de seguridad automática.",
+            "manual": "Crear copia de seguridad manual antes de la actualización",
+            "manual_description": "Incluye los ajustes y el historial de Home Assistant.",
+            "app": "Mantener copia de seguridad de la última versión",
+            "app_description": "Para restaurar fácilmente a la versión {version}",
+            "generic": "Crear copia de seguridad"
+          }
         },
         "vacuum": {
           "status": "Estado",
+          "commands": "Comandos del robot aspirador:",
+          "fan_speed": "Velocidad del ventilador",
           "start": "Iniciar",
           "pause": "Pausar",
           "stop": "Detener",
+          "clean_spot": "Limpiar zona puntual",
+          "locate": "Localizar",
           "return_home": "Volver al inicio",
-          "configure": "Configurar"
+          "start_pause": "Iniciar/pausar",
+          "clean_areas": "Limpiar zonas",
+          "cleaning": "Limpiando",
+          "by_area": "Por zona",
+          "start_cleaning_areas": "Iniciar limpieza",
+          "no_areas_header": "No hay zonas mapeadas",
+          "no_areas_text": "Mapea los segmentos del robot aspirador con las zonas de tu hogar para empezar a limpiar por zonas.",
+          "no_areas_text_non_admin": "Pide a un administrador que mapee los segmentos del robot aspirador con las zonas.",
+          "configure_area_mapping": "Configurar mapeo de zonas",
+          "configure": "Configurar",
+          "clean_areas_order_hint": "Es posible que tu robot aspirador no admita el orden en que se limpian las zonas.",
+          "other_areas": "Otras zonas"
         },
         "cover": {
+          "edit_mode": "Editar favoritos",
+          "reset_favorites": "Restablecer favoritos",
+          "reset_favorites_text": "¿Quieres restablecer todos los favoritos de esta persiana a los valores predeterminados?",
+          "copy_favorites": "Copiar favoritos a...",
+          "copy_favorites_helper": "Selecciona una o más persianas que reciban los favoritos copiados de esta persiana. Las persianas deben admitir los mismos controles de posición.",
           "favorite_position": {
-            "delete_confirm_action": "Eliminar"
+            "set": "Establecer posición en {value}",
+            "edit": "Establecer posición en {value}",
+            "delete": "Eliminar posición favorita {number}",
+            "delete_confirm_title": "¿Eliminar la posición favorita?",
+            "delete_confirm_text": "Esta posición favorita se eliminará de forma permanente.",
+            "delete_confirm_action": "Eliminar",
+            "add": "Añadir nueva posición favorita",
+            "edit_title": "Editar posición favorita",
+            "add_title": "Añadir posición favorita"
           },
           "favorite_tilt_position": {
-            "delete_confirm_action": "Eliminar"
+            "set": "Establecer posición de inclinación en {value}",
+            "edit": "Establecer posición de inclinación en {value}",
+            "delete": "Eliminar posición de inclinación favorita {number}",
+            "delete_confirm_title": "¿Eliminar la posición de inclinación favorita?",
+            "delete_confirm_text": "Esta posición de inclinación favorita se eliminará de forma permanente.",
+            "delete_confirm_action": "Eliminar",
+            "add": "Añadir nueva posición de inclinación favorita",
+            "edit_title": "Editar posición de inclinación favorita",
+            "add_title": "Añadir posición de inclinación favorita"
+          },
+          "switch_mode": {
+            "button": "Cambiar a modo botón",
+            "position": "Cambiar a modo posición"
           }
         },
         "light": {
+          "edit_mode": "Editar colores favoritos",
+          "reset_favorites": "Restablecer colores favoritos",
+          "reset_favorites_text": "¿Quieres restablecer todos los colores favoritos de esta luz a los valores predeterminados?",
+          "copy_favorites": "Copiar favoritos a...",
+          "copy_favorites_helper": "Selecciona una o más luces para recibir los favoritos copiados de esta luz (deben admitir los mismos modos de color).",
+          "toggle": "Alternar",
+          "color": "Color",
           "color_temp": "Temperatura",
+          "set_white": "Establecer blanco",
+          "select_effect": "Seleccionar efecto",
           "color_picker": {
+            "title": "Cambiar color",
             "mode": {
+              "color": "Color",
               "color_temp": "Temperatura"
             }
           },
           "favorite_color": {
-            "delete_confirm_action": "Eliminar"
+            "set": "Establecer color favorito {number}",
+            "edit": "Editar color favorito {number}",
+            "delete": "Eliminar color favorito {number}",
+            "delete_confirm_title": "¿Eliminar el color favorito?",
+            "delete_confirm_text": "Este color favorito se eliminará de forma permanente.",
+            "delete_confirm_action": "Eliminar",
+            "add": "Añadir nuevo color favorito",
+            "edit_title": "Editar color favorito",
+            "add_title": "Añadir color favorito"
           }
         },
         "climate": {
-          "temperature": "Temperatura"
+          "temperature": "Temperatura",
+          "humidity": "Humedad"
         },
         "lawn_mower": {
           "activity": "Actividad",
+          "commands": "Comandos del cortacésped:",
+          "start_mowing": "Iniciar corte",
           "pause": "Pausar",
-          "stop": "Detener"
+          "stop": "Detener",
+          "dock": "Volver a la base"
+        },
+        "edit_domain": {
+          "automation": "Editar automatización",
+          "script": "Editar script",
+          "scene": "Editar escena",
+          "person": "Editar persona"
+        },
+        "script": {
+          "last_action": "Última acción",
+          "last_triggered": "Última activación"
+        },
+        "updater": {
+          "title": "Instrucciones de actualización"
+        },
+        "remote": {
+          "activity": "Actividad actual"
+        },
+        "restored": {
+          "no_longer_provided": "Esta entidad ya no la proporciona la integración {integration}. Si la entidad ya no se usa, elimínala en los ajustes."
+        },
+        "person": {
+          "create_zone": "Crear zona desde la ubicación actual"
+        },
+        "zone": {
+          "graph_unit": "Personas en la zona"
+        },
+        "fan": {
+          "set_forward_direction": "Establecer dirección hacia delante",
+          "set_reverse_direction": "Establecer dirección inversa",
+          "turn_on_oscillating": "Activar oscilación",
+          "turn_off_oscillating": "Desactivar oscilación"
+        },
+        "valve": {
+          "reset_favorites_text": "¿Quieres restablecer todos los favoritos de esta válvula a los valores predeterminados?",
+          "copy_favorites_helper": "Selecciona una o más válvulas para recibir los favoritos copiados de esta válvula."
+        },
+        "camera": {
+          "download_snapshot": "Descargar instantánea",
+          "failed_to_download": "No se ha podido descargar la instantánea. Consulta los registros para obtener más información."
+        },
+        "timer": {
+          "edit_mode": "Editar preajustes",
+          "reset_favorites": "Quitar todos los preajustes",
+          "reset_favorites_text": "¿Quieres quitar todos los preajustes de este temporizador?",
+          "copy_favorites": "Copiar preajustes a...",
+          "copy_favorites_helper": "Selecciona uno o más temporizadores para recibir los preajustes copiados de este temporizador.",
+          "preset": {
+            "set": "Iniciar temporizador para {value}",
+            "edit": "Editar preajuste {value}",
+            "delete": "Eliminar preajuste {number}",
+            "delete_confirm_title": "¿Eliminar el preajuste?",
+            "delete_confirm_text": "Este preajuste se eliminará de forma permanente.",
+            "add": "Añadir nuevo preajuste",
+            "edit_title": "Editar preajuste",
+            "add_title": "Añadir preajuste",
+            "duration_error": "La duración debe ser de al menos un segundo."
+          }
         }
       },
       "entity_registry": {
         "settings": "Configuración",
+        "control": "Control",
+        "related": "Relacionado",
+        "no_unique_id": "Esta entidad ('‘{entity_id}’') no tiene un ID único; por lo tanto, sus ajustes no se pueden gestionar desde la interfaz de usuario. Consulta {faq_link} para obtener más detalles.",
+        "faq": "documentación",
         "editor": {
           "name": "Nombre",
+          "use_device_name": "Usar nombre del dispositivo",
+          "change_device_name_link": "cambiar el nombre del dispositivo",
+          "restore_name": "Restaurar nombre predeterminado",
+          "icon": "Icono",
+          "icon_error": "Los iconos deben tener el formato 'prefix:iconname', como 'mdi:home'",
+          "default_code": "Código predeterminado",
+          "default_code_error": "El código no coincide con el formato del código",
+          "calendar_color": "Color del calendario",
+          "associated_zone": "Zona asociada",
+          "entity_id": "ID de entidad",
+          "copy_entity_id": "Copiar ID de entidad",
+          "restore_entity_id": "Restaurar ID de entidad",
+          "unit_of_measurement": "Unidad de medida",
+          "precipitation_unit": "Unidad de precipitación",
+          "precision": "Precisión de visualización",
+          "precision_default": "Predeterminado ({value})",
+          "pressure_unit": "Unidad de presión barométrica",
+          "temperature_unit": "Unidad de temperatura",
+          "visibility_unit": "Unidad de visibilidad",
+          "wind_speed_unit": "Unidad de velocidad del viento",
+          "device_class": "Mostrar como",
+          "switch_as_x": "Mostrar el interruptor como",
+          "unavailable": "Esta entidad no está disponible.",
+          "entity_status": "Estado de la entidad",
+          "change_area": "Cambiar área",
           "enabled_label": "Habilitado",
           "disabled_label": "Deshabilitado",
+          "enabled_cause": "No se puede cambiar el estado. Deshabilitado por {cause}.",
+          "visible_label": "Visible",
+          "hidden_cause": "Oculto por {cause}.",
+          "device_disabled": "El dispositivo de esta entidad está deshabilitado.",
+          "entity_disabled": "Esta entidad está deshabilitada.",
           "enable_entity": "Habilitar",
+          "open_device_settings": "Abrir configuración del dispositivo",
+          "switch_as_x_confirm": "Este interruptor se ocultará y se añadirá un nuevo {domain}. Las configuraciones existentes que usan el interruptor seguirán funcionando.",
+          "switch_as_x_remove_confirm": "Se eliminará este {domain} y el interruptor original volverá a ser visible. ¡Las configuraciones existentes que usan el {domain} ya no funcionarán!",
+          "switch_as_x_change_confirm": "Se eliminará este {domain_1} y se sustituirá por un nuevo {domain_2}. ¡Las configuraciones existentes que usan el {domain_1} ya no funcionarán!",
+          "enabled_description": "Las entidades deshabilitadas no se añadirán a Home Assistant.",
+          "enabled_delay_confirm": "Las entidades habilitadas se añadirán a Home Assistant en {delay} segundos",
+          "enabled_restart_confirm": "Reinicie Home Assistant para finalizar la habilitación de las entidades",
+          "hidden_explanation": "Las entidades ocultas no se incluirán en los paneles de control rellenados automáticamente ni cuando se haga referencia a su área, dispositivo o etiqueta. Su historial sigue registrándose y todavía se puede interactuar con ellas mediante acciones.",
           "delete": "Eliminar",
           "device_classes": {
             "binary_sensor": {
+              "door": "Puerta",
+              "garage_door": "Puerta de garaje",
+              "window": "Ventana",
+              "opening": "Apertura",
+              "battery": "Batería",
+              "battery_charging": "Carga de batería",
+              "carbon_monoxide": "Monóxido de carbono",
+              "cold": "Frío",
+              "connectivity": "Conectividad",
+              "gas": "Gas",
+              "glass_break": "Rotura de cristal",
+              "heat": "Calor",
               "light": "Claro",
+              "lock": "Candado",
+              "moisture": "Humedad",
+              "motion": "Movimiento",
+              "moving": "En movimiento",
+              "occupancy": "Ocupación",
+              "plug": "Enchufe",
+              "power": "Alimentación",
+              "presence": "Presencia",
               "problem": "Problema",
               "running": "En ejecución",
+              "safety": "Seguridad",
               "smoke": "Prueba rápida",
               "sound": "Sonido",
-              "update": "Actualizar"
+              "tamper": "Manipulación",
+              "update": "Actualizar",
+              "vibration": "Vibración"
             },
             "cover": {
-              "gate": "Puerta"
+              "door": "Puerta",
+              "garage": "Puerta de garaje",
+              "gate": "Puerta",
+              "window": "Ventana",
+              "shade": "Toldo",
+              "awning": "Toldo",
+              "blind": "Persiana",
+              "curtain": "Cortina",
+              "damper": "Amortiguador",
+              "shutter": "Contraventana"
+            },
+            "switch": {
+              "outlet": "Tomacorriente"
             }
           },
-          "update": "Actualizar"
+          "confirm_delete_title": "Eliminar entidad",
+          "confirm_delete": "Eliminar \"{entity_name}\" es una acción irreversible. ¿Seguro que quiere continuar?",
+          "confirm_delete_related": "Esta entidad forma parte de {items}. Si la elimina, tendrá que actualizarlas manualmente.",
+          "update": "Actualizar",
+          "note": "Nota: Es posible que esto aún no funcione con todas las integraciones.",
+          "use_device_area": "Usar el área del dispositivo",
+          "use_device_area_confirm_title": "¿Quieres usar el área del dispositivo?",
+          "use_device_area_confirm_text": "Esta entidad está en {area}. Como no tiene nombre propio, usará en su lugar el área de su dispositivo.",
+          "use_device_area_required": "Una entidad sin nombre propio siempre usa el área de su dispositivo. Puedes {link} en la configuración del dispositivo.",
+          "change_device_settings": "Puedes {link} en la configuración del dispositivo",
+          "change_device_area_link": "cambiar el área del dispositivo",
+          "configure_state": "Opciones de {integration}",
+          "configure_state_secondary": "Configuración específica para {integration}",
+          "no_aliases": "Configurar aliases y exponer ajustes para asistentes de voz",
+          "invert": {
+            "label": "Invertir estado",
+            "descriptions": {
+              "cover": "Mostrar como abierto cuando el interruptor esté apagado",
+              "lock": "Mostrar como bloqueado cuando el interruptor esté apagado"
+            }
+          },
+          "confirm_delete_count": {
+            "automation": "{count} {count,plural,one{automatización} many{automatizaciones} other{automatizaciones}}",
+            "script": "{count} {count,plural,one{guion} many{guiones} other{guiones}}",
+            "group": "{count} {count,plural,one{grupo} many{grupos} other{grupos}}",
+            "scene": "{count} {count,plural,one{escena} many{escenas} other{escenas}}"
+          },
+          "stream": {
+            "preload_stream": "Precargar flujo de cámara",
+            "preload_stream_description": "Esto mantiene abierto el flujo de la cámara en segundo plano para que se muestre más rápido. ¡Advertencia! Esto consume muchos recursos del dispositivo.",
+            "stream_orientation": "Orientación del flujo de cámara",
+            "stream_orientation_description": "La transformación de orientación que se usará para el flujo de la cámara.\nAdvertencia: El procesamiento de la orientación del flujo se realiza en el dispositivo Home Assistant y puede afectar al rendimiento del sistema. Cuando sea posible, configura este ajuste directamente en tu cámara.",
+            "stream_orientation_1": "Sin transformación de orientación",
+            "stream_orientation_2": "Espejo",
+            "stream_orientation_3": "Girar 180",
+            "stream_orientation_4": "Voltear",
+            "stream_orientation_5": "Girar a la izquierda y voltear",
+            "stream_orientation_6": "Girar a la izquierda",
+            "stream_orientation_7": "Girar a la derecha y voltear",
+            "stream_orientation_8": "Girar a la derecha"
+          }
         }
       },
       "recreate_entity_ids": {
-        "new": "Nuevo"
+        "confirm_rename_title": "¿Seguro que quieres recrear tus ID de entidad?",
+        "confirm_rename_warning": "¡Esto no cambiará ninguna configuración (como automatizaciones, scripts, escenas o paneles) que esté usando actualmente estas entidades! Tendrás que editarlas manualmente tú mismo para usar los nuevos ID de entidad.",
+        "will_rename": "{count} {count,plural,one{ID de entidad} many{IDs de entidad} other{IDs de entidad}} se renombrará",
+        "new": "Nuevo",
+        "old": "Antiguo",
+        "cant_rename": "{count} {count,plural,one{ID de entidad} many{IDs de entidad} other{IDs de entidad}} no se pueden regenerar porque no están disponibles",
+        "wont_change": "{count} {count,plural,one{ID de entidad} many{IDs de entidad} other{IDs de entidad}} no cambiará",
+        "update_entity_error": "No se ha podido actualizar el ID de entidad de {entityId}",
+        "confirm_no_renamable_entity_ids": "No hay ID de entidad renombrables"
       },
       "label-detail": {
+        "new_label": "Nueva etiqueta",
         "name": "Nombre",
+        "icon": "Icono",
+        "color": "Color",
         "description": "Descripción"
       },
       "logbook_detail": {
+        "title": "Detalles de la actividad",
         "state": "Estado",
         "event": "Evento",
         "time": "Hora",
-        "what_happened": "Qué ha ocurrido"
+        "what_happened": "Qué ha ocurrido",
+        "no_known_cause": "No se registró ninguna causa para esta actividad.",
+        "action_used": "Acción utilizada: {name}"
       },
       "restart": {
+        "heading": "Reiniciar Home Assistant",
         "more_options": "Más opciones",
+        "backup_in_progress": "Actualmente se está creando una copia de seguridad. La acción continuará automáticamente cuando finalice el proceso de copia de seguridad.",
+        "upload_in_progress": "Actualmente se está subiendo una copia de seguridad. La acción continuará automáticamente cuando finalice el proceso de carga.",
+        "restore_in_progress": "Actualmente se está restaurando una copia de seguridad. La acción continuará automáticamente cuando finalice el proceso de restauración.",
+        "wait_for_backup": "Esperar a que termine la creación de la copia de seguridad",
+        "error_backup_state": "Se ha producido un error al obtener el estado actual de la copia de seguridad. Error: {error}",
+        "wait_for_upload": "Esperar a que termine la carga de la copia de seguridad",
+        "wait_for_restore": "Esperar a que termine la restauración de la copia de seguridad",
+        "interrupt_automations": "Las siguientes automatizaciones y scripts se están ejecutando actualmente y se interrumpirán:",
+        "no_interrupt_automations": "Ahora mismo no hay automatizaciones ni scripts en ejecución.",
         "stop": {
+          "confirm_title": "¿Detener Home Assistant?",
+          "confirm_description": "Se detendrá Home Assistant.",
           "confirm_action": "Detener"
+        },
+        "reload": {
+          "title": "Recarga rápida",
+          "description": "Carga las nuevas configuraciones YAML sin reiniciar.",
+          "reloading": "Recargando la configuración",
+          "failed": "No se ha podido recargar la configuración"
+        },
+        "restart": {
+          "title": "Reiniciar Home Assistant",
+          "description": "Interrumpe todas las automatizaciones y los scripts en ejecución.",
+          "confirm_title": "¿Reiniciar Home Assistant?",
+          "confirm_description": "Se volverán a cargar todas las integraciones.",
+          "confirm_action": "Reiniciar",
+          "confirm_action_backup": "Esperar y reiniciar",
+          "failed": "No se ha podido reiniciar Home Assistant"
+        },
+        "reboot": {
+          "title": "Reiniciar el sistema",
+          "description": "Reinicia el sistema en el que se ejecuta Home Assistant y todas las aplicaciones.",
+          "confirm_title": "¿Reiniciar el sistema?",
+          "confirm_description": "Esto reiniciará todo el sistema, incluido Home Assistant y todas las aplicaciones.",
+          "confirm_action": "Reiniciar",
+          "action_toast": "Reiniciando el sistema",
+          "confirm_action_backup": "Esperar y reiniciar",
+          "failed": "No se ha podido reiniciar el sistema"
+        },
+        "shutdown": {
+          "title": "Apagar el sistema",
+          "description": "Apaga el sistema en el que se ejecuta Home Assistant y todas las aplicaciones.",
+          "confirm_title": "¿Apagar el sistema?",
+          "confirm_description": "Esto apagará todo el sistema, incluido Home Assistant y todas las aplicaciones.",
+          "confirm_action": "Apagar",
+          "confirm_action_backup": "Esperar y apagar",
+          "action_toast": "Apagando el sistema",
+          "failed": "No se ha podido apagar el sistema"
+        },
+        "restart-safe-mode": {
+          "title": "Reiniciar Home Assistant en modo seguro",
+          "description": "Reinicia Home Assistant sin cargar integraciones personalizadas ni módulos de interfaz de comunidad.",
+          "confirm_title": "¿Reiniciar Home Assistant en modo seguro?",
+          "confirm_description": "Esto reiniciará Home Assistant sin cargar integraciones personalizadas ni módulos de interfaz de comunidad.",
+          "confirm_action": "Reiniciar",
+          "confirm_action_backup": "Esperar y reiniciar",
+          "failed": "No se ha podido reiniciar Home Assistant"
         }
       },
       "aliases": {
+        "heading": "Alias de {name}",
+        "label": "Alias",
+        "remove": "Eliminar alias",
         "save": "Guardar",
-        "update": "Actualizar"
+        "add": "Añadir alias",
+        "no_aliases": "Aún no se han añadido alias",
+        "update": "Actualizar",
+        "unknown_error": "Error desconocido"
       },
       "helper_settings": {
+        "platform_not_loaded": "La integración {platform} no está cargada. Añádela a tu configuración incluyendo 'default_config:' o '‘{platform}:''.",
+        "yaml_not_editable": "Los ajustes de esta entidad no se pueden editar desde la interfaz. Solo las entidades configuradas desde la interfaz se pueden configurar desde la interfaz.",
+        "required_error_msg": "Este campo es obligatorio",
         "generic": {
-          "name": "Nombre"
+          "name": "Nombre",
+          "icon": "Icono"
         },
         "input_boolean": {
+          "initial": "Cada vez que Home Assistant se inicia",
+          "initial_helper": "Cambiar esto no afecta al interruptor ahora mismo.",
+          "restore": "Restaurar estado anterior",
           "turn_on": "Activar",
           "turn_off": "Desactivar"
         },
         "input_datetime": {
           "date": "Fecha",
-          "time": "Hora"
+          "time": "Hora",
+          "datetime": "Fecha y hora",
+          "mode": "¿Qué quieres introducir?"
         },
         "input_text": {
           "min": "Longitud mínima",
+          "max": "Longitud máxima",
+          "mode": "Modo de visualización",
           "text": "Texto",
-          "password": "Contraseña"
+          "password": "Contraseña",
+          "pattern_label": "Patrón de expresión regular",
+          "pattern_helper": "Se usa para la validación en el cliente"
         },
         "input_select": {
           "options": "Opciones",
+          "no_options": "Aún no hay opciones.",
           "add": "Añadir"
         },
         "timer": {
-          "duration": "Duración"
+          "duration": "Duración",
+          "restore": "Restaurar el estado y el tiempo cuando Home Assistant se inicia"
         },
         "schedule": {
+          "delete": "¿Eliminar elemento?",
+          "confirm_delete": "¿Quieres eliminar este elemento?",
+          "edit_schedule_block": "Editar bloque de programación",
           "start": "Iniciar",
-          "end": "Finalizar"
+          "end": "Finalizar",
+          "data": "Datos adicionales"
+        },
+        "input_number": {
+          "min": "Valor mínimo",
+          "max": "Valor máximo",
+          "mode": "Modo de visualización",
+          "box": "Campo de entrada",
+          "slider": "Control deslizante",
+          "step": "Tamaño del paso",
+          "unit_of_measurement": "Unidad de medida"
+        },
+        "counter": {
+          "minimum": "Valor mínimo",
+          "maximum": "Valor máximo",
+          "initial": "Valor inicial",
+          "restore": "Restaurar el último valor conocido cuando Home Assistant se inicia",
+          "step": "Tamaño del paso"
         }
       },
       "options_flow": {
         "form": {
           "header": "Opciones"
+        },
+        "loading": {
+          "loading_flow": "Espere mientras se inicializan las opciones de {integration}"
+        },
+        "success": {
+          "description": "Opciones guardadas correctamente."
         }
       },
       "config_entry_system_options": {
+        "title": "Opciones del sistema para {integration}",
+        "enable_new_entities_label": "Habilitar entidades añadidas recientemente",
+        "enable_new_entities_description": "Si las entidades descubiertas recientemente para {integration} deben habilitarse automáticamente.",
+        "enable_polling_label": "Habilitar sondeo de cambios",
+        "enable_polling_description": "Si Home Assistant debe sondear automáticamente las entidades de {integration} en busca de cambios de estado.",
+        "restart_home_assistant": "Debe reiniciar Home Assistant para que sus cambios surtan efecto.",
         "update": "Actualizar"
       },
       "zha_reconfigure_device": {
+        "heading": "Reconfigurando dispositivo",
+        "configuring_alt": "Configurando",
+        "introduction": "Reconfigure un dispositivo en su red Zigbee. Utilice esta función si su dispositivo no funciona correctamente.",
+        "battery_device_warning": "Deberá despertar los dispositivos alimentados por batería antes de iniciar el proceso de reconfiguración. Consulte el manual de su dispositivo para obtener instrucciones sobre cómo despertarlo.",
+        "run_in_background": "Puede cerrar este diálogo y la reconfiguración continuará en segundo plano.",
+        "start_reconfiguration": "Iniciar reconfiguración",
+        "in_progress": "Se está reconfigurando el dispositivo. Esto puede llevar algo de tiempo.",
+        "configuration_failed": "La reconfiguración del dispositivo ha fallado. Es posible que haya información adicional en los registros.",
+        "configuration_complete": "Reconfiguración del dispositivo completada.",
         "button_show": "Mostrar detalles",
-        "button_hide": "Ocultar detalles"
+        "button_hide": "Ocultar detalles",
+        "cluster_header": "Clúster",
+        "bind_header": "Vinculación",
+        "reporting_header": "Informes",
+        "attribute": "Atributo",
+        "min_max_change": "mín/máx/cambio"
       },
       "zha_device_info": {
+        "manuf": "por {manufacturer}",
+        "no_area": "Sin área",
+        "device_signature": "Firma del dispositivo Zigbee",
+        "device_children": "Elementos secundarios del dispositivo Zigbee",
+        "quirk": "Quirk",
         "last_seen": "Última aparición",
+        "power_source": "Fuente de alimentación",
         "unknown": "Desconocido",
         "buttons": {
-          "remove": "Eliminar"
+          "add": "Añadir dispositivos mediante este dispositivo",
+          "remove": "Eliminar",
+          "manage": "Gestionar dispositivo Zigbee",
+          "reconfigure": "Reconfigurar",
+          "view_network": "Ver red"
+        },
+        "services": {
+          "reconfigure": "Reconfigurar dispositivo ZHA (curar dispositivo). Utilice esto si tiene problemas con el dispositivo. Si el dispositivo en cuestión es un dispositivo alimentado por batería, asegúrese de que esté despierto y aceptando comandos cuando utilice esta acción.",
+          "updateDeviceName": "Establecer un nombre personalizado para este dispositivo en el registro de dispositivos.",
+          "remove": "Eliminar un dispositivo de la red Zigbee.",
+          "zigbee_information": "Ver la información de Zigbee del dispositivo."
+        },
+        "confirmations": {
+          "remove_title": "Eliminar dispositivo",
+          "remove_text": "Este dispositivo se eliminará permanentemente de la red Zigbee."
+        },
+        "zha_device_card": {
+          "device_name_placeholder": "Cambiar nombre del dispositivo"
         }
       },
       "enter_code": {
+        "title": "Introduce el código",
         "input_label": "Código"
       },
       "tts-try": {
+        "header": "Prueba la síntesis de voz",
         "message": "Mensaje",
+        "message_example": "Hola. ¿En qué puedo ayudarte?",
+        "message_placeholder": "Introduce una frase para que se pronuncie.",
         "play": "Reproducir"
       },
       "update_backup": {
+        "title": "¿Crear copia de seguridad?",
+        "text": "Esto creará una copia de seguridad antes de instalar.",
         "create": "Crear"
       },
       "shortcuts": {
+        "title": "Atajos",
+        "enable_shortcuts_hint": "Para que los atajos de teclado funcionen, asegúrate de tenerlos habilitados en tu {user_profile}.",
+        "enable_shortcuts_hint_user_profile": "perfil de usuario",
         "searching": {
-          "title": "Buscando"
+          "title": "Buscando",
+          "on_any_page": "En cualquier página",
+          "on_pages_with_tables": "En páginas con tablas",
+          "search": "Búsqueda rápida",
+          "search_command": "comandos de búsqueda",
+          "search_entities": "buscar entidades",
+          "search_devices": "buscar dispositivos",
+          "search_in_table": "para buscar en tablas"
         },
         "other": {
-          "title": "Otro"
+          "title": "Otro",
+          "my_link": "obtener el enlace de Mi Home Assistant",
+          "show_shortcuts": "mostrar atajos de teclado"
+        },
+        "keys": {
+          "del": "Supr"
+        },
+        "shortcuts": {
+          "double_click": "Doble clic",
+          "click": "Haz clic",
+          "scroll_wheel": "Desplazar",
+          "drag": "Arrastrar"
+        },
+        "assist": {
+          "title": "Asistente",
+          "open_assist": "abrir el diálogo de Asistente"
+        },
+        "automation_script": {
+          "title": "Automatizaciones / Scripts",
+          "copy": "para copiar el elemento seleccionado en el portapapeles",
+          "cut": "para cortar el elemento seleccionado y colocarlo en el portapapeles",
+          "delete": "para eliminar el elemento seleccionado",
+          "paste": "para pegar YAML de automatización/script desde el portapapeles en el editor",
+          "save": "para guardar la automatización/script",
+          "undo": "para deshacer el último cambio",
+          "redo": "para rehacer el último cambio deshecho"
+        },
+        "charts": {
+          "title": "Gráficos",
+          "drag_to_zoom": "para ampliar una parte de un gráfico",
+          "scroll_to_zoom": "para acercar o alejar",
+          "double_click": "para ampliar una parte del gráfico",
+          "click_legend_solo": "en un elemento de la leyenda del gráfico para mostrar solo esa serie"
         }
+      },
+      "codemirror": {
+        "open_documentation": "Abrir documentación"
+      },
+      "safe_mode": {
+        "title": "Modo seguro",
+        "text": "Home Assistant se ejecuta en modo seguro; las integraciones personalizadas y los módulos de interfaz de comunidad no están disponibles. Reinicie Home Assistant para salir del modo seguro."
+      },
+      "matter-add-device": {
+        "add_device": "Añadir dispositivo",
+        "add_device_failed": "No se ha podido añadir el dispositivo",
+        "commissioning": {
+          "header": "Añadir dispositivo Matter",
+          "note": "Se está añadiendo el dispositivo; esto puede llevar uno o dos minutos."
+        },
+        "main": {
+          "header": "Añadir dispositivo Matter",
+          "question": "¿Tu dispositivo ya está añadido a otro controlador Matter?",
+          "answer_new": "No. Es nuevo.",
+          "answer_new_description": "Mi dispositivo es totalmente nuevo o se ha restablecido de fábrica.",
+          "answer_existing": "Sí. Ya está en uso.",
+          "answer_existing_description": "Mi dispositivo está conectado a otro controlador."
+        },
+        "new": {
+          "note": "Debes usar la aplicación Home Assistant Companion en tu móvil para añadir dispositivos Matter.",
+          "download_app": "Instálala desde Google Play Store o App Store si no la tienes. Si ya usas la aplicación para iOS, asegúrate de que tu iPhone o iPad ejecute iOS 16 o una versión posterior."
+        },
+        "existing": {
+          "question": "¿A qué controlador está conectado?",
+          "answer_google_home": "Google Home",
+          "answer_apple_home": "Apple Home",
+          "answer_generic": "Otros controladores"
+        },
+        "google_home": {
+          "header": "Compartir desde Google Home",
+          "step_1": "Busca tu dispositivo en la aplicación Google Home. Toca el icono de engranaje para abrir la configuración del dispositivo y, a continuación, toca Información del dispositivo.",
+          "step_2": "Toca {linked_matter_apps_services}.",
+          "step_3": "Toca {link_apps_services} y selecciona {home_assistant} en la lista.",
+          "linked_matter_apps_services": "Aplicaciones y servicios Matter vinculados",
+          "link_apps_services": "Vincular aplicaciones y servicios",
+          "no_home_assistant": "No encuentro Home Assistant en la lista",
+          "redirect": "Se te redirigirá a la aplicación Home Assistant. Sigue las instrucciones."
+        },
+        "google_home_fallback": {
+          "header": "Copiar código de emparejamiento",
+          "step_3": "Toca {link_apps_services} y selecciona {use_pairing_code} en la lista",
+          "use_pairing_code": "Usar código de emparejamiento",
+          "pairing_code": "Código de emparejamiento",
+          "code_instructions": "Pega el código que acabas de recibir del otro controlador."
+        },
+        "apple_home": {
+          "header": "Copiar código de configuración",
+          "step_1": "Busca tu dispositivo en Apple Home y abre {accessory_settings}.",
+          "step_2": "Desplázate hasta el final y toca {turn_on_pairing_mode}.",
+          "step_3": "Ahora verás el código de configuración.",
+          "accessory_settings": "Configuración del accesorio",
+          "turn_on_pairing_mode": "Activar el modo de emparejamiento",
+          "setup_code": "Código de configuración",
+          "code_instructions": "Pega el código que acabas de recibir del otro controlador."
+        },
+        "generic": {
+          "header": "Introduce el código de configuración",
+          "code_instructions": "Busca el modo de compartición en la aplicación de tu controlador y actívalo. Recibirás un código de configuración; introdúcelo abajo.",
+          "setup_code": "Código de configuración"
+        },
+        "device_added": {
+          "header": "Dispositivo añadido",
+          "finish": "Finalizar",
+          "skip": "Omitir y finalizar"
+        }
+      },
+      "generic": {
+        "default_confirmation_title": "¿Está seguro?"
+      },
+      "image_cropper": {
+        "crop": "Recortar",
+        "crop_image": "Imagen a recortar",
+        "use_original": "Usar original"
+      },
+      "voice-settings": {
+        "expose_header": "Exponer",
+        "aliases_header": "Aliases",
+        "aliases_description": "Los aliases son los nombres que los asistentes de voz usan para esta entidad.",
+        "aliases_description_assist": "Assist usa todos los aliases por igual.",
+        "aliases_description_alexa": "Amazon Alexa solo usa el primer alias.",
+        "aliases_description_google": "Google Assistant usa el primer alias como nombre principal y los demás como alternativas.",
+        "aliases_no_unique_id": "Los aliases no son compatibles con las entidades que no tienen un ID único. Consulta {faq_link} para obtener más detalles.",
+        "entity_name_alias_description": "Nombre predeterminado. Si está habilitado, se usa como primer alias.",
+        "ask_pin": "Solicitar PIN",
+        "manual_config": "Se gestiona en configuration.yaml",
+        "unsupported": "No compatible",
+        "view_entity": "Más información sobre la entidad"
+      },
+      "repair_flow": {
+        "form": {
+          "header": "Reparar problema"
+        },
+        "loading": {
+          "loading_flow": "Espere mientras se inicializa la reparación de {integration}"
+        },
+        "success": {
+          "description": "¡El problema está reparado!"
+        }
+      },
+      "mqtt_device_debug_info": {
+        "title": "Información de depuración de {device}",
+        "deserialize": "Intentar analizar los mensajes de MQTT como JSON",
+        "entities": "Entidades",
+        "no_entity_debug_info": "Sin información de depuración de entidad",
+        "no_trigger_debug_info": "Sin información de depuración de disparador",
+        "payload_display": "Visualización de carga útil",
+        "recent_messages": "{n,plural,one{mensaje} many{mensajes} other{mensajes}} recibidos más recientemente por {n}",
+        "recent_tx_messages": "{n,plural,one{mensaje} many{mensajes} other{mensajes}} transmitidos más recientemente por {n}",
+        "show_as_yaml": "Mostrar como YAML",
+        "triggers": "Disparadores"
+      },
+      "unsupported": {
+        "title": "Está ejecutando una instalación no compatible",
+        "description": "A continuación se muestra una lista de los problemas encontrados en su instalación; abra los enlaces para saber cómo resolverlos.",
+        "reasons": {
+          "apparmor": "AppArmor no está habilitado en el host",
+          "content_trust": "La validación de confianza de contenido está desactivada",
+          "dbus": "DBUS",
+          "docker_configuration": "Configuración de Docker",
+          "docker_version": "Versión de Docker",
+          "job_conditions": "Condiciones de tarea ignoradas",
+          "lxc": "LXC",
+          "network_manager": "Gestor de red",
+          "os": "Sistema operativo",
+          "os_agent": "Agent del SO",
+          "privileged": "El supervisor no tiene privilegios",
+          "software": "Se ha detectado software no compatible",
+          "source_mods": "Modificaciones de origen",
+          "systemd": "Systemd",
+          "systemd_resolved": "Systemd-Resolved"
+        }
+      },
+      "unhealthy": {
+        "title": "Tu instalación no está en buen estado",
+        "description": "Ejecutar una instalación en mal estado provocará problemas. A continuación se muestra una lista de los problemas encontrados en tu instalación; abre los enlaces para saber cómo resolverlos.",
+        "reasons": {
+          "docker": "El entorno Docker no funciona correctamente",
+          "oserror_bad_message": "Error del sistema operativo: mensaje incorrecto",
+          "duplicate_os_installation": "Instalación duplicada del SO Home Assistant",
+          "privileged": "El supervisor no tiene privilegios",
+          "supervisor": "El supervisor no pudo actualizarse",
+          "setup": "La configuración del supervisor ha fallado",
+          "untrusted": "Se ha detectado contenido no confiable"
+        }
+      },
+      "join_beta_channel": {
+        "title": "Únete al canal beta",
+        "backup": "Asegúrate de tener copias de seguridad de tus datos antes de activar esta función.",
+        "warning": "Las versiones beta están destinadas a probadores y usuarios pioneros, y pueden contener cambios de código inestables",
+        "release_items": "Esto incluye versiones beta para:",
+        "view_documentation": "Ver documentación",
+        "join": "Unirse"
       }
     },
     "panel": {
@@ -2022,13 +3379,50 @@
         }
       },
       "app": {
+        "error_app_not_installed": "La aplicación no está instalada. Instálala primero.",
+        "error_app_no_ingress": "Esta aplicación no admite ingress.",
+        "error_app_not_running": "La aplicación no se está ejecutando. ¿Quieres iniciarla ahora?",
+        "start_app": "Iniciar aplicación",
+        "app_starting": "La aplicación se está iniciando; puede llevar algo de tiempo...",
+        "error_starting_app": "Error al iniciar la aplicación",
+        "error_creating_session": "No se ha podido crear una sesión de ingress",
+        "error_app_not_ready": "Parece que la aplicación no está lista; puede que todavía se esté iniciando. ¿Quieres intentarlo de nuevo?",
         "retry": "Reintentar"
       },
       "home": {
         "editor": {
+          "title": "Editar página de resumen",
+          "description": "Configura las preferencias de visualización de tu página de resumen.",
+          "personalize": "Personalizar",
+          "personalize_description": "Personaliza la parte superior de tu página de resumen.",
+          "suggested_entities": "Entidades sugeridas",
+          "suggested_entities_description": "Muestra las entidades que usas con frecuencia junto a tus favoritos.",
+          "suggested_entities_disabled_description": "Tus favoritos ya llenan la sección. Quita un favorito para dejar espacio a las sugerencias.",
+          "save_failed": "No se ha podido guardar la configuración de la página de resumen",
+          "areas_hint": "Puedes reorganizar tus plantas y áreas en el orden que mejor represente tu casa en {areas_page}.",
+          "areas_page": "página de áreas",
+          "welcome_message": "Mensaje de bienvenida",
+          "welcome_message_helper": "Muestra el saludo personalizado en la parte superior de tu página de resumen.",
+          "summaries": "Resúmenes",
+          "summaries_description": "Personaliza los resúmenes de tu página de resumen.",
+          "add_custom_shortcut": "Añadir acceso directo",
+          "edit_shortcut": "Editar acceso directo",
           "shortcut": {
-            "label": "Etiqueta"
+            "path": "Ruta de navegación",
+            "label": "Etiqueta",
+            "icon": "Icono",
+            "color": "Color"
           }
+        },
+        "new_overview_dialog": {
+          "title": "Te damos la bienvenida a tu nuevo resumen",
+          "description": "El panel de resumen se ha rediseñado para ofrecerte una mejor experiencia a la hora de gestionar tu hogar inteligente.",
+          "whats_new": "Novedades",
+          "automatic_organization": "Organización automática",
+          "automatic_organization_description": "Ahora tus dispositivos se organizan automáticamente por área y planta.",
+          "favorites": "Favoritos",
+          "favorites_description": "Ancla las entidades que más usas en la parte superior para acceder a ellas rápidamente.",
+          "existing_dashboards": "Tus paneles existentes"
         }
       },
       "profile": {
@@ -3076,15 +4470,36 @@
       "sunday": "Domingo"
     },
     "login-form": {
-      "password": "Contraseña"
+      "password": "Contraseña",
+      "remember": "Recordar",
+      "log_in": "Iniciar sesión"
     },
     "notification_drawer": {
+      "click_to_configure": "Pulsa el botón para configurar {entity}",
       "empty": "Sin notificaciones",
       "title": "Notificaciones",
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "dismiss_all": "Descartar todo"
     },
     "notification_toast": {
-      "dismiss": "Descartar"
+      "action_failed": "No se ha podido realizar la acción {service}.",
+      "connection_lost": "Conexión perdida. Reconectando…",
+      "started": "¡Home Assistant ha comenzado!",
+      "starting": "Home Assistant se está iniciando. No estará disponible todo hasta que termine.",
+      "wrapping_up_startup": "Finalizando el arranque. No estará disponible todo hasta que termine.",
+      "integration_starting": "Iniciando {integration}. No estará disponible todo hasta que termine el arranque.",
+      "triggered": "Se ha activado {name}",
+      "dismiss": "Descartar",
+      "no_matching_link_found": "No se ha encontrado ningún enlace de Mi coincidente para {path}",
+      "new_version_available": "Hay una nueva versión de la interfaz web disponible. Esta página se actualizará en {seconds,plural,one{# segundo} many{# segundos} other{# segundos}}.",
+      "new_version_available_reload": "Hay una nueva versión de la interfaz web disponible. Se aplicará cuando hayas guardado o descartado los cambios.",
+      "update_now": "Actualizar ahora",
+      "theme_save_failed": "No se han podido guardar los ajustes del tema en tu perfil de usuario.",
+      "theme_preferences_unavailable": "No se han podido cargar los ajustes del tema del perfil de usuario.",
+      "onboarding_survey": {
+        "message": "¡Hola! 👋 Llevas ya un tiempo usando Home Assistant. Nos encantaría saber qué te parece. ¡Solo un minutito!",
+        "action": "Responder la encuesta"
+      }
     },
     "backup": {
       "upload_backup": "Subir copia de seguridad"
@@ -3144,6 +4559,42 @@
           "off": "Cerrar las ventanas de la zona"
         }
       }
+    },
+    "errors": {
+      "config": {
+        "visual_editor_not_supported": "Editor visual no compatible",
+        "visual_editor_not_supported_reason_type": "El editor visual no está disponible para este tipo de elemento.",
+        "edit_in_yaml_supported": "Aún puedes editar tu configuración con YAML.",
+        "configuration_error": "Error de configuración",
+        "configuration_warning": "Advertencia de configuración",
+        "configuration_error_reason": "La configuración no es válida. Consulta los registros para obtener más información.",
+        "no_type_provided": "No se ha proporcionado ningún tipo.",
+        "editor_not_supported": "El editor visual no es compatible con esta configuración",
+        "key_missing": "Falta la clave obligatoria '‘{key}’'.",
+        "key_not_expected": "La clave '‘{key}’' no se espera ni es compatible con el editor visual.",
+        "key_wrong_type": "El valor proporcionado para '‘{key}’' no es compatible con el editor visual. Se admiten ({type_correct}), pero se recibió ({type_wrong}).",
+        "no_template_editor_support": "Las plantillas no son compatibles con el editor visual",
+        "media_query_not_supported": "Esta consulta de medios no es compatible con el editor visual.",
+        "location_locations_combined": "Los nombres de zonas (ubicaciones) no se pueden combinar con target ni con match_mode."
+      },
+      "supervisor": {
+        "title": "¡No se pudo cargar el panel de Supervisor!",
+        "wait": "Si acabas de iniciar, asegúrate de haberle dado al Supervisor tiempo suficiente para arrancar.",
+        "ask": "Pide ayuda.",
+        "reboot": "Prueba a reiniciar el host.",
+        "observer": "Comprueba el observador.",
+        "system_health": "Comprueba el estado del sistema."
+      }
+    },
+    "sidebar": {
+      "external_app_configuration": "Ajustes de la aplicación",
+      "sidebar_toggle": "Alternar barra lateral",
+      "edit_sidebar": "Editar barra lateral",
+      "edit_subtitle": "Sincronizado en todos los dispositivos",
+      "migrate_to_user_data": "Esto cambiará la barra lateral en todos los dispositivos en los que hayas iniciado sesión. Para crear una barra lateral por dispositivo, deberías usar un usuario distinto para ese dispositivo.",
+      "default": "predeterminado",
+      "reset_to_defaults": "Restablecer valores predeterminados",
+      "reset_confirmation": "¿Seguro que quieres restablecer la barra lateral a su configuración predeterminada? Se restaurarán el orden y la visibilidad originales de todos los paneles."
     }
   },
   "panel": {
