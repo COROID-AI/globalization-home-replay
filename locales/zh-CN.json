@@ -1302,23 +1302,44 @@
         "light": {
           "edit_mode": "编辑收藏颜色",
           "reset_favorites": "重置收藏颜色",
+          "reset_favorites_text": "是否要将此灯具的所有收藏颜色重置为默认值？",
+          "copy_favorites": "复制收藏到...",
+          "copy_favorites_helper": "选择一个或多个灯具，以接收从此灯具复制的收藏（必须支持相同的颜色模式）。",
+          "toggle": "切换",
+          "color": "颜色",
           "color_temp": "温度",
+          "set_white": "设为白色",
+          "select_effect": "选择效果",
           "color_picker": {
+            "title": "更改颜色",
             "mode": {
+              "color": "颜色",
               "color_temp": "温度"
             }
           },
           "favorite_color": {
-            "delete_confirm_action": "删除"
+            "set": "设置收藏颜色 {number}",
+            "edit": "编辑收藏颜色 {number}",
+            "delete": "删除收藏颜色 {number}",
+            "delete_confirm_title": "删除收藏颜色？",
+            "delete_confirm_text": "此收藏颜色将被永久删除。",
+            "delete_confirm_action": "删除",
+            "add": "添加新收藏颜色",
+            "edit_title": "编辑收藏颜色",
+            "add_title": "添加收藏颜色"
           }
         },
         "climate": {
-          "temperature": "温度"
+          "temperature": "温度",
+          "humidity": "湿度"
         },
         "lawn_mower": {
           "activity": "活动记录",
+          "commands": "割草机命令：",
+          "start_mowing": "开始割草",
           "pause": "暂停",
-          "stop": "停止"
+          "stop": "停止",
+          "dock": "返回基站"
         },
         "script": {
           "last_action": "上次操作",
@@ -1338,120 +1359,476 @@
         },
         "zone": {
           "graph_unit": "区域内人员"
+        },
+        "fan": {
+          "set_forward_direction": "设置正转方向",
+          "set_reverse_direction": "设置反转方向",
+          "turn_on_oscillating": "开启摇头",
+          "turn_off_oscillating": "关闭摇头"
+        },
+        "valve": {
+          "reset_favorites_text": "是否要将此阀门的所有收藏重置为默认值？",
+          "copy_favorites_helper": "选择一个或多个阀门，以接收从此阀门复制的收藏。"
+        },
+        "camera": {
+          "download_snapshot": "下载快照",
+          "failed_to_download": "下载快照失败。请查看日志以获取更多信息。"
+        },
+        "timer": {
+          "edit_mode": "编辑预设",
+          "reset_favorites": "移除所有预设",
+          "reset_favorites_text": "是否要移除此定时器的所有预设？",
+          "copy_favorites": "复制预设到...",
+          "copy_favorites_helper": "选择一个或多个定时器，以接收从此定时器复制的预设。",
+          "preset": {
+            "set": "启动 {value} 的定时器",
+            "edit": "编辑预设 {value}",
+            "delete": "删除预设 {number}",
+            "delete_confirm_title": "删除预设？",
+            "delete_confirm_text": "此预设将被永久删除。",
+            "add": "添加新预设",
+            "edit_title": "编辑预设",
+            "add_title": "添加预设",
+            "duration_error": "持续时间至少为一秒。"
+          }
         }
       },
       "entity_registry": {
         "settings": "设置",
+        "control": "控制",
+        "related": "相关",
+        "no_unique_id": "此实体（'‘{entity_id}’'）没有唯一 ID，因此无法通过界面管理其设置。详情请参阅 {faq_link}。",
+        "faq": "文档",
         "editor": {
           "name": "名称",
+          "use_device_name": "使用设备名称",
+          "change_device_name_link": "更改设备名称",
+          "restore_name": "恢复默认名称",
+          "icon": "图标",
+          "icon_error": "图标格式应为 'prefix:iconname'，例如 'mdi:home'",
+          "default_code": "默认代码",
+          "default_code_error": "代码不符合代码格式",
+          "calendar_color": "日历颜色",
+          "associated_zone": "关联区域",
+          "entity_id": "实体 ID",
+          "copy_entity_id": "复制实体 ID",
+          "restore_entity_id": "恢复实体 ID",
+          "unit_of_measurement": "计量单位",
+          "precipitation_unit": "降水单位",
+          "precision": "显示精度",
+          "precision_default": "默认值 ({value})",
+          "pressure_unit": "气压单位",
+          "temperature_unit": "温度单位",
+          "visibility_unit": "能见度单位",
+          "wind_speed_unit": "风速单位",
+          "device_class": "显示为",
+          "switch_as_x": "将开关显示为",
+          "unavailable": "此实体不可用。",
+          "entity_status": "实体状态",
+          "change_area": "更改区域",
           "enabled_label": "已启用",
           "disabled_label": "已禁用",
+          "enabled_cause": "无法更改状态。由 {cause} 禁用。",
+          "visible_label": "可见",
+          "hidden_cause": "由 {cause} 隐藏。",
+          "device_disabled": "此实体的设备已禁用。",
+          "entity_disabled": "此实体已禁用。",
           "enable_entity": "启用",
+          "open_device_settings": "打开设备设置",
+          "switch_as_x_confirm": "此开关将被隐藏，并会添加新的 {domain}。您现有使用该开关的配置仍将继续有效。",
+          "switch_as_x_remove_confirm": "此 {domain} 将被移除，原始开关将再次可见。您现有使用该 {domain} 的配置将不再有效！",
+          "switch_as_x_change_confirm": "此 {domain_1} 将被移除，并由新的 {domain_2} 替代。您现有使用该 {domain_1} 的配置将不再有效！",
+          "enabled_description": "已禁用的实体不会添加到 Home Assistant 中。",
+          "enabled_delay_confirm": "已启用的实体将在 {delay} 秒后添加到 Home Assistant 中",
+          "enabled_restart_confirm": "重启 Home Assistant 以完成启用实体",
+          "hidden_explanation": "隐藏的实体不会包含在自动填充的仪表板中，也不会在引用其区域、设备或标签时出现。其历史记录仍会被跟踪，您仍可通过操作与它们交互。",
           "delete": "删除",
           "device_classes": {
             "binary_sensor": {
+              "door": "门",
+              "garage_door": "车库门",
+              "window": "窗",
+              "opening": "开口",
+              "battery": "电池",
+              "battery_charging": "电池充电中",
+              "carbon_monoxide": "一氧化碳",
+              "cold": "寒冷",
+              "connectivity": "连接性",
+              "gas": "燃气",
+              "glass_break": "玻璃破碎",
+              "heat": "热量",
               "light": "浅色",
+              "lock": "锁",
+              "moisture": "潮湿",
+              "motion": "移动",
+              "moving": "正在移动",
+              "occupancy": "占用状态",
+              "plug": "插头",
+              "power": "电源",
+              "presence": "存在",
               "problem": "问题",
               "running": "正在运行",
+              "safety": "安全",
               "smoke": "冒烟测试",
               "sound": "声音",
-              "update": "更新"
+              "tamper": "篡改",
+              "update": "更新",
+              "vibration": "振动"
             },
             "cover": {
-              "gate": "门控"
+              "door": "门",
+              "garage": "车库门",
+              "gate": "门控",
+              "window": "窗",
+              "shade": "遮光帘",
+              "awning": "遮阳篷",
+              "blind": "百叶窗",
+              "curtain": "窗帘",
+              "damper": "风门",
+              "shutter": "百叶窗"
+            },
+            "switch": {
+              "outlet": "插座"
             }
           },
-          "update": "更新"
+          "confirm_delete_title": "删除实体",
+          "confirm_delete": "删除“{entity_name}”是不可逆操作。您确定要继续吗？",
+          "confirm_delete_related": "此实体是 {items} 的一部分。如果删除它，您需要手动更新这些项。",
+          "update": "更新",
+          "note": "注意：此功能可能尚未适用于所有集成。",
+          "use_device_area": "使用设备区域",
+          "use_device_area_confirm_title": "使用设备的区域？",
+          "use_device_area_confirm_text": "此实体位于 {area} 中。由于它没有自己的名称，因此将改用其设备的区域。",
+          "use_device_area_required": "没有自己名称的实体始终使用其设备所在区域。您可以在设备设置中{link}。",
+          "change_device_settings": "您可以在设备设置中{link}",
+          "change_device_area_link": "更改设备区域",
+          "configure_state": "{integration} 选项",
+          "configure_state_secondary": "{integration} 的专用设置",
+          "no_aliases": "配置别名并公开语音助手的设置",
+          "invert": {
+            "label": "反转状态",
+            "descriptions": {
+              "cover": "开关关闭时显示为打开",
+              "lock": "开关关闭时显示为已锁定"
+            }
+          },
+          "confirm_delete_count": {
+            "automation": "{count} {count,plural,other{自动化}}",
+            "script": "{count} {count,plural,other{脚本}}",
+            "group": "{count} {count,plural,other{组}}",
+            "scene": "{count} {count,plural,other{场景}}"
+          },
+          "stream": {
+            "preload_stream": "预加载摄像头流",
+            "preload_stream_description": "这会在后台保持摄像头流开启，以便更快显示。警告！这会大量占用设备资源。",
+            "stream_orientation": "摄像头流方向",
+            "stream_orientation_description": "用于摄像头流的方向变换。\n警告：流方向处理在Home Assistant设备上进行，可能会影响系统性能。如有可能，请直接在摄像头上配置此设置。",
+            "stream_orientation_1": "无方向变换",
+            "stream_orientation_2": "镜像",
+            "stream_orientation_3": "旋转180度",
+            "stream_orientation_4": "翻转",
+            "stream_orientation_5": "向左旋转并翻转",
+            "stream_orientation_6": "向左旋转",
+            "stream_orientation_7": "向右旋转并翻转",
+            "stream_orientation_8": "向右旋转"
+          }
         }
       },
       "recreate_entity_ids": {
-        "new": "新建"
+        "confirm_rename_title": "您确定要重新创建实体 ID 吗？",
+        "confirm_rename_warning": "这不会更改当前使用这些实体的任何配置（例如自动化、脚本、场景、仪表板）！您必须自行手动编辑它们，才能使用新的实体 ID！",
+        "will_rename": "{count} {count,plural,other{实体 ID}} 将被重命名",
+        "new": "新建",
+        "old": "旧",
+        "cant_rename": "{count} {count,plural,other{实体 ID}} 无法重新生成，因为它们不可用",
+        "wont_change": "{count} {count,plural,other{实体 ID}} 不会改变",
+        "update_entity_error": "更新 {entityId} 的实体 ID 失败",
+        "confirm_no_renamable_entity_ids": "无可重命名的实体 ID"
       },
       "label-detail": {
+        "new_label": "新标签",
         "name": "名称",
+        "icon": "图标",
+        "color": "颜色",
         "description": "描述"
       },
       "logbook_detail": {
+        "title": "活动详情",
         "state": "状态",
         "event": "事件",
         "time": "时间",
-        "what_happened": "发生了什么"
+        "what_happened": "发生了什么",
+        "no_known_cause": "未记录此活动的原因。",
+        "action_used": "使用的操作：{name}"
       },
       "restart": {
+        "heading": "重启 Home Assistant",
         "more_options": "更多选项",
+        "backup_in_progress": "当前正在创建备份。备份过程完成后，该操作将自动继续。",
+        "upload_in_progress": "当前正在上传备份。上传过程完成后，该操作将自动继续。",
+        "restore_in_progress": "当前正在恢复备份。恢复过程完成后，该操作将自动继续。",
+        "wait_for_backup": "等待备份创建完成",
+        "error_backup_state": "获取当前备份状态时发生错误。错误：{error}",
+        "wait_for_upload": "等待备份上传完成",
+        "wait_for_restore": "等待备份恢复完成",
+        "interrupt_automations": "以下自动化和脚本当前正在运行，将被中断：",
+        "no_interrupt_automations": "当前没有正在运行的自动化或脚本。",
         "stop": {
+          "confirm_title": "要停止 Home Assistant 吗？",
+          "confirm_description": "Home Assistant 将被停止。",
           "confirm_action": "停止"
+        },
+        "reload": {
+          "title": "快速重载",
+          "description": "无需重启即可加载新的 YAML 配置。",
+          "reloading": "正在重载配置",
+          "failed": "重载配置失败"
+        },
+        "restart": {
+          "title": "重启 Home Assistant",
+          "description": "中断所有正在运行的自动化和脚本。",
+          "confirm_title": "要重启 Home Assistant 吗？",
+          "confirm_description": "所有集成都将重新加载。",
+          "confirm_action": "重启",
+          "confirm_action_backup": "等待后重启",
+          "failed": "重启 Home Assistant 失败"
+        },
+        "reboot": {
+          "title": "重启系统",
+          "description": "重启运行 Home Assistant 及所有应用的系统。",
+          "confirm_title": "要重启系统吗？",
+          "confirm_description": "这将重启完整系统，其中包括 Home Assistant 和所有应用。",
+          "confirm_action": "重启",
+          "action_toast": "正在重启系统",
+          "confirm_action_backup": "等待后重启",
+          "failed": "重启系统失败"
+        },
+        "shutdown": {
+          "title": "关闭系统",
+          "description": "关闭运行 Home Assistant 及所有应用的系统。",
+          "confirm_title": "要关闭系统吗？",
+          "confirm_description": "这将关闭完整系统，其中包括 Home Assistant 和所有应用。",
+          "confirm_action": "关闭",
+          "confirm_action_backup": "等待后关闭",
+          "action_toast": "正在关闭系统",
+          "failed": "关闭系统失败"
+        },
+        "restart-safe-mode": {
+          "title": "以安全模式重启 Home Assistant",
+          "description": "在不加载任何自定义集成和社区前端模块的情况下重启 Home Assistant。",
+          "confirm_title": "要以安全模式重启 Home Assistant 吗？",
+          "confirm_description": "这将在不加载任何自定义集成和社区前端模块的情况下重启 Home Assistant。",
+          "confirm_action": "重启",
+          "confirm_action_backup": "等待后重启",
+          "failed": "重启 Home Assistant 失败"
         }
       },
       "aliases": {
+        "heading": "{name} 别名",
         "label": "别名",
+        "remove": "移除别名",
         "save": "保存",
-        "update": "更新"
+        "add": "添加别名",
+        "no_aliases": "尚未添加任何别名",
+        "update": "更新",
+        "unknown_error": "未知错误"
       },
       "helper_settings": {
+        "platform_not_loaded": "{platform} 集成未加载。请通过添加 'default_config:' 或 '‘{platform}:'' 将其添加到配置中。",
+        "yaml_not_editable": "此实体的设置无法通过界面编辑。只有通过界面设置的实体才能通过界面配置。",
+        "required_error_msg": "此字段必填",
         "generic": {
-          "name": "名称"
+          "name": "名称",
+          "icon": "图标"
         },
         "input_boolean": {
+          "initial": "每次 Home Assistant 启动时",
+          "initial_helper": "更改此项目前不会影响切换状态。",
+          "restore": "恢复之前的状态",
           "turn_on": "启用",
           "turn_off": "关闭"
         },
         "input_datetime": {
           "date": "日期",
-          "time": "时间"
+          "time": "时间",
+          "datetime": "日期和时间",
+          "mode": "您想输入什么"
         },
         "input_text": {
           "min": "最小长度",
+          "max": "最大长度",
+          "mode": "显示模式",
           "text": "文本",
-          "password": "密码"
+          "password": "密码",
+          "pattern_label": "正则表达式模式",
+          "pattern_helper": "用于客户端验证"
         },
         "input_select": {
           "options": "选项",
+          "no_options": "尚无选项。",
           "add": "添加"
         },
         "timer": {
-          "duration": "持续时间"
+          "duration": "持续时间",
+          "restore": "Home Assistant 启动时恢复状态和时间"
         },
         "schedule": {
+          "delete": "删除项？",
+          "confirm_delete": "您要删除此项吗？",
+          "edit_schedule_block": "编辑计划块",
           "start": "启动",
-          "end": "结束"
+          "end": "结束",
+          "data": "附加数据"
+        },
+        "input_number": {
+          "min": "最小值",
+          "max": "最大值",
+          "mode": "显示模式",
+          "box": "输入框",
+          "slider": "滑块",
+          "step": "步长",
+          "unit_of_measurement": "计量单位"
+        },
+        "counter": {
+          "minimum": "最小值",
+          "maximum": "最大值",
+          "initial": "初始值",
+          "restore": "Home Assistant 启动时恢复最后已知的值",
+          "step": "步长"
         }
       },
       "options_flow": {
         "form": {
           "header": "选项"
+        },
+        "loading": {
+          "loading_flow": "正在初始化 {integration} 的选项，请稍候"
+        },
+        "success": {
+          "description": "选项已成功保存。"
         }
       },
       "config_entry_system_options": {
+        "title": "{integration} 的系统选项",
+        "enable_new_entities_label": "启用新添加的实体",
+        "enable_new_entities_description": "如果应自动启用 {integration} 的新发现实体，则选此项。",
+        "enable_polling_label": "启用轮询以检测变更",
+        "enable_polling_description": "如果 Home Assistant 应自动轮询 {integration} 实体以检测状态变化，则选此项。",
+        "restart_home_assistant": "您需要重启 Home Assistant，更改才会生效。",
         "update": "更新"
       },
       "zha_reconfigure_device": {
+        "heading": "重新配置设备",
+        "configuring_alt": "正在配置",
+        "introduction": "在您的 Zigbee 网络上重新配置设备。如果设备运行不正常，请使用此功能。",
+        "battery_device_warning": "开始重新配置过程前，您需要唤醒电池供电的设备。有关如何唤醒设备的说明，请参阅设备手册。",
+        "run_in_background": "您可以关闭此对话框，重新配置仍会在后台继续。",
+        "start_reconfiguration": "开始重新配置",
+        "in_progress": "设备正在重新配置中。这可能需要一些时间。",
+        "configuration_failed": "设备重新配置失败。日志中可能包含更多信息。",
+        "configuration_complete": "设备重新配置完成。",
         "button_show": "显示详情",
-        "button_hide": "隐藏详情"
+        "button_hide": "隐藏详情",
+        "cluster_header": "集群",
+        "bind_header": "绑定",
+        "reporting_header": "报告",
+        "attribute": "属性",
+        "min_max_change": "最小值/最大值/变化量"
       },
       "zha_device_info": {
+        "manuf": "由 {manufacturer} 提供",
+        "no_area": "无区域",
+        "device_signature": "Zigbee 设备签名",
+        "device_children": "Zigbee 设备子项",
+        "quirk": "怪癖",
         "last_seen": "最后发现时间",
+        "power_source": "电源",
         "unknown": "未知",
         "buttons": {
-          "remove": "删除"
+          "add": "通过此设备添加设备",
+          "remove": "删除",
+          "manage": "管理 Zigbee 设备",
+          "reconfigure": "重新配置",
+          "view_network": "查看网络"
+        },
+        "services": {
+          "reconfigure": "重新配置 ZHA 设备（修复设备）。如果设备出现问题，请使用此操作。如果所涉设备为电池供电设备，请在使用此操作时确保设备处于唤醒状态并接受命令。",
+          "updateDeviceName": "在设备注册表中为此设备设置自定义名称。",
+          "remove": "从 Zigbee 网络中移除设备。",
+          "zigbee_information": "查看该设备的 Zigbee 信息。"
+        },
+        "confirmations": {
+          "remove_title": "移除设备",
+          "remove_text": "此设备将从 Zigbee 网络中永久移除。"
+        },
+        "zha_device_card": {
+          "device_name_placeholder": "更改设备名称"
         }
       },
       "enter_code": {
+        "title": "输入代码",
         "input_label": "验证码"
       },
       "tts-try": {
+        "header": "试用文本转语音",
         "message": "消息",
+        "message_example": "您好。有什么可以帮您的？",
+        "message_placeholder": "输入要朗读的句子。",
         "play": "播放"
       },
       "update_backup": {
+        "title": "创建备份？",
+        "text": "安装前将创建备份。",
         "create": "创建"
       },
       "shortcuts": {
+        "title": "快捷键",
+        "enable_shortcuts_hint": "要让键盘快捷键生效，请确保在您的 {user_profile} 中已启用快捷键。",
+        "enable_shortcuts_hint_user_profile": "用户配置文件",
         "searching": {
-          "title": "搜索"
+          "title": "搜索",
+          "on_any_page": "任意页面",
+          "on_pages_with_tables": "含表格的页面",
+          "search": "快速搜索",
+          "search_command": "搜索命令",
+          "search_entities": "搜索实体",
+          "search_devices": "搜索设备",
+          "search_in_table": "用于在表格中搜索"
         },
         "other": {
-          "title": "其他"
+          "title": "其他",
+          "my_link": "获取我的 Home Assistant 链接",
+          "show_shortcuts": "显示键盘快捷键"
+        },
+        "keys": {
+          "del": "Del"
+        },
+        "shortcuts": {
+          "double_click": "双击",
+          "click": "单击",
+          "scroll_wheel": "滚动",
+          "drag": "拖动"
+        },
+        "assist": {
+          "title": "助手",
+          "open_assist": "打开助手对话框"
+        },
+        "automation_script": {
+          "title": "自动化 / 脚本",
+          "copy": "将所选项复制到剪贴板",
+          "cut": "剪切所选项并放入剪贴板",
+          "delete": "删除所选项",
+          "paste": "从剪贴板将自动化/脚本 YAML 粘贴到编辑器",
+          "save": "保存自动化/脚本",
+          "undo": "撤销上次更改",
+          "redo": "重做上次撤销的更改"
+        },
+        "charts": {
+          "title": "图表",
+          "drag_to_zoom": "拖拽以放大图表的一部分",
+          "scroll_to_zoom": "缩放",
+          "double_click": "双击以放大图表的一部分",
+          "click_legend_solo": "在图表图例项上单击，仅显示该系列"
         }
       },
       "codemirror": {
@@ -1461,6 +1838,69 @@
         "title": "安全模式",
         "text": "Home Assistant 正在安全模式下运行，自定义集成和社区前端模块不可用。重启 Home Assistant 即可退出安全模式。"
       },
+      "matter-add-device": {
+        "add_device": "添加设备",
+        "add_device_failed": "添加设备失败",
+        "commissioning": {
+          "header": "添加 Matter 设备",
+          "note": "正在添加设备，这可能需要一两分钟。"
+        },
+        "main": {
+          "header": "添加 Matter 设备",
+          "question": "您的设备是否已添加到另一个 Matter 控制器？",
+          "answer_new": "否。是新设备。",
+          "answer_new_description": "我的设备是全新的或已恢复出厂设置。",
+          "answer_existing": "是。已在使用中。",
+          "answer_existing_description": "我的设备已连接到另一个控制器。"
+        },
+        "new": {
+          "note": "您需要在手机上使用 Home Assistant 配套应用来添加 Matter 设备。",
+          "download_app": "如果尚未安装，请从 Google Play 商店或 App Store 安装。如果您已在使用 iOS 应用，请确保您的 iPhone 或 iPad 运行的是 iOS 16 或更高版本。"
+        },
+        "existing": {
+          "question": "该设备连接到哪个控制器？",
+          "answer_google_home": "Google Home",
+          "answer_apple_home": "Apple Home",
+          "answer_generic": "其他控制器"
+        },
+        "google_home": {
+          "header": "从 Google Home 共享",
+          "step_1": "在 Google Home 应用中找到您的设备。点击齿轮图标打开设备设置，然后点击设备信息。",
+          "step_2": "点击 {linked_matter_apps_services}。",
+          "step_3": "点击 {link_apps_services}，然后从列表中选择 {home_assistant}。",
+          "linked_matter_apps_services": "关联的 Matter 应用和服务",
+          "link_apps_services": "关联应用和服务",
+          "no_home_assistant": "我在列表中找不到 Home Assistant",
+          "redirect": "您将被重定向到 Home Assistant 应用。请按照说明操作。"
+        },
+        "google_home_fallback": {
+          "header": "复制配对码",
+          "step_3": "点击 {link_apps_services}，然后从列表中选择 {use_pairing_code}",
+          "use_pairing_code": "使用配对码",
+          "pairing_code": "配对码",
+          "code_instructions": "粘贴您刚从另一个控制器收到的代码。"
+        },
+        "apple_home": {
+          "header": "复制设置码",
+          "step_1": "在 Apple Home 中找到您的设备并打开 {accessory_settings}。",
+          "step_2": "滚动到底部，然后点击 {turn_on_pairing_mode}。",
+          "step_3": "现在您可以看到设置码了。",
+          "accessory_settings": "配件设置",
+          "turn_on_pairing_mode": "开启配对模式",
+          "setup_code": "设置码",
+          "code_instructions": "在控制器的应用中查找共享模式并激活它。您将获得一个设置码，请在下方输入该码。"
+        },
+        "generic": {
+          "header": "输入设置码",
+          "code_instructions": "在控制器的应用中搜索共享模式并激活它。您将获得一个设置码，请在下方输入该码。",
+          "setup_code": "设置码"
+        },
+        "device_added": {
+          "header": "设备已添加",
+          "finish": "完成",
+          "skip": "跳过并完成"
+        }
+      },
       "generic": {
         "default_confirmation_title": "您确定吗？"
       },
@@ -1468,129 +1908,662 @@
         "crop": "裁剪",
         "crop_image": "要裁剪的图片",
         "use_original": "使用原图"
+      },
+      "voice-settings": {
+        "expose_header": "公开",
+        "aliases_header": "别名",
+        "aliases_description": "别名是语音助手用于此实体的名称。",
+        "aliases_description_assist": "Assist 同等使用所有别名。",
+        "aliases_description_alexa": "Amazon Alexa 仅使用第一个别名。",
+        "aliases_description_google": "Google Assistant 将第一个别名用作主名称，其余别名用作备选名称。",
+        "aliases_no_unique_id": "没有唯一 ID 的实体不支持别名。详情请参阅 {faq_link}。",
+        "entity_name_alias_description": "默认名称。启用后，该名称将用作第一个别名。",
+        "ask_pin": "要求输入 PIN",
+        "manual_config": "在 configuration.yaml 中管理",
+        "unsupported": "不支持",
+        "view_entity": "关于实体的更多信息"
+      },
+      "repair_flow": {
+        "form": {
+          "header": "修复问题"
+        },
+        "loading": {
+          "loading_flow": "正在初始化 {integration} 的修复操作，请稍候"
+        },
+        "success": {
+          "description": "问题已修复！"
+        }
+      },
+      "mqtt_device_debug_info": {
+        "title": "{device} 调试信息",
+        "deserialize": "尝试将 MQTT 消息解析为 JSON",
+        "entities": "实体",
+        "no_entity_debug_info": "无实体调试信息",
+        "no_trigger_debug_info": "无触发器调试信息",
+        "payload_display": "负载显示",
+        "recent_messages": "{n} 最近接收到的 {n,plural,other{消息}}",
+        "recent_tx_messages": "{n} 最近传输的 {n,plural,other{消息}}",
+        "show_as_yaml": "以 YAML 格式显示",
+        "triggers": "触发器"
+      },
+      "unsupported": {
+        "title": "您正在运行不受支持的安装",
+        "description": "以下是您安装中发现的问题列表，请打开链接了解如何解决这些问题。",
+        "reasons": {
+          "apparmor": "主机上未启用 AppArmor",
+          "content_trust": "内容信任验证已禁用",
+          "dbus": "DBUS",
+          "docker_configuration": "Docker 配置",
+          "docker_version": "Docker 版本",
+          "job_conditions": "忽略的作业条件",
+          "lxc": "LXC",
+          "network_manager": "网络管理器",
+          "os": "操作系统",
+          "os_agent": "OS Agent",
+          "privileged": "Supervisor 未获得特权",
+          "software": "检测到不受支持的软件",
+          "source_mods": "源代码修改",
+          "systemd": "Systemd",
+          "systemd_resolved": "Systemd-Resolved"
+        }
+      },
+      "unhealthy": {
+        "title": "您的安装状态异常",
+        "description": "运行状态异常的安装会导致问题。以下是您安装中发现的问题列表，点击链接了解如何解决这些问题。",
+        "reasons": {
+          "docker": "Docker 环境运行不正常",
+          "oserror_bad_message": "操作系统错误：消息无效",
+          "duplicate_os_installation": "重复的 Home Assistant 操作系统安装",
+          "privileged": "Supervisor 未获得特权",
+          "supervisor": "Supervisor 无法更新",
+          "setup": "Supervisor 设置失败",
+          "untrusted": "检测到不受信任的内容"
+        }
+      },
+      "join_beta_channel": {
+        "title": "加入测试版通道",
+        "backup": "激活此功能前，请确保已备份数据。",
+        "warning": "测试版发布面向测试人员和早期采用者，可能包含不稳定的代码变更",
+        "release_items": "这包括以下内容的测试版发布：",
+        "view_documentation": "查看文档",
+        "join": "加入"
       }
     },
     "panel": {
       "config": {
         "generic": {
           "headers": {
+            "entity_id": "实体 ID",
+            "domain": "域",
             "area": "地区",
+            "floor": "楼层",
             "category": "类别",
             "assistants": "助手",
+            "editable": "可编辑",
             "modified_at": "已修改",
             "created_at": "创建时间",
             "actions": "操作"
           }
         },
+        "header": "配置 Home Assistant",
         "category": {
           "caption": "类别",
           "editor": {
-            "name": "名称"
+            "edit": "编辑类别",
+            "delete": "删除类别",
+            "add": "添加类别",
+            "create": "创建类别",
+            "name": "名称",
+            "icon": "图标",
+            "unknown_error": "保存类别时发生未知错误",
+            "confirm_delete": "删除类别？",
+            "confirm_delete_text": "这将删除该类别，并取消当前分配给它的所有项目的分配。"
           },
           "filter": {
             "show_all": "显示全部"
+          },
+          "assign": {
+            "edit": "编辑类别",
+            "assign": "分配类别",
+            "unknown_error": "分配类别时发生未知错误"
           }
         },
         "backup": {
+          "caption": "备份",
+          "create": {
+            "title": "创建备份",
+            "description": "创建当前配置目录的备份，这需要一些时间。",
+            "confirm": "创建"
+          },
+          "remove": {
+            "title": "移除备份",
+            "description": "您确定要移除名称为 {name} 的备份吗？"
+          },
+          "description": "上次备份 {relative_time}",
+          "description_no_backup": "管理备份并将 Home Assistant 恢复到之前的状态",
+          "create_backup": "创建备份",
+          "creating_backup": "正在创建备份",
+          "download_backup": "下载备份",
+          "remove_backup": "删除备份",
+          "name": "备份名称",
           "path": "路径",
           "size": "大小",
+          "no_backups": "您目前还没有任何备份。",
           "backup_type": "类型",
+          "settings": {
+            "header": "自动备份",
+            "menu": {
+              "change_default_location": "更改默认操作位置"
+            },
+            "schedule": {
+              "title": "备份周期",
+              "description": "让 Home Assistant 通过创建定时备份来管理您的备份，该备份还会删除较旧的备份。",
+              "error_load": "加载 Supervisor 更新配置时出错：{error}",
+              "error_save": "保存 Supervisor 更新配置时出错：{error}"
+            },
+            "data": {
+              "title": "备份数据"
+            },
+            "locations": {
+              "title": "位置",
+              "description": "创建此默认备份时，您的备份将存储在这些位置。您可以将所有位置用于自定义备份。",
+              "no_location": "未选择位置",
+              "no_location_description": "创建备份必须至少选择一个位置。",
+              "more_locations": "探索更多位置",
+              "manage_network_storage": "管理存储",
+              "ha_cloud_backup": "{home_assistant_cloud} 备份",
+              "ha_cloud_description": "在异地存储加密备份。如果您的本地备份无法访问，这非常理想。云端存储一个最大大小为 5 GB 的备份，较旧的备份会自动删除。"
+            },
+            "encryption_key": {
+              "title": "加密密钥",
+              "description": "请将此加密密钥妥善保管，因为您需要它来访问并恢复备份。将其作为应急工具包文件下载，并存放在安全的地方。加密可确保您的备份私密且安全。"
+            },
+            "app_update_backup": {
+              "title": "应用更新备份",
+              "description": "创建应用及其数据的备份。这样您就可以保留应用的前一版本，以便在需要时随时回滚到该版本。",
+              "local_only": "此备份仅保存在本系统中。",
+              "retention_description": "防止您的系统因旧版本而占满空间。",
+              "error_load": "加载 Supervisor 更新配置时出错：{error}",
+              "error_save": "保存 Supervisor 更新配置时出错：{error}"
+            }
+          },
+          "locations": "位置",
           "details": {
+            "header": "备份",
+            "not_found": "未找到",
+            "not_found_description": "匹配 '‘{backupId}’' 的备份未找到",
+            "error": "无法获取备份详情",
             "summary": {
+              "title": "备份",
               "size": "大小",
-              "created": "创建时间"
+              "created": "创建时间",
+              "error": {
+                "title": "此备份未成功创建。部分数据缺失。",
+                "failed_locations": "失败的位置",
+                "failed_apps": "失败的应用",
+                "failed_folders": "失败的文件夹"
+              }
             },
             "restore": {
+              "title": "选择要恢复的内容",
               "action": "恢复"
+            },
+            "locations": {
+              "title": "位置",
+              "backup_failed": "备份失败",
+              "encryption_turned_off": "加密已关闭",
+              "download": "从此位置下载",
+              "unencrypted": "未加密",
+              "encrypted": "已加密"
             }
           },
           "created": "创建时间",
           "type": {
             "manual": "手动",
-            "automatic": "自动"
+            "automatic": "自动",
+            "app_update": "应用更新"
           },
           "dialogs": {
             "change_encryption_key": {
               "actions": {
+                "change": "更改加密密钥",
                 "done": "已完成"
+              },
+              "current": {
+                "title": "保存当前加密密钥",
+                "description": "在此新加密密钥发布之前创建的备份将继续使用旧密钥。请务必将旧密钥与新密钥一同保存，以确保能够访问所有备份。"
+              },
+              "new": {
+                "title": "新加密密钥",
+                "description": "所有后续备份都将使用新加密密钥。加密可保障您的备份隐私与安全。"
+              },
+              "done": {
+                "title": "加密密钥已更改"
               }
             },
             "download": {
+              "decryption_unsupported_title": "不支持解密",
+              "decryption_unsupported": "此备份不支持解密。下载的备份将保持加密状态，无法打开。要恢复该备份，您需要加密密钥。",
+              "error_check_title": "检查备份时出错",
+              "error_check_description": "检查备份时发生错误，请重试。错误消息：{error}",
+              "title": "下载备份",
+              "description": "此备份使用的加密密钥与当前密钥不同，请输入此备份的加密密钥。",
+              "download_backup_encrypted": "您仍可以 {download_it_encrypted}。要恢复该备份，您需要加密密钥。",
+              "download_it_encrypted": "下载加密后的备份",
+              "encryption_key": "加密密钥",
+              "incorrect_encryption_key": "加密密钥不正确",
+              "decryption_not_supported": "不支持解密",
               "download": "下载"
             },
             "generate": {
               "sync": {
+                "title": "同步",
+                "name": "备份名称",
+                "locations": "位置",
+                "locations_description": "您希望自动备份到哪些位置。",
                 "locations_options": {
+                  "all": "全部（{count}）",
                   "custom": "自定义"
+                },
+                "ha_cloud_alert": {
+                  "title": "Home Assistant Cloud 无法同步",
+                  "description": "添加 Home Assistant 设置数据，以便将此备份同步到 Home Assistant Cloud。"
                 }
+              },
+              "data": {
+                "title": "备份数据"
+              },
+              "actions": {
+                "create": "创建备份"
               }
             },
             "restore": {
+              "title": "恢复备份",
+              "restore_failed": "备份恢复失败",
               "actions": {
                 "restore": "恢复"
+              },
+              "confirm": {
+                "description": "将恢复您的备份，所有当前数据都将被覆盖。根据备份大小，这可能需要一段时间。"
+              },
+              "encryption": {
+                "different_key": "备份已加密。请提供加密密钥以解密备份。",
+                "incorrect_key": "提供的加密密钥不正确，请重试。",
+                "description": "该备份使用的加密密钥与此系统上存储的密钥不同。请输入此备份的加密密钥。",
+                "warning": "恢复此备份后，所有新备份都将使用与恢复此备份时相同的密钥进行加密。",
+                "input_label": "加密密钥"
+              },
+              "progress": {
+                "restarting": "正在重启 Home Assistant",
+                "restoring": "正在恢复备份"
               }
             },
             "onboarding": {
               "setup": {
+                "title": "设置自动备份",
                 "recommended_heading": "推荐",
-                "custom_heading": "自定义"
+                "recommended_description": "每天备份全部内容，保留三天内的备份",
+                "custom_heading": "自定义",
+                "custom_description": "选择备份的时间、位置和内容"
+              },
+              "save_and_create": "保存并创建备份",
+              "key": {
+                "title": "加密密钥",
+                "description": "您的所有备份均已加密，以保障数据隐私与安全。建议将此密钥保存在安全之处。因为只有使用此加密密钥才能恢复您的数据。"
+              },
+              "schedule": {
+                "title": "自动备份",
+                "description": "让 Home Assistant 负责您的备份，通过创建计划备份来处理备份事宜，同时删除较旧的备份。"
+              },
+              "data": {
+                "title": "备份数据",
+                "description": "选择要包含在备份中的数据。您以后随时可以更改此项。"
+              },
+              "locations": {
+                "title": "位置",
+                "description": "执行自动备份时，Home Assistant 将上传到这些位置。所有位置都可用于手动备份。"
               }
+            },
+            "local_backup_location": {
+              "title": "更改默认本地备份位置",
+              "description": "更改您的 Home Assistant 实例上存储本地备份的默认位置。",
+              "note": "例如，当您在自动化中使用 Supervisor 操作来创建备份时，将使用此位置。",
+              "options": {
+                "default_backup_mount": {
+                  "name": "默认位置"
+                }
+              }
+            },
+            "delete_selected": {
+              "title": "删除选中的备份",
+              "text": "这些备份将被永久删除。",
+              "failed": "删除选中的备份失败"
+            },
+            "delete": {
+              "title": "删除备份",
+              "text": "此备份将被永久删除。",
+              "failed": "删除备份失败"
+            },
+            "upload": {
+              "title": "上传备份",
+              "action": "上传备份",
+              "input_label": "选择备份文件",
+              "supports_tar": "支持 .tar 文件",
+              "unsupported": {
+                "title": "不支持的文件格式",
+                "text": "请选择 Home Assistant 备份文件（.tar）"
+              }
+            },
+            "new": {
+              "title": "立即备份",
+              "options": "备份选项",
+              "automatic": {
+                "title": "自动备份",
+                "description": "使用您已配置的数据和位置来创建备份。"
+              },
+              "manual": {
+                "title": "手动备份",
+                "description": "为手动备份选择数据和位置。"
+              }
+            },
+            "set_encryption_key": {
+              "key": {
+                "title": "设置加密密钥",
+                "description": "您的所有备份均已加密，以保障数据隐私与安全。建议将此密钥保存在安全之处。因为只有使用备份加密密钥才能恢复您的数据。"
+              },
+              "done": {
+                "title": "加密密钥已设置"
+              },
+              "actions": {
+                "set": "设置加密密钥"
+              }
+            },
+            "show_encryption_key": {
+              "title": "加密密钥",
+              "description": "请确保将加密密钥保存在安全之处，以便始终能够访问您的备份。"
             }
           },
           "data": {
+            "ha_settings": "Home Assistant 设置",
+            "ha_settings_description": "恢复系统所需的最低限度内容。",
+            "ha_settings_included_description": "恢复系统所需的最低限度内容。它始终包含在自动备份数据中。",
             "history": "历史记录",
+            "history_description": "传感器的历史数据，包括能源仪表板。",
+            "media": "媒体",
+            "media_description": "例如，摄像头录像。",
+            "share_folder": "共享文件夹",
+            "share_folder_desc": "应用常用来存放自定义配置或旧配置的文件夹。",
+            "local_apps": "本地应用文件夹",
+            "local_apps_description": "包含本地应用数据的文件夹。",
+            "apps": "应用",
+            "apps_description": "选择要包含的应用。",
             "apps_all": "全部",
             "apps_none": "无",
-            "apps_custom": "自定义"
+            "apps_custom": "自定义",
+            "estimated_size": "预估备份大小",
+            "estimated_size_disclaimer": "这是基于存储使用情况和压缩得出的近似值。实际备份大小会有所不同。",
+            "estimated_size_disclaimer_apps_custom": "此估算包含所有应用，而非单个应用的大小。",
+            "estimated_size_loading": "正在加载大小估算值..."
           },
           "data_picker": {
-            "settings": "设置"
+            "settings": "设置",
+            "settings_and_history": "设置和历史记录",
+            "media": "媒体",
+            "share_folder": "共享文件夹",
+            "local_apps": "本地应用文件夹",
+            "apps": "应用",
+            "ssl": "SSL 证书"
           },
           "schedule": {
             "schedule": "日程",
+            "backup_every": "每",
+            "custom_schedule": "自定义计划",
             "time": "时间",
+            "custom_time": "自定义时间",
+            "custom_time_label": "备份时间：",
+            "custom_time_description": "最佳时间是 Home Assistant 完成数据库清理之后。该操作在 {time} 进行。",
+            "schedule_description": "您希望创建备份的频率。",
+            "schedule_time_description": "备份创建开始的时间。默认情况下，Home Assistant 会在 {time_range_start} 与 {time_range_end} 之间选择最佳时间。",
+            "tip": "您可以使用 {backup_create} 操作创建自己的自定义备份自动化任务",
             "schedule_options": {
               "never": "从未",
-              "daily": "每天"
+              "daily": "每天",
+              "custom_days": "自定义天数"
             },
             "time_options": {
+              "default": "系统最优",
               "custom": "自定义"
             },
             "retention": "保留规则",
+            "custom_retention": "自定义保留策略",
+            "custom_retention_label": "仅保留",
+            "retention_description": "基于最大备份数量或应保留的天数。",
             "retention_presets": {
+              "global": "使用全局设置",
+              "copies_3": "3 个备份",
+              "forever": "永久",
               "custom": "自定义"
+            },
+            "retention_units": {
+              "copies": "备份",
+              "days": "天"
+            },
+            "update_preference": {
+              "label": "更新时的备份偏好",
+              "supporting_text": "每次都可以调整此项",
+              "skip_backups": "跳过备份",
+              "backup_before_update": "更新前备份"
             }
           },
           "emergency_kit_file": {
-            "url": "URL:"
+            "title": "Home Assistant 备份应急套件",
+            "description": "此应急套件包含您的备份加密密钥。需要此密钥才能恢复您的 Home Assistant 备份。",
+            "date": "日期：",
+            "instance": "实例：",
+            "url": "URL:",
+            "encryption_key": "加密密钥：",
+            "more_info": "欲了解更多信息，请访问 {link}"
           },
           "encryption_key": {
+            "download_emergency_kit": "下载应急套件",
+            "download_emergency_kit_description": "建议将此加密密钥保存在安全位置。",
             "download_emergency_kit_action": "下载",
+            "download_old_emergency_kit": "下载旧应急套件",
+            "show_encryption_key": "显示我的加密密钥",
+            "show_encryption_key_description": "请对您的加密密钥保密。",
             "show_encryption_key_action": "显示",
-            "change_encryption_key_action": "更改"
+            "change_encryption_key": "更改加密密钥",
+            "change_encryption_key_description": "所有后续备份都将使用此加密密钥。",
+            "change_encryption_key_action": "更改",
+            "set_encryption_key": "设置加密密钥",
+            "set_encryption_key_description": "为您的备份设置加密密钥。",
+            "set_encryption_key_action": "设置"
           },
           "overview": {
+            "header": "备份",
+            "agent_error": "位置 {name} 出错",
+            "create_backup_failed": "备份创建失败",
+            "new_backup": "立即备份",
             "progress": {
               "agent_status": {
-                "uploading": "正在上传..."
+                "uploading": "正在上传...",
+                "uploaded": "已上传"
+              },
+              "heading": {
+                "create_backup": "正在创建备份",
+                "restore_backup": "正在恢复备份",
+                "receive_backup": "正在接收备份"
+              },
+              "description": {
+                "create_backup": {
+                  "app_repositories": "正在备份应用仓库",
+                  "apps": "正在备份应用",
+                  "await_app_restarts": "等待应用重启",
+                  "docker_config": "正在备份 Docker 配置",
+                  "finishing_file": "正在完成备份文件",
+                  "folders": "正在备份文件夹",
+                  "home_assistant": "正在备份 Home Assistant",
+                  "upload_to_agents": "正在上传到位置",
+                  "cleaning_up": "正在清理"
+                },
+                "restore_backup": {
+                  "app_repositories": "正在恢复应用仓库",
+                  "apps": "正在恢复应用",
+                  "await_app_restarts": "等待应用重启",
+                  "await_home_assistant_restart": "等待 Home Assistant 重启",
+                  "check_home_assistant": "正在检查 Home Assistant",
+                  "docker_config": "正在恢复 Docker 配置",
+                  "download_from_agent": "正在从位置下载",
+                  "folders": "正在恢复文件夹",
+                  "home_assistant": "正在恢复 Home Assistant",
+                  "remove_delta_apps": "正在移除增量应用"
+                },
+                "receive_backup": {
+                  "receive_file": "正在接收文件",
+                  "upload_to_agents": "正在上传到位置"
+                }
+              },
+              "segments": {
+                "home_assistant": "Home Assistant",
+                "apps": "应用",
+                "media": "媒体",
+                "upload": "正在上传备份",
+                "cleaning_up": "正在清理"
               }
             },
             "settings": {
+              "title": "自动备份",
+              "configure": "配置备份设置",
+              "schedule": "自动备份计划与保留策略",
+              "schedule_copies_all": "并保留所有备份",
+              "schedule_copies_backups": "并保留 {count} {count,plural,other{备份}}",
+              "schedule_copies_days": "并保留 {count} {count,plural,other{天}}",
               "schedule_daily": "每日于 {time} 执行",
+              "schedule_days": "每 {days} 在 {time}",
               "schedule_weekdays": "每周工作日于 {time} 执行。",
               "schedule_optimized_weekdays": "每个工作日",
-              "schedule_optimized_daily": "每天"
+              "schedule_weekend": "每个周末在 {time}",
+              "schedule_optimized_weekend": "每个周末",
+              "schedule_optimized_daily": "每天",
+              "schedule_optimized_days": "每 {days}",
+              "schedule_never": "未安排自动备份",
+              "data": "Home Assistant 包含的数据",
+              "data_settings_history": "设置与历史记录",
+              "data_settings_only": "仅设置",
+              "apps": "包含的应用",
+              "apps_all": "所有应用",
+              "apps_many": "{count} {count,plural,other{应用}}",
+              "apps_none": "无应用",
+              "locations": "备份存储位置",
+              "locations_one": "存储于 {name}",
+              "locations_many": "存储于 {count} 异地 {count,plural,other{位置}}",
+              "locations_local_only": "仅本地备份",
+              "locations_none": "未配置位置",
+              "system_optimal_time": "系统最佳时间",
+              "short_weekdays": {
+                "mon": "周一",
+                "tue": "周二",
+                "wed": "周三",
+                "thu": "周四",
+                "fri": "周五",
+                "sat": "周六",
+                "sun": "周日"
+              }
+            },
+            "menu": {
+              "upload_backup": "上传备份"
+            },
+            "onboarding": {
+              "title": "设置备份",
+              "description": "备份对于可靠的智能家居至关重要。它们有助于保护您为搭建智能家居所付出的心血；若发生最坏情况，您也能快速恢复运行。",
+              "setup": "设置备份"
+            },
+            "summary": {
+              "no_automatic_backup": "未安排自动备份",
+              "next_automatic_backup": "下次自动备份 {day}，时间为 {time}",
+              "today": "今天",
+              "tomorrow": "明天",
+              "loading": "正在加载备份",
+              "last_backup_failed_heading": "上次自动备份失败",
+              "last_backup_failed_description": "上次触发的自动备份 {relative_time} 未成功。",
+              "last_backup_failed_locations_description": "上次创建的自动备份 {relative_time} 未存储到所有位置。",
+              "last_backup_failed_apps_description": "上次创建的自动备份 {relative_time} 未能备份所有应用。",
+              "last_backup_failed_folders_description": "上次创建的自动备份 {relative_time} 未能备份所有文件夹。",
+              "last_backup_failed_apps_folders_description": "上次创建的自动备份 {relative_time} 未能备份所有应用和文件夹。",
+              "last_backup_failed_locations_apps_description": "上次创建的自动备份 {relative_time} 未能备份所有应用，且未存储到所有位置。",
+              "last_backup_failed_locations_folders_description": "上次创建的自动备份 {relative_time} 未能备份所有文件夹，且未存储到所有位置。",
+              "last_backup_failed_locations_apps_folders_description": "上次创建的自动备份 {relative_time} 未能备份所有应用和文件夹，且未存储到所有位置。",
+              "last_successful_backup_description": "上次成功的自动备份 {relative_time}，存储于 {count} {count,plural,other{位置}}。",
+              "no_backup_heading": "无可用自动备份",
+              "no_backup_description": "您目前还没有自动备份。",
+              "backup_too_old_heading": "已 {count} {count,plural,other{天}} 无备份",
+              "backup_success_heading": "已备份",
+              "additional_backup_description": "自 {date} 以来，尚未完成过成功的自动备份。为避免数据丢失，已安排一次额外备份。"
+            },
+            "backups": {
+              "title": "我的备份",
+              "automatic": "{count} 自动 {count,plural,other{备份}}",
+              "manual": "{count} 手动 {count,plural,other{备份}}",
+              "app_update": "{count} 应用更新 {count,plural,other{备份}}",
+              "total_size": "{size} 总计",
+              "show_all": "显示所有备份"
+            },
+            "app_update_backup": {
+              "title": "应用更新备份",
+              "description": "应用更新的备份行为"
             }
           },
           "location": {
             "header": "位置",
+            "save_error": "保存配置时出错：{error}",
+            "retention_for_this_system": "本系统的保留策略",
+            "retention_for_location": "{location} 的保留策略",
+            "not_found": "未找到",
+            "not_found_description": "匹配 '‘{backupId}’' 的位置未找到",
+            "error": "无法获取位置详情",
             "configuration": {
-              "title": "配置"
+              "title": "配置",
+              "cloud_description": "Home Assistant Cloud 备份仅存储一个备份。最旧的备份会被删除。"
             },
             "encryption": {
+              "title": "加密",
+              "description": "默认情况下，所有备份都会加密，以保障您的数据隐私与安全。",
+              "location_encrypted": "到此位置的备份将加密",
+              "location_unencrypted": "到此位置的备份将不加密",
+              "location_encrypted_description": "使用您的加密密钥对备份进行加密，可确保您的数据私密且安全。",
+              "location_encrypted_cloud_description": "Home Assistant Cloud 是注重隐私的云服务。因此，它只接受加密备份，而且我们不会存储您的加密密钥。",
+              "location_encrypted_cloud_learn_more": "了解更多",
+              "location_unencrypted_description": "请确保您的备份保持私密且安全。",
               "encryption_turn_on": "启用",
-              "encryption_turn_off": "关闭"
+              "encryption_turn_off": "关闭",
+              "encryption_turn_off_confirm_title": "要关闭加密吗？",
+              "encryption_turn_off_confirm_text": "确认后，为此位置创建的备份将不加密。请确保您的备份仍保持私密且安全。",
+              "encryption_turn_off_confirm_action": "关闭加密",
+              "warning_encryption_turn_off": "加密已关闭",
+              "warning_encryption_turn_off_description": "备份将不加密。"
             }
+          },
+          "picker": {
+            "search": "搜索备份"
+          },
+          "agents": {
+            "cloud_agent_description": "注意：无论您的保留设置如何，它都只存储最新的备份，最大大小为 5 GB。",
+            "cloud_agent_no_subcription": "您目前没有有效的 Home Assistant Cloud 订阅。",
+            "network_mount_agent_description": "额外存储",
+            "unavailable_agents": "不可用位置",
+            "no_agents": "未配置位置",
+            "encryption_turned_off": "加密已关闭",
+            "local_agent": "此系统",
+            "retention_all": "保留所有备份",
+            "retention_backups": "保留 {count} {count,plural,other{备份}}",
+            "retention_days": "保留 {count} {count,plural,other{天}}"
+          },
+          "backups": {
+            "header": "我的备份",
+            "delete_selected": "删除所选项"
+          },
+          "app_update_backups": {
+            "header": "应用更新备份"
           }
         },
         "devices": {
@@ -1868,71 +2841,264 @@
         },
         "dashboard": {
           "tags": {
-            "main": "标签"
+            "main": "标签",
+            "secondary": "设置 NFC 标签和二维码"
           },
           "people": {
-            "main": "人员"
+            "main": "人员",
+            "secondary": "管理谁可以访问您的家"
           },
           "system": {
-            "main": "系统"
+            "main": "系统",
+            "secondary": "创建备份、检查日志或重启系统"
           },
           "tools": {
-            "main": "工具"
+            "main": "工具",
+            "secondary": "检查并调试您的系统"
           },
           "about": {
-            "main": "关于"
+            "main": "关于",
+            "secondary": "版本信息、致谢及更多内容"
           },
           "cloud": {
             "secondary": "正在加载..."
+          },
+          "devices": {
+            "main": "设备与服务",
+            "secondary": "集成、设备、实体和辅助项"
+          },
+          "automations": {
+            "main": "自动化与场景",
+            "secondary": "自动化、场景、脚本和蓝图"
+          },
+          "backup": {
+            "main": "备份",
+            "secondary": "生成您的 Home Assistant 配置备份"
+          },
+          "apps": {
+            "main": "应用",
+            "secondary": "在 Home Assistant 旁运行额外应用程序"
+          },
+          "marketplace": {
+            "main": "市场",
+            "secondary": "安装社区共享的集成、仪表板卡片、主题和模板"
+          },
+          "dashboards": {
+            "main": "仪表板",
+            "secondary": "组织您与家庭的交互方式"
+          },
+          "connectivity": {
+            "main": "连接性",
+            "secondary": "用于设备的通信协议和无线电模块"
+          },
+          "voice_assistants": {
+            "main": "语音助手",
+            "secondary": "管理您的语音助手"
+          },
+          "energy": {
+            "main": "能源",
+            "secondary": "监控您的能源生产与消耗"
+          },
+          "areas": {
+            "main": "区域、标签和分区",
+            "secondary": "管理房屋内外的位置"
+          },
+          "companion": {
+            "main": "配套应用",
+            "secondary": "传感器、小组件、通知及更多功能"
+          },
+          "infrared": {
+            "main": "红外",
+            "secondary": "用遥控器控制任何设备。"
+          },
+          "zwave_js": {
+            "main": "Z-Wave",
+            "secondary": "亚千赫兹网状协议"
+          },
+          "zha": {
+            "main": "Zigbee",
+            "secondary": "低功耗网状网络"
+          },
+          "matter": {
+            "main": "Matter",
+            "secondary": "跨厂商智能家居标准"
+          },
+          "mqtt": {
+            "main": "MQTT",
+            "secondary": "专为物联网设备设计的轻量级网络协议"
+          },
+          "thread": {
+            "main": "Thread",
+            "secondary": "常用于 Matter 设备的网状网络"
+          },
+          "bluetooth": {
+            "main": "Bluetooth",
+            "secondary": "本地设备连接"
+          },
+          "radio_frequency": {
+            "main": "无线电频率",
+            "secondary": "控制基于无线电的设备。"
+          },
+          "serial": {
+            "main": "串行",
+            "secondary": "串行端口以及使用这些端口的集成和应用"
+          },
+          "modbus": {
+            "main": "Modbus",
+            "secondary": "共享串行链路或网络链路的工业设备"
+          },
+          "knx": {
+            "main": "KNX",
+            "secondary": "楼宇自动化标准"
+          },
+          "insteon": {
+            "main": "Insteon",
+            "secondary": "双网状家庭自动化"
+          },
+          "lorawan": {
+            "main": "LoRaWAN",
+            "secondary": "长距离无线设备和连接"
           }
         },
         "common": {
-          "copy_link": "复制链接"
+          "learn_more": "了解更多",
+          "show_url": "显示完整 URL",
+          "hide_url": "隐藏 URL",
+          "copy_link": "复制链接",
+          "quick_links": {
+            "devices": "{count} {count,plural,other{设备}}",
+            "entities": "{count} {count,plural,other{实体}}",
+            "helpers": "{count} {count,plural,other{辅助项}}",
+            "automations": "{count} {count,plural,other{自动化}}",
+            "scenes": "{count} {count,plural,other{场景}}",
+            "scripts": "{count} {count,plural,other{脚本}}"
+          },
+          "editor": {
+            "confirm_unsaved": "您有未保存的更改。确定要离开吗？"
+          },
+          "multiselect": {
+            "failed": "更新 {number} 项失败。"
+          },
+          "graph": {
+            "toggle_physics": "切换物理效果",
+            "toggle_labels": "切换标签"
+          }
         },
         "repairs": {
           "caption": "修复操作",
+          "description": "查找并修复您的 Home Assistant 实例中的问题",
+          "title": "{count} {count,plural,other{修复项}}",
+          "no_repairs": "当前没有待处理的修复项",
+          "more_repairs": "显示所有修复项",
+          "show_ignored": "显示已忽略的修复项",
           "critical": "严重",
           "error": "错误",
           "warning": "警告",
+          "system_information": "系统信息",
+          "integration_startup_time": "集成启动时间",
           "copy": "复制",
+          "reported_by": "由 {integration} 报告",
+          "created_at_by": "{date} 由 {integration} 创建",
           "dialog": {
             "title": "修复",
-            "fix": "修复"
+            "fix": "修复",
+            "learn": "了解更多",
+            "ignore": "忽略",
+            "unignore": "取消忽略",
+            "breaks_in_version": "这在版本 {version} 中将失效。升级前请处理此问题。",
+            "ignored_in_version_short": "在版本 {version} 中已忽略",
+            "ignored_in_version": "此问题在版本 {version} 中已被忽略。"
           }
         },
         "floors": {
           "editor": {
+            "create_floor": "创建楼层",
+            "update_floor": "更新楼层",
             "delete": "删除",
             "name": "名称",
-            "level": "等级"
+            "icon": "图标",
+            "level": "等级",
+            "level_helper": "用于确定默认楼层图标。不影响楼层顺序。",
+            "name_required": "名称必填",
+            "floor_id": "楼层 ID",
+            "unknown_error": "未知错误",
+            "aliases_section": "别名",
+            "no_aliases": "未配置别名",
+            "configured_aliases": "{count} 已配置 {count,plural,other{别名}}",
+            "aliases_description": "别名是语音助手用来指代此楼层的替代名称。",
+            "areas_section": "区域",
+            "areas_description": "指定位于此楼层上的区域。",
+            "add_area": "添加区域"
           }
         },
         "ai_task": {
-          "evaluate_header": "决策"
+          "header": "AI 建议",
+          "description": "Home Assistant 可使用生成式 AI 来协助您完成任务。在 Home Assistant 各处寻找带有 {button} 图标的按钮以获取建议。选择一个 AI 任务实体即可使用此功能。",
+          "gen_data_header": "数据生成任务",
+          "gen_data_description": "建议自动化名称。",
+          "gen_image_header": "图像生成任务",
+          "gen_image_description": "生成图像。",
+          "gen_data_settings": "数据生成设置",
+          "gen_image_settings": "图像生成设置",
+          "evaluate_header": "决策",
+          "evaluate_description": "评估问题。",
+          "evaluate_settings": "决策设置",
+          "allow_automatic_evaluation": "在 Home Assistant 功能中使用决策",
+          "allow_automatic_evaluation_description": "允许 Home Assistant 自动使用所选决策模型来改进内置功能。"
         },
         "mcp": {
-          "configure": "配置"
+          "header": "模型上下文协议",
+          "description": "将以下 URL 之一添加到您的 AI 代理。请参阅 {documentation_link}，获取针对特定代理的说明。",
+          "description_disabled": "请参阅 {documentation_link}，了解如何将您的 AI 代理连接到 Home Assistant。",
+          "documentation": "文档",
+          "disable_confirm_title": "要禁用模型上下文协议服务器吗？",
+          "disable_confirm_text": "连接到该服务器的 AI 代理将无法访问 Home Assistant。",
+          "your_api_header": "您的 MCP API",
+          "apis_header": "单个 MCP API",
+          "copy_url": "复制 URL",
+          "configure": "配置",
+          "error_load": "加载模型上下文协议配置失败",
+          "error_delete_entry": "禁用模型上下文协议服务器失败",
+          "error_enable": "启用模型上下文协议服务器失败"
         },
         "apps": {
+          "caption": "应用",
+          "description": "安装和管理应用",
+          "error_loading": "加载应用时出错",
           "state": {
+            "update_available": "有更新",
             "updating": "正在更新…",
             "installed": "已安装",
             "not_installed": "未安装",
             "not_available": "暂不可用"
           },
           "store": {
-            "repositories": "代码库"
+            "title": "应用商店",
+            "check_updates": "检查更新",
+            "repositories": "代码库",
+            "registries": "注册表凭据",
+            "no_results_found": "在 {repository} 中未找到结果"
           },
           "repositories": {
+            "maintainer": "维护者",
             "url": "URL",
+            "confirm_remove": "您确定要移除 {name} 吗？",
             "add_title": "添加代码仓库",
             "add": "添加",
-            "remove": "删除"
+            "remove": "删除",
+            "used": "被已安装的应用使用",
+            "no_repositories": "您尚未配置任何应用仓库"
           },
           "registries": {
+            "add_title": "添加注册表",
             "add": "添加",
             "username": "用户名",
             "remove": "删除",
+            "confirm_remove": "您确定要移除 {name} 吗？",
+            "no_registries": "您尚未配置任何注册表",
+            "failed_to_add": "添加注册表失败",
+            "failed_to_remove": "移除注册表失败",
+            "registry": "注册表",
             "password": "密码"
           },
           "panel": {
@@ -1942,11 +3108,53 @@
             "log": "日志"
           },
           "dashboard": {
+            "cpu_usage": "CPU 使用率",
+            "ram_usage": "RAM 使用率",
+            "controls": "控制项",
+            "app_running": "应用正在运行",
+            "app_stopped": "应用已停止",
+            "current_version": "当前版本：{version}",
             "changelog": "更新日志",
+            "hostname": "主机名",
+            "visit_app_page": "访问 {name} 页面以了解更多信息。",
+            "action_error": {
+              "install": "应用安装失败",
+              "start": "应用启动失败",
+              "stop": "应用停止失败",
+              "restart": "应用重启失败",
+              "rebuild": "应用重建失败",
+              "uninstall": "应用卸载失败",
+              "get_changelog": "获取更新日志失败",
+              "start_invalid_config": "配置无效",
+              "go_to_config": "前往配置",
+              "validate_config": "应用配置验证失败",
+              "view_supervisor_logs": "查看 Supervisor 日志"
+            },
             "start": "启动",
             "stop": "停止",
+            "restart_dialog": {
+              "title": "重启 {name}？",
+              "text": "需要重启应用才能使更改生效。",
+              "restart": "重启"
+            },
+            "restart": "重启",
+            "rebuild": "重建",
+            "uninstall_dialog": {
+              "title": "卸载应用",
+              "text": "{name} 及其私有数据文件夹中的所有内容都将被永久删除，包括该文件夹中保存的任何数据库、凭据及其他内部状态。",
+              "remove_config": "同时删除应用的配置文件夹（如果使用）",
+              "uninstall": "卸载"
+            },
+            "uninstall": "卸载",
             "install": "安装",
+            "open_web_ui": "打开 Web UI",
+            "failed_to_save": "保存失败：{error}",
+            "failed_to_reset": "重置失败：{error}",
+            "failed_to_restart": "重启 {name} 失败",
+            "uninstalling": "正在卸载...",
             "protection_mode": {
+              "title": "保护模式已禁用！",
+              "content": "此应用上的保护模式已禁用！这将使应用能够完全访问整个系统；如果应用遭到入侵，对您的系统而言风险更高。仅当您清楚自己在做什么时，才应禁用保护模式。",
               "enable": "启用"
             },
             "capability": {
@@ -1958,82 +3166,448 @@
                 "unknown": "未知"
               },
               "label": {
-                "host": "主机"
+                "rating": "评级",
+                "host": "主机",
+                "hardware": "硬件访问",
+                "core": "Home Assistant",
+                "docker": "Docker",
+                "host_pid": "主机 PID",
+                "apparmor": "AppArmor",
+                "auth": "认证 API",
+                "ingress": "入口",
+                "signed": "已签名"
               },
               "role": {
+                "manager": "管理员",
+                "default": "默认",
+                "homeassistant": "homeassistant",
+                "backup": "备份",
                 "admin": "管理员"
+              },
+              "stages": {
+                "experimental": "实验性",
+                "deprecated": "已弃用"
+              },
+              "stage": {
+                "title": "应用阶段",
+                "description": "此应用具有特定的阶段分类。"
+              },
+              "rating": {
+                "title": "安全评级",
+                "description": "这显示应用的安全评级，范围为 1 到 {max}。数值越高越好。"
+              },
+              "host_network": {
+                "title": "主机网络",
+                "description": "此应用使用主机网络栈。"
+              },
+              "full_access": {
+                "title": "完整硬件访问权限",
+                "description": "此应用拥有对硬件的完全访问权限。"
+              },
+              "homeassistant_api": {
+                "title": "Home Assistant API",
+                "description": "此应用可以访问 Home Assistant API。"
+              },
+              "hassio_api": {
+                "title": "Supervisor API",
+                "description": "此应用可以访问 Supervisor API。"
+              },
+              "docker_api": {
+                "title": "Docker API",
+                "description": "此应用可以访问 Docker API。"
+              },
+              "host_pid": {
+                "title": "主机 PID 命名空间",
+                "description": "此应用可以访问主机 PID 命名空间。"
+              },
+              "apparmor": {
+                "title": "AppArmor",
+                "description": "这显示应用的 AppArmor 状态。"
+              },
+              "auth_api": {
+                "title": "认证 API",
+                "description": "此应用可以访问认证 API。"
+              },
+              "ingress": {
+                "title": "入口",
+                "description": "此应用支持入口以实现安全访问。"
+              },
+              "signed": {
+                "title": "已签名",
+                "description": "此应用已通过密码学方式签名。"
+              }
+            },
+            "system_managed": {
+              "title": "由系统管理",
+              "description": "此应用由系统管理。设置会自动配置，更改可能会被覆盖。",
+              "take_control": "接管控制",
+              "badge": "由系统管理"
+            },
+            "option": {
+              "boot": {
+                "title": "启动时启动",
+                "description": "当 Home Assistant 启动时，自动启动此应用。"
+              },
+              "watchdog": {
+                "title": "看门狗",
+                "description": "当此应用崩溃时，自动重启该应用。"
+              },
+              "auto_update": {
+                "title": "自动更新",
+                "description": "当有新版本可用时，自动更新此应用。"
+              },
+              "ingress_panel": {
+                "title": "显示在侧边栏中",
+                "description": "在侧边栏中显示此应用的快捷方式。"
+              },
+              "protected": {
+                "title": "保护模式",
+                "description": "防止应用获得对系统的完全访问权限。"
+              }
+            },
+            "update_available": {
+              "update_name": "更新 {name}",
+              "no_update": "{name} 已是最新版本。",
+              "description": "{name} {newest_version} 可用。您当前运行的是 {version}。",
+              "updating": "正在将 {name} 更新至 {version}...",
+              "create_backup": {
+                "app": "更新前创建备份",
+                "app_description": "更新前为 {version} 创建备份。",
+                "generic": "创建备份"
               }
             }
           },
           "configuration": {
+            "no_configuration": "此应用无配置选项。",
+            "reset_defaults": "重置为默认值",
             "options": {
-              "header": "选项"
+              "header": "选项",
+              "edit_in_ui": "在界面中编辑",
+              "edit_in_yaml": "在 YAML 中编辑",
+              "invalid_yaml": "YAML 无效",
+              "show_unused_optional": "显示未使用的可选配置选项"
             },
             "network": {
-              "header": "网络"
+              "header": "网络",
+              "introduction": "配置此应用使用的网络端口。",
+              "show_disabled": "显示已禁用的端口",
+              "reset_defaults": "重置为默认值"
             },
             "audio": {
-              "default": "默认"
+              "header": "音频",
+              "input": "音频输入",
+              "output": "音频输出",
+              "default": "默认",
+              "failed_to_load_hardware": "获取音频硬件失败",
+              "failed_to_save": "设置音频设备失败"
+            },
+            "confirm": {
+              "reset_options": {
+                "title": "重置选项？",
+                "text": "确定要将所有选项重置为默认值吗？"
+              }
             }
+          },
+          "info": {
+            "what_is_an_app": "什么是应用？",
+            "what_is_an_app_description": "应用与 Home Assistant 并行运行，并提供额外功能，例如网络监控、代码编辑器、数据库管理等。",
+            "why_not_available": "为什么您看到的是此页面而不是应用商店？",
+            "installation_hint": "应用需要 Home Assistant 操作系统。有关安装方法的更多信息，请参阅文档。",
+            "learn_more": "了解更多",
+            "dismiss": "不再显示"
+          },
+          "installed": {
+            "search": "搜索 {number} {number,plural,other{应用}}",
+            "no_apps": "您尚未安装任何应用。点击此处浏览可用应用。",
+            "add_app": "安装应用",
+            "app_stopped": "应用已停止",
+            "app_update_available": "有更新",
+            "app_running": "应用正在运行"
+          },
+          "my": {
+            "add_repository_title": "添加应用仓库？",
+            "add_repository_description": "此应用需要一个当前未知的仓库。您要添加仓库 {repository} 吗？",
+            "add_repository_store_description": "您要添加应用仓库 {repository} 吗？",
+            "error_repository_not_found": "未找到此应用的仓库"
+          },
+          "documentation": {
+            "get_documentation": "获取文档失败：{error}"
           }
         },
         "labels": {
+          "caption": "标签",
+          "description": "对设备和实体进行分组",
           "headers": {
             "name": "名称",
-            "description": "描述"
-          }
+            "description": "描述",
+            "icon": "图标",
+            "color": "颜色"
+          },
+          "add_label": "创建标签",
+          "manage_labels": "管理标签",
+          "no_labels": "您没有任何标签",
+          "introduction": "标签可帮助您整理区域、设备和实体。可在界面中用于筛选，也可在自动化中用作目标。",
+          "introduction2": "转到要添加标签的区域、设备或实体，然后按下编辑按钮来为其分配标签。",
+          "confirm_remove_title": "移除标签？",
+          "confirm_remove": "确定要移除标签 {label} 吗？该标签将从所有区域、设备和实体中移除。"
         },
         "areas": {
+          "caption": "区域",
+          "description": "将设备和实体归入区域",
+          "edit_settings": "区域设置",
+          "add_picture": "添加图片",
+          "assigned_to_area": "已分配到此区域",
+          "targeting_area": "以此区域为目标",
           "data_table": {
-            "area": "地区"
+            "area": "地区",
+            "devices": "设备",
+            "entities": "实体"
           },
           "editor": {
+            "create_area": "创建区域",
+            "update_area": "更新区域",
             "delete": "删除",
-            "name": "名称"
+            "name": "名称",
+            "icon": "图标",
+            "floor": "楼层",
+            "add_labels": "添加标签",
+            "name_required": "名称必填",
+            "area_id": "区域 ID",
+            "unknown_error": "未知错误",
+            "linked_entities_caption": "实体",
+            "no_linked_entities": "没有直接关联到此区域的实体。",
+            "aliases_section": "别名",
+            "no_aliases": "未配置别名",
+            "configured_aliases": "{count} 已配置 {count,plural,other{别名}}",
+            "aliases_description": "别名是语音助手中用于指代此区域的替代名称。",
+            "temperature_entity": "温度传感器",
+            "temperature_entity_description": "表示区域温度的传感器。",
+            "humidity_entity": "湿度传感器",
+            "humidity_entity_description": "表示区域湿度的传感器。",
+            "related_entities_section": "相关传感器"
           },
           "delete": {
-            "confirmation_title": "确定要删除 {name} 吗？"
+            "confirmation_title": "确定要删除 {name} 吗？",
+            "confirmation_text": "此区域将被永久删除，属于此区域的所有设备都将变为未分配状态。"
+          },
+          "picker": {
+            "header": "区域",
+            "introduction": "区域用于组织设备的所在位置。此信息将在整个 Home Assistant 中使用，帮助您组织界面、权限以及与其他系统的集成。",
+            "introduction2": "要将设备放入区域，请使用下方链接前往集成页面，然后点击已配置的集成以进入设备卡片。",
+            "integrations_page": "集成页面",
+            "no_areas": "看起来您还没有任何区域！",
+            "other_areas": "其他区域",
+            "create_area": "创建区域",
+            "create_floor": "创建楼层",
+            "area_reorder_failed": "重新排序区域失败",
+            "area_move_failed": "移动区域失败",
+            "floor_reorder_failed": "重新排序楼层失败",
+            "reorder": "重新排序",
+            "floor": {
+              "edit_floor": "编辑楼层",
+              "delete_floor": "删除楼层",
+              "confirm_delete": "删除楼层？",
+              "confirm_delete_text": "删除该楼层后，所有区域都将不再属于该楼层。"
+            }
+          },
+          "dialog": {
+            "reorder_areas_title": "重新排序区域",
+            "reorder_floors_areas_title": "重新排序楼层和区域",
+            "other_areas": "其他区域",
+            "reorder_failed": "保存顺序失败",
+            "empty_floor": "此楼层没有区域",
+            "empty_unassigned": "您的所有区域都已分配到楼层"
           }
         },
         "tag": {
           "caption": "标签",
+          "description": "扫描 NFC 标签、二维码等时触发自动化",
+          "learn_more": "了解有关标签的更多信息",
+          "no_tags": "无标签",
+          "add_tag": "添加标签",
+          "never_scanned": "从未扫描",
+          "confirm_delete_title": "要删除标签吗？",
+          "confirm_delete": "标签 '‘{tag}’' 将被永久删除。",
+          "delete_selected": "删除所选项",
+          "confirm_delete_selected_title": "要删除所选标签吗？",
+          "confirm_delete_selected": "{count,plural,other{所选的 {count} 个标签将被永久删除。}}",
+          "delete_failed_title": "删除失败",
+          "delete_failed": "部分标签无法删除。请查看系统日志以获取更多信息。",
+          "automation_title": "标签 {name} 已扫描",
+          "qr_code_image": "标签 {name} 的二维码",
           "headers": {
+            "icon": "图标",
             "name": "名称",
             "last_scanned": "上次扫描时间",
-            "write": "写入"
+            "write": "写入",
+            "tag_id": "标签 ID"
           },
           "write": "写入",
           "create_automation": "创建自动化规则",
           "detail": {
+            "new_tag": "新标签",
+            "tag_details": "标签详情",
             "name": "名称",
             "description": "描述",
+            "tag_id": "标签 ID",
+            "tag_id_placeholder": "留空则自动生成",
+            "use_custom_id": "使用自定义标签 ID",
+            "custom_id_warning": "标签 ID 会写入物理标签，之后无法更改。随机 UUID 通常更安全，因为 ID 与标签的功能保持解耦。你可以随时重命名标签，并在同一物理标签上，在另一个 Home Assistant 实例中将其用于完全不同的用途，而无需让 ID 携带不再适用的含义。",
             "delete": "删除",
             "update": "更新",
-            "create": "创建"
-          }
+            "create": "创建",
+            "create_and_write": "创建并写入",
+            "usage": "扫描标签时，标签可触发自动化；你可以使用 NFC 标签、二维码或任何其他类型的标签。使用我们的 {companion_link} 将此标签写入可编程 NFC 标签，或复制并打印下方的二维码。",
+            "companion_apps": "配套应用"
+          },
+          "load_failed": "加载标签时发生未知错误。"
         },
         "tools": {
           "tabs": {
             "actions": {
               "title": "操作",
+              "description": "操作工具允许你执行 Home Assistant 中可用的任何操作。",
+              "call_service": "执行操作",
               "response": "响应内容",
-              "column_description": "描述"
+              "column_parameter": "参数",
+              "column_description": "描述",
+              "column_example": "示例",
+              "fill_example_data": "填充示例数据",
+              "yaml_mode": "YAML 模式",
+              "ui_mode": "UI 模式",
+              "yaml_parameters": "仅在 YAML 模式下可用的参数",
+              "all_parameters": "所有可用参数",
+              "accepts_target": "此操作接受目标，例如：`entity_id: light.bed_light`",
+              "no_template_ui_support": "界面不支持模板，但仍可使用 YAML 编辑器。",
+              "copy_clipboard_template": "作为模板复制到剪贴板",
+              "open_media": "打开媒体",
+              "errors": {
+                "ui": {
+                  "no_action": "未选择操作，请选择一个操作",
+                  "invalid_action": "所选操作无效，请选择有效操作",
+                  "no_target": "此操作需要目标，请从选择器中选择一个目标",
+                  "missing_required_field": "此操作需要字段 {key}，请为 {key} 输入有效值"
+                },
+                "yaml": {
+                  "invalid_yaml": "操作 YAML 包含语法错误，请修正语法",
+                  "no_action": "未定义操作，请定义 'action:' 键",
+                  "invalid_action": "定义的操作无效，请提供格式为 domain.action 的操作",
+                  "no_target": "此操作需要目标，请在 'target:' 或 'data:' 下定义目标 'entity_id'、'device_id' 或 'area_id'",
+                  "missing_required_field": "此操作需要字段 {key}，该字段必须在 'data:' 下提供"
+                }
+              }
             },
             "events": {
               "title": "事件数",
-              "type": "事件类型"
+              "description": "在事件总线上触发事件。",
+              "documentation": "事件文档",
+              "type": "事件类型",
+              "data": "事件数据（YAML，可选）",
+              "fire_event": "触发事件",
+              "event_fired": "事件 {name} 于 {time} 触发",
+              "active_listeners": "活动监听器",
+              "count_listeners": "({count} {count,plural,other{监听器}})",
+              "listen_to_events": "监听事件",
+              "filter_events": "筛选事件",
+              "filter_helper": "仅捕获包含筛选字符串的事件。",
+              "filter_ignored": "已忽略 {count} 事件。",
+              "listening_to": "正在监听",
+              "subscribe_to": "要订阅的事件",
+              "start_listening": "开始监听",
+              "stop_listening": "停止监听",
+              "clear_events": "清除事件",
+              "alert_event_type": "事件类型为必填字段",
+              "notification_event_fired": "事件 {type} 已成功触发！",
+              "subscribe_failed": "订阅事件失败：{error}",
+              "unknown_error": "未知错误",
+              "oldest_event": "最旧事件",
+              "older_event": "较旧事件",
+              "newer_event": "较新事件",
+              "newest_event": "最新事件",
+              "waiting_for_events": "正在等待事件…",
+              "subscribe_prompt": "在上面订阅一种事件类型，即可在此处查看事件。",
+              "buffer_disclaimer": "显示最新的 {count} 个事件。新事件到达时，较旧的事件会被丢弃。\n\n提示：订阅更具体的事件类型，或使用筛选条件来缩小结果范围。"
             },
             "states": {
-              "state": "状态"
+              "title": "状态",
+              "description1": "设置 Home Assistant 内某个实体的当前状态表示形式。",
+              "description2": "如果该实体属于某个设备，则不会与该设备进行实际通信。",
+              "entity": "实体",
+              "state": "状态",
+              "attributes": "属性",
+              "state_attributes": "状态属性（YAML，可选）",
+              "set_state": "设置状态",
+              "current_entities": "当前实体状态",
+              "filter_entities": "筛选实体",
+              "filter_states": "筛选状态",
+              "filter_attributes": "筛选属性",
+              "no_entities": "无实体",
+              "more_info": "更多信息",
+              "alert_entity_field": "实体是必填字段",
+              "copy_id": "将 ID 复制到剪贴板"
             },
             "templates": {
               "title": "模板",
-              "result": "结果"
+              "description": "模板可让你基于 Home Assistant 数据生成动态内容，例如列出哪些灯处于开启状态的通知，或其值由多个其他实体计算得出的传感器。",
+              "engine_info": "Home Assistant 使用 Jinja 模板引擎，并扩展了用于处理你的实体、区域、设备等的函数。在下方编辑器中编写模板，随着状态变化，模板结果会实时更新。",
+              "learn_more": "了解更多",
+              "about": "关于模板",
+              "editor": "模板编辑器",
+              "result": "结果",
+              "result_placeholder": "你的模板结果将显示在这里。",
+              "layout_stacked": "拖动调整大小，点击切换为堆叠视图",
+              "layout_side_by_side": "拖动调整大小，点击切换为并排视图",
+              "reset": "重置为演示模板",
+              "confirm_reset": "是否要将当前模板重置回演示模板？",
+              "confirm_clear": "是否要清除当前模板？",
+              "result_type": "结果类型",
+              "docs_introduction": "模板入门",
+              "docs_introduction_description": "从这里开始，获取分步指南。",
+              "docs_states": "使用状态",
+              "docs_states_description": "在模板中读取实体状态和属性。",
+              "docs_debugging": "调试模板",
+              "docs_debugging_description": "查找并修复模板中的问题。",
+              "docs_functions": "模板函数参考",
+              "docs_functions_description": "搜索所有可用的函数、过滤器和测试。",
+              "unknown_error_template": "渲染模板时发生未知错误",
+              "time": "此模板每分钟开始时更新一次。",
+              "all_listeners": "此模板监听所有状态变更事件。",
+              "no_listeners": "此模板不监听任何事件，不会自动更新。",
+              "listeners": "此模板监听以下状态变更事件：",
+              "entity": "实体",
+              "domain": "域",
+              "keyboard_tip": "当光标位于支持自动补全的函数内部时，按 {autocomplete} 触发自动补全。"
             },
             "debug_console": {
+              "title": "调试控制台",
+              "intro": "此 Python 控制台在 Home Assistant 自身内部运行。它用于开发以及调试正在运行的实例的运行时内部状态。",
+              "event_loop": "代码在事件循环中运行，因此阻塞调用会冻结 Home Assistant，直到它们完成。",
+              "placeholder": "Python 代码。按 Enter 运行，Shift+Enter 换行。",
+              "clear": "清空控制台",
+              "stop": "停止运行代码",
+              "output": "控制台输出",
+              "evaluate_property": "计算 {property}",
+              "prompt": "Python 代码",
+              "output_truncated": "输出被截短，仅显示前几行。",
+              "disabled": "调试控制台未启用。要启用它，请将 debug_console 添加到您的 configuration.yaml 文件并重启 Home Assistant。",
+              "failed": "无法访问调试控制台。",
+              "truncated": "仅显示前 {count} 项。",
+              "paste_blocked": "粘贴已阻止。请勿粘贴您不理解或未自行检查过的代码。要求您在此处粘贴代码的人可能试图接管您的 Home Assistant 或窃取您的数据。要允许粘贴，请输入 {phrase} 并按 Enter。",
+              "paste_phrase": "允许粘贴",
+              "paste_allowed": "现在允许粘贴了。",
               "warning": {
+                "title": "使用调试控制台之前",
+                "intro": "调试控制台在 Home Assistant 内部运行 Python 代码，可完全访问其运行时内部状态。该控制台用于开发和调试。",
+                "understand": "我理解相关风险，并且只运行我自己理解的代码",
                 "go_back": "返回",
-                "continue": "继续"
+                "continue": "继续",
+                "continue_in": "在 {seconds} 中继续",
+                "risks": {
+                  "access": "代码以与 Home Assistant 相同的访问权限运行。代码可以读取并更改所有内容，包括您的配置、密码和令牌。",
+                  "safety": "没有安全检查。代码可以更改或删除数据，阻塞代码会冻结 Home Assistant，直到其完成。",
+                  "scams": "要求您在此处运行或粘贴代码的人可能试图接管您的 Home Assistant 或窃取您的数据。",
+                  "logged": "您运行的所有内容都会写入 Home Assistant 日志。"
+                }
               }
             },
             "yaml": {
@@ -2050,22 +3624,144 @@
             },
             "statistics": {
               "title": "统计数据",
+              "entity": "实体",
+              "no_issue": "无问题",
+              "delete_selected": "删除选中的统计数据",
+              "adjust_sum": "调整总和",
               "data_table": {
+                "select_all_issues": "选中所有有问题的项",
                 "name": "名称",
+                "statistic_id": "统计数据 ID",
+                "statistics_unit": "统计数据单位",
                 "source": "来源",
                 "issue": "问题"
               },
               "issue": "问题",
               "mean_type": {
-                "0": "无"
+                "0": "无",
+                "1": "算术",
+                "2": "环形"
               },
               "fix_issue": {
+                "fix": "修复问题",
+                "clearing_failed": "清除统计数据失败",
+                "clearing_timeout_title": "清除尚未完成",
+                "clearing_timeout_text": "清除统计数据耗时超出预期，问题可能还需要更长时间才会消失。",
+                "fix_all": "全部修复",
                 "info": "信息",
                 "adjust_sum": {
+                  "title": "调整统计数据",
+                  "no_statistics_found": "此时间段内未找到统计数据。",
+                  "info_text_1": "有时，在特定时间点，统计数据会出错。这可能会弄乱您漂亮的图表！请在下方选择一个时间，以找到异常时刻并调整数据。",
+                  "pick_a_time": "选择时间",
+                  "statistic": "统计数据：",
                   "start": "启动",
                   "end": "结束",
-                  "adjust": "调整"
+                  "new_value": "新值",
+                  "adjust": "调整",
+                  "outliers": "异常值",
+                  "sum_adjusted": "统计数据总和已调整",
+                  "error_sum_adjusted": "调整总和时出错：{message}",
+                  "error_loading_statistics": "加载统计数据时出错：{message}"
+                },
+                "no_support": {
+                  "title": "修复问题",
+                  "info_text_1": "目前尚不支持修复此问题。"
+                },
+                "no_state": {
+                  "title": "实体无状态",
+                  "info_text_1": "'‘{name}’' ({statistic_id}) 当前没有状态；如果这是一个孤立实体，您可能想从数据库中删除其长期统计数据。",
+                  "info_text_2": "您是否要从数据库中永久删除 {statistic_id} 的长期统计数据？"
+                },
+                "entity_not_recorded": {
+                  "title": "实体未记录",
+                  "info_text_1": "'‘{name}’' ({statistic_id}) 的状态变化未被记录，因此我们无法跟踪其长期统计数据。",
+                  "info_text_2": "您可能排除了此实体，或者刚刚纳入了一些实体。",
+                  "info_text_3_link": "更多信息请参阅 Recorder 文档。"
+                },
+                "entity_no_longer_recorded": {
+                  "title": "实体不再被记录",
+                  "info_text_1": "我们过去曾为 '‘{name}’' ({statistic_id}) 生成统计数据，但此实体的状态变化不再被记录，因此我们无法再跟踪其长期统计数据。",
+                  "info_text_2": "您可能已排除此实体，或者刚刚纳入了一些实体。",
+                  "info_text_3_link": "更多信息请参阅 Recorder 文档。",
+                  "info_text_4": "如果您不再希望保留过去记录的长期统计数据，现在就可以将其删除。"
+                },
+                "state_class_removed": {
+                  "title": "该实体不再具有状态类",
+                  "info_text_1": "我们过去曾为 '‘{name}’' ({statistic_id}) 生成统计数据，但它不再具有状态类，因此我们无法再跟踪其长期统计数据。",
+                  "info_text_2": "在該实体拥有受支持的状态类之前，无法生成统计数据。",
+                  "info_text_3": "如果状态类此前由集成提供，这可能是个缺陷。请报告问题。",
+                  "info_text_4": "如果您之前自行设置了状态类，请予以修正。",
+                  "info_text_4_link": "不同的状态类以及何时使用各类状态类，可在开发者文档中查阅。",
+                  "info_text_5": "如果状态类已被永久移除，您可能想从数据库中删除其长期统计数据。",
+                  "info_text_6": "您是否要从数据库中永久删除 {statistic_id} 的长期统计数据？"
+                },
+                "units_changed": {
+                  "title": "单位已更改",
+                  "update": "将历史统计值单位从 '‘{metadata_unit}’' 更新为 '‘{state_unit}’'，不进行转换。",
+                  "clear": "删除此实体的所有旧统计数据",
+                  "how_to_fix": "您想如何修复此问题？",
+                  "info_text_1": "'‘{name}’' ({statistic_id}) 的单位已变为 '‘{current_unit}’'，该单位无法转换为先前存储的单位 '‘{previous_unit}’'。",
+                  "info_text_2": "如果历史统计值的单位有误，您可以更新旧值的单位。数值不会更新。",
+                  "info_text_3": "否则，您可以选择删除所有历史统计值并重新开始。"
+                },
+                "mean_type_changed": {
+                  "title": "均值类型已更改",
+                  "info_text_1": "'‘{name}’' ({statistic_id}) 的均值类型已从 '‘{metadata_mean_type}’' 更改为 '‘{state_mean_type}’'。",
+                  "info_text_2": "在删除旧统计数据，或均值类型再次与旧统计数据匹配之前，无法生成统计数据。",
+                  "info_text_3": "您是否要从数据库中永久删除 {statistic_id} 的长期统计数据？"
                 }
+              },
+              "issues": {
+                "units_changed": "此实体的单位已从 '‘{metadata_unit}’' 更改为 '‘{state_unit}’'。",
+                "mean_type_changed": "此实体的均值类型已从 '‘{metadata_mean_type}’' 更改为 '‘{state_mean_type}’'。",
+                "state_class_removed": "此实体不再具有状态类",
+                "entity_not_recorded": "此实体被排除在记录之外。",
+                "entity_no_longer_recorded": "此实体不再被记录。",
+                "no_state": "此实体没有可用状态。"
+              },
+              "multi_delete": {
+                "title": "删除选中的统计数据",
+                "info_text": "您是否要从数据库中永久删除长期统计数据 {statistic_count,plural,other{涉及 {statistic_count} 个实体的统计数据}}？"
+              },
+              "clear_range": {
+                "title": "删除指定时间范围内的统计数据",
+                "info_text": "删除 {name} 在开始时间与结束时间之间的统计数据。用此操作从图表中移除错误测量值。已删除的统计数据无法恢复。",
+                "invalid_range": "结束时间必须晚于开始时间。",
+                "no_statistics_found": "此时间段内未找到统计数据。",
+                "deleted": "统计数据已删除"
+              }
+            },
+            "assist": {
+              "tab": "助手",
+              "title": "句子解析器",
+              "description": "输入句子，查看它们将如何由 Home Assistant 解析。每行都将作为独立句子处理。意图不会在你的实例上执行。",
+              "parse_sentences": "解析句子",
+              "sentences": "句子",
+              "download_results": "下载结果",
+              "no_match": "未匹配到意图"
+            },
+            "debug": {
+              "title": "调试工具",
+              "debug_connection": {
+                "title": "调试连接",
+                "description": "在浏览器控制台中观察发往服务器的请求以及来自服务器的响应。"
+              },
+              "safe_area_tool": {
+                "title": "调试安全区域",
+                "description": "显示一个浮动工具，用于模拟设备无法使用的屏幕区域，例如刘海区或摄像头开孔区。仅适用于当前浏览器。"
+              },
+              "disable_view_transition": {
+                "title": "禁用视图过渡",
+                "description": "禁用动画视图过渡，以防止使用浏览器开发者工具时出现浏览器崩溃。"
+              },
+              "entity_diagnostic": {
+                "title": "实体诊断",
+                "description": "选择实体以查看诊断详情。"
+              },
+              "viewport_environment": {
+                "title": "设备和浏览器环境",
+                "description": "CSS 环境值、媒体特性及视口相关值的快照。"
               }
             }
           }
@@ -2775,7 +4471,31 @@
         },
         "updates": {
           "caption": "更新信息",
-          "skipped": "已跳过"
+          "no_update_entities": {
+            "title": "无法检查更新",
+            "description": "您没有任何提供更新的集成。"
+          },
+          "description": "管理 Home Assistant、应用和设备的更新",
+          "group_system": "Home Assistant",
+          "group_apps": "应用",
+          "update_all": "全部更新",
+          "no_updates": "无可用更新",
+          "check_updates": "检查更新",
+          "no_new_updates": "未找到新更新",
+          "updates_refreshed": "{count} {count,plural,other{更新}} 的状态已刷新",
+          "checking_updates": "正在检查更新...",
+          "title": "{count} {count,plural,other{更新}}",
+          "title_not_installable": "{count} 不可安装 {count,plural,other{更新}}",
+          "title_skipped": "{count} 已跳过 {count,plural,other{更新}}",
+          "unable_to_fetch": "无法加载更新",
+          "more_updates": "显示所有更新",
+          "show": "显示",
+          "show_skipped": "显示已跳过的更新",
+          "join_beta": "加入测试版通道",
+          "leave_beta": "退出测试版通道",
+          "skipped": "已跳过",
+          "update_in_progress": "更新中",
+          "no_area": "无区域"
         },
         "url": {
           "external_url_label": "互联网",
@@ -2895,13 +4615,57 @@
         }
       },
       "app": {
+        "error_app_not_installed": "应用未安装。请先安装。",
+        "error_app_no_ingress": "此应用不支持 ingress。",
+        "error_app_not_running": "应用未运行。是否现在启动？",
+        "start_app": "启动应用",
+        "app_starting": "应用正在启动，可能需要一些时间……",
+        "error_starting_app": "启动应用时出错",
+        "error_creating_session": "无法创建 ingress 会话",
+        "error_app_not_ready": "应用似乎尚未就绪，可能仍在启动中。是否再试一次？",
         "retry": "重试"
       },
       "home": {
         "editor": {
+          "title": "编辑概览页面",
+          "description": "配置您的概览页面显示偏好设置。",
+          "personalize": "个性化",
+          "personalize_description": "自定义概览页面顶部区域。",
+          "suggested_entities": "建议实体",
+          "suggested_entities_description": "将您常用的实体与收藏项一起显示。",
+          "suggested_entities_disabled_description": "您的收藏项已占满该区域。移除一个收藏项，以便腾出空间显示建议项。",
+          "save_failed": "保存概览页面配置失败",
+          "areas_hint": "您可以在 {areas_page} 上，按最能体现您房屋布局的顺序重新排列楼层和区域。",
+          "areas_page": "区域页面",
+          "welcome_message": "欢迎消息",
+          "welcome_message_helper": "在概览页面顶部显示个性化问候语。",
+          "summaries": "摘要",
+          "summaries_description": "自定义您的概览页面摘要。",
+          "add_custom_shortcut": "添加快捷方式",
+          "edit_shortcut": "编辑快捷方式",
           "shortcut": {
-            "label": "标签"
+            "path": "导航路径",
+            "label": "标签",
+            "icon": "图标",
+            "color": "颜色"
           }
+        },
+        "new_overview_dialog": {
+          "title": "欢迎使用您的新概览",
+          "description": "概览仪表板已重新设计，旨在让您管理智能家居的体验更佳。",
+          "whats_new": "新功能",
+          "automatic_organization": "自动组织",
+          "automatic_organization_description": "您的设备现在会按区域和楼层自动组织。",
+          "favorites": "收藏项",
+          "favorites_description": "将最常用的实体固定到顶部，以便快速访问。",
+          "existing_dashboards": "您现有的仪表板",
+          "existing_dashboards_description": "您的手动仪表板仍可在侧边栏中找到。怀念旧格式？您可以在 {dashboard_settings} 中使用“概览（旧版）”模板创建新仪表板，并将其设为默认仪表板。",
+          "dashboard_settings": "仪表板设置",
+          "ok_understood": "好的，明白了"
+        },
+        "banner": {
+          "welcome_message": "欢迎使用新的概览仪表板。",
+          "learn_more": "了解更多"
         }
       },
       "lovelace": {
@@ -3542,10 +5306,19 @@
       },
       "security": {
         "editor": {
+          "title": "编辑安全与防护页面",
+          "description": "配置您的安全与防护显示偏好设置。",
+          "favorite_entities_description": "将实体固定到页面顶部。",
+          "active_alert_entities": "活动警报实体",
+          "active_alert_entities_description": "显示任何需要关注的实体。",
+          "add_alert_entity": "添加实体",
           "severity": {
             "label": "严重程度",
+            "alert": "警报",
             "warning": "警告"
-          }
+          },
+          "load_failed": "加载安全与防护页面配置失败",
+          "save_failed": "保存安全与防护页面配置失败"
         }
       },
       "todo": {
@@ -3646,6 +5419,17 @@
             "title": "错误"
           }
         }
+      },
+      "my": {
+        "not_supported": "您的 Home Assistant 实例不支持此重定向。请查看 {link}，了解支持的重定向以及引入这些重定向的版本。",
+        "component_not_loaded": "您的 Home Assistant 实例不支持此重定向。使用此重定向需要集成 {integration}。",
+        "no_supervisor": "您的 Home Assistant 安装不支持此重定向。该功能需要 Home Assistant OS 安装方式。如需更多信息，请参阅 {docs_link}。",
+        "not_app": "此重定向仅适用于已安装 Home Assistant 配套应用的移动设备。{link}。",
+        "url_error": "提供的 URL 无效。",
+        "documentation": "文档",
+        "download_app": "点击此处下载应用",
+        "faq_link": "我的 Home Assistant 常见问题",
+        "error": "发生未知错误"
       }
     },
     "init": {
@@ -3971,15 +5755,36 @@
       "sunday": "周日"
     },
     "login-form": {
-      "password": "密码"
+      "password": "密码",
+      "remember": "记住",
+      "log_in": "登录"
     },
     "notification_drawer": {
+      "click_to_configure": "按按钮配置 {entity}",
       "empty": "暂无通知",
       "title": "通知",
-      "close": "关闭"
+      "close": "关闭",
+      "dismiss_all": "全部关闭"
     },
     "notification_toast": {
-      "dismiss": "忽略"
+      "action_failed": "执行操作 {service} 失败。",
+      "connection_lost": "连接丢失。正在重新连接…",
+      "started": "Home Assistant 已启动！",
+      "starting": "Home Assistant 正在启动。在启动完成之前，并非所有功能都可用。",
+      "wrapping_up_startup": "正在收尾启动过程。在完成之前，并非所有功能都可用。",
+      "integration_starting": "正在启动 {integration}。在启动完成之前，并非所有功能都可用。",
+      "triggered": "已触发 {name}",
+      "dismiss": "忽略",
+      "no_matching_link_found": "未找到与 {path} 匹配的我的链接",
+      "new_version_available": "前端有新版本可用。此页面将在 {seconds,plural,other{# 秒}} 后更新。",
+      "new_version_available_reload": "前端有新版本可用。保存或放弃更改后，将应用新版本。",
+      "update_now": "立即更新",
+      "theme_save_failed": "无法将主题设置保存到您的用户配置文件。",
+      "theme_preferences_unavailable": "无法加载用户配置文件中的主题设置。",
+      "onboarding_survey": {
+        "message": "您好！👋 您使用 Home Assistant 已经有一阵子了。我们很想听听您的想法。只需一分钟！",
+        "action": "参与调查"
+      }
     },
     "backup": {
       "upload_backup": "上传备份"
@@ -4039,6 +5844,42 @@
           "off": "关闭区域窗户"
         }
       }
+    },
+    "errors": {
+      "config": {
+        "visual_editor_not_supported": "不支持可视化编辑器",
+        "visual_editor_not_supported_reason_type": "此类型的元素不支持可视化编辑器。",
+        "edit_in_yaml_supported": "您仍可使用 YAML 编辑配置。",
+        "configuration_error": "配置错误",
+        "configuration_warning": "配置警告",
+        "configuration_error_reason": "配置无效。请查看日志以获取更多信息。",
+        "no_type_provided": "未提供类型。",
+        "editor_not_supported": "此配置不支持可视化编辑器",
+        "key_missing": "缺少必需键 '‘{key}’'。",
+        "key_not_expected": "键 '‘{key}’' 不在预期范围内，或不受可视化编辑器支持。",
+        "key_wrong_type": "为 '‘{key}’' 提供的值不受可视化编辑器支持。我们支持 ({type_correct})，但收到的是 ({type_wrong})。",
+        "no_template_editor_support": "模板在可视化编辑器中不受支持",
+        "media_query_not_supported": "此媒体查询不受可视化编辑器支持。",
+        "location_locations_combined": "区域名称（位置）不能与 target 或 match_mode 组合使用。"
+      },
+      "supervisor": {
+        "title": "无法加载 Supervisor 面板！",
+        "wait": "如果您刚刚启动，请确保已给 Supervisor 足够的时间来启动。",
+        "ask": "寻求帮助。",
+        "reboot": "尝试重启主机。",
+        "observer": "检查观察器。",
+        "system_health": "检查系统运行状况。"
+      }
+    },
+    "sidebar": {
+      "external_app_configuration": "应用设置",
+      "sidebar_toggle": "侧边栏切换",
+      "edit_sidebar": "编辑侧边栏",
+      "edit_subtitle": "已在所有设备上同步",
+      "migrate_to_user_data": "此操作将更改您已登录的所有设备上的侧边栏。若要为每台设备创建独立的侧边栏，应为该设备使用不同的用户。",
+      "default": "默认",
+      "reset_to_defaults": "重置为默认值",
+      "reset_confirmation": "您确定要将侧边栏重置为默认配置吗？这将恢复所有面板的原始顺序和可见性。"
     }
   },
   "panel": {

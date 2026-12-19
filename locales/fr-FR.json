@@ -2050,14 +2050,71 @@
           "size": "Taille",
           "no_backups": "Vous n'avez pas encore de sauvegardes.",
           "backup_type": "Type",
+          "settings": {
+            "header": "Sauvegardes automatiques",
+            "menu": {
+              "change_default_location": "Modifier l'emplacement par défaut de l'action"
+            },
+            "schedule": {
+              "title": "Cycle de sauvegarde",
+              "description": "Laissez Home Assistant gérer vos sauvegardes en créant une sauvegarde planifiée qui supprime aussi les anciennes sauvegardes.",
+              "error_load": "Erreur lors du chargement de la configuration de mise à jour de Supervisor : {error}",
+              "error_save": "Erreur lors de l'enregistrement de la configuration de mise à jour de Supervisor : {error}"
+            },
+            "data": {
+              "title": "Données de sauvegarde"
+            },
+            "locations": {
+              "title": "Emplacements",
+              "description": "Votre sauvegarde sera stockée dans ces emplacements lorsque cette sauvegarde par défaut sera créée. Vous pouvez utiliser tous les emplacements pour les sauvegardes personnalisées.",
+              "no_location": "Aucun emplacement sélectionné",
+              "no_location_description": "Vous devez sélectionner au moins un emplacement pour créer une sauvegarde.",
+              "more_locations": "Découvrir d'autres emplacements",
+              "manage_network_storage": "Gérer le stockage",
+              "ha_cloud_backup": "Sauvegarde {home_assistant_cloud}",
+              "ha_cloud_description": "Stocke une sauvegarde chiffrée hors site. C'est idéal si votre sauvegarde locale devient inaccessible. Le cloud stocke une seule sauvegarde d'une taille maximale de 5 Go, et les anciennes sauvegardes sont supprimées automatiquement."
+            },
+            "encryption_key": {
+              "title": "Clé de chiffrement",
+              "description": "Conservez cette clé de chiffrement en lieu sûr, car vous en aurez besoin pour accéder à votre sauvegarde et la restaurer. Téléchargez-la sous forme de fichier de kit d'urgence et conservez-le en lieu sûr. Le chiffrement garde vos sauvegardes privées et sécurisées."
+            },
+            "app_update_backup": {
+              "title": "Sauvegardes de mise à jour d'application",
+              "description": "Crée une sauvegarde de votre application et de ses données. Ainsi, vous pouvez conserver l'ancienne version de l'application et y revenir à tout moment si nécessaire.",
+              "local_only": "Cette sauvegarde n'est enregistrée que sur ce système.",
+              "retention_description": "Évitez que votre système ne se remplisse d'anciennes versions.",
+              "error_load": "Erreur lors du chargement de la configuration de mise à jour de Supervisor : {error}",
+              "error_save": "Erreur lors de l'enregistrement de la configuration de mise à jour de Supervisor : {error}"
+            }
+          },
           "locations": "Emplacements",
           "details": {
+            "header": "Sauvegarde",
+            "not_found": "Non trouvée",
+            "not_found_description": "Aucune sauvegarde correspondant à '‘{backupId}’' n'a été trouvée",
+            "error": "Impossible de récupérer les détails de la sauvegarde",
             "summary": {
+              "title": "Sauvegarde",
               "size": "Taille",
-              "created": "Créé"
+              "created": "Créé",
+              "error": {
+                "title": "Cette sauvegarde n'a pas été créée avec succès. Certaines données manquent.",
+                "failed_locations": "Emplacements défaillants",
+                "failed_apps": "Applications défaillantes",
+                "failed_folders": "Dossiers défaillants"
+              }
             },
             "restore": {
+              "title": "Sélectionnez ce qu'il faut restaurer",
               "action": "Restaurer"
+            },
+            "locations": {
+              "title": "Emplacements",
+              "backup_failed": "Sauvegarde échouée",
+              "encryption_turned_off": "Chiffrement désactivé",
+              "download": "Télécharger depuis cet emplacement",
+              "unencrypted": "Non chiffrée",
+              "encrypted": "Chiffrée"
             }
           },
           "created": "Créé",
@@ -2283,35 +2340,207 @@
             "retention_description": "Selon le nombre maximal de sauvegardes ou le nombre de jours pendant lesquels elles doivent être conservées.",
             "retention_presets": {
               "global": "Utiliser les paramètres globaux",
+              "copies_3": "3 sauvegardes",
+              "forever": "Pour toujours",
               "custom": "Personnalisé"
+            },
+            "retention_units": {
+              "copies": "sauvegardes",
+              "days": "jours"
+            },
+            "update_preference": {
+              "label": "Préférence de sauvegarde lors de la mise à jour",
+              "supporting_text": "Cela peut être ajusté à chaque fois.",
+              "skip_backups": "Ignorer les sauvegardes",
+              "backup_before_update": "Sauvegarder avant la mise à jour"
             }
           },
           "emergency_kit_file": {
-            "url": "URL:"
+            "title": "Home Assistant Kit d'urgence de sauvegarde",
+            "description": "Ce kit d'urgence contient votre clé de chiffrement de sauvegarde. Vous avez besoin de cette clé pour pouvoir restaurer vos sauvegardes Home Assistant.",
+            "date": "Date :",
+            "instance": "Instance :",
+            "url": "URL:",
+            "encryption_key": "Clé de chiffrement :",
+            "more_info": "Pour plus d'informations, consultez {link}"
           },
           "encryption_key": {
+            "download_emergency_kit": "Télécharger le kit d'urgence",
+            "download_emergency_kit_description": "Nous recommandons de conserver cette clé de chiffrement en lieu sûr.",
             "download_emergency_kit_action": "Télécharger",
+            "download_old_emergency_kit": "Télécharger l'ancien kit d'urgence",
+            "show_encryption_key": "Afficher ma clé de chiffrement",
+            "show_encryption_key_description": "Veuillez garder votre clé de chiffrement privée.",
             "show_encryption_key_action": "Afficher",
-            "change_encryption_key_action": "Modifier"
+            "change_encryption_key": "Modifier la clé de chiffrement",
+            "change_encryption_key_description": "Toutes les sauvegardes futures utiliseront cette clé de chiffrement.",
+            "change_encryption_key_action": "Modifier",
+            "set_encryption_key": "Définir la clé de chiffrement",
+            "set_encryption_key_description": "Définissez une clé de chiffrement pour vos sauvegardes.",
+            "set_encryption_key_action": "Définir"
           },
           "overview": {
+            "header": "Sauvegarde",
+            "agent_error": "Erreur dans l'emplacement {name}",
+            "create_backup_failed": "Échec de la création de la sauvegarde",
+            "new_backup": "Sauvegarder maintenant",
             "progress": {
               "agent_status": {
-                "uploading": "Téléversement en cours..."
+                "uploading": "Téléversement en cours...",
+                "uploaded": "Téléversé"
+              },
+              "heading": {
+                "create_backup": "Création de la sauvegarde",
+                "restore_backup": "Restauration de la sauvegarde",
+                "receive_backup": "Réception de la sauvegarde"
+              },
+              "description": {
+                "create_backup": {
+                  "app_repositories": "Sauvegarde des dépôts d'applications",
+                  "apps": "Sauvegarde des applications",
+                  "await_app_restarts": "Attente du redémarrage des applications",
+                  "docker_config": "Sauvegarde de la configuration Docker",
+                  "finishing_file": "Finalisation du fichier de sauvegarde",
+                  "folders": "Sauvegarde des dossiers",
+                  "home_assistant": "Sauvegarde de Home Assistant",
+                  "upload_to_agents": "Téléversement vers les emplacements",
+                  "cleaning_up": "Nettoyage"
+                },
+                "restore_backup": {
+                  "app_repositories": "Restauration des dépôts d'applications",
+                  "apps": "Restauration des applications",
+                  "await_app_restarts": "Attente du redémarrage des applications",
+                  "await_home_assistant_restart": "Attente du redémarrage de Home Assistant",
+                  "check_home_assistant": "Vérification de Home Assistant",
+                  "docker_config": "Restauration de la configuration Docker",
+                  "download_from_agent": "Téléchargement depuis l'emplacement",
+                  "folders": "Restauration des dossiers",
+                  "home_assistant": "Restauration de Home Assistant",
+                  "remove_delta_apps": "Suppression des applications delta"
+                },
+                "receive_backup": {
+                  "receive_file": "Réception du fichier",
+                  "upload_to_agents": "Téléversement vers les emplacements"
+                }
+              },
+              "segments": {
+                "home_assistant": "Home Assistant",
+                "apps": "Applications",
+                "media": "Médias",
+                "upload": "Téléversement de la sauvegarde",
+                "cleaning_up": "Nettoyage"
               }
             },
             "settings": {
+              "title": "Sauvegarde automatique",
+              "configure": "Configurer les paramètres de sauvegarde",
+              "schedule": "Planification et conservation de la sauvegarde automatique",
+              "schedule_copies_all": "et conserver toutes les sauvegardes",
+              "schedule_copies_backups": "et conserver {count} {count,plural,one{sauvegarde} many{sauvegardes} other{sauvegardes}}",
+              "schedule_copies_days": "et conserver {count} {count,plural,one{jour} many{jours} other{jours}}",
               "schedule_daily": "Quotidien à {time}",
+              "schedule_days": "Toutes les {days} à {time}",
               "schedule_weekdays": "Tous les jours ouvrables à {time}",
               "schedule_optimized_weekdays": "Chaque jour ouvrable",
-              "schedule_optimized_daily": "Quotidiennement"
+              "schedule_weekend": "Tous les week-ends à {time}",
+              "schedule_optimized_weekend": "Tous les week-ends",
+              "schedule_optimized_daily": "Quotidiennement",
+              "schedule_optimized_days": "Toutes les {days}",
+              "schedule_never": "Aucune sauvegarde automatique n'est planifiée",
+              "data": "Home Assistant données incluses",
+              "data_settings_history": "Paramètres et historique",
+              "data_settings_only": "Paramètres uniquement",
+              "apps": "Applications incluses",
+              "apps_all": "Toutes les applications",
+              "apps_many": "{count} {count,plural,one{application} many{applications} other{applications}}",
+              "apps_none": "Aucune application",
+              "locations": "Emplacements où la sauvegarde est stockée",
+              "locations_one": "Stocker dans {name}",
+              "locations_many": "Stocker dans {count} hors site {count,plural,one{emplacement} many{emplacements} other{emplacements}}",
+              "locations_local_only": "Sauvegarde locale uniquement",
+              "locations_none": "Aucun emplacement configuré",
+              "system_optimal_time": "heure optimale du système",
+              "short_weekdays": {
+                "mon": "Lu",
+                "tue": "Ma",
+                "wed": "Me",
+                "thu": "Je",
+                "fri": "Ve",
+                "sat": "Sa",
+                "sun": "Di"
+              }
+            },
+            "menu": {
+              "upload_backup": "Téléverser une sauvegarde"
+            },
+            "onboarding": {
+              "title": "Configurer les sauvegardes",
+              "description": "Les sauvegardes sont essentielles pour une maison connectée fiable. Elles aident à protéger le travail que vous avez consacré à la configuration de votre maison connectée et, si le pire se produit, vous pouvez reprendre rapidement le cours normal des choses.",
+              "setup": "Configurer les sauvegardes"
+            },
+            "summary": {
+              "no_automatic_backup": "Aucune sauvegarde automatique planifiée",
+              "next_automatic_backup": "Prochaine sauvegarde automatique {day} à {time}",
+              "today": "aujourd'hui",
+              "tomorrow": "demain",
+              "loading": "Chargement des sauvegardes",
+              "last_backup_failed_heading": "Dernière sauvegarde automatique échouée",
+              "last_backup_failed_description": "La dernière sauvegarde automatique déclenchée {relative_time} n'a pas abouti.",
+              "last_backup_failed_locations_description": "La dernière sauvegarde automatique créée {relative_time} n'a pas été stockée dans tous les emplacements.",
+              "last_backup_failed_apps_description": "La dernière sauvegarde automatique créée {relative_time} n'a pas pu sauvegarder toutes les applications.",
+              "last_backup_failed_folders_description": "La dernière sauvegarde automatique créée {relative_time} n'a pas pu sauvegarder tous les dossiers.",
+              "last_backup_failed_apps_folders_description": "La dernière sauvegarde automatique créée {relative_time} n'a pas pu sauvegarder toutes les applications et tous les dossiers.",
+              "last_backup_failed_locations_apps_description": "La dernière sauvegarde automatique créée {relative_time} n'a pas pu sauvegarder toutes les applications et n'a pas été stockée dans tous les emplacements.",
+              "last_backup_failed_locations_folders_description": "La dernière sauvegarde automatique créée {relative_time} n'a pas pu sauvegarder tous les dossiers et n'a pas été stockée dans tous les emplacements.",
+              "last_backup_failed_locations_apps_folders_description": "La dernière sauvegarde automatique créée {relative_time} n'a pas pu sauvegarder toutes les applications et tous les dossiers, et n'a pas été stockée dans tous les emplacements.",
+              "last_successful_backup_description": "Dernière sauvegarde automatique réussie {relative_time} et stockée dans {count} {count,plural,one{emplacement} many{emplacements} other{emplacements}}.",
+              "no_backup_heading": "Aucune sauvegarde automatique disponible",
+              "no_backup_description": "Vous n'avez pas encore de sauvegardes automatiques.",
+              "backup_too_old_heading": "Aucune sauvegarde depuis {count} {count,plural,one{jour} many{jours} other{jours}}",
+              "backup_success_heading": "Sauvegarde effectuée",
+              "additional_backup_description": "Aucune sauvegarde automatique réussie n'a été réalisée depuis {date}. Pour éviter toute perte de données, une sauvegarde supplémentaire a été planifiée."
+            },
+            "backups": {
+              "title": "Mes sauvegardes",
+              "automatic": "{count} sauvegarde automatique {count,plural,one{sauvegarde} many{sauvegardes} other{sauvegardes}}",
+              "manual": "{count} sauvegarde manuelle {count,plural,one{sauvegarde} many{sauvegardes} other{sauvegardes}}",
+              "app_update": "{count} mise à jour d'application {count,plural,one{sauvegarde} many{sauvegardes} other{sauvegardes}}",
+              "total_size": "{size} au total",
+              "show_all": "Afficher toutes les sauvegardes"
+            },
+            "app_update_backup": {
+              "title": "Sauvegarde lors de la mise à jour d'une application",
+              "description": "Comportement de sauvegarde pour les mises à jour d'applications"
             }
           },
           "location": {
             "header": "Emplacement",
+            "save_error": "Erreur lors de l'enregistrement de la configuration : {error}",
+            "retention_for_this_system": "Conservation pour ce système",
+            "retention_for_location": "Conservation pour {location}",
+            "not_found": "Non trouvé",
+            "not_found_description": "Aucun emplacement correspondant à '‘{backupId}’' n'a été trouvé",
+            "error": "Impossible de récupérer les détails de l'emplacement",
             "encryption": {
+              "title": "Chiffrement",
+              "description": "Par défaut, toutes vos sauvegardes sont chiffrées afin de garder vos données privées et sécurisées.",
+              "location_encrypted": "Les sauvegardes effectuées vers cet emplacement seront chiffrées",
+              "location_unencrypted": "Les sauvegardes effectuées vers cet emplacement ne seront pas chiffrées",
+              "location_encrypted_description": "Vos données sont privées et sécurisées grâce au chiffrement des sauvegardes avec votre clé de chiffrement.",
+              "location_encrypted_cloud_description": "Home Assistant Cloud est le cloud axé sur la confidentialité. C'est pourquoi il n'acceptera que les sauvegardes chiffrées et pourquoi nous ne stockons pas votre clé de chiffrement.",
+              "location_encrypted_cloud_learn_more": "En savoir plus",
+              "location_unencrypted_description": "Veuillez garder vos sauvegardes privées et sécurisées.",
               "encryption_turn_on": "Activer",
-              "encryption_turn_off": "Désactiver"
+              "encryption_turn_off": "Désactiver",
+              "encryption_turn_off_confirm_title": "Désactiver le chiffrement ?",
+              "encryption_turn_off_confirm_text": "Après confirmation, les sauvegardes créées seront non chiffrées pour cet emplacement. Veillez à ce que vos sauvegardes restent privées et sécurisées.",
+              "encryption_turn_off_confirm_action": "Désactiver le chiffrement",
+              "warning_encryption_turn_off": "Chiffrement désactivé",
+              "warning_encryption_turn_off_description": "Les sauvegardes ne seront pas chiffrées."
+            },
+            "configuration": {
+              "title": "Configuration",
+              "cloud_description": "La sauvegarde Home Assistant Cloud ne stocke qu'une seule sauvegarde. Les plus anciennes sauvegardes sont supprimées."
             }
           },
           "picker": {
@@ -2328,6 +2557,13 @@
             "retention_all": "Conserver toutes les sauvegardes",
             "retention_backups": "Conserver {count} {count,plural,one{sauvegarde} many{sauvegardes} other{sauvegardes}}",
             "retention_days": "Conserver {count} {count,plural,one{jour} many{jours} other{jours}}"
+          },
+          "backups": {
+            "header": "Mes sauvegardes",
+            "delete_selected": "Supprimer la sélection"
+          },
+          "app_update_backups": {
+            "header": "Sauvegardes de mise à jour d'application"
           }
         },
         "devices": {
@@ -2362,6 +2598,7 @@
         },
         "automation": {
           "caption": "Automatisations",
+          "description": "Créez des règles de comportement personnalisées pour votre maison",
           "trace": {
             "edit_automation": "Modifier l'automatisation",
             "graph": {
@@ -2379,36 +2616,149 @@
             }
           },
           "picker": {
+            "header": "Éditeur d'automatisation",
+            "introduction": "L'éditeur d'automatisation vous permet de créer et de modifier des automatisations. Veuillez suivre le lien ci-dessous pour lire les instructions afin de vous assurer que Home Assistant est configuré correctement.",
+            "learn_more": "En savoir plus sur les automatisations",
+            "pick_automation": "Sélectionner une automatisation à modifier",
+            "no_automations": "Aucune automatisation trouvée",
             "add_automation": "Créer une automatisation",
+            "only_editable": "Seules les automatisations situées dans automations.yaml sont modifiables.",
+            "dev_only_editable": "Seules les automatisations auxquelles un identifiant unique a été attribué peuvent être déboguées.",
             "edit_automation": "Modifier l'automatisation",
+            "dev_automation": "Déboguer l'automatisation",
+            "show_info_automation": "Afficher les informations sur l'automatisation",
             "show_settings": "Paramètres",
+            "delete_confirm_title": "Supprimer l'automatisation ?",
+            "delete_confirm_text": "{name} sera supprimé définitivement.",
             "disabled": "Désactivé",
+            "filtered_by_blueprint": "plan : {name}",
+            "edit_category": "Modifier la catégorie",
+            "assign_category": "Attribuer une catégorie",
+            "no_category_support": "Vous ne pouvez pas attribuer de catégorie à cette automatisation",
+            "no_category_entity_reg": "Pour attribuer une catégorie à une automatisation, celle-ci doit avoir un identifiant unique.",
+            "search": "Rechercher {number} {number,plural,one{automatisation} many{automatisations} other{automatisations}}",
             "headers": {
+              "toggle": "Activer/désactiver",
               "name": "Nom",
               "trigger": "Déclencheur",
-              "state": "État"
+              "actions": "Actions",
+              "state": "État",
+              "icon": "Icône"
             },
             "state": "État",
+            "bulk_action": "Action",
             "bulk_actions": {
+              "move_category": "Déplacer vers la catégorie",
+              "no_category": "Aucune catégorie",
+              "add_label": "Ajouter une étiquette",
               "enable": "Activer",
               "disable": "Désactiver"
-            }
+            },
+            "empty_header": "Commencez à automatiser",
+            "empty_text_1": "Les automatisations permettent à Home Assistant de réagir automatiquement aux événements qui se produisent dans votre maison et aux alentours.",
+            "empty_text_2": "Les automatisations relient des déclencheurs à des actions selon le principe « quand déclencheur, alors action », avec des conditions facultatives. Par exemple : « Quand le soleil se couche et si {user} est à la maison, alors allumer les lumières ».",
+            "migrate_automation": "Migrer l'automatisation ?",
+            "migrate_automation_description": "Vous pouvez migrer cette automatisation afin de pouvoir la modifier depuis l'interface utilisateur. Une fois la migration effectuée et la sauvegarde réalisée, vous devrez supprimer manuellement votre ancienne automatisation de votre configuration. Souhaitez-vous migrer cette automatisation ?"
           },
           "dialog_new": {
             "header": "Créer une automatisation",
+            "create_empty": "Créer une nouvelle automatisation",
+            "create_empty_description": "Commencer avec une automatisation vide, à partir de zéro",
+            "no_blueprints_match_search": "Aucun plan correspondant",
+            "create_blueprint": "Créer à partir d'un plan",
+            "create_blueprint_description": "Découvrir les plans de la communauté",
             "blueprint_source": {
-              "author": "Par {author}"
-            }
+              "author": "Par {author}",
+              "local": "Par vous",
+              "community": "Par la communauté",
+              "homeassistant": "Par Home Assistant"
+            },
+            "discover_blueprint_tip": "Découvrir plus de plans de la communauté"
           },
           "editor": {
+            "disabled": "L'automatisation est désactivée",
+            "read_only": "Cette automatisation ne peut pas être modifiée depuis l'interface utilisateur, car elle n'est pas stockée dans le fichier automations.yaml ou qu'elle n'a pas d'identifiant.",
+            "unavailable": "L'automatisation n'est pas disponible",
+            "migrate": "Migrer",
+            "take_control": "Prendre le contrôle",
+            "confirm_take_control": "Vous consultez un aperçu de la configuration de l'automatisation. Souhaitez-vous prendre le contrôle ?",
+            "run": "Exécuter les actions",
+            "show_trace": "Traces",
+            "show_info": "Plus d'infos",
+            "default_name": "Nouvelle automatisation",
+            "missing_name": "Impossible d'enregistrer l'automatisation sans nom",
+            "traces_not_available": "Les automatisations ont besoin d'un identifiant pour que l'historique soit suivi. Ajoutez un identifiant à votre automatisation pour qu'elle apparaisse dans les traces.",
+            "load_error_not_editable": "Seules les automatisations situées dans automations.yaml sont modifiables.",
+            "load_error_not_deletable": "Seules les automatisations situées dans automations.yaml peuvent être supprimées.",
+            "load_error_unknown": "Erreur lors du chargement de l'automatisation ({err_no}).",
+            "leave": {
+              "unsaved_new_title": "Enregistrer la nouvelle automatisation ?",
+              "unsaved_new_text": "Vous pouvez enregistrer vos modifications ou supprimer cette automatisation. Cette action est irréversible.",
+              "unsaved_confirm_title": "Enregistrer les modifications ?",
+              "unsaved_confirm_text": "Vous avez apporté des modifications à cette automatisation. Vous pouvez enregistrer ces modifications ou les abandonner et quitter. Cette action est irréversible."
+            },
+            "unsaved_confirm_title": "Quitter l'éditeur ?",
+            "unsaved_confirm_text": "Les modifications non enregistrées seront perdues.",
+            "automation_alias": "Nom de l'automatisation",
+            "automation_settings": "Paramètres de l'automatisation",
+            "collapse_all": "Tout réduire",
+            "expand_all": "Tout développer",
+            "icon": "Icône",
+            "change_mode": "Changer de mode",
+            "edit_yaml": "Modifier en YAML",
+            "edit_ui": "Modifier dans l'éditeur visuel",
+            "sidebar_label": "Éditeur d'éléments",
+            "copy_to_clipboard": "Copier dans le presse-papiers",
+            "unknown_entity": "entité inconnue",
+            "edit_unknown_device": "L'éditeur n'est pas disponible pour un appareil inconnu",
+            "switch_ui_yaml_error": "Des erreurs YAML sont actuellement présentes dans l'automatisation et celle-ci ne peut pas être analysée. Le passage en mode interface peut entraîner la perte des modifications en attente. Cliquez sur Annuler pour corriger les erreurs avant de continuer, afin d'éviter la perte des modifications en attente, ou continuez si vous êtes sûr.",
+            "type_automation": "automatisation",
+            "type_script": "script",
+            "type_scene": "scène",
+            "type_scene_plural": "scènes",
+            "new_automation_setup_failed_title": "Délai d'attente dépassé pour la configuration de la nouvelle {type}",
+            "new_automation_setup_failed_text": "Votre nouvelle {type} a été enregistrée, mais l'attente de sa configuration a expiré. Cela peut être dû à des erreurs d'analyse de votre configuration.yaml ; veuillez vérifier la configuration dans le panneau Outils. Votre {type} ne sera pas visible tant que cela n'aura pas été corrigé et que les {types} n'auront pas été rechargés. Les modifications apportées à la zone, à la catégorie ou aux étiquettes n'ont pas été enregistrées et doivent être réappliquées.",
+            "new_automation_setup_keep_waiting": "Vous pouvez continuer à attendre une réponse du serveur, au cas où celui-ci mettrait simplement un temps inhabituellement long à traiter cette {type}.",
+            "new_automation_setup_timedout_success": "Le serveur a répondu et la configuration est désormais terminée avec succès. Vous pouvez maintenant fermer cette boîte de dialogue.",
+            "item_pasted": "{item} collé",
+            "ctrl": "Ctrl",
+            "del": "Supprimer",
+            "targets": "Cibles",
+            "select_target": "Sélectionner une cible",
+            "time_sun": "Heure et soleil",
+            "unassigned_entities": "Entités non assignées",
+            "unassigned_devices": "Appareils non assignés",
+            "load_target_items_failed": "Échec du chargement des éléments cibles pour",
+            "other_areas": "Autres zones",
+            "services": "Services",
+            "helpers": "Utilitaires",
             "triggers": {
+              "name": "Déclencheurs",
               "header": "Date",
+              "description": "Un déclencheur est un événement spécifique qui se produit chez vous ou à proximité, par exemple : « Au coucher du soleil ». Tout déclencheur ajouté ici lancera votre automatisation.",
+              "learn_more": "En savoir plus sur les déclencheurs",
+              "triggered": "Déclenché",
               "add": "Ajouter un déclencheur",
               "id": "Trigger ID",
               "optional": "Optionnel",
+              "edit_id": "Modifier l'ID",
+              "re_order": "Réordonner",
               "rename": "Renommer",
+              "cut": "Couper",
               "copy": "Copier",
+              "paste": "Coller",
+              "change_alias": "Renommer le déclencheur",
+              "alias": "Nom du déclencheur",
+              "unsupported_platform": "Aucune prise en charge de l'éditeur visuel pour la plateforme : {platform}",
+              "type_select": "Type de déclencheur",
+              "triggering_event_detail": "Détail de l'événement déclencheur",
               "trigger": "Déclencheur",
+              "copied_to_clipboard": "Déclencheur copié dans le presse-papiers",
+              "cut_to_clipboard": "Déclencheur coupé dans le presse-papiers",
+              "trigger_index_tooltip": "Position de ce déclencheur, utilisée pour y faire référence dans la condition « Déclenché par »",
+              "trigger_index_aria_label": "Déclencheur {number}",
+              "select": "Sélectionner un déclencheur",
+              "no_items_for_target": "Aucun déclencheur disponible pour",
               "groups": {
                 "time": {
                   "label": "Heure"
@@ -2418,17 +2768,43 @@
                 },
                 "integrations": {
                   "label": "Intégrations"
+                },
+                "device": {
+                  "label": "Appareil"
+                },
+                "entity": {
+                  "label": "Entité"
+                },
+                "sun": {
+                  "label": "Soleil"
                 }
               },
               "type": {
                 "calendar": {
-                  "label": "Calendrier"
+                  "label": "Calendrier",
+                  "start": "Début de l'événement",
+                  "end": "Fin de l'événement",
+                  "offset": "Décalage (facultatif)",
+                  "before": "Avant",
+                  "after": "Après",
+                  "description": {
+                    "picker": "Se déclenche lorsqu'un événement du calendrier commence ou se termine.",
+                    "full": "Lorsque{offsetChoice, select, \n before { c'est {offset} avant}\n after { c'est {offset} après}\n other {}\n} un événement du calendrier{eventChoice, select, \n start { commence}\n end { se termine}\n other { commence ou se termine}\n}{hasCalendar, select, \n true { dans {calendar}}\n other {}\n}"
+                  }
                 },
                 "device": {
-                  "trigger": "Déclencheur"
+                  "label": "Appareil",
+                  "trigger": "Déclencheur",
+                  "description": {
+                    "picker": "Se déclenche lorsqu'un événement se produit sur un appareil. Un excellent point de départ."
+                  }
                 },
                 "event": {
-                  "event_type": "Type d'événement"
+                  "label": "Événement manuel reçu",
+                  "event_type": "Type d'événement",
+                  "event_data": "Données de l'événement",
+                  "context_users": "Limiter aux événements déclenchés par",
+                  "context_user_picked": "Utilisateur qui déclenche l'événement"
                 },
                 "geo_location": {
                   "event": "Événement"
@@ -2461,6 +2837,10 @@
                 "time": {
                   "label": "Heure"
                 }
+              },
+              "empty_search": {
+                "global": "Aucun déclencheur ni aucune cible trouvé(s) pour {term}",
+                "item": "Aucun déclencheur trouvé pour {term}"
               }
             },
             "conditions": {
@@ -2498,16 +2878,40 @@
             "show_more": "Afficher plus",
             "generic": "Générique",
             "row_options": {
-              "for": "pour {duration}"
+              "for": "pour {duration}",
+              "offset_before": "{offset} avant",
+              "offset_after": "{offset} après",
+              "timeout": "délai d'attente {duration}"
             },
             "note": {
-              "label": "Remarque"
+              "label": "Remarque",
+              "edit": "Modifier la note",
+              "add": "Ajouter une note"
             },
             "modes": {
-              "queued": "En file d'attente"
+              "label": "Mode",
+              "learn_more": "En savoir plus sur les modes",
+              "single": "Simple",
+              "single_description": "Ne pas démarrer une nouvelle exécution. Émettre un avertissement.",
+              "restart": "Redémarrer",
+              "restart_description": "Démarrer une nouvelle exécution après avoir d'abord arrêté l'exécution précédente.",
+              "queued": "En file d'attente",
+              "queued_description": "Démarrer une nouvelle exécution après l'achèvement de toutes les exécutions précédentes.",
+              "parallel": "Parallèle",
+              "parallel_description": "Démarrer une nouvelle exécution indépendante en parallèle des exécutions précédentes."
             },
             "target_summary": {
-              "template": "Modèle"
+              "no_target": "Aucune cible définie",
+              "targets": "{count} {count,plural,one{cible} many{cibles} other{cibles}}",
+              "invalid": "Cible non valide",
+              "all_entities": "Toutes les entités",
+              "none_entities": "Aucune entité",
+              "template": "Modèle",
+              "device_replaced": "Appareil remplacé",
+              "device_replaced_description": "Cet appareil a été remplacé par un ou plusieurs nouveaux appareils. Mettez à jour cette automatisation pour les utiliser.",
+              "types": {
+                "floor": "Étages"
+              }
             },
             "actions": {
               "enable": "Activer",
@@ -2544,6 +2948,43 @@
                   "label": "Inconnu"
                 }
               }
+            },
+            "deprecated_migrated": {
+              "title": "Options obsolètes mises à jour",
+              "description": "Cette automatisation utilisait des options obsolètes qui ont été mises à jour automatiquement vers leurs équivalents nouveaux. Enregistrez l'automatisation pour appliquer les modifications."
+            },
+            "description": {
+              "label": "Description",
+              "placeholder": "Description facultative",
+              "add": "Ajouter une description"
+            },
+            "blueprint": {
+              "header": "Plan",
+              "blueprint_to_use": "Plan à utiliser",
+              "no_blueprints": "Vous n'avez aucun plan",
+              "no_inputs": "Ce plan ne comporte aucune entrée."
+            },
+            "max": {
+              "queued": "Longueur de la file d'attente",
+              "parallel": "Nombre maximal d'exécutions parallèles"
+            },
+            "tabs": {
+              "target": "Par cible",
+              "type": "Par type"
+            },
+            "empty_section_search": {
+              "block": "Aucun bloc trouvé pour {term}",
+              "entity": "Aucune entité trouvée pour {term}",
+              "device": "Aucun appareil trouvé pour {term}",
+              "area": "Aucune zone ni aucun étage trouvé(s) pour {term}",
+              "label": "Aucune étiquette trouvée pour {term}"
+            },
+            "show_more_search": {
+              "trigger": "{count} déclencheurs supplémentaires...",
+              "condition": "{count} conditions supplémentaires...",
+              "action": "{count} actions supplémentaires...",
+              "entity": "{count} entités supplémentaires...",
+              "device": "{count} appareils supplémentaires..."
             }
           }
         },
@@ -3156,65 +3597,327 @@
         },
         "tag": {
           "caption": "Étiquettes",
+          "description": "Déclencher des automatisations lorsqu'une étiquette NFC, un code QR, etc., est scanné",
+          "learn_more": "En savoir plus sur les étiquettes",
+          "no_tags": "Aucune étiquette",
+          "add_tag": "Ajouter une étiquette",
+          "never_scanned": "Jamais scannée",
+          "confirm_delete_title": "Supprimer l'étiquette ?",
+          "confirm_delete": "L'étiquette '‘{tag}’' sera supprimée de manière permanente.",
+          "delete_selected": "Supprimer la sélection",
+          "confirm_delete_selected_title": "Supprimer les étiquettes sélectionnées ?",
+          "confirm_delete_selected": "{count,plural,one{L’étiquette sélectionnée sera définitivement supprimée.} many{Les {count} étiquettes sélectionnées seront définitivement supprimées.} other{Les {count} étiquettes sélectionnées seront définitivement supprimées.}}",
+          "delete_failed_title": "Échec de la suppression",
+          "delete_failed": "Certaines étiquettes n'ont pas pu être supprimées. Consultez les journaux système pour plus d'informations.",
+          "automation_title": "L'étiquette {name} est scannée",
+          "qr_code_image": "Code QR pour l'étiquette {name}",
           "headers": {
+            "icon": "Icône",
             "name": "Nom",
             "last_scanned": "Dernière analyse",
-            "write": "Écrire"
+            "write": "Écrire",
+            "tag_id": "ID de l'étiquette"
           },
           "write": "Écrire",
           "create_automation": "Créer une automatisation",
           "detail": {
+            "new_tag": "Nouvelle étiquette",
+            "tag_details": "Détails de l'étiquette",
             "name": "Nom",
+            "description": "Description",
+            "tag_id": "ID de l'étiquette",
+            "tag_id_placeholder": "Généré automatiquement si laissé vide",
+            "use_custom_id": "Utiliser un ID d'étiquette personnalisé",
+            "custom_id_warning": "Les ID d'étiquette sont inscrits sur l'étiquette physique et ne peuvent pas être modifiés ultérieurement. Un UUID aléatoire est généralement plus sûr, car l'ID reste déconnecté de la fonction de l'étiquette. Vous pouvez renommer l'étiquette à tout moment et réutiliser la même étiquette physique dans une autre instance de Home Assistant pour une utilisation complètement différente, sans que l'ID ne porte une signification qui ne correspond plus.",
             "delete": "Supprimer",
             "update": "Mettre à jour",
-            "create": "Créer"
-          }
+            "create": "Créer",
+            "create_and_write": "Créer et écrire",
+            "usage": "Une étiquette peut déclencher une automatisation lorsqu'elle est scannée ; vous pouvez utiliser des étiquettes NFC, des codes QR ou tout autre type d'étiquette. Utilisez notre {companion_link} pour écrire cette étiquette sur une étiquette NFC programmable ou pour copier et imprimer le code QR ci-dessous.",
+            "companion_apps": "Applications compagnons"
+          },
+          "load_failed": "Une erreur inconnue s'est produite lors du chargement des étiquettes."
         },
         "energy": {
+          "caption": "Énergie",
+          "description": "Surveillez votre production et votre consommation d'énergie",
+          "new_device_info": "Après la configuration d'un nouvel appareil, il peut falloir jusqu'à 2 heures pour que les nouvelles données arrivent dans votre tableau de bord énergétique.",
           "customise": {
+            "toolbar_action": "Personnaliser les cartes",
+            "title": "Personnaliser l'énergie",
+            "saved": "Tableau de bord énergétique mis à jour",
+            "save_failed": "Échec de la sauvegarde de la personnalisation énergétique",
+            "unavailable": "Cette carte n'est pas affichée car la source d'énergie ou l'appareil requis n'est pas configuré.",
             "groups": {
               "overview": "Aperçu",
               "now": "Maintenant"
             }
           },
+          "delete_source": "Êtes-vous sûr de vouloir supprimer cette source ?",
+          "delete_integration": "Êtes-vous sûr de vouloir supprimer cette intégration ? Cela supprimera les entités qu'elle fournit.",
           "grid": {
+            "title": "Réseau électrique",
+            "sub": "Configurez la quantité d'énergie que vous consommez depuis le réseau et, si vous produisez de l'énergie, celle que vous renvoyez au réseau. Cela permet à Home Assistant de suivre l'ensemble de la consommation d'énergie de votre foyer.",
+            "learn_more": "Plus d'informations sur la prise en main",
+            "grid_connections": "Connexions au réseau",
+            "add_connection": "Ajouter une connexion au réseau",
+            "edit_connection": "Modifier la connexion au réseau",
+            "delete_connection": "Supprimer la connexion au réseau",
+            "grid_carbon_footprint": "Empreinte carbone du réseau",
+            "remove_co2_signal": "Supprimer l'intégration Electricity Maps",
+            "add_co2_signal": "Ajouter l'intégration Electricity Maps",
             "dialog": {
-              "cost_number_label": "Prix"
+              "header": "Configurer la connexion au réseau",
+              "energy": "Énergie",
+              "energy_from_grid": "Énergie importée depuis le réseau",
+              "energy_from_helper": "Sélectionnez un capteur qui mesure l'importation depuis le réseau dans l'une des unités {unit}.",
+              "energy_to_grid": "Énergie exportée vers le réseau",
+              "energy_to_helper": "Sélectionnez un capteur qui mesure l'exportation vers le réseau dans l'une des unités {unit}.",
+              "import_cost": "Suivi des coûts",
+              "import_cost_para": "Sélectionnez la manière dont Home Assistant doit suivre les coûts de l'énergie importée.",
+              "no_cost_tracking": "Ne pas suivre les coûts",
+              "cost_stat": "Utiliser une entité qui suit les coûts totaux",
+              "cost_stat_label": "Entité contenant les coûts totaux",
+              "cost_entity": "Utiliser une entité avec le prix actuel",
+              "cost_entity_label": "Entité contenant le prix actuel",
+              "cost_number": "Utiliser un prix statique",
+              "cost_number_label": "Prix",
+              "export_compensation": "Compensation de l'exportation",
+              "export_compensation_para": "Recevez-vous une compensation financière lorsque vous exportez de l'énergie vers le réseau ?",
+              "no_compensation_tracking": "Ne pas suivre la compensation",
+              "compensation_stat": "Utiliser une entité qui suit la compensation totale",
+              "compensation_stat_label": "Entité contenant la compensation totale",
+              "compensation_entity": "Utiliser une entité avec le tarif actuel",
+              "compensation_entity_label": "Entité contenant le tarif actuel",
+              "compensation_number": "Utiliser un tarif statique",
+              "compensation_number_label": "Tarif",
+              "power": "Mesure de la puissance",
+              "type_inverted_description": "Les valeurs positives indiquent une exportation vers le réseau ; les valeurs négatives indiquent une importation depuis le réseau.",
+              "power_stat": "Capteur de puissance",
+              "power_helper": "Sélectionnez un capteur qui mesure la puissance du réseau dans l'une des unités {unit}.",
+              "power_from": "Puissance importée depuis le réseau",
+              "power_to": "Puissance exportée vers le réseau"
             },
             "flow_dialog": {
               "from": {
+                "no_cost": "Ne pas suivre les coûts",
+                "cost_stat": "Utiliser une entité qui suit les coûts totaux",
+                "cost_stat_input": "Entité contenant les coûts totaux",
+                "cost_entity": "Utiliser une entité avec le prix actuel",
+                "cost_entity_input": "Entité contenant le prix actuel",
+                "cost_number": "Utiliser un prix statique",
                 "cost_number_input": "Prix"
               }
+            }
+          },
+          "tabs": {
+            "electricity": "Électricité",
+            "gas": "Gaz",
+            "water": "Eau"
+          },
+          "solar": {
+            "title": "Panneaux solaires",
+            "sub": "Laissez Home Assistant surveiller vos panneaux solaires et vous donner des informations sur leur performance.",
+            "learn_more": "Plus d'informations sur la prise en main",
+            "solar_production": "Production solaire",
+            "edit_solar_production": "Modifier la production solaire",
+            "delete_solar_production": "Supprimer la production solaire",
+            "add_solar_production": "Ajouter la production solaire",
+            "stat_production": "Votre production d'énergie solaire",
+            "stat_return_to_grid": "Énergie solaire exportée vers le réseau",
+            "stat_predicted_production": "Prévision de votre production d'énergie solaire",
+            "dialog": {
+              "header": "Configurer les panneaux solaires",
+              "entity_para": "Sélectionnez un capteur qui mesure la production solaire dans l'une de ces unités : {unit}.",
+              "solar_production_energy": "Énergie de la production solaire",
+              "solar_production_power": "Puissance de la production solaire",
+              "solar_production_forecast": "Prévision de la production solaire",
+              "solar_production_forecast_description": "L'ajout d'informations de prévision de la production solaire vous permettra de voir rapidement votre production attendue pour aujourd'hui.",
+              "dont_forecast_production": "Ne pas prévoir la production",
+              "forecast_production": "Prévoir la production",
+              "add_forecast": "Ajouter une prévision"
+            }
+          },
+          "battery": {
+            "title": "Stockage par batterie domestique",
+            "sub": "Si vous disposez d'un système de batterie, vous pouvez le configurer pour suivre la quantité d'énergie stockée et utilisée depuis votre batterie.",
+            "learn_more": "Plus d'informations sur la prise en main",
+            "battery_systems": "Systèmes de batterie",
+            "edit_battery_system": "Modifier le système de batterie",
+            "delete_battery_system": "Supprimer le système de batterie",
+            "add_battery_system": "Ajouter un système de batterie",
+            "dialog": {
+              "header": "Configurer le système de batterie",
+              "energy_helper_into": "Sélectionnez un capteur qui mesure l'électricité entrant dans la batterie dans l'une de ces unités : {unit}.",
+              "energy_helper_out": "Sélectionnez un capteur qui mesure l'électricité sortant de la batterie dans l'une de ces unités : {unit}.",
+              "energy_into_battery": "Énergie chargée dans la batterie",
+              "energy_out_of_battery": "Énergie déchargée de la batterie",
+              "state_of_charge": "Capteur d'état de charge de la batterie",
+              "state_of_charge_helper": "Capteur indiquant l'état de charge de la batterie en %.",
+              "capacity": "Capacité de la batterie",
+              "capacity_helper": "Capacité utilisable de la batterie en kWh. Utilisée pour pondérer l'état de charge combiné lorsque vous avez plusieurs batteries de tailles différentes.",
+              "power": "Puissance de la batterie",
+              "power_helper": "Sélectionnez un capteur qui mesure l'électricité entrant dans la batterie et en sortant dans l'une de ces unités : {unit}. Les valeurs positives indiquent une décharge de la batterie ; les valeurs négatives indiquent une charge de la batterie.",
+              "sensor_type": "Type de mesure de puissance",
+              "sensor_type_para": "Les capteurs de puissance indiquent le débit d'énergie (en watts), tandis que les capteurs d'énergie indiquent l'utilisation totale (en kWh). L'ajout d'un capteur de puissance permet une surveillance en temps réel.",
+              "type_none": "Aucun capteur de puissance",
+              "type_standard": "Standard",
+              "type_inverted": "Inversé",
+              "type_inverted_description": "Les valeurs positives indiquent une charge ; les valeurs négatives indiquent une décharge.",
+              "type_two_sensors": "Deux capteurs",
+              "power_from": "Puissance de décharge",
+              "power_to": "Puissance de charge",
+              "helper_sensor_note": "Home Assistant créera une entité de capteur auxiliaire pour cette option.",
+              "helper_sensor_in_use": "Utilise actuellement l'auxiliaire {entity}"
+            }
+          },
+          "gas": {
+            "title": "Consommation de gaz",
+            "sub": "Laissez Home Assistant surveiller votre consommation de gaz.",
+            "learn_more": "Plus d'informations sur la prise en main",
+            "gas_consumption": "Consommation de gaz",
+            "edit_gas_source": "Modifier la source de gaz",
+            "delete_gas_source": "Supprimer la source de gaz",
+            "add_gas_source": "Ajouter une source de gaz",
+            "dialog": {
+              "header": "Configurer la consommation de gaz",
+              "paragraph": "La consommation de gaz est mesurée soit en volume de gaz circulant vers votre domicile, soit en quantité d'énergie contenue dans le gaz.",
+              "entity_para": "Sélectionnez un capteur qui mesure la consommation de gaz dans l'une de ces unités : {unit}.",
+              "note_para": "Remarque : il n'est pas possible d'ajouter à la fois des capteurs mesurant le volume de gaz et des capteurs mesurant la quantité d'énergie contenue dans le gaz.",
+              "cost_para": "Sélectionnez comment Home Assistant doit suivre les coûts du gaz consommé.",
+              "cost_entity_helper": "Toute entité dont l'unité est `{currency}/(valid {class} unit)` (comme `{currency}/{unit1}` ou `{currency}/{unit2}`) peut être utilisée et sera convertie automatiquement.",
+              "cost_entity_helper_energy": "énergie",
+              "cost_entity_helper_volume": "volume",
+              "gas_usage": "Consommation de gaz",
+              "gas_flow_rate": "Débit de gaz",
+              "flow_rate_para": "Facultativement, choisissez un capteur qui mesure le débit de gaz en l'une des unités {unit}."
+            }
+          },
+          "water": {
+            "title": "Consommation d'eau",
+            "sub": "Laissez Home Assistant surveiller votre consommation d'eau.",
+            "learn_more": "Plus d'informations sur la prise en main",
+            "water_consumption": "Consommation d'eau",
+            "edit_water_source": "Modifier la source d'eau",
+            "delete_water_source": "Supprimer la source d'eau",
+            "add_water_source": "Ajouter une source d'eau",
+            "dialog": {
+              "header": "Configurer la consommation d'eau",
+              "paragraph": "La consommation d'eau correspond au volume d'eau qui arrive chez vous.",
+              "entity_para": "Choisissez un capteur qui mesure la consommation d'eau en l'une des unités {unit}.",
+              "cost_para": "Sélectionnez comment Home Assistant doit suivre les coûts de l'eau consommée.",
+              "cost_entity_helper": "Toute entité dont l'unité est `{currency}/(valid water unit)` (comme `{currency}/gal` ou `{currency}/m³`) peut être utilisée et sera convertie automatiquement.",
+              "water_usage": "Consommation d'eau",
+              "water_flow_rate": "Débit d'eau",
+              "flow_rate_para": "Facultativement, choisissez un capteur qui mesure le débit d'eau en l'une des unités {unit}."
+            }
+          },
+          "device_consumption": {
+            "title": "Appareils électriques individuels",
+            "sub": "Le suivi de la consommation d'énergie des appareils individuels permet à Home Assistant de répartir votre consommation d'énergie par appareil.",
+            "learn_more": "Plus d'informations sur la prise en main",
+            "add_stat": "Choisir l'entité à suivre pour l'énergie",
+            "selected_stat": "Suivi de l'énergie pour",
+            "devices": "Appareils",
+            "add_device": "Ajouter un appareil",
+            "dialog": {
+              "header": "Ajouter un appareil",
+              "display_name": "Nom affiché",
+              "device_consumption_energy": "Consommation d'énergie de l'appareil",
+              "device_consumption_power": "Consommation de puissance de l'appareil",
+              "selected_stat_intro": "Sélectionnez le capteur qui mesure la consommation d'électricité de l'appareil en l'une des unités {unit}.",
+              "included_in_device": "Appareil parent",
+              "included_in_device_helper": "Si cet appareil est déjà pris en compte par un autre appareil (par exemple, un interrupteur intelligent mesuré par un disjoncteur intelligent), sélectionner l'appareil parent évite un suivi d'énergie en double.",
+              "no_upstream_devices": "Aucun appareil parent éligible"
+            }
+          },
+          "device_consumption_water": {
+            "title": "Appareils d'eau individuels",
+            "sub": "Le suivi de la consommation d'eau des appareils individuels permet à Home Assistant de répartir votre consommation d'eau par appareil.",
+            "learn_more": "Plus d'informations sur la prise en main",
+            "devices": "Appareils",
+            "add_device": "Ajouter un appareil",
+            "dialog": {
+              "header": "Ajouter un appareil d'eau",
+              "display_name": "Nom affiché",
+              "device_consumption_water": "Consommation d'eau de l'appareil",
+              "device_consumption_water_flow_rate": "Débit d'eau de l'appareil",
+              "selected_stat_intro": "Sélectionnez le capteur d'eau qui mesure la consommation d'eau de l'appareil en l'une des unités {unit}.",
+              "included_in_device": "Appareil parent",
+              "included_in_device_helper": "Si cet appareil est déjà pris en compte par un autre appareil (par exemple, un compteur d'eau mesuré par l'alimentation principale en eau), sélectionner l'appareil parent évite un suivi d'eau en double.",
+              "no_upstream_devices": "Aucun appareil parent éligible"
             }
           }
         },
         "helpers": {
+          "caption": "Utilitaires",
+          "description": "Éléments permettant de créer des automatisations",
           "types": {
             "input_text": "Texte",
             "input_number": "Nombre",
+            "input_select": "Menu déroulant",
+            "input_boolean": "Interrupteur",
             "input_button": "Bouton",
+            "input_datetime": "Date et/ou heure",
+            "counter": "Compteur",
+            "timer": "Minuteur",
             "schedule": "Planning"
           },
           "picker": {
             "headers": {
-              "name": "Nom"
-            }
+              "icon": "Icône",
+              "name": "Nom",
+              "type": "Type"
+            },
+            "create_helper": "Créer un utilitaire",
+            "no_helpers": "Il semble que vous n'avez pas encore d'utilitaires !",
+            "search": "Rechercher {number} {number,plural,one{utilitaire} many{utilitaires} other{utilitaires}}",
+            "error_information": "Informations sur l'erreur",
+            "delete_confirm_title": "Supprimer l'utilitaire ?",
+            "delete_confirm_text": "Êtes-vous sûr de vouloir supprimer {name} ?",
+            "delete_failed": "Échec de la suppression de l'utilitaire",
+            "no_category_support": "Vous ne pouvez pas attribuer de catégorie à cet utilitaire",
+            "no_category_entity_reg": "Pour attribuer une catégorie à un utilitaire, celui-ci doit avoir un identifiant unique."
           },
           "dialog": {
-            "create": "Créer"
+            "create": "Créer",
+            "create_helper": "Créer un utilitaire",
+            "create_platform": "Créer {platform}"
           }
         },
         "core": {
+          "caption": "Informations sur le domicile",
+          "description": "Nom, emplacement et paramètres régionaux",
           "section": {
             "core": {
+              "header": "Configuration générale",
+              "introduction": "Gérez votre emplacement, votre réseau et vos analyses.",
               "core_config": {
+                "edit_requires_storage": "Vous ne pouvez pas modifier ces paramètres dans l'interface utilisateur, car votre configuration est stockée dans 'configuration.yaml' sous la clé 'homeassistant'.",
                 "location_name": "Nom",
+                "latitude": "Latitude",
+                "longitude": "Longitude",
+                "elevation": "Altitude par rapport au niveau de la mer",
+                "elevation_meters": "mètres",
                 "time_zone": "Fuseau horaire",
                 "language": "Langage",
                 "country": "Pays",
+                "unit_system": "Système d'unités",
                 "unit_system_us_customary": "Usuel aux États-Unis",
                 "unit_system_metric": "Métrique",
+                "us_customary_example": "Degrés Fahrenheit, livres",
+                "metric_example": "Degrés Celsius, kilogrammes",
+                "find_currency_value": "Trouver mon code ISO",
                 "save_button": "Enregistrer",
+                "currency": "Devise",
+                "edit_location": "Modifier l'emplacement",
+                "edit_location_description": "L'emplacement peut être modifié dans les paramètres de zone",
+                "update_units_label": "Mettre à jour l'unité de tous les capteurs",
+                "update_units_text_1": "Le système d'unités a été modifié ; l'unité de certains capteurs, comme ceux de distance et de vitesse, peut être mise à jour.",
+                "update_units_text_2": "L'unité des capteurs dont l'unité a été modifiée depuis l'interface utilisateur ou qui ne peuvent pas être modifiés depuis l'interface utilisateur ne sera pas mise à jour.",
+                "update_units_text_3": "Remarque : l'unité des capteurs de température est toujours mise à jour.",
+                "update_units_confirm_title": "L'unité des capteurs sera mise à jour",
+                "update_units_confirm_text": "Le système d'unités a été modifié ; l'unité de certains capteurs, comme ceux de distance et de vitesse, sera mise à jour.",
                 "update_units_confirm_update": "Mettre à jour"
               },
               "location_card": {
@@ -3222,30 +3925,75 @@
               },
               "regional_settings_card": {
                 "header": "Région"
+              },
+              "home_name_card": {
+                "header": "Nom du domicile"
               }
             }
           }
         },
         "hardware": {
+          "caption": "Matériel",
           "overview": "Aperçu",
+          "description": "Configurez votre hub et le matériel connecté",
+          "reboot_moved_title": "Redémarrage et arrêt déplacés",
+          "reboot_moved_description": "Les actions Redémarrer et Arrêter ont été déplacées vers la page Système.",
+          "reboot_moved_link": "Aller à la page Système.",
+          "processor": "Processeur",
+          "memory": "Mémoire",
+          "generic_hardware": "Matériel générique",
+          "documentation": "Documentation",
           "configure": "Configurer",
           "system_hardware": {
+            "failed_to_get": "Impossible d'obtenir le matériel disponible",
+            "title": "Matériel système",
+            "search": "Rechercher du matériel",
             "name": "Nom",
-            "id": "ID"
-          }
+            "subsystem": "Sous-système",
+            "device_path": "Chemin de l'appareil",
+            "id": "ID",
+            "attributes": "Attributs"
+          },
+          "documentation_description": "Trouvez des informations supplémentaires sur votre appareil",
+          "loading_system_data": "Chargement des données processeur et mémoire…"
         },
         "info": {
           "caption": "À propos",
+          "installation_method": "Méthode d'installation",
+          "external_app_version": "Application compagnon",
+          "copy_menu": "Menu de copie",
+          "copy_raw": "Texte brut",
+          "copy_github": "Pour GitHub",
+          "description": "Version, intégrations chargées et liens vers la documentation",
+          "home_assistant_logo": "Logo Home Assistant",
+          "developed_by": "Développé par une équipe de personnes formidables.",
+          "license": "Publié sous la licence Apache 2.0",
+          "source": "Source :",
+          "server": "serveur",
+          "frontend": "interface utilisateur frontale",
+          "built_using": "Construit avec",
+          "icons_by": "Icônes par",
+          "frontend_version_label": "Interface utilisateur frontale",
+          "proud_part_of": "Fière partie de",
+          "custom_uis": "Interfaces utilisateur personnalisées :",
+          "system_health_error": "Le composant Santé du système n'est pas chargé. Ajoutez 'system_health:' à configuration.yaml",
+          "documentation": "Documentation",
           "issues": "Problèmes",
+          "setup_time": "Durée de configuration",
           "system_health": {
-            "manage": "Gérer"
+            "manage": "Gérer",
+            "more_info": "plus d'infos"
           },
           "items": {
             "change_log": "Journal des modifications",
+            "thanks": "Remerciements à",
+            "merch": "Merchandising",
             "feature": "Demandes de fonctionnalités",
             "bug": "Rapports de bogue",
-            "help": "Aide"
-          }
+            "help": "Aide",
+            "license": "Licence"
+          },
+          "shortcuts": "Raccourcis"
         },
         "zwave_js": {
           "navigation": {
@@ -3352,46 +4100,214 @@
           }
         },
         "logs": {
+          "caption": "Journaux",
+          "description": "Consultez et recherchez dans les journaux pour diagnostiquer les problèmes",
+          "details": "Détails du journal ({level})",
+          "search": "Rechercher dans les journaux",
+          "failed_get_logs": "Impossible d'obtenir les journaux {provider}, {error}",
+          "no_issues_search": "Aucun problème trouvé pour le terme de recherche '‘{term}’'",
+          "load_logs": "Charger les journaux",
+          "nr_of_lines": "Nombre de lignes",
+          "loading_log": "Chargement du journal…",
+          "no_errors": "Aucune erreur n'a été signalée",
+          "no_issues": "Il n'y a pas de nouveaux problèmes !",
           "clear": "Effacer",
           "refresh": "Actualiser",
+          "copy": "Copier l'entrée du journal",
+          "log_provider": "Fournisseur de journaux",
+          "multiple_messages": "le message est apparu pour la première fois à {time} et s'est produit {counter} fois",
+          "custom_integration": "intégration personnalisée",
+          "error_from_custom_integration": "Cette entrée de journal provient d'une intégration personnalisée.",
+          "show_full_logs": "Afficher les journaux bruts",
+          "show_condensed_logs": "Afficher les journaux condensés",
+          "select_number_of_lines": "Sélectionnez le nombre de lignes à télécharger",
           "lines": "Lignes",
+          "download_logs": "Télécharger les journaux",
+          "log_file_disabled_title": "Fichier de journal désactivé",
+          "scroll_down_button": "Nouveaux journaux - Cliquez pour faire défiler",
           "live": "Actif",
+          "provider_not_found": "Fournisseur de journaux introuvable",
+          "provider_not_available": "Les journaux pour '‘{provider}’' ne sont pas disponibles sur votre système.",
+          "haos_boots_title": "Journaux du démarrage de HAOS",
+          "show_haos_boots": "Afficher les démarrages de HAOS",
+          "hide_haos_boots": "Masquer les démarrages de HAOS",
+          "full_width": "Largeur complète",
+          "wrap_lines": "Retour à la ligne",
           "current": "Actuelle",
-          "previous": "Précédent"
+          "previous": "Précédent",
+          "startups_ago": "{boot} démarrages auparavant",
+          "level": {
+            "critical": "CRITIQUE",
+            "error": "ERREUR",
+            "warning": "AVERTISSEMENT",
+            "info": "INFO",
+            "debug": "DÉBOGAGE"
+          },
+          "log_file_disabled": {
+            "environment": "Home Assistant n'écrit pas de fichier de journal car HA_DISABLE_LOG_FILE est défini. La vue du journal brut et le téléchargement du journal ne sont pas disponibles."
+          },
+          "log_file_disabled_debug_download": {
+            "environment": "L'enregistrement de débogage a été désactivé, mais aucun fichier de journal n'a été téléchargé car HA_DISABLE_LOG_FILE est défini et Home Assistant n'écrit pas de fichier de journal."
+          },
+          "detail": {
+            "logger": "Enregistreur",
+            "source": "Source",
+            "documentation": "documentation",
+            "issues": "problèmes",
+            "first_occurred": "Première occurrence",
+            "number_of_occurrences": "{count} {count,plural,one{occurrence} many{occurrences} other{occurrences}}",
+            "last_logged": "Dernier enregistrement",
+            "report_issue": {
+              "frontend": {
+                "introduction": "Cette entrée de journal a été signalée par un navigateur (ou par l'application Home Assistant).",
+                "report": "Si vous pensez que cela concerne l'interface utilisateur de Home Assistant, {report_link}.",
+                "guidance": "Le cœur, les intégrations personnalisées ou les modules d'interface utilisateur frontale personnalisés peuvent également être concernés. Consultez le {guide_link} pour plus d'indications.",
+                "link_text": "signaler le problème dans le dépôt de l'interface utilisateur frontale"
+              },
+              "guide_link_text": "guide de signalement",
+              "core": {
+                "introduction": "Cette entrée de journal a été signalée par le cœur Home Assistant.",
+                "report": "Si vous pensez qu'il s'agit d'un bogue, {report_link}.",
+                "guidance": "Consultez le {guide_link} pour plus d'indications.",
+                "link_text": "signaler le problème dans le dépôt du cœur"
+              },
+              "custom": {
+                "introduction": "Cette entrée de journal provient de {integration}, une intégration personnalisée.",
+                "report": "Si vous pensez que cela indique un bogue, vous pouvez {report_link}.",
+                "link_text": "le signaler sur son gestionnaire de problèmes"
+              },
+              "custom_fallback": {
+                "introduction": "Cette entrée de journal provient de {integration}, une intégration personnalisée. Son gestionnaire de problèmes n'est pas disponible.",
+                "report": "Si vous pensez que cela indique un Home Assistant bogue du cœur, {report_link}.",
+                "guidance": "Consultez le {guide_link} pour plus d'indications."
+              }
+            }
+          }
         },
         "lovelace": {
+          "caption": "Tableaux de bord",
+          "description": "Créez des ensembles personnalisés de cartes pour contrôler votre maison",
           "dashboards": {
+            "default_dashboard": "Il s'agit du tableau de bord par défaut",
+            "caption": "Tableaux de bord",
             "picker": {
               "headers": {
+                "icon": "Icône",
                 "title": "Titre",
+                "conf_mode": "Méthode de configuration",
                 "default": "Par défaut",
-                "url": "En attente"
+                "require_admin": "Réservé aux administrateurs",
+                "sidebar": "Dans la barre latérale",
+                "filename": "Nom de fichier",
+                "url": "En attente",
+                "type": "Type"
               },
               "open": "En attente",
               "edit": "Modifier",
-              "delete": "Supprimer"
+              "delete": "Supprimer",
+              "add_dashboard": "Ajouter un tableau de bord",
+              "set_as_default": "Définir comme par défaut",
+              "load_failed": "Une erreur inconnue s'est produite lors du chargement des tableaux de bord.",
+              "type": {
+                "user_created": "Créé par l'utilisateur",
+                "built_in": "Intégré"
+              }
             },
+            "confirm_delete_title": "Supprimer {dashboard_title} ?",
+            "confirm_delete_text": "Ce tableau de bord sera supprimé définitivement.",
+            "cant_edit_yaml": "Les tableaux de bord créés en YAML ne peuvent pas être modifiés depuis l'interface. Modifiez-les dans configuration.yaml.",
+            "cant_edit_lovelace": "Le titre et l'icône du tableau de bord Aperçu ne peuvent pas être modifiés. Vous pouvez créer un nouveau tableau de bord pour disposer de plus d'options de personnalisation.",
             "detail": {
+              "edit_dashboard": "Modifier le tableau de bord",
+              "new_dashboard": "Ajouter un nouveau tableau de bord",
+              "show_sidebar": "Ajouter à la barre latérale",
+              "icon": "Icône",
               "title": "Titre",
+              "title_required": "Le titre est obligatoire.",
               "url": "URL",
+              "url_error_msg": "L'URL doit contenir un tiret et ne peut pas contenir d'espaces ni de caractères spéciaux, à l'exception de _ et -",
+              "require_admin": "Réservé aux administrateurs",
               "delete": "Supprimer",
               "update": "Mettre à jour",
-              "create": "Créer"
+              "create": "Créer",
+              "set_default": "Définir comme par défaut",
+              "remove_default": "Retirer du statut par défaut",
+              "set_default_confirm_title": "Définir comme tableau de bord par défaut ?",
+              "set_default_confirm_text": "Ce tableau de bord sera affiché à tous les utilisateurs lorsqu'ils ouvriront Home Assistant.",
+              "set_default_confirm_note": "Les utilisateurs ayant choisi un tableau de bord spécifique dans leur profil ne seront pas concernés. Ils devront le rétablir sur « Auto (utiliser les paramètres système) » pour utiliser ce tableau de bord.",
+              "set_default_admin_only_title": "Impossible de définir comme par défaut",
+              "set_default_admin_only_text": "Ce tableau de bord est défini comme réservé aux administrateurs. Désactivez cette limitation avant de le définir comme par défaut."
+            },
+            "conf_mode": {
+              "yaml": "Fichier YAML",
+              "storage": "Contrôlé par l'interface"
+            },
+            "dialog_new": {
+              "header": "Ajouter un tableau de bord",
+              "create_empty": "Nouveau tableau de bord à partir de zéro",
+              "create_empty_description": "Commencez avec un tableau de bord vide à partir de zéro",
+              "default": "Tableau de bord par défaut",
+              "default_description": "Affichez vos appareils regroupés par zone",
+              "search_dashboards": "Rechercher des tableaux de bord",
+              "strategy": {
+                "map": {
+                  "description": "Affichez les personnes et vos appareils sur une carte"
+                },
+                "iframe": {
+                  "title": "Page web",
+                  "description": "Intégrez une page web en tant que tableau de bord"
+                },
+                "overview-legacy": {
+                  "title": "Aperçu (hérité)",
+                  "description": "Donne un aperçu de toutes vos entités et des zones dans lesquelles elles se trouvent"
+                }
+              },
+              "heading": {
+                "default": "Tableaux de bord",
+                "custom": "Tableaux de bord communautaires"
+              }
+            },
+            "panel_detail": {
+              "edit_panel": "Modifier le panneau",
+              "reset_to_default": "Réinitialiser à la valeur par défaut",
+              "require_admin_helper": "Impossible d'activer car ce tableau de bord est défini comme par défaut"
             }
           },
           "resources": {
             "caption": "Ressources",
+            "unavailable": "Ressources indisponibles",
+            "unavailable_safe_mode": "Les ressources ne sont pas disponibles en mode sécurisé",
             "picker": {
               "headers": {
                 "url": "URL",
+                "type": "Type",
                 "delete": "Supprimer"
-              }
+              },
+              "no_resources": "Aucune ressource",
+              "add_resource": "Ajouter une ressource"
             },
+            "confirm_delete_title": "Supprimer la ressource ?",
+            "confirm_delete_text": "{url} sera supprimé définitivement.",
+            "refresh_header": "Souhaitez-vous actualiser ?",
+            "refresh_body": "Vous devez actualiser la page pour terminer la suppression. Souhaitez-vous actualiser maintenant ?",
+            "cant_edit_yaml": "Vos ressources sont en mode YAML ; vous ne pouvez donc pas les gérer via l'interface utilisateur. Gérez-les dans configuration.yaml.",
             "detail": {
+              "new_resource": "Ajouter une nouvelle ressource",
+              "edit_resource": "Modifier la ressource",
+              "warning_header": "Attention !",
+              "warning_text": "L'ajout de ressources peut être dangereux : assurez-vous de connaître la source de la ressource et de lui faire confiance. Des ressources malveillantes pourraient gravement endommager votre système.",
               "url": "URL",
+              "url_error_msg": "L'URL est un champ obligatoire",
+              "type": "Type de ressource",
               "delete": "Supprimer",
               "update": "Mettre à jour",
               "create": "Créer"
+            },
+            "types": {
+              "css": "Feuille de style",
+              "html": "HTML (déprécié)",
+              "js": "Fichier JavaScript (déprécié)",
+              "module": "Module JavaScript"
             }
           }
         },
@@ -3812,122 +4728,646 @@
           "tabs": {
             "events": {
               "title": "Événements",
-              "type": "Type d'événement"
+              "description": "Déclencher un événement sur le bus d'événements.",
+              "documentation": "Documentation des événements",
+              "type": "Type d'événement",
+              "data": "Données de l'événement (YAML, facultatif)",
+              "fire_event": "Déclencher l'événement",
+              "event_fired": "Événement {name} déclenché à {time}",
+              "active_listeners": "Écouteurs actifs",
+              "count_listeners": "({count} {count,plural,one{écouteur} many{écouteurs} other{écouteurs}})",
+              "listen_to_events": "Écouter les événements",
+              "filter_events": "Filtrer les événements",
+              "filter_helper": "Ne capturer que les événements contenant la chaîne de filtre.",
+              "filter_ignored": "{count} événements ignorés.",
+              "listening_to": "Écoute de",
+              "subscribe_to": "Événement à souscrire",
+              "start_listening": "Commencer l'écoute",
+              "stop_listening": "Arrêter l'écoute",
+              "clear_events": "Effacer les événements",
+              "alert_event_type": "Le type d'événement est un champ obligatoire",
+              "notification_event_fired": "L'événement {type} a été déclenché avec succès !",
+              "subscribe_failed": "Échec de la souscription à l'événement : {error}",
+              "unknown_error": "Erreur inconnue",
+              "oldest_event": "Événement le plus ancien",
+              "older_event": "Événement plus ancien",
+              "newer_event": "Événement plus récent",
+              "newest_event": "Événement le plus récent",
+              "waiting_for_events": "En attente des événements…",
+              "subscribe_prompt": "Souscrivez-vous à un type d'événement ci-dessus pour voir les événements ici.",
+              "buffer_disclaimer": "Affichage des {count} derniers événements. Les événements plus anciens sont supprimés à mesure que de nouveaux arrivent.\n\nAstuce : souscrivez-vous à un type d'événement plus spécifique ou utilisez le filtre pour affiner les résultats."
             },
             "actions": {
-              "response": "Réponse"
+              "title": "Actions",
+              "description": "L'outil Actions vous permet d'exécuter toute action disponible dans Home Assistant.",
+              "call_service": "Exécuter une action",
+              "response": "Réponse",
+              "column_parameter": "Paramètre",
+              "column_description": "Description",
+              "column_example": "Exemple",
+              "fill_example_data": "Remplir les données d'exemple",
+              "yaml_mode": "Mode YAML",
+              "ui_mode": "Mode UI",
+              "yaml_parameters": "Les paramètres ne sont disponibles qu'en mode YAML",
+              "all_parameters": "Tous les paramètres disponibles",
+              "accepts_target": "Cette action accepte une cible, par exemple : `entity_id: light.bed_light`",
+              "no_template_ui_support": "L'interface utilisateur ne prend pas en charge les modèles ; vous pouvez néanmoins utiliser l'éditeur YAML.",
+              "copy_clipboard_template": "Copier le modèle dans le presse-papiers",
+              "open_media": "Ouvrir le média",
+              "errors": {
+                "ui": {
+                  "no_action": "Aucune action sélectionnée ; veuillez sélectionner une action",
+                  "invalid_action": "L'action sélectionnée n'est pas valide ; veuillez sélectionner une action valide",
+                  "no_target": "Cette action nécessite une cible ; veuillez sélectionner une cible dans le sélecteur",
+                  "missing_required_field": "Cette action nécessite le champ {key} ; veuillez saisir une valeur valide pour {key}"
+                },
+                "yaml": {
+                  "invalid_yaml": "Le YAML de l'action contient des erreurs de syntaxe ; veuillez corriger la syntaxe",
+                  "no_action": "Aucune action définie ; veuillez définir une clé 'action:'",
+                  "invalid_action": "L'action définie n'est pas valide ; veuillez fournir une action au format domain.action",
+                  "no_target": "Cette action nécessite une cible ; veuillez définir une cible 'entity_id', 'device_id' ou 'area_id' sous 'target:' ou 'data:'",
+                  "missing_required_field": "Cette action nécessite le champ {key}, qui doit être fourni sous 'data:'"
+                }
+              }
             },
             "states": {
-              "state": "État"
+              "title": "États",
+              "description1": "Définissez la représentation de l'état actuel d'une entité au sein de Home Assistant.",
+              "description2": "Si l'entité appartient à un appareil, il n'y aura aucune communication réelle avec cet appareil.",
+              "entity": "Entité",
+              "state": "État",
+              "attributes": "Attributs",
+              "state_attributes": "Attributs d'état (YAML, facultatif)",
+              "set_state": "Définir l'état",
+              "current_entities": "États actuels des entités",
+              "filter_entities": "Filtrer les entités",
+              "filter_states": "Filtrer les états",
+              "filter_attributes": "Filtrer les attributs",
+              "no_entities": "Aucune entité",
+              "more_info": "Plus d'informations",
+              "alert_entity_field": "L'entité est un champ obligatoire",
+              "copy_id": "Copier l'ID dans le presse-papiers"
             },
             "templates": {
               "title": "Modèle",
-              "result": "Résultat"
+              "description": "Les modèles vous permettent de générer du contenu dynamique à partir de vos données Home Assistant, par exemple une notification listant les lumières allumées ou un capteur dont la valeur est calculée à partir de plusieurs autres entités.",
+              "engine_info": "Home Assistant utilise le moteur de modèles Jinja, étendu avec des fonctions pour travailler avec vos entités, zones, appareils, etc. Rédigez un modèle dans l'éditeur ci-dessous ; son résultat s'actualise en temps réel lorsque vos états changent.",
+              "learn_more": "En savoir plus",
+              "about": "À propos des modèles",
+              "editor": "Éditeur de modèles",
+              "result": "Résultat",
+              "result_placeholder": "Le résultat de votre modèle s'affichera ici.",
+              "layout_stacked": "Faites glisser pour redimensionner, cliquez pour afficher en empilement",
+              "layout_side_by_side": "Faites glisser pour redimensionner, cliquez pour une vue côte à côte",
+              "reset": "Réinitialiser vers le modèle de démo",
+              "confirm_reset": "Voulez-vous réinitialiser votre modèle actuel vers le modèle de démo ?",
+              "confirm_clear": "Voulez-vous effacer votre modèle actuel ?",
+              "result_type": "Type de résultat",
+              "docs_introduction": "Introduction aux modèles",
+              "docs_introduction_description": "Commencez ici pour obtenir un guide étape par étape.",
+              "docs_states": "Travailler avec les états",
+              "docs_states_description": "Lire les états et les attributs des entités dans les modèles.",
+              "docs_debugging": "Débogage des modèles",
+              "docs_debugging_description": "Trouver et corriger les problèmes dans vos modèles.",
+              "docs_functions": "Référence des fonctions de modèle",
+              "docs_functions_description": "Rechercher chaque fonction, filtre et test disponibles.",
+              "unknown_error_template": "Erreur inconnue lors du rendu du modèle",
+              "time": "Ce modèle se met à jour au début de chaque minute.",
+              "all_listeners": "Ce modèle écoute tous les événements de changement d'état.",
+              "no_listeners": "Ce modèle n'écoute aucun événement et ne se mettra pas à jour automatiquement.",
+              "listeners": "Ce modèle écoute les événements de changement d'état suivants :",
+              "entity": "Entité",
+              "domain": "Domaine",
+              "keyboard_tip": "Appuyez sur {autocomplete} pour déclencher l'auto-complétion lorsque votre curseur se trouve à l'intérieur d'une fonction qui le prend en charge."
             },
             "debug_console": {
+              "title": "Console de débogage",
+              "intro": "Cette console Python s'exécute à l'intérieur de Home Assistant même. Elle est destinée au développement et au débogage des éléments internes en temps réel d'une instance en cours d'exécution.",
+              "event_loop": "Le code s'exécute dans la boucle d'événements ; les appels bloquants figent donc Home Assistant jusqu'à leur terminaison.",
+              "placeholder": "Code Python. Appuyez sur Entrée pour exécuter, Maj+Entrée pour une nouvelle ligne.",
+              "clear": "Effacer la console",
+              "stop": "Arrêter le code en cours d'exécution",
+              "output": "Sortie de la console",
+              "evaluate_property": "Évaluer {property}",
+              "prompt": "Code Python",
+              "output_truncated": "La sortie a été tronquée ; seules les premières lignes sont affichées.",
+              "disabled": "La console de débogage n'est pas activée. Pour l'activer, ajoutez debug_console à votre fichier configuration.yaml et redémarrez Home Assistant.",
+              "failed": "Impossible d'accéder à la console de débogage.",
+              "truncated": "Seuls les premiers {count} éléments sont affichés.",
+              "paste_blocked": "Le collage est bloqué. Ne collez pas de code que vous ne comprenez pas ou que vous n'avez pas vérifié vous-même. Les personnes qui vous demandent de coller du code ici peuvent essayer de prendre le contrôle de votre Home Assistant ou de voler vos données. Pour autoriser le collage, tapez {phrase} et appuyez sur Entrée.",
+              "paste_phrase": "autoriser le collage",
+              "paste_allowed": "Le collage est désormais autorisé.",
               "warning": {
+                "title": "Avant d'utiliser la console de débogage",
+                "intro": "La console de débogage exécute du code Python à l'intérieur de Home Assistant même, avec un accès complet à ses éléments internes en temps réel. Elle est destinée au développement et au débogage.",
+                "understand": "Je comprends les risques et n'exécute que du code que je comprends moi-même",
                 "go_back": "Revenir",
-                "continue": "Continuer"
+                "continue": "Continuer",
+                "continue_in": "Continuer dans {seconds}",
+                "risks": {
+                  "access": "Le code s'exécute avec le même accès que Home Assistant. Il peut lire et modifier tout ce qui existe, y compris votre configuration, vos mots de passe et vos jetons.",
+                  "safety": "Il n'y a pas de vérifications de sécurité. Le code peut modifier ou supprimer des données, et un code bloquant fige Home Assistant jusqu'à ce qu'il se termine.",
+                  "scams": "Les personnes qui vous demandent d'exécuter ou de coller du code ici peuvent essayer de prendre le contrôle de votre Home Assistant ou de voler vos données.",
+                  "logged": "Tout ce que vous exécutez est écrit dans le journal de Home Assistant."
+                }
               }
             },
             "yaml": {
+              "title": "YAML",
               "section": {
                 "reloading": {
+                  "all": "Toute la configuration YAML",
+                  "heading": "Rechargement de la configuration YAML",
+                  "introduction": "Certaines parties de Home Assistant peuvent se recharger sans nécessiter de redémarrage. Le choix de l'une des options ci-dessous déchargera leur configuration YAML actuelle et chargera la nouvelle.",
+                  "reload": "{domain}",
+                  "core": "Emplacement et personnalisations",
+                  "group": "Groupes, entités de groupe et services de notification",
                   "automation": "Automatisations",
-                  "person": "Personnes"
+                  "script": "Scripts",
+                  "scene": "Scènes",
+                  "person": "Personnes",
+                  "zone": "Zones",
+                  "input_boolean": "Booléens d'entrée",
+                  "input_button": "Boutons d'entrée",
+                  "input_text": "Textes d'entrée",
+                  "input_number": "Nombres d'entrée",
+                  "input_datetime": "Dates et heures d'entrée",
+                  "input_select": "Sélecteurs d'entrée",
+                  "template": "Entités de modèle",
+                  "universal": "Entités de lecteur multimédia universel",
+                  "rest": "Entités REST et services de notification",
+                  "command_line": "Entités de ligne de commande",
+                  "filter": "Entités de filtre",
+                  "statistics": "Entités de statistiques",
+                  "generic": "Entités de caméra IP génériques",
+                  "generic_thermostat": "Entités de thermostat génériques",
+                  "homekit": "HomeKit",
+                  "min_max": "Entités min/max",
+                  "history_stats": "Entités de statistiques historiques",
+                  "trend": "Entités de tendance",
+                  "ping": "Entités de capteur binaire Ping",
+                  "filesize": "Entités de taille de fichier",
+                  "telegram": "Services de notification Telegram",
+                  "smtp": "Services de notification SMTP",
+                  "mqtt": "Entités MQTT configurées manuellement",
+                  "rpi_gpio": "Entités GPIO Raspberry Pi",
+                  "timer": "Minuteries",
+                  "themes": "Thèmes"
                 },
                 "server_management": {
-                  "stop": "Arrêter"
+                  "heading": "Home Assistant",
+                  "restart": "Redémarrer",
+                  "stop": "Arrêter",
+                  "confirm_stop": "Êtes-vous sûr de vouloir arrêter Home Assistant ?",
+                  "restart_error": "Échec du redémarrage de Home Assistant"
+                },
+                "validation": {
+                  "heading": "Vérifier et redémarrer",
+                  "introduction": "Une validation de base de la configuration est effectuée automatiquement avant le redémarrage. La validation de base garantit que la configuration YAML ne comporte pas d'erreurs qui empêcheraient Home Assistant ou une intégration quelconque de démarrer. Il est également possible d'effectuer uniquement la vérification de validation de base sans redémarrer.",
+                  "check_config": "Vérifier la configuration",
+                  "valid": "La configuration ne empêchera pas Home Assistant de démarrer !",
+                  "invalid": "Configuration invalide !",
+                  "warnings": "Avertissements de configuration",
+                  "errors": "Erreurs de configuration"
                 }
               }
             },
             "statistics": {
               "title": "Statistiques",
+              "entity": "Entité",
+              "no_issue": "Aucun problème",
+              "delete_selected": "Supprimer les statistiques sélectionnées",
+              "adjust_sum": "Ajuster la somme",
               "data_table": {
+                "select_all_issues": "Sélectionner toutes les entrées problématiques",
                 "name": "Nom",
+                "statistic_id": "ID de la statistique",
+                "statistics_unit": "Unité des statistiques",
+                "source": "Source",
                 "issue": "Problème"
               },
               "issue": "Problème",
               "mean_type": {
-                "0": "Aucun"
+                "0": "Aucun",
+                "1": "Arithmétique",
+                "2": "Circulaire"
               },
               "fix_issue": {
+                "fix": "Corriger le problème",
+                "clearing_failed": "Échec de la suppression des statistiques",
+                "clearing_timeout_title": "Suppression non encore terminée",
+                "clearing_timeout_text": "La suppression des statistiques a pris plus de temps que prévu ; il se peut que le problème mette plus de temps à disparaître.",
+                "fix_all": "Tout corriger",
+                "info": "Info",
                 "adjust_sum": {
+                  "title": "Ajuster une statistique",
+                  "no_statistics_found": "Aucune statistique trouvée pour cette période.",
+                  "info_text_1": "Parfois, les statistiques deviennent incorrectes pour un instant précis. Cela peut gâcher vos jolis graphiques ! Sélectionnez une heure ci-dessous pour trouver le mauvais moment et ajuster les données.",
+                  "pick_a_time": "Choisir une heure",
+                  "statistic": "Statistique :",
                   "start": "Démarrer",
                   "end": "Terminer",
-                  "adjust": "Modifier"
+                  "new_value": "Nouvelle valeur",
+                  "adjust": "Modifier",
+                  "outliers": "Valeurs aberrantes",
+                  "sum_adjusted": "Somme de la statistique ajustée",
+                  "error_sum_adjusted": "Erreur lors de l'ajustement de la somme : {message}",
+                  "error_loading_statistics": "Erreur lors du chargement des statistiques : {message}"
+                },
+                "no_support": {
+                  "title": "Corriger le problème",
+                  "info_text_1": "La correction de ce problème n'est pas encore prise en charge."
+                },
+                "no_state": {
+                  "title": "L'entité n'a pas d'état",
+                  "info_text_1": "'‘{name}’' ({statistic_id}) n'a pas d'état pour le moment ; s'il s'agit d'une entité orpheline, vous pouvez envisager de supprimer ses statistiques à long terme de votre base de données.",
+                  "info_text_2": "Voulez-vous supprimer définitivement les statistiques à long terme de {statistic_id} de votre base de données ?"
+                },
+                "entity_not_recorded": {
+                  "title": "L'entité n'est pas enregistrée",
+                  "info_text_1": "Les changements d'état de '‘{name}’' ({statistic_id}) ne sont pas enregistrés ; par conséquent, nous ne pouvons pas suivre ses statistiques à long terme.",
+                  "info_text_2": "Vous avez probablement exclu cette entité, ou vous venez d'inclure certaines entités.",
+                  "info_text_3_link": "Consultez la documentation du Recorder pour en savoir plus."
+                },
+                "entity_no_longer_recorded": {
+                  "title": "L'entité n'est plus enregistrée",
+                  "info_text_1": "Nous avons généré des statistiques pour '‘{name}’' ({statistic_id}) par le passé, mais les changements d'état de cette entité ne sont plus enregistrés ; par conséquent, nous ne pouvons plus suivre ses statistiques à long terme.",
+                  "info_text_2": "Vous avez probablement exclu cette entité, ou vous venez d'inclure certaines entités.",
+                  "info_text_3_link": "Consultez la documentation du Recorder pour en savoir plus.",
+                  "info_text_4": "Si vous ne souhaitez plus conserver les statistiques à long terme enregistrées par le passé, vous pouvez les supprimer maintenant."
+                },
+                "state_class_removed": {
+                  "title": "L'entité n'a plus de classe d'état",
+                  "info_text_1": "Nous avons généré des statistiques pour '‘{name}’' ({statistic_id}) par le passé, mais elle n'a plus de classe d'état ; par conséquent, nous ne pouvons plus suivre ses statistiques à long terme.",
+                  "info_text_2": "Aucune statistique ne peut être générée tant que cette entité n'a pas de classe d'état prise en charge.",
+                  "info_text_3": "Si la classe d'état était fournie auparavant par une intégration, il pourrait s'agir d'un bogue. Veuillez signaler un problème.",
+                  "info_text_4": "Si vous avez défini la classe d'état vous-même auparavant, veuillez la corriger.",
+                  "info_text_4_link": "Les différentes classes d'état et les cas d'utilisation de chacune se trouvent dans la documentation des développeurs.",
+                  "info_text_5": "Si la classe d'état a été supprimée de manière permanente, vous pouvez envisager de supprimer les statistiques à long terme de cette entité de votre base de données.",
+                  "info_text_6": "Voulez-vous supprimer définitivement les statistiques à long terme de {statistic_id} de votre base de données ?"
+                },
+                "units_changed": {
+                  "title": "L'unité a changé",
+                  "update": "Mettre à jour l'unité des valeurs statistiques historiques de '‘{metadata_unit}’' vers '‘{state_unit}’', sans conversion.",
+                  "clear": "Supprimer toutes les anciennes données statistiques de cette entité",
+                  "how_to_fix": "Comment souhaitez-vous corriger ce problème ?",
+                  "info_text_1": "L'unité de '‘{name}’' ({statistic_id}) est passée à '‘{current_unit}’', qui ne peut pas être convertie vers l'unité stockée auparavant, '‘{previous_unit}’'.",
+                  "info_text_2": "Si les valeurs statistiques historiques ont une mauvaise unité, vous pouvez mettre à jour les unités des anciennes valeurs. Les valeurs ne seront pas mises à jour.",
+                  "info_text_3": "Sinon, vous pouvez choisir de supprimer toutes les valeurs statistiques historiques et de repartir de zéro."
+                },
+                "mean_type_changed": {
+                  "title": "Le type de moyenne a changé",
+                  "info_text_1": "Le type de moyenne de '‘{name}’' ({statistic_id}) est passé de '‘{metadata_mean_type}’' à '‘{state_mean_type}’'.",
+                  "info_text_2": "Les statistiques ne peuvent pas être générées tant que les anciennes statistiques n'ont pas été supprimées ou que le type de moyenne ne correspond plus aux données des anciennes statistiques.",
+                  "info_text_3": "Voulez-vous supprimer définitivement les statistiques à long terme de {statistic_id} de votre base de données ?"
                 }
+              },
+              "issues": {
+                "units_changed": "L'unité de cette entité a changé de '‘{metadata_unit}’' à '‘{state_unit}’'.",
+                "mean_type_changed": "Le type de moyenne de cette entité a changé de '‘{metadata_mean_type}’' à '‘{state_mean_type}’'.",
+                "state_class_removed": "Cette entité n'a plus de classe d'état",
+                "entity_not_recorded": "Cette entité est exclue de l'enregistrement.",
+                "entity_no_longer_recorded": "Cette entité n'est plus enregistrée.",
+                "no_state": "Aucun état n'est disponible pour cette entité."
+              },
+              "multi_delete": {
+                "title": "Supprimer les statistiques sélectionnées",
+                "info_text": "Voulez-vous supprimer définitivement les statistiques à long terme {statistic_count,plural,one{de cette entité} many{de {statistic_count} entités} other{de {statistic_count} entités}} de votre base de données ?"
+              },
+              "clear_range": {
+                "title": "Supprimer les statistiques dans une plage horaire",
+                "info_text": "Supprimez les statistiques de {name} entre l'heure de début et l'heure de fin. Utilisez cette option pour retirer les mauvaises mesures de vos graphiques. Les statistiques supprimées ne peuvent pas être restaurées.",
+                "invalid_range": "L'heure de fin doit être postérieure à l'heure de début.",
+                "no_statistics_found": "Aucune statistique trouvée pour cette période.",
+                "deleted": "Statistiques supprimées"
+              }
+            },
+            "assist": {
+              "tab": "Assistance",
+              "title": "Analyseur de phrases",
+              "description": "Saisissez des phrases et voyez comment elles seront analysées par Home Assistant. Chaque ligne sera traitée comme une phrase distincte. Les intentions ne seront pas exécutées sur votre instance.",
+              "parse_sentences": "Analyser les phrases",
+              "sentences": "Phrases",
+              "download_results": "Télécharger les résultats",
+              "no_match": "Aucune intention ne correspond"
+            },
+            "debug": {
+              "title": "Outils de débogage",
+              "debug_connection": {
+                "title": "Débogage de la connexion",
+                "description": "Observez les requêtes envoyées au serveur et les réponses reçues du serveur dans la console du navigateur."
+              },
+              "safe_area_tool": {
+                "title": "Débogage de la zone sûre",
+                "description": "Affiche un outil flottant pour simuler les parties de l'écran inutilisables par l'appareil, comme une encoche ou une découpe pour la caméra. S'applique uniquement à ce navigateur."
+              },
+              "disable_view_transition": {
+                "title": "Désactiver les transitions d'affichage",
+                "description": "Désactive les transitions d'affichage animées pour éviter un plantage du navigateur lors de l'utilisation des outils de développement du navigateur."
+              },
+              "entity_diagnostic": {
+                "title": "Diagnostic d'entité",
+                "description": "Sélectionnez une entité pour consulter les détails du diagnostic."
+              },
+              "viewport_environment": {
+                "title": "Environnement de l'appareil et du navigateur",
+                "description": "Instantané des valeurs d'environnement CSS, des caractéristiques multimédias et des valeurs liées à la zone d'affichage."
               }
             }
           }
         },
         "url": {
-          "internal_url_automatic": "Automatique"
+          "caption": "URL Home Assistant",
+          "description": "Configurez les adresses de sites web que Home Assistant doit partager avec d'autres appareils lorsqu'ils doivent récupérer des données depuis Home Assistant (par exemple, pour lire la synthèse vocale ou d'autres médias hébergés).",
+          "internal_url_label": "Réseau local",
+          "external_url_label": "Internet",
+          "external_use_ha_cloud": "Utiliser Home Assistant Cloud",
+          "manage_ha_cloud": "Gérer Home Assistant Cloud",
+          "external_get_ha_cloud": "Si vous recherchez un moyen rapide et sécurisé de vous connecter à Home Assistant où que vous soyez, commencez dès aujourd'hui un essai de Home Assistant Cloud. Chaque achat soutient le développement de Home Assistant.",
+          "ha_cloud_remote_not_enabled": "Votre connexion distante Home Assistant Cloud n'est pas activée actuellement.",
+          "internal_url_automatic": "Automatique",
+          "internal_url_https_error_title": "URL du réseau local non valide",
+          "internal_url_https_error_description": "Vous avez configuré un certificat HTTPS dans Home Assistant. Cela signifie que votre URL interne doit être définie sur un domaine couvert par le certificat.",
+          "internal_url_automatic_description": "Utiliser les paramètres réseau configurés",
+          "internal_url_placeholder": "{protocol}://192.168.1.100{port}",
+          "external_url_placeholder": "{protocol}://example.duckdns.org{port}",
+          "invalid_url": "URL non valide"
         },
         "voice_assistants": {
           "assistants": {
+            "caption": "Assistants",
             "pipeline": {
+              "add_assistant": "Ajouter un assistant",
+              "assist_devices": "{number} Assist {number,plural,one{périphérique} many{périphériques} other{périphériques}}",
               "delete": {
-                "confirm_title": "Supprimer {name} ?"
+                "confirm_title": "Supprimer {name} ?",
+                "confirm_text": "{name} sera supprimé définitivement.",
+                "error_preferred": "Vous ne pouvez pas supprimer l'assistant préféré"
               },
+              "start_conversation": "Commencer la conversation",
               "devices": {
+                "title": "Périphériques d'assistance",
+                "device": "Périphérique",
+                "pipeline": "Assistant",
                 "area": "Zone"
               },
               "detail": {
                 "update_assistant_action": "Mettre à jour",
+                "add_assistant_title": "Ajouter un assistant",
                 "add_assistant_action": "Créer",
+                "try_tts": "Essayer la voix",
+                "debug": "Débogage",
+                "set_as_preferred": "Définir comme préféré",
+                "add_streaming_wake_word": "Ajouter un mot de réveil en flux continu",
+                "no_cloud_message": "Vous devez disposer d'un abonnement cloud actif pour utiliser les services de reconnaissance vocale cloud.",
                 "no_cloud_action": "S'abonner",
                 "form": {
-                  "language": "Langage"
+                  "conversation_engine": "Agent de conversation",
+                  "prefer_local_intents": "Préférer le traitement local des commandes",
+                  "prefer_local_intents_description": "Une commande sera d'abord envoyée à l'agent de conversation local. Si l'agent local ne traite pas la commande, celle-ci sera envoyée à l'agent sélectionné.",
+                  "language": "Langage",
+                  "stt_engine": "Reconnaissance vocale",
+                  "tts_engine": "Synthèse vocale",
+                  "tts_voice": "Voix",
+                  "wake_word_entity": "Moteur du mot de réveil",
+                  "wake_word_id": "Mot de réveil"
+                },
+                "steps": {
+                  "config": {
+                    "title": "Configuration",
+                    "description": "Donnez un nom à votre assistant et sélectionnez votre langue. Selon cette langue, vous pourrez peut-être choisir ci-dessous des variantes spécifiques à une région."
+                  },
+                  "conversation": {
+                    "title": "Agent de conversation",
+                    "description": "L'agent de conversation constitue le cerveau de votre assistant et traitera les commandes textuelles entrantes."
+                  },
+                  "stt": {
+                    "title": "Reconnaissance vocale",
+                    "description": "Lorsque vous contrôlez votre assistant par la voix, le moteur de reconnaissance vocale convertit votre commande vocale en texte."
+                  },
+                  "tts": {
+                    "title": "Synthèse vocale",
+                    "description": "Lorsque vous contrôlez votre assistant par la voix, le moteur de synthèse vocale convertit les réponses textuelles de la conversation en audio."
+                  },
+                  "wakeword": {
+                    "title": "Moteur du mot de réveil en flux continu",
+                    "description": "Si un périphérique prend en charge les moteurs de mot de réveil en flux continu, vous pouvez activer Assist en prononçant ce mot.",
+                    "note": "La plupart des périphériques récents prennent en charge les moteurs de mot de réveil sur le périphérique et sont configurés sur leur page de périphérique."
+                  }
                 }
+              },
+              "duplicate": {
+                "error_pipeline_not_found": "Pipeline introuvable",
+                "name": "{name} (Copie)"
               }
             },
             "cloud": {
-              "sign_in": "Se connecter"
+              "title": "Obtenez le meilleur assistant avec {home_assistant_cloud}",
+              "and_more": "Et plus encore",
+              "try_one_month": "Essayez 1 mois gratuitement",
+              "sign_in": "Se connecter",
+              "features": {
+                "assistants": {
+                  "title": "Google Assistant et Amazon Alexa",
+                  "text": "Contrôlez tous vos appareils Home Assistant au moyen de tout appareil compatible Google Assistant ou Alexa."
+                },
+                "speech": {
+                  "title": "Options vocales exceptionnelles pour Assist",
+                  "text": "Donnez du caractère à votre maison en laissant votre maison vous parler grâce à nos services de reconnaissance vocale et de synthèse vocale alimentés par des réseaux neuronaux."
+                },
+                "remote_access": {
+                  "title": "Accès à distance",
+                  "text": "Accès à distance sécurisé à votre système tout en soutenant le développement de Home Assistant."
+                }
+              }
+            },
+            "current_device": {
+              "title": "Cet appareil",
+              "description": "Configurez les paramètres de l'assistant vocal propres à cet appareil.",
+              "open_settings": "Ouvrir les paramètres de l'appareil"
             }
           },
           "debug": {
+            "header": "Assistant de débogage",
+            "no_runs_found": "Aucune exécution trouvée",
+            "older_run": "Exécution plus ancienne",
+            "newer_run": "Exécution plus récente",
+            "start_debug_run": "Démarrer une exécution de débogage",
+            "no_events": "Aucun événement dans cette exécution.",
+            "play_audio": "Lire l'audio",
+            "raw": "Brut",
             "run": "Exécuter",
             "error": {
+              "code": "Code d'erreur",
+              "fetch_events": "Échec de la récupération des événements",
+              "fetch_runs": "Échec de la récupération des exécutions du pipeline",
+              "playing_audio": "Erreur lors de la lecture audio",
+              "showing_run": "Erreur lors de l'affichage de l'exécution",
               "title": "Erreur"
             },
             "stages": {
+              "engine": "Moteur",
               "input": "Entrée",
               "language": "Langage",
               "model": "Modèle",
+              "natural_language_processing": "Traitement du langage naturel",
               "output": "Sortie",
-              "timestamp": "Horodatage"
+              "pipeline": "Pipeline",
+              "prefer_local": "Préférer le traitement local",
+              "processed_locally": "Traité localement",
+              "response_type": "Type de réponse",
+              "speech_to_text": "Reconnaissance vocale",
+              "text_to_speech": "Synthèse vocale",
+              "timestamp": "Horodatage",
+              "voice": "Voix",
+              "wake_word": "Mot de réveil"
             },
+            "stop_audio": "Arrêter l'audio",
             "pipeline": {
-              "send": "Envoyer"
+              "header": "Pipeline Assist",
+              "run_text_pipeline": "Exécuter le pipeline de texte",
+              "run_audio_pipeline": "Exécuter le pipeline audio",
+              "run_audio_with_wake": "Exécuter le pipeline audio avec détection du mot de réveil",
+              "send": "Envoyer",
+              "continue_listening": "Continuer d'écouter le mot de réveil",
+              "continue_talking": "Continuer de parler",
+              "continue_conversation": "Continuer la conversation",
+              "input_text": "Texte d'entrée",
+              "error_starting": "Erreur lors du démarrage du pipeline"
             }
           },
           "expose": {
+            "caption": "Exposer",
             "headers": {
-              "name": "Nom"
+              "icon": "Icône",
+              "name": "Nom",
+              "aliases": "Alias"
+            },
+            "aliases": "Alias de {count}",
+            "expose": "Exposer",
+            "unexpose": "Ne plus exposer",
+            "add": "Exposer les entités",
+            "expose_confirm_title": "Exposer les entités sélectionnées ?",
+            "expose_confirm_text": "Souhaitez-vous exposer {entities} entités à {assistants} ?",
+            "unexpose_confirm_title": "Arrêter d'exposer les entités sélectionnées ?",
+            "unexpose_confirm_text": "Souhaitez-vous arrêter d'exposer {entities} entités à {assistants} ?",
+            "manually_configured": "Configuré en YAML, non modifiable dans l'interface utilisateur",
+            "not_supported": "Non pris en charge par cet assistant",
+            "expose_new_entities": "Exposer les nouvelles entités",
+            "expose_new_entities_info": "Les nouvelles entités doivent-elles être exposées ? Expose les appareils pris en charge qui ne sont pas classés comme appareils de sécurité.",
+            "expose_dialog": {
+              "header": "Exposer les entités",
+              "expose_to": "à {assistants}",
+              "expose_entities": "Exposer {count} {count,plural,one{entité} many{entités} other{entités}}"
             }
           },
           "satellite_wizard": {
             "skip": "Ignorer",
+            "not_available": "Votre assistant vocal n'est pas disponible.",
             "update": {
-              "title": "En mise à jour"
+              "title": "En mise à jour",
+              "checking": "Vérification des mises à jour",
+              "secondary": "Nous veillons à ce que vous disposiez des dernières mises à jour. Cela peut prendre quelques minutes."
             },
             "check": {
+              "title": "Bonjour !",
+              "secondary": "Au cours des prochaines étapes, nous allons personnaliser votre assistant vocal.",
+              "failed_title": "L'assistant vocal ne peut pas se connecter à Home Assistant",
+              "failed_secondary": "Pour lire l'audio, l'appareil de l'assistant vocal doit se connecter à Home Assistant pour récupérer les fichiers. Notre test montre que l'appareil ne parvient pas à atteindre le serveur Home Assistant.",
+              "help": "Aidez-moi",
               "retry": "Réessayer"
             },
             "pipeline": {
+              "title": "Comment souhaitez-vous que votre voix soit traitée ?",
               "performance": {
+                "header": "Performances sur un système peu puissant",
                 "low": "Faible",
                 "high": "Élevé"
               },
+              "unsupported": "Non pris en charge",
               "unsupported_language": {
-                "language_picker": "Langage"
+                "header": "Votre langue n'est pas prise en charge",
+                "secondary": "Votre langue {language} n'est pas encore prise en charge. Vous pouvez sélectionner une autre langue pour continuer.",
+                "language_picker": "Langage",
+                "contribute": "Contribuer à l'initiative vocale pour {language}"
+              },
+              "commands": {
+                "header": "Prise en charge des langues",
+                "low": "Nécessite davantage de travail",
+                "ready": "Prêt à l'emploi",
+                "high": "Pris en charge intégralement"
+              },
+              "options": {
+                "cloud": {
+                  "label": "Home Assistant Cloud",
+                  "description": "Délègue le traitement de la parole à un cloud privé et rapide. Offre la plus haute précision et la plus large prise en charge des langues. Home Assistant Cloud est un service d'abonnement qui inclut le traitement vocal."
+                },
+                "focused_local": {
+                  "label": "Traitement local ciblé",
+                  "description": "Limité à une liste fixe d'expressions courantes de commande domotique, cela permet à tout système de traiter la parole localement et hors ligne."
+                },
+                "full_local": {
+                  "label": "Traitement local complet",
+                  "description": "Le traitement complet de la parole s'effectue localement, ce qui exige une puissance de traitement élevée pour obtenir une vitesse et une précision adéquates."
+                }
               }
             },
             "success": {
+              "title": "Prêt à assister !",
+              "secondary": "Effectuez ici les dernières personnalisations éventuelles. Vous pourrez toujours modifier ces éléments dans la section Assistants vocaux de la page des paramètres.",
               "test_wakeword": "Essai",
               "edit_pipeline": "Modifier",
-              "done": "Terminé"
+              "try_tts": "Essayer",
+              "done": "Terminé",
+              "failed_rename": "Échec du renommage du satellite vocal : {error}"
+            },
+            "wake_word": {
+              "title": "Dites « {wakeword} » pour réveiller l'appareil",
+              "secondary": "La configuration se poursuivra une fois l'appareil réveillé.",
+              "title_2": "Dites « {wakeword} » à nouveau",
+              "secondary_2": "Pour vérifier que le mot de réveil fonctionne pour vous.",
+              "change_wake_word": "Modifier le mot de réveil",
+              "time_out": "Nous n'avons pas entendu le mot de réveil ; votre appareil est-il mis en sourdine ?",
+              "muted": "Votre appareil est mis en sourdine",
+              "muted_description": "Veuillez remettre votre appareil en mode sonore pour continuer."
+            },
+            "change_wake_word": {
+              "title": "Modifier le mot de réveil",
+              "secondary": "Voici les expressions que vous pouvez utiliser pour réveiller votre appareil et le faire commencer à écouter les commandes."
+            },
+            "area": {
+              "title": "Sélectionner une zone",
+              "secondary": "Lorsque votre assistant vocal connaît son emplacement, il peut mieux contrôler les appareils qui l'entourent. Cela vous permet de contrôler les appareils de la pièce avec des commandes courtes, comme « allumer les lumières ».",
+              "no_selection": "Veuillez sélectionner une zone"
+            },
+            "cloud": {
+              "title": "La puissance de Home Assistant Cloud"
+            },
+            "local": {
+              "title": "Installation d'applications",
+              "secondary": "Nous préparons votre système pour le traitement vocal local.",
+              "failed_title": "Échec de l'installation des applications",
+              "failed_secondary": "Nous n'avons pas pu installer automatiquement pour vous les applications de reconnaissance vocale et de synthèse vocale. Consultez la documentation pour savoir comment les installer.",
+              "not_supported_title": "L'installation d'applications n'est pas prise en charge sur votre système",
+              "not_supported_secondary": "Votre système ne permet pas d'installer automatiquement un fournisseur TTS et STT local. Découvrez comment configurer des fournisseurs TTS et STT locaux dans la documentation.",
+              "full_local_pipeline": "Assistant local complet",
+              "focused_local_pipeline": "Assistant local ciblé",
+              "state": {
+                "installing_piper": "Installation de Piper",
+                "starting_piper": "Démarrage de Piper",
+                "setup_piper": "Configuration de Piper",
+                "installing_faster-whisper": "Installation de Whisper",
+                "starting_faster-whisper": "Démarrage de Whisper",
+                "setup_faster-whisper": "Configuration de Whisper",
+                "installing_speech-to-phrase": "Installation de Speech-to-Phrase",
+                "starting_speech-to-phrase": "Démarrage de Speech-to-Phrase",
+                "setup_speech-to-phrase": "Configuration de Speech-to-Phrase",
+                "creating_pipeline": "Création de l'assistant"
+              },
+              "errors": {
+                "failed_create_entry": "Échec de la création de l'entrée pour {app}",
+                "could_not_find_entities": "Impossible de trouver les entités TTS et STT locales"
+              }
             }
           }
         },
