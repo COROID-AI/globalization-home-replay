@@ -17,7 +17,6 @@
     "climate": "气候",
     "home": "概览",
     "maintenance": "维护",
-    "marketplace": "应用市场",
     "notfound": "页面未找到"
   },
   "state": {
@@ -213,7 +212,8 @@
         "media_players": "媒体播放器",
         "select_all": "全选",
         "idle": "空闲",
-        "track_position": "曲目位置"
+        "track_position": "曲目位置",
+        "volume": "音量"
       },
       "persistent_notification": {
         "dismiss": "忽略"
@@ -386,12 +386,19 @@
       "tile": {
         "icon_activate": "激活 {name}",
         "icon_press": "按下 {name}"
+      },
+      "time": {
+        "hour": "小时",
+        "minute": "分钟",
+        "period": "上午或下午"
       }
     },
     "common": {
       "and": "和",
       "continue": "继续",
       "previous": "上一步",
+      "move_up": "上移",
+      "move_down": "下移",
       "loading": "加载中",
       "refresh": "刷新",
       "cancel": "取消",
@@ -408,6 +415,8 @@
       "update": "更新",
       "hide": "隐藏",
       "close": "关闭",
+      "expand": "展开",
+      "collapse": "折叠",
       "dismiss_alert": "关闭提醒",
       "clear": "清除",
       "leave": "离开",
@@ -437,6 +446,7 @@
       "overflow_menu": "溢出菜单",
       "overflow_menu_for": "{name} 的操作",
       "help": "帮助",
+      "more_info": "更多信息",
       "successfully_saved": "已成功保存",
       "successfully_deleted": "已成功删除",
       "successfully_replaced": "已成功替换",
@@ -456,7 +466,8 @@
       "markdown": "Markdown",
       "none": "无",
       "first": "首页",
-      "last": "末页"
+      "last": "末页",
+      "subpage_tabs": "页面"
     },
     "components": {
       "safe_area_tool": {
@@ -480,6 +491,7 @@
       "selectors": {
         "serial_port": {
           "enter_manually": "手动输入",
+          "choose_from_list": "从列表中选择",
           "device_in_area": "{device}, {area}",
           "used_by": "由 {integrations} 使用",
           "type": {
@@ -640,6 +652,7 @@
           "pick_media_player": "选择媒体播放器",
           "browse_not_supported": "该媒体播放器不支持浏览媒体。",
           "pick_media": "选择媒体",
+          "reorder": "重新排序 {name}",
           "browse_media": "浏览媒体",
           "manual": "手动输入媒体 ID",
           "media_content_id": "媒体内容 ID",
@@ -657,6 +670,12 @@
         "template": {
           "yaml_warning": "看起来您可能正在将此模板字段中的内容写为 YAML（看到了 '‘{string}’'），这很可能不正确。此字段仅用于模板（例如 '{{ states(sensor.test) > 0 }}’）。",
           "learn_more": "了解更多关于模板的内容"
+        },
+        "location": {
+          "search_disclosure": "搜索请求会直接发送到 {openstreetmap}，该方可能会收到您的 IP 地址。请参阅其 {osm_privacy_policy}。",
+          "osm_privacy_policy": "隐私政策",
+          "search_error": "无法搜索此位置。请重试。",
+          "search_results_label": "搜索结果"
         }
       },
       "logbook": {
@@ -692,7 +711,8 @@
           "spoke": "已发言",
           "responded": "已响应",
           "ran": "已执行",
-          "command_sent": "命令已发送"
+          "command_sent": "命令已发送",
+          "command_received": "已收到命令"
         },
         "cause_filter": {
           "caption": "触发原因",
@@ -738,12 +758,7 @@
             "area_missing": "未分配区域",
             "floor_missing": "未分配楼层",
             "device_missing": "无相关设备"
-          },
-          "mode_composed": "组合",
-          "mode_custom": "自定义",
-          "search": "搜索名称",
-          "custom_name": "自定义名称",
-          "no_more_parts": "没有可添加的内容了"
+          }
         },
         "entity-state-picker": {
           "state": "状态",
@@ -761,6 +776,38 @@
           "toggle": "切换 {name}",
           "turn_on": "开启 {name}",
           "turn_off": "关闭 {name}"
+        },
+        "entity-content-picker": {
+          "groups": {
+            "name": "名称",
+            "state": "状态",
+            "attribute": "属性",
+            "other": "其他"
+          },
+          "text": "文本",
+          "text_secondary": "输入您自己的内容",
+          "text_placeholder": "您的文本",
+          "add_text": "添加文本",
+          "search": "搜索",
+          "nothing_left": "没有可添加的内容了",
+          "restore": "恢复默认设置",
+          "parts": {
+            "name": {
+              "entity": "实体名称",
+              "device": "设备名称",
+              "parent_device": "父设备名称",
+              "area": "区域名称",
+              "floor": "楼层名称"
+            },
+            "entity_id": "实体 ID",
+            "state": {
+              "state": "状态",
+              "last_changed": "最后更改时间",
+              "last_updated": "最后更新时间",
+              "remaining_time": "剩余时间",
+              "install_status": "安装状态"
+            }
+          }
         }
       },
       "target-picker": {
@@ -821,15 +868,21 @@
       },
       "filter-entity-types": {
         "caption": "类型",
-        "no_device_class": "无类型",
-        "expand": "展开",
-        "collapse": "折叠"
+        "no_device_class": "无类型"
       },
       "subpage-data-table": {
         "filters": "筛选器",
         "show_results": "显示 {number} 条结果",
         "clear_filter": "清除筛选",
         "close_filter": "关闭筛选器",
+        "no_label": "无标签",
+        "no_device": "无设备",
+        "no_category": "无类别",
+        "no_device_class": "无设备类",
+        "no_voice_assistant": "无语音助手",
+        "no_blueprint": "无蓝图",
+        "match_pattern": "匹配 {pattern}",
+        "pattern_helper": "从列表中选择，或匹配任意文本。* 可匹配任意内容。",
         "exit_selection_mode": "退出选择模式",
         "enter_selection_mode": "进入选择模式",
         "sort_by": "按 {sortColumn} 排序",
@@ -1105,8 +1158,6 @@
         "hidden": "{number} 已隐藏",
         "clear": "清除",
         "ungrouped": "未分组",
-        "collapse": "折叠",
-        "expand": "展开",
         "settings": {
           "header": "自定义",
           "hide": "隐藏列 {title}",
@@ -1114,7 +1165,9 @@
           "done": "已完成",
           "restore": "恢复默认设置"
         },
-        "load_error": "加载数据失败"
+        "load_error": "加载数据失败",
+        "select_row": "选择 {name}",
+        "select_row_generic": "选择行"
       },
       "siren": {
         "more_controls": "更多控制项",
@@ -1146,7 +1199,7 @@
         "not_shown": "{count} {count,plural,other{项}} 与当前所选播放器不兼容，{count,plural,other{均}} 已隐藏",
         "choose_player": "选择播放器",
         "media-player-browser": "媒体",
-        "web-browser": "网页浏览器",
+        "this_device": "此设备",
         "media_player": "媒体播放器",
         "audio_not_supported": "您的浏览器不支持音频元素。",
         "video_not_supported": "您的浏览器不支持视频元素。",
@@ -1217,8 +1270,10 @@
           "edit": "编辑项目",
           "save": "保存项目",
           "due": "截止日期",
+          "completed": "已完成",
           "completed_time": "完成于 {datetime}",
           "not_all_required_fields": "并非所有必填字段都已填写",
+          "list_rejected": "{requested} 不存在或无法添加项目，因此改选了 {selected}。",
           "confirm_delete": {
             "delete": "删除项目",
             "prompt": "您要删除此项目吗？"
@@ -1241,6 +1296,7 @@
           "invalid_duration": "事件持续时间无效。请检查开始和结束日期。",
           "not_all_required_fields": "并非所有必填字段都已填写",
           "end_auto_adjusted": "已调整事件结束时间，以防止持续时间为负",
+          "calendar_rejected": "{requested} 不存在或无法创建事件，因此改选了 {selected}。",
           "repeat": {
             "label": "重复",
             "freq": {
@@ -1326,7 +1382,8 @@
           "confirm_update": {
             "update": "更新事件",
             "recurring_prompt": "您要更新哪些事件？"
-          }
+          },
+          "untitled": "未命名事件"
         }
       },
       "attributes": {
@@ -1480,6 +1537,7 @@
         "syntax_error": "YAML 语法错误",
         "error": "解析 YAML 时出错：{reason}",
         "error_location": "行：{line}，列：{column}",
+        "error_not_mapping": "YAML 必须是键和值的映射",
         "enter_fullscreen": "进入全屏",
         "exit_fullscreen": "退出全屏",
         "find_and_replace": "查找并替换",
@@ -1615,6 +1673,46 @@
       "number-buttons": {
         "increment": "增加",
         "decrement": "减少"
+      },
+      "timer-list": {
+        "name": "名称",
+        "start": "开始",
+        "add_timer": "添加计时器",
+        "pause": "暂停",
+        "resume": "继续",
+        "cancel": "取消",
+        "add_minute": "增加 1 分钟",
+        "add_minute_short": "+1:00",
+        "remove": "移除",
+        "paused_name": "{name}（已暂停）",
+        "finished_name": "{name}（已完成）",
+        "no_timers": "无活动计时器"
+      },
+      "markdown": {
+        "footnotes": "脚注",
+        "footnote_back_reference": "返回引用 {reference}",
+        "diagram_error": "无法绘制此图表"
+      },
+      "clock-time-format-picker": {
+        "auto": "使用用户设置"
+      },
+      "camera-player": {
+        "play": "播放",
+        "mute": "静音",
+        "unmute": "取消静音",
+        "picture_in_picture": "画中画",
+        "exit_picture_in_picture": "退出画中画",
+        "fullscreen": "全屏",
+        "exit_fullscreen": "退出全屏",
+        "reset_zoom": "重置缩放",
+        "zoom_hint": "使用 {modifier} + 滚动进行缩放",
+        "connecting": "连接中",
+        "live": "直播",
+        "disconnected": "已断开连接",
+        "show_details": "显示连接详情"
+      },
+      "list-item-option": {
+        "partly_selected": "部分选中"
       }
     },
     "panel": {
@@ -1709,7 +1807,7 @@
             "options_title": "选项",
             "options_description": "管理网络路由并移除设备",
             "network_info_title": "网络信息",
-            "network_info_description": "查看驱动程序、服务器和家庭 ID 详情",
+            "network_info_description": "查看驱动程序、服务器、家庭 ID 和射频区域详情",
             "visualization_description": "可视化网络拓扑和设备连接",
             "statistics_description": "查看适配器和网络通信统计信息",
             "logs_description": "查看并下载 Z-Wave 日志",
@@ -1720,6 +1818,7 @@
             "driver_version": "驱动程序版本",
             "server_version": "服务器版本",
             "home_id": "家庭 ID",
+            "rf_region": "射频区域",
             "server_url": "服务器 URL",
             "devices": "{count} {count,plural,other{设备}}",
             "device_count": "{count} {count,plural,other{设备}}",
@@ -1803,6 +1902,7 @@
             "node_ready": "就绪",
             "device_config": "配置",
             "reinterview_device": "重新访谈",
+            "refresh_values": "刷新数值",
             "rebuild_routes": "重建路由",
             "update_firmware": "更新",
             "highest_security": "最高安全级别",
@@ -2300,6 +2400,34 @@
           "picker": {
             "title": "选择 Z-Wave 网络",
             "no_entries": "未配置 Z-Wave 网络。请先设置 Z-Wave 集成。"
+          },
+          "rf_regions": {
+            "europe": "欧洲",
+            "usa": "美国",
+            "australia_new_zealand": "澳大利亚/新西兰",
+            "hong_kong": "香港",
+            "india": "印度",
+            "israel": "以色列",
+            "russia": "俄罗斯",
+            "china": "中国",
+            "usa_long_range": "美国（长距离）",
+            "europe_long_range": "欧洲（长距离）",
+            "japan": "日本",
+            "korea": "韩国",
+            "unknown": "未知",
+            "default_eu": "默认（欧洲）"
+          },
+          "refresh_node_values": {
+            "title": "刷新设备数值",
+            "introduction": "请 {device} 报告其当前数值。如果 Home Assistant 中的数值已过时，请使用此功能。这比重新访谈更快，而重新访谈还会重新发现设备支持的功能。",
+            "values_to_refresh": "要刷新的数值",
+            "all_values": "所有数值",
+            "battery_device_warning": "电池供电的设备只有在唤醒状态下才会响应。有关如何唤醒设备的说明，请参阅设备手册。",
+            "start_refresh": "刷新数值",
+            "capabilities_failed": "无法加载此设备的命令类，因此只能刷新所有数值：{error}",
+            "sending": "正在请求 {device} 刷新其数值。",
+            "refresh_failed": "无法刷新 {device} 的数值。",
+            "refresh_requested": "已请求 {device} 报告其当前数值。随着设备上报，这些数值将在 Home Assistant 中更新。"
           }
         },
         "logs": {
@@ -2563,7 +2691,7 @@
                 "debug": "调试",
                 "set_as_preferred": "设为首选",
                 "add_streaming_wake_word": "添加流式唤醒词",
-                "no_cloud_message": "要使用云端语音服务，您应当拥有有效的云订阅。",
+                "no_cloud_message": "要使用其语音服务，您应当拥有有效的 Home Assistant Link 订阅。",
                 "no_cloud_action": "订阅",
                 "form": {
                   "conversation_engine": "对话代理",
@@ -2706,6 +2834,7 @@
             }
           },
           "satellite_wizard": {
+            "title": "语音卫星设置",
             "skip": "跳过",
             "not_available": "您的语音助手不可用。",
             "update": {
@@ -2743,8 +2872,8 @@
               },
               "options": {
                 "cloud": {
-                  "label": "Home Assistant 云",
-                  "description": "将语音处理卸载到快速且私密的云端。提供最高准确度和最广泛的语言支持。Home Assistant 云是一项包含语音处理的订阅服务。"
+                  "label": "Home Assistant Link",
+                  "description": "将语音处理卸载到快速且私密的服务器上。提供最高的准确度和最广泛的语言支持。Home Assistant Link 是一项包含语音处理的订阅服务。"
                 },
                 "focused_local": {
                   "label": "聚焦本地处理",
@@ -2785,7 +2914,7 @@
               "no_selection": "请选择一个区域"
             },
             "cloud": {
-              "title": "Home Assistant 云的强大能力"
+              "title": "Home Assistant Link 的强大能力"
             },
             "local": {
               "title": "安装应用",
@@ -2867,15 +2996,21 @@
             },
             "triggers": {
               "no_triggers": "无触发器",
-              "unknown_trigger": "未知触发器"
+              "unknown_trigger": "未知触发器",
+              "required": "选择触发器。",
+              "not_supported": "此设备没有触发器。请选择其他设备。"
             },
             "conditions": {
               "no_conditions": "无条件",
-              "unknown_condition": "未知条件"
+              "unknown_condition": "未知条件",
+              "required": "选择条件。",
+              "not_supported": "此设备没有条件。请选择其他设备。"
             },
             "actions": {
               "no_actions": "无操作",
-              "unknown_action": "未知操作"
+              "unknown_action": "未知操作",
+              "required": "选择操作。",
+              "not_supported": "此设备没有操作。请选择其他设备。"
             }
           },
           "entities": {
@@ -3161,7 +3296,12 @@
               "no_category": "无类别",
               "add_label": "添加标签",
               "enable": "启用",
-              "disable": "禁用"
+              "disable": "禁用",
+              "delete_selected": {
+                "confirm_title": "要删除选中的自动化吗？",
+                "confirm_text": "{count,plural,other{所选的 {count} 个自动化将被永久删除。}}",
+                "failed": "{count,plural,other{无法删除 {count} 个自动化。}} 只有存储在 automations.yaml 中的自动化才能删除。"
+              }
             },
             "empty_header": "开始自动化",
             "empty_text_1": "自动化让 Home Assistant 自动响应您家中及周围发生的事情。",
@@ -3194,6 +3334,7 @@
             "run": "运行操作",
             "show_trace": "追踪记录",
             "show_info": "更多信息",
+            "about_item": "关于 {name}",
             "default_name": "新自动化",
             "missing_name": "没有名称无法保存自动化",
             "traces_not_available": "自动化需要 ID 才能跟踪历史记录。为您的自动化添加 ID，即可在追踪记录中查看它。",
@@ -3217,6 +3358,7 @@
             "edit_yaml": "用 YAML 编辑",
             "edit_ui": "用可视化编辑器编辑",
             "sidebar_label": "项目编辑器",
+            "sidebar_subtitle": "{name} · {type}",
             "copy_to_clipboard": "复制到剪贴板",
             "unknown_entity": "未知实体",
             "edit_unknown_device": "未知设备的编辑器不可用",
@@ -3670,7 +3812,7 @@
                 "zone": {
                   "description": {
                     "picker": "测试某人（或某物）是否在区域中。",
-                    "full": "如果 {entity} {numberOfEntities,plural,other{是}} 在 {zone} {numberOfZones,plural,other{个区域中}}"
+                    "full": "如果 {entity} {numberOfEntities,plural,other{位于}} {zone} {numberOfZones,plural,other{个区域}} 内"
                   }
                 }
               },
@@ -3865,6 +4007,9 @@
                 },
                 "wait_for_trigger": {
                   "label": "等待触发器",
+                  "on_complete": "完成时",
+                  "on_timeout": "超时时",
+                  "branches_need_timeout": "这些操作需要设置超时并启用“超时后继续”。请设置超时并启用它，或移除这些操作。",
                   "description": {
                     "picker": "等待触发器以执行一系列操作。",
                     "wait_for_a_trigger": "等待触发器",
@@ -3950,8 +4095,6 @@
               }
             },
             "alias": "名称",
-            "move_up": "上移",
-            "move_down": "下移",
             "home": "首页",
             "unassigned": "未分配",
             "blocks": "阻塞项",
@@ -4045,6 +4188,34 @@
             "paste_confirm": {
               "title": "已粘贴的自动化",
               "text": "您希望如何粘贴您的自动化？"
+            },
+            "errors": {
+              "label": "问题",
+              "problems_found": "{count,plural,other{# 个问题已发现}}",
+              "save_failed": "保存失败：{problems}",
+              "target_required": "至少选择一个目标。",
+              "target_invalid": "部分目标无效。请移除或替换它们。",
+              "device_required": "选择一台设备。",
+              "field_message": "{field}: {message}",
+              "validation": {
+                "allowed_at_most_one_of": "仅可使用以下选项中的一种：{keys}。",
+                "allowed_one_of": "必须恰好使用以下选项中的一种：{keys}。",
+                "expected_boolean": "选择开启或关闭。",
+                "expected_duration": "输入一个时长。",
+                "expected_duration_detailed": "输入一个时长，例如 0:05:00。",
+                "not_a_valid_option": "此选项在此处不受支持。",
+                "not_a_valid_value": "此值无效。",
+                "range_max": "输入一个不大于 {max} 的值。",
+                "range_max_exclusive": "输入一个小于 {max} 的值。",
+                "range_min": "输入一个不小于 {min} 的值。",
+                "range_min_exclusive": "输入一个大于 {min} 的值。",
+                "required": "此字段必填。",
+                "required_field": "{field} 是必填项。",
+                "required_any_of": "请填写以下选项中的至少一项：{keys}。",
+                "required_one_of": "请恰好填写以下选项中的一项：{keys}。",
+                "value_not_empty": "此字段不能为空。",
+                "value_one_of": "从以下值中选择一个：{values}。"
+              }
             }
           }
         },
@@ -4074,7 +4245,14 @@
             "empty_text": "脚本是一系列操作，可从仪表板、自动化中运行，也可由语音触发。例如，一个 ''唤醒例程'' 脚本，会在延迟后逐渐点亮卧室灯光并打开百叶窗。",
             "search": "搜索 {number} {number,plural,other{脚本}}",
             "migrate_script": "迁移脚本？",
-            "migrate_script_description": "你可以迁移此脚本，以便通过界面编辑它。迁移并保存后，需要手动从配置中删除旧脚本。是否要迁移此脚本？"
+            "migrate_script_description": "你可以迁移此脚本，以便通过界面编辑它。迁移并保存后，需要手动从配置中删除旧脚本。是否要迁移此脚本？",
+            "bulk_actions": {
+              "delete_selected": {
+                "confirm_title": "要删除选中的脚本吗？",
+                "confirm_text": "{count,plural,other{所选的 {count} 个脚本将被永久删除。}}",
+                "failed": "{count,plural,other{无法删除 {count} 个脚本。}} 只有存储在 scripts.yaml 中的脚本才能删除。"
+              }
+            }
           },
           "editor": {
             "alias": "名称",
@@ -4207,9 +4385,9 @@
         "cloud": {
           "description_login": "已登录且已连接",
           "description_not_login": "未登录",
-          "description_features": "离家时控制家居，并与 Alexa 及 Google Home 集成",
+          "description_features": "在家外访问您的系统。通过 Google Home 和 Alexa 控制您的家。",
           "login": {
-            "title": "云登录",
+            "title": "Home Assistant Link 登录",
             "hero_title": "您的家居工具，对开放家居的支持",
             "hero_lead": "轻松、安全且私密的方式，让您从 Home Assistant 中获得更多价值，也是为其开发提供资金的最简单方式。",
             "trial_note": "免费试用一个月。无需预先提供支付信息。",
@@ -4245,7 +4423,7 @@
           },
           "register": {
             "headline": "开始免费试用",
-            "information": "创建账户，即可开始使用 Home Assistant Cloud 的免费一个月试用。无需提供支付信息。",
+            "information": "创建账户即可开始 Home Assistant Link 的免费一个月试用。无需提供支付信息。",
             "terms_notice": "创建账户即表示您同意我们的 {terms} 和 {privacy_policy}。",
             "link_terms_conditions": "条款和条件",
             "link_privacy_policy": "隐私政策",
@@ -4269,7 +4447,7 @@
           "account": {
             "thank_you_title": "谢谢！",
             "getting_renewal_date": "正在获取续订日期…",
-            "funding_note": "每份 Cloud 订阅都会为 Open Home Foundation 提供资金，用于支付全职开发人员的薪酬，以支持 Home Assistant 项目并保持其独立性。无私募股权，无广告，无数据采集。",
+            "funding_note": "每份 Home Assistant Link 订阅都会为 Open Home Foundation 提供资金，用于支付全职开发人员的薪酬，以支持 Home Assistant 项目并保持其独立性。无私募股权，无广告，无数据采集。",
             "email": "电子邮件",
             "show_email": "显示邮箱",
             "hide_email": "隐藏邮箱",
@@ -4281,18 +4459,18 @@
             "status_unknown": "未知",
             "overview": {
               "trial_title": "免费试用",
-              "trial_text": "在试用期结束前添加支付方式，以保留云端功能。",
+              "trial_text": "在试用期结束前添加支付方式，以保留您的 Home Assistant Link 功能。",
               "add_payment": "添加支付方式",
               "expired_title": "订阅已过期",
               "expired_text": "续订订阅以恢复远程访问、备份和语音功能。",
               "renew": "续订订阅",
               "canceled_title": "订阅已取消",
-              "canceled_text": "您的订阅已取消。您将保留云端功能至 {date}。",
+              "canceled_text": "您的订阅已取消。您将保留 Home Assistant Link 功能至 {date}。",
               "resubscribe": "重新订阅",
-              "features_title": "云端功能",
+              "features_title": "Home Assistant Link 功能",
               "features_intro": "体验 Home Assistant 的精华之处，同时为项目开发提供资金支持。可安全地从任意地点访问您的家庭环境，添加语音助手，保留异地备份，以及更多功能。由 Home Assistant 背后的团队打造。",
               "feature_remote": "远程访问",
-              "feature_backups": "云端备份",
+              "feature_backups": "异地备份",
               "feature_voice": "语音",
               "feature_voice_sub": "文本转语音与语音转文本",
               "feature_companion": "配套应用",
@@ -4310,26 +4488,26 @@
               "inactive": "未运行",
               "preparing": "正在准备",
               "error": "错误",
-              "no_cloud_backup": "无云端备份",
+              "no_cloud_backup": "无异地备份",
               "backup_failed": "备份失败",
               "last_backup": "上次备份：{relative}"
             },
             "download_support_package": "下载支持包",
             "support_package_generating_preview": "正在生成预览",
             "support_package_privacy_warning": "此文件可能包含有关您家居环境的个人数据。请勿与未经验证或不可信的各方共享这些文件。",
-            "reset_cloud_data": "重置云端数据",
-            "reset_data_confirm_title": "是否重置云端数据？",
-            "reset_data_confirm_text": "这将重置您的所有云端设置。包括远程连接、Google Home 和 Amazon Alexa 集成。此操作不可撤销。",
+            "reset_cloud_data": "重置 Home Assistant Link 数据",
+            "reset_data_confirm_title": "是否重置 Home Assistant Link 数据？",
+            "reset_data_confirm_text": "此操作将重置您所有的 Home Assistant Link 设置，包括远程连接、Google Home 和 Amazon Alexa 集成。此操作不可撤销。",
             "reset": "重置",
-            "reset_data_failed": "重置云端数据失败",
+            "reset_data_failed": "重置 Home Assistant Link 数据失败",
             "thank_you_note": "正因为有像您这样的人，我们才能为所有人打造出色的家庭自动化体验。",
             "nabu_casa_account": "Nabu Casa 账户",
-            "connection_status": "云端连接状态",
+            "connection_status": "Home Assistant Link 连接状态",
             "manage_account": "管理账户",
             "sign_out": "退出登录",
             "sign_out_confirm": "您确定要退出登录吗？",
             "integrations": "集成",
-            "integrations_introduction": "Home Assistant 云的集成可让您连接到云端服务，而无需在互联网上公开暴露您的 Home Assistant 实例。",
+            "integrations_introduction": "Home Assistant Link 的集成可让您连接在线服务，而无需将您的 Home Assistant 实例公开到互联网上。",
             "integrations_introduction2": "请查看网站以获取 ",
             "integrations_link_all_features": "所有可用功能",
             "tip_moved_voice_assistants": "在找 Google Home 和 Amazon Alexa 设置？它们已移至新的语音助手页面。",
@@ -4338,7 +4516,6 @@
             "fetching_subscription": "正在获取订阅信息…",
             "remote": {
               "title": "远程访问",
-              "card_title": "远程连接",
               "connected": "已连接",
               "not_connected": "未连接",
               "reconnecting": "未连接。正在尝试重新连接。",
@@ -4346,7 +4523,7 @@
               "cerificate_loading": "您的证书正在加载。",
               "cerificate_loaded": "您的证书已加载，正在等待验证。",
               "cerificate_error": "生成证书时出错，请检查日志。",
-              "info": "Home Assistant 云可在您离家时提供对您实例的安全远程访问。有关远程访问及这些设置的更多信息，请访问我们的安全文档。",
+              "info": "Home Assistant Link 可在您离家时为您提供对实例的安全远程访问。有关远程访问及这些设置的更多信息，请查阅我们的安全文档。",
               "info_instance_will_be_available": "您的实例将可通过您的 Nabu Casa URL 访问。",
               "link_learn_how_it_works": "了解其工作原理",
               "security_options": "安全选项",
@@ -4360,34 +4537,34 @@
             },
             "not_connected": "未连接",
             "onboarding": {
-              "ready_title": "Home Assistant Cloud 已就绪",
+              "ready_title": "Home Assistant Link 已就绪",
               "ready_text": "您的订阅可解锁让 Home Assistant 更强大、更私密且更互联的功能。现在进行设置，或随时回来操作。",
               "start_setup": "开始设置",
               "review_later": "稍后审核",
               "chip_remote": "远程访问",
-              "chip_backups": "云端备份",
+              "chip_backups": "异地备份",
               "chip_voice": "语音助手",
               "chip_streaming": "更流畅的流媒体",
-              "dialog_title": "充分利用 Home Assistant Cloud",
-              "dialog_intro": "Home Assistant Cloud 可实现多种功能。您可以随时按自己的节奏进行设置，也可随时回到此处。",
+              "dialog_title": "充分利用 Home Assistant Link",
+              "dialog_intro": "Home Assistant Link 可以执行多项操作。您可以随时按自己的节奏进行设置，也可随时返回此处。",
               "done": "已完成",
               "turn_on": "启用",
               "turn_off": "关闭",
               "remote_title": "远程访问",
               "remote_helper": "可从任意地点访问您的家庭环境",
               "remote_body": "无需端口转发或 VPN，即可从任意设备安全访问您的 Home Assistant。",
-              "backup_title": "云端备份",
+              "backup_title": "异地备份",
               "backup_helper": "备份的异地副本",
-              "backup_none_body": "您尚未设置备份。请先创建备份，然后再回来将加密副本存储到云端。",
+              "backup_none_body": "您尚未设置备份。请先创建备份，然后返回此处，通过 Home Assistant Link 存储加密副本。",
               "backup_set_up": "设置备份",
               "backup_body": "保留最新备份的加密异地副本，以便在首次启动时随时恢复。",
               "voice_title": "语音助手",
               "voice_helper": "Alexa、Google 和 Home Assistant 语音",
-              "voice_body": "按您的方式与家居交互。Home Assistant Cloud 为 Assist 提供开箱即用的快速、私密语音功能，您还可以添加 Amazon Alexa 或 Google Home。",
+              "voice_body": "用您的方式与家居对话。Home Assistant Link 开箱即用，为 Assist 提供快速且私密的语音功能；您还可以添加 Amazon Alexa 或 Google Home。",
               "streaming_title": "更流畅的流媒体",
               "streaming_helper": "更快、更可靠的摄像头画面",
               "streaming_body": "通过安全连接，让摄像头画面和 Music Assistant 播放更快、更可靠。",
-              "ha_cloud_title": "Home Assistant Cloud",
+              "ha_cloud_title": "Home Assistant Link",
               "ha_cloud_sub": "用于 Assist 的快速、自然文本转语音和语音转文本",
               "included": "包含在内",
               "learn_more": "了解更多",
@@ -4404,12 +4581,12 @@
               "google_bullet2": "将您的摄像头画面投射到 Nest Hub 显示屏上"
             },
             "backup": {
-              "title": "云端备份",
-              "card_title": "关于云端备份",
-              "cloud_info": "您可以选择将加密的 Home Assistant 备份存储在 Home Assistant Cloud 上。此功能已包含在您的订阅中，无需额外付费。",
-              "cloud_info_one_backup": "一个加密备份存储在云端。创建新备份时，旧版本会自动删除。",
+              "title": "异地备份",
+              "card_title": "关于异地备份",
+              "cloud_info": "您可以选择在 Home Assistant Link 上存储加密的 Home Assistant 备份。此项已包含在您的订阅中，无需额外付费。",
+              "cloud_info_one_backup": "一份加密备份存储在异地。创建新备份时，旧版本会自动删除。",
               "cloud_info_size_limit": "最大备份大小为 5 GB。如果备份超过此限制，您将收到通知。",
-              "cloud_info_encrypted": "存储在云端的备份始终加密。加密密钥包含在应急工具包中。",
+              "cloud_info_encrypted": "存储在异地的备份始终加密。加密密钥包含在应急工具包中。",
               "cloud_info_no_access": "Nabu Casa 无法访问您的数据或加密密钥。",
               "link_learn_more": "了解更多",
               "configure": "配置",
@@ -4421,8 +4598,8 @@
               "backup_not_encrypted": "未加密",
               "next_backup": "下次备份 {relative_time}",
               "no_next_backup": "未安排自动备份",
-              "setup_card_title": "设置云端备份",
-              "setup_info": "您尚未设置自动云端备份。配置自动备份，以保障您的 Home Assistant 安全。"
+              "setup_card_title": "设置异地备份",
+              "setup_info": "您尚未设置自动异地备份。请配置自动备份，以保障您的 Home Assistant 安全。"
             },
             "assist": {
               "card_title": "Assist",
@@ -4465,7 +4642,7 @@
               "manage": "管理",
               "disable_hook_error_msg": "禁用 webhook 失败：",
               "companion_title": "配套应用 webhook",
-              "companion_info": "Home Assistant 应用会为您连接的每台设备自动创建一个此类 webhook。拥有云订阅后，这些 webhook 就会变成 cloudhook，这样您的手机就可以从任意位置向家中发送位置和传感器更新。",
+              "companion_info": "Home Assistant 应用会为您连接的每台设备自动创建一个此类 webhook。使用 Home Assistant Link 订阅后，这些 webhook 会变为 cloudhook，这样您的手机就可以从任何地方向家中发送位置和传感器更新。",
               "about_title": "使用 webhook 可以做什么",
               "about_info": "让外部服务向 Home Assistant 发送数据以触发自动化。每个 webhook 都有自己专用的私密 URL，且无需开放端口。",
               "example_camera": "Netatmo 摄像头检测到移动时，Home Assistant 会立即作出反应。该集成会自动设置其自身的 webhook。",
@@ -4478,7 +4655,7 @@
             "companion": {
               "title": "配套应用",
               "connected_title": "离家时保持连接",
-              "connected_intro": "借助 Home Assistant Cloud，即使您不在家，Home Assistant 应用也能持续与您的家居系统通信，因此无论您身在何处，您的自动化所依赖的数据都保持最新。",
+              "connected_intro": "借助 Home Assistant Link，即使您不在家，Home Assistant 应用仍会与您的家居保持通信，因此您的自动化所依赖的数据无论您身在何处都能保持最新。",
               "bullet_sensors": "即使您不在家，传感器数据和位置信息也保持最新。",
               "bullet_presence": "像“我刚离开家”这样的存在感自动化在您外出时仍会继续运行。",
               "bullet_alerts": "依赖手机的提醒，例如“电量低”，仍能按时触发。",
@@ -4486,7 +4663,7 @@
               "bullet_push": "推送通知是独立的。它们由 Apple 和 Google 送达，即使没有此连接，也能到达您的手机。",
               "learn_more": "了解更多",
               "webhook_title": "自动 webhook",
-              "webhook_info_one": "设置 Home Assistant 应用时，系统会自动注册一个 webhook。在拥有云端订阅的情况下，该 webhook 会成为 cloudhook，即托管在 Home Assistant Cloud 上的唯一机密 URL。",
+              "webhook_info_one": "设置 Home Assistant 应用时，系统会自动注册一个 webhook。使用 Home Assistant Link 订阅后，该 webhook 会变为 cloudhook，即托管在 Home Assistant Link 上的唯一机密 URL。",
               "webhook_info_two": "您的手机会用它从任意位置将位置和传感器更新发送回家中，无需开放端口，也无需暴露您的实例。您会在 Webhooks 下看到它；无需自行管理。"
             },
             "stt": {
@@ -4502,7 +4679,7 @@
             },
             "alexa": {
               "title": "Alexa",
-              "info": "通过用于 Home Assistant Cloud 的 Alexa 集成，您可以通过任意支持 Alexa 的设备控制所有 Home Assistant 设备。",
+              "info": "通过 Home Assistant Link 的 Alexa 集成，您可以通过任意支持 Alexa 的设备控制所有 Home Assistant 设备。",
               "enable_ha_skill": "启用用于 Alexa 的 Home Assistant 技能",
               "config_documentation": "配置文档",
               "enable_state_reporting": "启用状态报告",
@@ -4516,7 +4693,7 @@
             },
             "google": {
               "title": "Google Home",
-              "info": "通过用于 Home Assistant Cloud 的 Google Home 集成，您可以通过任何支持 Google Home 的设备控制所有 Home Assistant 设备。",
+              "info": "通过 Home Assistant Link 的 Google Home 集成，您可以通过任意支持 Google Home 的设备控制所有 Home Assistant 设备。",
               "http_use_ssl_warning_title": "本地通信不可用",
               "http_use_ssl_warning_text": "由于您已为 HTTP 集成配置了 SSL 证书，Google 设备将无法与 Home Assistant 进行本地通信。",
               "config_documentation": "配置文档",
@@ -4531,7 +4708,7 @@
               "manual_config": "由于您在 configuration.yaml 中配置了实体过滤器，因此无法通过界面编辑已公开的实体。",
               "enter_pin_error": "无法存储 PIN 码：",
               "not_configured_title": "继续设置 Google Home",
-              "not_configured_text": "要开始使用 Google Home，请在智能手机上的 Google Home 应用中添加“Home Assistant Cloud by Nabu Casa”服务。",
+              "not_configured_text": "要开始使用 Google Home，请在智能手机上的 Google Home 应用中添加“Nabu Casa 提供的 Home Assistant Link”服务。",
               "expose_new_entities": "公开新实体",
               "expose_new_entities_info": "是否自动将新实体暴露给 Google Home？这会暴露未归类为安全设备的受支持设备。"
             }
@@ -4556,10 +4733,10 @@
           "dialog_already_connected": {
             "heading": "账户已链接到其他 Home Assistant",
             "info_backups": {
-              "title": "Home Assistant 云备份",
-              "description": "如果继续操作，您的云备份可能会被覆盖。我们强烈建议您在继续之前，从您的 Nabu Casa 账户页面下载当前备份。"
+              "title": "Home Assistant Link 备份",
+              "description": "如果继续操作，您的 Home Assistant Link 备份可能会被覆盖。我们强烈建议您在继续之前，先从您的 Nabu Casa 账户页面下载当前备份。"
             },
-            "description": "我们注意到，另一个实例当前已连接到您的 Home Assistant 云账户。您的 Home Assistant 云账户一次只能登录到一个 Home Assistant 实例。如果您在此登录，另一个实例及其云服务将被断开连接，且您需要亲自到场才能重新连接它。Nabu Casa 支持团队无法远程重新连接已断开连接的 Home Assistant 实例。",
+            "description": "我们注意到，当前已有另一个实例连接到您的 Home Assistant Link 账户。您的 Home Assistant Link 账户一次只能登录一个 Home Assistant 实例。如果您在此处登录，另一个实例及其 Home Assistant Link 服务将会断开连接，而且您需要亲自到场才能重新连接该实例。Nabu Casa 支持团队无法远程重新连接已断开连接的 Home Assistant 实例。",
             "other_home_assistant": "其他 Home Assistant",
             "instance_name": "实例名称",
             "instance_version": "实例版本",
@@ -4638,6 +4815,11 @@
           }
         },
         "dashboard": {
+          "restart_required": "重启 Home Assistant 以应用更改",
+          "reboot_required": "重启系统以应用更改",
+          "restart_sources": "请求方：{integrations}",
+          "restart": "重启",
+          "reboot": "重启",
           "tags": {
             "main": "标签",
             "secondary": "设置 NFC 标签和二维码"
@@ -4678,7 +4860,6 @@
             "secondary": "在 Home Assistant 旁边运行额外应用程序"
           },
           "marketplace": {
-            "main": "市场",
             "secondary": "安装社区集成、仪表板内容、主题和模板"
           },
           "dashboards": {
@@ -4727,7 +4908,7 @@
           },
           "thread": {
             "main": "Thread",
-            "secondary": "常用于 Matter 设备的 Mesh 网络"
+            "secondary": "用于 Matter、ESPHome 及其他物联网设备的网状网络"
           },
           "bluetooth": {
             "main": "Bluetooth",
@@ -4808,7 +4989,6 @@
           "leave_beta": "退出测试版通道",
           "skipped": "已跳过",
           "update_in_progress": "更新中",
-          "no_area": "无区域",
           "update_integrations_not_loaded": {
             "description": "提供更新的集成尚未加载。请稍后再试。"
           }
@@ -4895,6 +5075,8 @@
           "state": {
             "update_available": "有更新",
             "updating": "正在更新…",
+            "installing": "正在安装...",
+            "uninstalling": "正在卸载...",
             "installed": "已安装",
             "not_installed": "未安装",
             "not_available": "暂不可用"
@@ -5148,7 +5330,9 @@
           },
           "installed": {
             "search": "搜索 {number} {number,plural,other{应用}}",
-            "no_apps": "您尚未安装任何应用。点击此处浏览可用应用。",
+            "empty_header": "安装您的第一个应用",
+            "empty_text": "应用会在 Home Assistant 之外运行额外软件，例如文件编辑器、MQTT 代理或媒体服务器。在应用商店中查找适合您家庭的应用。",
+            "no_results": "没有应用匹配您的搜索",
             "add_app": "安装应用",
             "app_stopped": "应用已停止",
             "app_update_available": "有更新",
@@ -5237,6 +5421,8 @@
             "temperature_entity_description": "表示区域温度的传感器。",
             "humidity_entity": "湿度传感器",
             "humidity_entity_description": "表示区域湿度的传感器。",
+            "occupancy_entity": "占用传感器",
+            "occupancy_entity_description": "PIR 或毫米波传感器，用于显示该区域是否有人使用。",
             "related_entities_section": "相关传感器"
           },
           "delete": {
@@ -5250,12 +5436,17 @@
             "integrations_page": "集成页面",
             "no_areas": "看起来您还没有任何区域！",
             "other_areas": "其他区域",
-            "create_area": "创建区域",
-            "create_floor": "创建楼层",
             "area_reorder_failed": "重新排序区域失败",
             "area_move_failed": "移动区域失败",
             "floor_reorder_failed": "重新排序楼层失败",
             "reorder": "重新排序",
+            "add_dialog": {
+              "title": "添加到您的家",
+              "floor": "楼层",
+              "floor_description": "一组区域，例如底层。",
+              "area": "区域",
+              "area_description": "一个房间或空间，例如厨房。"
+            },
             "floor": {
               "edit_floor": "编辑楼层",
               "delete_floor": "删除楼层",
@@ -5323,7 +5514,7 @@
               "more_locations": "探索更多位置",
               "manage_network_storage": "管理存储",
               "ha_cloud_backup": "{home_assistant_cloud} 备份",
-              "ha_cloud_description": "在异地存储加密备份。如果本地备份无法访问，此方案非常理想。云端存储一个最大大小为 5 GB 的备份，旧备份会自动删除。"
+              "ha_cloud_description": "在异地存储加密备份。如果本地备份无法访问，这非常理想。Home Assistant 链接存储一个最大大小为 5 GB 的备份，较旧的备份会自动删除。"
             },
             "encryption_key": {
               "title": "加密密钥",
@@ -5387,8 +5578,8 @@
                   "custom": "自定义"
                 },
                 "ha_cloud_alert": {
-                  "title": "Home Assistant 云无法同步",
-                  "description": "添加 Home Assistant 设置数据，以便将此备份同步到 Home Assistant 云。"
+                  "title": "Home Assistant 链接无法同步",
+                  "description": "添加 Home Assistant 设置数据，以便将此备份同步到 Home Assistant 链接。"
                 }
               },
               "data": {
@@ -5589,7 +5780,7 @@
             },
             "custom_retention": "自定义保留策略",
             "custom_retention_label": "仅保留",
-            "retention_description": "基于最大备份数量或应保留的天数。",
+            "retention_description": "基于最大备份数量或应保留的天数。仅适用于自动备份，且适用于存储这些备份的位置。",
             "retention_presets": {
               "global": "使用全局设置",
               "copies_3": "3 个备份",
@@ -5769,12 +5960,13 @@
             "save_error": "保存配置时出错：{error}",
             "retention_for_this_system": "本系统的保留策略",
             "retention_for_location": "{location} 的保留策略",
+            "retention_inactive": "自动备份未存储在此位置，因此其保留设置已暂停。已在此位置的备份会保留，直到您将其删除。当您重新启用该位置的自动备份时，保留规则将再次生效。",
             "not_found": "未找到",
             "not_found_description": "未找到匹配 '‘{backupId}’' 的位置",
             "error": "无法获取位置详情",
             "configuration": {
               "title": "配置",
-              "cloud_description": "Home Assistant 云备份仅存储一个备份。最旧的备份会被删除。"
+              "cloud_description": "Home Assistant 链接备份仅存储一个备份。最旧的备份会被删除。"
             },
             "encryption": {
               "title": "加密",
@@ -5782,7 +5974,7 @@
               "location_encrypted": "到此位置的备份将加密",
               "location_unencrypted": "到此位置的备份将不加密",
               "location_encrypted_description": "使用您的加密密钥对备份进行加密，可确保您的数据私密且安全。",
-              "location_encrypted_cloud_description": "Home Assistant 云是一款注重隐私的云服务。因此，它只接受加密备份，而且我们不会存储您的加密密钥。",
+              "location_encrypted_cloud_description": "Home Assistant 链接注重隐私。因此，它只接受加密备份，而且我们不会存储您的加密密钥。",
               "location_encrypted_cloud_learn_more": "了解更多",
               "location_unencrypted_description": "请确保您的备份保持私密且安全。",
               "encryption_turn_on": "启用",
@@ -5799,15 +5991,17 @@
           },
           "agents": {
             "cloud_agent_description": "注意：无论您的保留设置如何，它仅存储最新的备份，最大大小为 5 GB。",
-            "cloud_agent_no_subcription": "您目前没有有效的 Home Assistant 云订阅。",
+            "cloud_agent_no_subcription": "您目前没有有效的 Home Assistant 链接订阅。",
             "network_mount_agent_description": "附加存储",
             "unavailable_agents": "不可用位置",
             "no_agents": "未配置位置",
             "encryption_turned_off": "加密已关闭",
             "local_agent": "本系统",
+            "location_settings": "位置设置",
             "retention_all": "保留所有备份",
             "retention_backups": "保留 {count} {count,plural,other{备份}}",
-            "retention_days": "保留 {count} {count,plural,other{天}}"
+            "retention_days": "保留 {count} {count,plural,other{天}}",
+            "retention_inactive": "保留已暂停"
           },
           "backups": {
             "header": "我的备份",
@@ -5931,17 +6125,22 @@
               "description2": "如果实体属于某个设备，则不会与该设备进行实际通信。",
               "entity": "实体",
               "state": "状态",
+              "current_state": "当前状态",
+              "set_failed": "无法设置状态",
+              "discard_title": "放弃更改？",
+              "discard_text": "您正在设置的状态尚未设置。",
+              "search": "搜索实体、状态和属性",
+              "no_matches": "没有匹配的实体",
+              "attribute": "属性",
+              "attribute_filter_hint": "属性名称或值，或 name:value。* 可匹配任意内容。",
+              "raw_state": "原始状态",
+              "copy_entity_id": "复制实体 ID",
+              "visual": "可视化",
+              "yaml": "YAML",
+              "history": "历史记录",
               "attributes": "属性",
               "state_attributes": "状态属性（YAML，可选）",
-              "set_state": "设置状态",
-              "current_entities": "当前实体状态",
-              "filter_entities": "筛选实体",
-              "filter_states": "筛选状态",
-              "filter_attributes": "筛选属性",
-              "no_entities": "无实体",
-              "more_info": "更多信息",
-              "alert_entity_field": "实体是必填字段",
-              "copy_id": "将 ID 复制到剪贴板"
+              "set_state": "设置状态"
             },
             "templates": {
               "title": "模板",
@@ -5952,6 +6151,7 @@
               "editor": "模板编辑器",
               "result": "结果",
               "result_placeholder": "你的模板结果将显示在这里。",
+              "copy_result": "复制结果",
               "layout_stacked": "拖动调整大小，点击切换为堆叠视图",
               "layout_side_by_side": "拖动调整大小，点击切换为并排视图",
               "reset": "重置为演示模板",
@@ -6063,7 +6263,9 @@
                   "valid": "配置不会阻止 Home Assistant 启动！",
                   "invalid": "配置无效！",
                   "warnings": "配置警告",
-                  "errors": "配置错误"
+                  "errors": "配置错误",
+                  "copy_warnings": "复制警告",
+                  "copy_errors": "复制错误"
                 }
               }
             },
@@ -6288,7 +6490,9 @@
               "power_to": "输出到电网的功率",
               "energy_sensors_needed": "要跟踪您输入和输出的电能，需要电能传感器。",
               "imported_energy_name": "{name} 输入电能",
-              "exported_energy_name": "{name} 输出电能"
+              "exported_energy_name": "{name} 输出电能",
+              "imported_power_name": "{name} 输入功率",
+              "exported_power_name": "{name} 输出功率"
             },
             "flow_dialog": {
               "from": {
@@ -6323,6 +6527,8 @@
               "capacity_sensor": "电池容量传感器",
               "capacity_sensor_helper": "报告可用电池容量的传感器，单位可为 Wh、kWh 或 MWh。请使用总容量，而非剩余能量或生命周期充电能量。用于对组合荷电状态进行加权。",
               "capacity_helper": "可用电池容量，单位为 kWh。当存在多个尺寸不同的电池时，用于对综合荷电状态进行加权。",
+              "discharged_power_name": "{name} 放电功率",
+              "charged_power_name": "{name} 充电功率",
               "directions": {
                 "from_grid": {
                   "title": "从电网充电",
@@ -6396,7 +6602,8 @@
           "tabs": {
             "electricity": "电力",
             "gas": "燃气",
-            "water": "水"
+            "water": "水",
+            "heat": "供暖"
           },
           "solar": {
             "title": "太阳能板",
@@ -6537,6 +6744,7 @@
               "create_title": "{count,plural,other{创建能量传感器？}}",
               "use_title": "{count,plural,other{使用现有能量传感器？}}",
               "create_item": "Home Assistant 可以创建 {name}，该实体根据 {rate} 计算能量。",
+              "create_items": "Home Assistant 可以创建 {first} 和 {second}，二者用于计算来自 {rate} 的能量。",
               "use_item": "{total} 已根据 {rate} 计算能量。",
               "sensor_name": "{name} 能量"
             },
@@ -6556,6 +6764,91 @@
               "create_item": "Home Assistant 可以创建 {name}，该实体根据 {rate} 计算水体积。",
               "use_item": "{total} 已根据 {rate} 计算水体积。",
               "sensor_name": "{name} 水"
+            }
+          },
+          "suggestions": {
+            "title": "{count,plural,other{# 个计量表尚未}}出现在您的能源仪表板中",
+            "sub": "选择每个计量表的归属位置并添加，或忽略它。",
+            "slot": "添加为",
+            "add": "添加",
+            "dismiss": "忽略",
+            "dismiss_failed": "无法忽略此计量表",
+            "dismiss_all": "全部忽略",
+            "dismiss_all_failed": "无法忽略这些计量表",
+            "show_more": "显示 {count} 个更多",
+            "show_dismissed": "显示已忽略的计量表 ({count})",
+            "hide_dismissed": "隐藏已忽略的计量表",
+            "dismissed": "已忽略",
+            "dismissed_title": "已忽略的计量表",
+            "dismissed_sub": "恢复计量表即可再次获得建议，或立即添加。",
+            "restore": "恢复",
+            "restore_failed": "无法恢复此计量表",
+            "load_failed": "无法检查尚未出现在您的能源仪表板中的计量表。",
+            "slots": {
+              "grid_import": "电网用电",
+              "grid_export": "回馈电网",
+              "solar": "太阳能发电量",
+              "battery_charge": "电池充电",
+              "battery_discharge": "电池放电",
+              "gas": "燃气用量",
+              "water": "用水量",
+              "device": "单个设备"
+            }
+          },
+          "device_consumption_heat": {
+            "title": "单个供暖设备",
+            "sub": "跟踪单个设备的供暖用量，可使 Home Assistant 按设备细分您的供暖用量。",
+            "dialog": {
+              "header": "添加供暖设备",
+              "device_consumption_energy": "设备供暖用量",
+              "device_consumption_power": "设备供暖功率",
+              "selected_stat_intro": "选择用于测量设备供暖用量的传感器，单位须为 {unit} 之一。",
+              "included_in_device_helper": "如果此设备已由另一设备计入（例如由热量表计量的散热器），则选择上游设备可避免重复跟踪供暖用量。"
+            }
+          },
+          "fixed_costs": {
+            "title": "固定成本",
+            "sub": "跟踪不取决于使用量的成本，例如基本费。每项成本会在其周期开始时加入。",
+            "add_fixed_cost": "添加固定成本",
+            "delete_fixed_cost": "删除固定成本",
+            "delete_confirm_title": "删除固定成本？",
+            "delete_confirm_text": "{name} 将被永久删除。",
+            "amount_per_period": {
+              "day": "{amount} 每天",
+              "month": "{amount} 每月",
+              "year": "{amount} 每年"
+            },
+            "dialog": {
+              "header": "配置固定成本",
+              "amount_type": "金额",
+              "amount_number": "使用固定金额",
+              "amount_entity": "使用包含当前金额的实体",
+              "amount_number_label": "固定金额",
+              "amount_number_helper": "使用负数金额表示返利或抵扣。",
+              "amount_entity_label": "包含当前金额的实体",
+              "amount_entity_helper": "此实体的状态即为每周期的金额。其单位必须为 `{currency}` 或 `{currency}/{period}`。",
+              "period": "周期",
+              "period_day": "每天",
+              "period_month": "每月",
+              "period_year": "每年",
+              "period_helper": "金额会在每个周期开始时加入，例如每日成本在午夜加入，月度成本在每月首日加入。"
+            }
+          },
+          "heat": {
+            "title": "供暖用量",
+            "sub": "让 Home Assistant 监控供应到您家中的热量，例如通过区域供热网络。",
+            "learn_more": "关于如何入门的更多信息",
+            "delete_heat_source": "移除热源",
+            "add_heat_source": "添加热源",
+            "dialog": {
+              "header": "配置供暖用量",
+              "paragraph": "使用测量热能的传感器来跟踪供应到您家中的热量。",
+              "entity_para": "选择一个以 {unit} 之一为单位测量供暖用量的传感器。",
+              "cost_para": "选择 Home Assistant 应如何跟踪所消耗热量的成本。",
+              "cost_entity_helper": "任何单位为 {currency}/(有效能量单位)（如 {currency}/kWh 或 {currency}/GJ）的实体均可使用，并将自动转换。",
+              "heat_usage": "供暖用量",
+              "heat_power": "供暖功率",
+              "power_para": "选择一个测量供应到您家中的热功率的传感器。此项可选。"
             }
           }
         },
@@ -6684,10 +6977,10 @@
           "description": "配置当其他设备需要从 Home Assistant 获取数据时（例如播放文本转语音或其他托管媒体），Home Assistant 应与其他设备共享的网站地址。",
           "internal_url_label": "本地网络",
           "external_url_label": "互联网",
-          "external_use_ha_cloud": "使用 Home Assistant Cloud",
-          "manage_ha_cloud": "管理 Home Assistant Cloud",
-          "external_get_ha_cloud": "如果您正在寻找一种无论身在何处都能快速、安全地连接到 Home Assistant 的方式，请立即开始 Home Assistant Cloud 试用。每笔购买都支持 Home Assistant 的开发。",
-          "ha_cloud_remote_not_enabled": "您的 Home Assistant Cloud 远程连接当前未启用。",
+          "external_use_ha_cloud": "使用 Home Assistant 链接",
+          "manage_ha_cloud": "管理 Home Assistant 链接",
+          "external_get_ha_cloud": "如果您想寻找一种无论身在何处都能快速、安全地连接至 Home Assistant 的方式，请立即开始 Home Assistant Link 试用。每次购买都支持 Home Assistant 的开发。",
+          "ha_cloud_remote_not_enabled": "您的 Home Assistant Link 远程连接当前未启用。",
           "internal_url_automatic": "自动",
           "internal_url_https_error_title": "本地网络 URL 无效",
           "internal_url_https_error_description": "您已在 Home Assistant 中配置了 HTTPS 证书。这意味着您的内部 URL 需要设置为受该证书覆盖的域名。",
@@ -6758,6 +7051,9 @@
             "community_forums": "在社区论坛上查看蓝图",
             "url": "Blueprint address",
             "raw_blueprint": "蓝图内容",
+            "raw_blueprint_description": "导入前请检查代码。",
+            "view_raw_blueprint": "查看",
+            "view_raw_blueprint_label": "查看蓝图内容",
             "importing": "正在加载蓝图…",
             "import_btn": "预览",
             "saving": "正在导入蓝图…",
@@ -6911,9 +7207,15 @@
         "integrations": {
           "caption": "集成",
           "description": "管理与服务或设备的集成",
+          "search_section": {
+            "brand": "品牌",
+            "category": "类别",
+            "integration": "集成",
+            "helper": "辅助项"
+          },
           "integration": "集成",
           "discovered": "已发现",
-          "discovered_devices": "{count,plural,other{# 个已发现设备}}",
+          "discovered_devices": "{count} {count,plural,other{个设备}}",
           "manage_discovered": "管理已发现的设备",
           "manage_discovered_description": "忽略或配置先前发现的设备",
           "disabled": "已禁用",
@@ -6921,7 +7223,7 @@
           "new_flow": "设置另一个 {integration} 实例",
           "attention": "需要关注",
           "configured": "已配置",
-          "new": "选择品牌",
+          "add_device_or_integration": "添加设备或集成",
           "confirm_new": "您想要设置 {integration} 吗？",
           "add_integration": "添加集成",
           "no_integrations": "看起来您尚未配置任何集成。按下方的按钮来添加您的第一个集成吧！",
@@ -6940,7 +7242,15 @@
           "rename_input_label": "条目名称",
           "search": "搜索集成",
           "filters_disabled_hidden": "筛选器，{number} 已禁用 {number,plural,other{集成}} 已隐藏",
-          "search_brand": "搜索品牌名称",
+          "all_integrations": "所有集成",
+          "add_a_device": "添加设备",
+          "browse": "浏览",
+          "all_brands": "所有品牌",
+          "featured": "精选",
+          "search_all": "搜索所有品牌和集成",
+          "search_show_more": "显示 {count} 更多",
+          "subcategories": "子类别",
+          "search_no_results": "未找到“{term}”的结果",
           "search_helper": "搜索辅助项",
           "add_zwave_js_device": "添加 Z-Wave 设备",
           "add_zha_device": "添加 Zigbee 设备",
@@ -6950,6 +7260,7 @@
           "confirm_add_discovered": "要添加这些已发现的设备吗？",
           "config_entry": {
             "devices": "{count} {count,plural,other{设备}}",
+            "delete_confirm_dependents": "{integrations} {count,plural,other{依赖于 {name}，可能停止工作。}}",
             "health": {
               "menu": "运行状况",
               "title": "{title} 的运行状况",
@@ -6960,9 +7271,9 @@
               "entities": "{available} 个 {total} 实体可用",
               "entities_link": "查看实体",
               "and_more": "以及 {count} 个更多",
-              "repairs": "{count,plural,=0{{integration} 无未解决修复事项} other{# 个 {integration} 未解决修复事项}}",
+              "repairs": "{count,plural,=0{{integration} 无待处理修复} other{# 个待处理修复，涉及 {integration}}}",
               "repairs_link": "查看修复事项",
-              "logs": "{errors,plural,other{# 个错误}} 和 {warnings,plural,other{# 个警告}} 来自 {integration}，位于近期日志中",
+              "logs": "{errors,plural,other{# 个错误}} 和 {warnings,plural,other{# 个警告}}，来自 {integration}，在近期日志中",
               "logs_link": "查看日志",
               "setup_time": "{integration} 启动耗时 {seconds} 秒",
               "setup_time_fast": "{integration} 启动耗时不到 0.1 秒",
@@ -6970,7 +7281,8 @@
                 "ok": "一切看起来都正常。",
                 "warning": "有些事项需要查看一下。",
                 "error": "此集成存在问题。"
-              }
+              },
+              "system_health": "由 {integration} 报告"
             },
             "entities": "{count} {count,plural,other{实体}}",
             "services": "{count} {count,plural,other{服务}}",
@@ -7026,6 +7338,7 @@
             "custom_overwrites_core": "替换核心组件的自定义集成",
             "depends_on_cloud": "需要互联网连接",
             "yaml_only": "此集成无法通过界面设置",
+            "yaml_label": "YAML",
             "no_config_flow": "此集成并非通过界面设置",
             "disabled_polling": "已禁用自动轮询以获取更新数据",
             "debug_logging_enabled": "已启用调试日志记录",
@@ -7069,7 +7382,7 @@
             },
             "marketplace_uninstall": {
               "title": "还要卸载 {name} 吗？",
-              "text": "{name} 来自应用市场。其文件会保留在系统中，而且在您卸载它之前，应用市场会持续检查更新。",
+              "text": "{name} 来自 {marketplace}。其文件仍保留在您的系统中，且 {marketplace} 会持续检查更新，直到您将其卸载。",
               "confirm": "卸载",
               "dismiss": "保留",
               "failed": "卸载失败。请查看 Home Assistant 日志以了解详情。"
@@ -7131,6 +7444,7 @@
             "helper_area": "此辅助项不属于任何设备，因此可以添加到区域中。",
             "error": "错误",
             "could_not_load": "无法加载配置流程",
+            "manifest_error": "无法加载 {integration}",
             "not_loaded": "无法加载该集成，请尝试重启 Home Assistant。",
             "supported_brand_flow": "{supported_brand} 设备的支持由 {flow_domain_name} 提供。是否继续？",
             "missing_zwave_zigbee_title": "{integration} 尚未设置",
@@ -7153,13 +7467,29 @@
           },
           "ignore": {
             "ignore": "忽略",
+            "ignore_all": "忽略全部",
+            "ignore_all_title": "要忽略所有发现项吗？",
+            "ignore_all_text": "您确定不想设置这些 {number} 集成吗？在筛选菜单中选择“显示已忽略的集成”即可撤销此操作。",
+            "ignore_all_failed_title": "忽略集成失败",
+            "ignore_all_failed_text": "无法忽略一个或多个集成。",
             "confirm_ignore_title": "要忽略 {name} 的发现吗？",
-            "confirm_ignore": "您确定不想设置此集成吗？您可以通过在右上角的溢出菜单中选择“显示已忽略的集成”来撤销此操作。",
+            "confirm_ignore": "您确定不想设置此集成吗？在筛选菜单中选择“显示已忽略的集成”即可撤销此操作。",
             "show_ignored": "显示已忽略的集成",
             "ignored": "已忽略",
             "confirm_delete_ignore_title": "要停止忽略 {name} 吗？",
             "confirm_delete_ignore": "这样，当该集成被发现时，它会再次出现在您已发现的集成中。这可能需要重启，也可能需要一些时间。",
             "stop_ignore": "停止忽略"
+          },
+          "browse_by": {
+            "label": "按 {value} 浏览",
+            "brand": "品牌",
+            "category": "类别"
+          },
+          "connection": {
+            "label": "连接：{value}",
+            "all": "全部",
+            "local": "本地",
+            "cloud": "云端"
           }
         },
         "users": {
@@ -7245,6 +7575,7 @@
           "status_online": "在线",
           "status_offline": "离线",
           "my_network_title": "我的网络",
+          "show_map": "显示地图",
           "devices": "{count,plural,other{# 个设备}}",
           "device_count": "{count,plural,other{# 个设备}}",
           "entity_count": "{count,plural,other{# 个实体}}",
@@ -7260,7 +7591,79 @@
           "stop_listening": "停止监听",
           "message_received": "在 {topic} 上于 {time} 接收到消息 {id}：",
           "qos": "QoS",
-          "retain": "保留"
+          "retain": "保留",
+          "visualization": {
+            "header": "MQTT 地图",
+            "toggle_tree_layout": "树状视图",
+            "show_more_info": "显示更多信息",
+            "go_to_device": "转到设备",
+            "show_config": "显示配置",
+            "not_loaded": "MQTT 未加载。",
+            "not_supported": "此版本的 Home Assistant 暂不支持 MQTT 地图。",
+            "broker": "代理",
+            "connected": "已连接",
+            "disconnected": "已断开",
+            "source": "来源",
+            "source_yaml": "YAML",
+            "source_discovery": "其他发现项",
+            "source_subentries": "在界面中添加",
+            "device": "设备",
+            "child_device": "子设备",
+            "no_linked_device": "无关联设备",
+            "entity": "实体",
+            "artifact_device_trigger": "设备触发器",
+            "artifact_tag": "标签",
+            "subscribe_topic": "订阅主题",
+            "publish_topic": "发布主题",
+            "unavailable": "不可用",
+            "version": "版本",
+            "topic_count": "{count,plural,other{# 个主题}}",
+            "select_topic": "选择以显示实时消息",
+            "state": "状态",
+            "node_id": "节点 ID",
+            "last_received": "最近接收",
+            "last_sent": "最近发送",
+            "config_view": {
+              "discovery_topic": "发现主题",
+              "device_discovery_topic": "设备发现主题",
+              "origin": "来源",
+              "support": "支持",
+              "show_as_yaml": "以 YAML 格式显示",
+              "copy_config": "复制配置",
+              "device_config": "设备配置",
+              "device_discovery_payload": "设备发现负载",
+              "discovery_payload": "发现负载",
+              "entity_config": "实体配置",
+              "copy_discovery_topic": "复制发现主题",
+              "no_config": "此项目没有已知配置。",
+              "no_unique_id": "无法显示配置，因为该实体在 YAML 中没有 unique_id。",
+              "yaml_device": "此设备在其实体的 YAML 配置中设置。",
+              "subentry_device": "此设备是在界面中添加的。",
+              "reconfigure_subentry": "重新配置设备",
+              "load_failed": "无法加载配置。"
+            },
+            "topic_view": {
+              "listening": "以 QoS {qos} 监听",
+              "qos": "QoS {qos}",
+              "not_listening": "未监听",
+              "live": "实时",
+              "messages": "{count,plural,other{# 条消息}}",
+              "no_messages": "尚未收到任何消息。新消息会在此实时显示。",
+              "no_messages_sent": "尚未发送任何消息。新消息会在此实时显示。",
+              "retained": "保留",
+              "payload": "负载",
+              "pretty_print": "格式化 JSON",
+              "copy_payload": "复制负载",
+              "changes": "与上一条消息相比的变更",
+              "no_previous": "没有可对比的上一条消息。",
+              "unchanged": "负载未发生变化。",
+              "change_added": "已添加",
+              "change_removed": "已移除",
+              "change_changed": "已更改",
+              "change_previous": "之前",
+              "change_current": "当前"
+            }
+          }
         },
         "infrared": {
           "title": "红外",
@@ -7325,6 +7728,9 @@
             "options_description": "配置设备行为和网络超时",
             "network_info_title": "网络信息",
             "network_info_description": "查看信道和协调器详情",
+            "network_health_title": "网络健康状态",
+            "network_health_description": "检查设备的信号强度和可达性",
+            "network_health_attention": "{count,plural,other{# 个设备需要}}关注",
             "backup_restore_title": "备份与恢复",
             "backup_restore_description_short": "下载或迁移您的 Zigbee 网络备份",
             "backup_restore_description": "备份或恢复您的 Zigbee 适配器。备份仅包含您的网络信息。",
@@ -7506,6 +7912,37 @@
             "channel_has_been_changed": "网络信道已更改",
             "devices_will_rejoin": "设备将随时间重新加入网络。这可能需要几分钟。",
             "channel_auto": "智能"
+          },
+          "network_health": {
+            "title": "网络健康状态",
+            "loading_error": "加载设备列表失败",
+            "network_title": "您的 Zigbee 网络",
+            "snapshot": "您的 Zigbee 网络快照。信号强度常变化，因此单个较弱的值不算问题。",
+            "signal_strong": "{count} 强",
+            "signal_fair": "{count} 一般",
+            "signal_weak": "{count} 弱",
+            "signal_offline": "{count} 离线",
+            "updated": "更新于 {relative_time}",
+            "lqi_value": "LQI {lqi}",
+            "attention_title": "{count,plural,other{# 个设备需要关注}}",
+            "worth_a_look": "值得一看",
+            "no_devices": "无设备",
+            "via_router": "经由 {router}",
+            "last_seen": "最后出现于 {time}",
+            "joined": "加入于 {time}",
+            "power_mains": "市电",
+            "power_battery": "电池",
+            "offline": "离线",
+            "setup_unfinished": "设置未完成",
+            "weak_signal": "信号弱",
+            "weak_signal_count": "{count,plural,other{# 个信号弱的设备}}",
+            "weak_signal_advice": "通常无害。中间放一个市电供电的设备会有帮助。",
+            "weak_signal_tip": "通常无害。在信号弱的设备与其路由器之间放置一个市电供电的设备，可稳定链路。",
+            "low_battery": "电量低",
+            "low_battery_count": "{count,plural,other{# 个电量低的设备}}",
+            "low_battery_advice": "在设备离线前更换电池。",
+            "low_battery_tip": "电量可能突然下降。信号弱会更快耗尽电量。",
+            "show_map": "显示地图"
           }
         },
         "application_credentials": {
@@ -7773,7 +8210,7 @@
             "set_wifi_credentials_description": "为 Matter 设备设置 Wi-Fi 凭据",
             "set_wifi_credentials_action": "设置",
             "set_thread_credentials": "设置 Thread 凭据",
-            "set_thread_credentials_description": "为 Matter 设备设置 Thread 操作数据集",
+            "set_thread_credentials_description": "为 Matter 设备设置活动操作数据集",
             "set_thread_credentials_action": "设置",
             "prompts": {
               "network_name": {
@@ -7797,8 +8234,8 @@
                 "confirm": "接受设备"
               },
               "set_thread": {
-                "title": "设置 Thread 操作",
-                "input_label": "数据集",
+                "title": "设置 Thread 凭据",
+                "input_label": "活动操作数据集（TLV）",
                 "confirm": "设置 Thread"
               }
             }
@@ -8136,6 +8573,7 @@
             "open": "未结清",
             "wep": "WEP",
             "wpa": "WPA-PSK",
+            "wpa3": "WPA3-SAE",
             "wifi": "Wi-Fi",
             "wifi_password": "Wi-Fi 密码",
             "warning": "如果您更改 Wi-Fi、IP 或网关地址，可能会断开连接！",
@@ -8205,6 +8643,7 @@
               "ssl_certificate": "SSL 证书路径",
               "ssl_key": "SSL 密钥路径",
               "ssl_peer_certificate": "SSL 对端证书路径",
+              "ssl_peer_certificate_remote": "远程访问需要客户端证书",
               "ssl_profile": "SSL 配置文件",
               "cors_allowed_origins": "允许的 CORS 源",
               "use_x_forwarded_for": "信任 X-Forwarded-For",
@@ -8219,7 +8658,8 @@
               "server_host": "要绑定的 IP 地址或主机名。留空即监听所有接口。",
               "ssl_certificate": "您的 TLS 证书的绝对路径（例如 /ssl/fullchain.pem）。",
               "ssl_key": "您的 TLS 私钥的绝对路径（例如 /ssl/privkey.pem）。",
-              "ssl_peer_certificate": "客户端证书的绝对路径，Home Assistant 应要求提供该证书以建立安全连接。",
+              "ssl_peer_certificate": "用于签署客户端证书的证书颁发机构的绝对路径。设置 SSL 后，Home Assistant 在本地连接时需要这些证书。",
+              "ssl_peer_certificate_remote": "通过 Home Assistant 链接进行远程访问时需要客户端证书。需要 SSL 对等证书。",
               "ssl_profile": "Mozilla 服务器端 TLS 配置文件，以其所遵循的指南版本命名。",
               "cors_allowed_origins": "可发起跨源请求的源。请包含协议方案，例如 https://example.com.",
               "use_x_forwarded_for": "在反向代理之后信任 X-Forwarded-For 标头。需要下方的受信任代理列表。",
@@ -8257,10 +8697,10 @@
           },
           "database": {
             "title": "数据库",
-            "description": "分析数据库，查看哪些表、实体和统计数据占用空间最多。",
+            "description": "查看数据库中哪些表、实体和统计信息占用空间最多。",
             "analyzing": "正在分析数据库，对于大型数据库，这可能需要一段时间……",
-            "analyze": "分析",
-            "analyze_again": "再次分析",
+            "calculate": "计算",
+            "recalculate": "重新计算",
             "as_of": "截至 {time}",
             "tables": "表",
             "other_tables": "其他表",
@@ -8536,7 +8976,11 @@
             "devices": "设备",
             "other_devices": "其他设备",
             "active_alerts": "活跃警报",
-            "activity": "活动记录"
+            "activity": "活动记录",
+            "edit_favorites": "编辑收藏项",
+            "edit_alerts": "编辑活动警报",
+            "add_favorites": "添加收藏项",
+            "add_alert_entities": "添加实体"
           },
           "original-states": {
             "empty_state_title": "欢迎回家",
@@ -8638,11 +9082,14 @@
               "named_battery_charged": "{name} 已充电",
               "named_battery_discharged": "{name} 已放电",
               "named_grid_imported": "{name} 已导入",
-              "named_grid_exported": "{name} 已导出"
+              "named_grid_exported": "{name} 已导出",
+              "heat_total": "供热总量"
             },
             "energy_devices_graph": {
               "energy_usage": "能量",
               "previous_energy_usage": "此前能量",
+              "consumption": "消耗量",
+              "previous_consumption": "先前消耗量",
               "total_energy_usage": "总计",
               "change_chart_type": "更改图表类型",
               "untracked_consumption": "未追踪消耗",
@@ -8659,6 +9106,7 @@
             "energy_usage_graph": {
               "total_consumed": "总计 {num} kWh",
               "total_usage": "{num} kWh",
+              "total_cost": "电网净成本 {cost}",
               "combined_from_grid": "电网",
               "consumed_solar": "太阳能",
               "consumed_battery": "电池",
@@ -8670,7 +9118,8 @@
               "total_produced": "总发电量 {num} kWh"
             },
             "energy_gas_graph": {
-              "total_consumed": "总计 {num} {unit}"
+              "total_consumed": "总计 {num} {unit}",
+              "total_cost": "总成本 {cost}"
             },
             "solar_consumed_gauge": {
               "card_indicates_solar_energy_used": "此卡片显示您产生的太阳能中有多少被您的住宅使用，而非输送到电网。",
@@ -8706,7 +9155,8 @@
               "solar": "太阳能",
               "low_carbon": "低碳",
               "battery": "电池",
-              "go_to_energy_dashboard": "前往能源仪表板"
+              "go_to_energy_dashboard": "前往能源仪表板",
+              "heat": "供热"
             },
             "carbon_consumed_gauge": {
               "card_indicates_energy_used": "此卡片显示您住宅消耗的电力中有多少是使用太阳能、风能和核能等非化石燃料产生的。数值越高越好！",
@@ -8790,7 +9240,7 @@
           "exit_edit_mode": "已完成",
           "close": "关闭",
           "add": "添加到 Home Assistant",
-          "add_device": "添加设备",
+          "add_device_or_integration": "添加设备或集成",
           "create_automation": "创建自动化规则",
           "create_area": "创建区域",
           "create_area_success": "区域已创建",
@@ -8974,6 +9424,8 @@
             "pick_card": "添加到仪表板",
             "pick_card_title": "您想将哪张卡片添加到 {name}？",
             "toggle_editor": "切换编辑器",
+            "enlarge": "放大",
+            "shrink": "缩小",
             "unsaved_changes": "您有未保存的变更",
             "confirm_cancel": "您确定要取消吗？",
             "show_visual_editor": "显示可视化编辑器",
@@ -8989,6 +9441,7 @@
             "cut_to_clipboard": "卡片已剪切到剪贴板",
             "paste": "粘贴",
             "paste_error": "粘贴卡片时出错",
+            "preview_error": "无法更新卡片",
             "replaced": "卡片已替换",
             "duplicate": "重复项",
             "move": "移动到视图",
@@ -9002,6 +9455,9 @@
             "tab_config": "配置",
             "tab_visibility": "可见性",
             "tab_layout": "布局",
+            "tab_essentials": "基本设置",
+            "tab_appearance": "外观",
+            "tab_extras": "附加项",
             "paste_condition": "粘贴条件",
             "layout": {
               "recommended_size": "使用推荐尺寸",
@@ -9064,6 +9520,7 @@
             "save": "接管控制权"
           },
           "action-editor": {
+            "about": "关于 {name}",
             "navigation_path": "导航路径",
             "url_path": "URL 路径",
             "start_listening": "开始监听",
@@ -9077,6 +9534,10 @@
               "assist": "辅助",
               "url": "URL",
               "none": "无"
+            },
+            "descriptions": {
+              "hold_action": "当你按住它，或用鼠标点击并按住时。",
+              "double_tap_action": "当你快速轻触或点击两次时。随后单击会稍晚才响应，因为系统在等待第二次点击。"
             }
           },
           "condition-editor": {
@@ -9225,7 +9686,7 @@
               "median": "中位数",
               "description": "此卡片自动显示特定区域的实体。",
               "display_type": "显示类型",
-              "image_tap_action": "图片点击行为",
+              "image_tap_action": "图像点击操作",
               "display_type_options": {
                 "compact": "紧凑",
                 "icon": "区域图标",
@@ -9339,6 +9800,7 @@
               "max_devices": "每个父级的最大设备数",
               "max_devices_description": "超出此限制的设备将归入“其他”节点，按最小到最大排列。该限制适用于每个上游设备，而不适用于每层或每个区域。默认值为 20。",
               "show_values": "显示数值",
+              "show_untracked": "显示未跟踪的消耗量",
               "layout": "图表方向",
               "layout_directions": {
                 "auto": "自动",
@@ -9425,12 +9887,12 @@
               "collection_key": "能源卡片集合键",
               "collection_key_description": "可选键，用于将能源卡片集合连接到任意匹配的日期选择器。此仪表板上没有键的能源卡片将自动相互关联。",
               "combine_sources": "合并来源",
-              "double_tap_action": "双击行为",
+              "double_tap_action": "双击时",
               "entities": "实体",
               "entity": "实体",
               "expand_legend": "展开图例",
               "fit_mode": "适配模式",
-              "hold_action": "长按行为",
+              "hold_action": "长按时",
               "hours_to_show": "要显示的小时数",
               "days_to_show": "要显示的天数",
               "icon": "图标",
@@ -9449,7 +9911,7 @@
               "show_name": "显示名称",
               "show_state": "显示状态",
               "show_last_changed": "显示最后更改时间",
-              "tap_action": "点击行为",
+              "tap_action": "点击时",
               "time_format": "时间格式",
               "interactions": "交互",
               "title": "标题",
@@ -9494,10 +9956,8 @@
               },
               "badges": "徽章",
               "entity_config": {
-                "name_helper": "如果在状态内容中选中，则可见",
                 "visibility": "可见性",
-                "visibility_explanation": "当满足以下所有条件时，该实体将显示。如果未设置任何条件，则该实体将始终显示。",
-                "state_content": "状态内容"
+                "visibility_explanation": "当满足以下所有条件时，该实体将显示。如果未设置任何条件，则该实体将始终显示。"
               },
               "button_config": {
                 "text": "文本",
@@ -9678,9 +10138,6 @@
                 "digital": "数字",
                 "analog": "模拟"
               },
-              "time_formats": {
-                "auto": "使用用户设置"
-              },
               "time_zones": {
                 "auto": "使用用户设置"
               }
@@ -9708,7 +10165,7 @@
               "display_order": "显示顺序",
               "due_date_period": "截止日期",
               "due_date_period_helper": "筛选项目，仅保留在所选时间段内有截止日期的项目。",
-              "item_tap_action": "项目点击行为",
+              "item_tap_action": "点击项目时",
               "sort_modes": {
                 "none": "默认",
                 "manual": "手动",
@@ -9748,9 +10205,6 @@
             "entity-filter": {
               "name": "实体筛选器",
               "description": "此卡片允许您定义一个实体列表，该列表仅在特定状态下才需要跟踪。"
-            },
-            "entity-row": {
-              "secondary_info": "次要信息"
             },
             "gauge": {
               "name": "仪表",
@@ -9837,6 +10291,7 @@
                 "solar": "太阳能",
                 "battery": "电池",
                 "gas": "燃气",
+                "heat": "供热",
                 "water": "水",
                 "home": "家庭"
               }
@@ -9955,12 +10410,23 @@
               "description": "此卡片可让你快速了解实体情况。它允许你切换实体状态、显示更多信息对话框或触发自定义操作。",
               "color": "颜色",
               "color_helper": "非活动状态（例如关闭或闭合）将不着色。",
-              "icon_tap_action": "图标点击行为",
-              "icon_hold_action": "图标长按行为",
-              "icon_double_tap_action": "图标双击行为",
+              "tap_action": "点击卡片时",
+              "hold_action": "长按卡片时",
+              "double_tap_action": "双击卡片时",
+              "icon_tap_action": "点击图标时",
+              "icon_hold_action": "长按图标时",
+              "icon_double_tap_action": "双击图标时",
+              "tap_action_description": "当您点击或单击卡片上除功能区域外的任意位置时。这包含图标，除非图标本身有点击行为。",
+              "hold_action_description": "当您按住卡片上除功能区域外的任意位置，或用鼠标点击并按住时。这包含图标，前提是图标在点击、长按或双击时没有响应。",
+              "double_tap_action_description": "当您快速双击或点选卡片上除功能区域外的任意位置时。这包含图标，前提是图标在点击、长按或双击时没有响应。此时单次点击会稍晚一些才响应，因为卡片正在等待第二次点击。",
+              "icon_tap_action_description": "当您点击或单击图标时。默认情况下，这会切换可开可关的实体，例如灯光和开关，按下按钮，并激活场景。对于其他实体，点击图标时的操作与点击卡片时的操作相同。",
+              "icon_hold_action_description": "当您按住图标，或用鼠标点击并按住时。",
+              "icon_double_tap_action_description": "当您快速双击或点选图标时。此时对图标的单次点击会稍晚一些才响应，因为图标正在等待第二次点击。",
               "show_entity_picture": "显示实体图片",
               "hide_state": "隐藏状态",
               "state_content": "状态内容",
+              "primary": "主要信息",
+              "secondary": "次要信息",
               "features_position": "功能位置",
               "features_position_helper_vertical": "如果内容布局为垂直布局，则始终显示在底部",
               "content_layout": "内容布局",
@@ -9973,6 +10439,28 @@
               "content_layout_options": {
                 "horizontal": "水平",
                 "vertical": "垂直"
+              },
+              "sections": {
+                "icon_color": {
+                  "name": "图标与颜色"
+                },
+                "structure": {
+                  "name": "结构"
+                },
+                "more": {
+                  "name": "更多"
+                }
+              },
+              "data_description": {
+                "show_entity_picture": "当实体有图片时，替换图标"
+              },
+              "selector": {
+                "content_layout": {
+                  "options_description": {
+                    "horizontal": "将图标显示在名称旁边",
+                    "vertical": "将图标显示在名称上方"
+                  }
+                }
               }
             },
             "vertical-stack": {
@@ -10008,6 +10496,43 @@
                 "medium": "中",
                 "large": "大"
               }
+            },
+            "water-devices-detail-graph": {
+              "name": "设备用水详情图",
+              "description": "此卡片显示各设备随时间的用水量。"
+            },
+            "water-devices-graph": {
+              "name": "设备用水图表",
+              "description": "此卡片显示各设备的用水量，按用量排序。"
+            },
+            "gas-devices-graph": {
+              "name": "设备燃气图表",
+              "description": "此卡片显示各设备的燃气用量，按用量排序。"
+            },
+            "gas-devices-detail-graph": {
+              "name": "设备燃气详情图表",
+              "description": "此卡片显示各设备随时间的燃气用量。"
+            },
+            "heat-devices-graph": {
+              "name": "设备供热图表",
+              "description": "此卡片显示各设备的用热量，按用量排序。"
+            },
+            "heat-devices-detail-graph": {
+              "name": "设备供热详情图表",
+              "description": "此卡片显示各设备随时间的用热量。"
+            },
+            "heat-sankey": {
+              "name": "供热桑基图",
+              "description": "此卡片通过桑基图显示您家中的用热分布。"
+            },
+            "timer-list": {
+              "name": "计时器列表",
+              "description": "此卡片允许您启动、暂停和取消计时器列表中的计时器。",
+              "hide_create": "隐藏添加计时器按钮"
+            },
+            "energy-heat-graph": {
+              "name": "用热量图表",
+              "description": "此卡片显示各来源的用热量。"
             }
           },
           "elements": {
@@ -10022,12 +10547,20 @@
               "name": "实体",
               "description": "实体徽章可让您快速概览某个实体。",
               "show_entity_picture": "显示实体图片",
-              "state_content": "状态内容",
+              "label": "标签",
+              "content": "内容",
               "displayed_elements": "显示的元素",
+              "tap_action_description": "当您点击或单击徽章时。",
+              "hold_action_description": "当您按住徽章，或用鼠标点击并按住时。",
+              "double_tap_action_description": "当您快速双击或点选徽章时。此时单次点击会稍晚一些才响应，因为徽章正在等待第二次点击。",
               "displayed_elements_options": {
                 "icon": "图标",
                 "name": "名称",
                 "state": "状态"
+              },
+              "data_description": {
+                "label": "显示在内容上方的小文本。内容为空时不显示。",
+                "show_icon": "关闭后，徽章仅显示其文本"
               }
             },
             "generic": {
@@ -10335,6 +10868,12 @@
               "trend-graph": {
                 "label": "趋势图",
                 "detail": "显示更多详情"
+              },
+              "time-set": {
+                "label": "设置时间"
+              },
+              "timer-progress": {
+                "label": "计时器进度"
               }
             }
           },
@@ -10480,6 +11019,7 @@
             "copied_to_clipboard": "徽章已复制到剪贴板",
             "cut_to_clipboard": "徽章已剪切到剪贴板",
             "paste_error": "粘贴徽章时出错",
+            "preview_error": "无法更新徽章",
             "replaced": "徽章已替换"
           },
           "move_section": {
@@ -10712,7 +11252,17 @@
           "primary_color": "主色",
           "accent_color": "强调色",
           "reset": "重置颜色",
-          "use_default": "使用默认主题"
+          "use_default": "使用默认主题",
+          "mode_set_by_theme": {
+            "light": "\"{theme}\" 只有浅色模式。",
+            "dark": "\"{theme}\" 只有深色模式。",
+            "none": "\"{theme}\" 颜色固定，不在浅色和深色模式之间切换。"
+          },
+          "colors_set_by_theme": {
+            "both": "两种颜色均由 \"{theme}\" 设置。",
+            "primary": "主色由 \"{theme}\" 设置。",
+            "accent": "强调色由 \"{theme}\" 设置。"
+          }
         },
         "mfa": {
           "header": "多因素认证模块",
@@ -10872,8 +11422,12 @@
             "system": "使用系统区域设置",
             "DMY": "日-月-年",
             "MDY": "月-日-年",
-            "YMD": "年-月-日"
-          }
+            "YMD": "年-月-日",
+            "custom": "自定义"
+          },
+          "custom_label": "自定义日期格式",
+          "custom_preview": "预览：{date}",
+          "custom_invalid": "请分别使用一次 YYYY 或 YY、MM 或 M，以及 DD 或 D。用 -、/、. 或空格分隔它们。"
         },
         "first_weekday": {
           "header": "一周的第一天",
@@ -10933,6 +11487,8 @@
           "location_name_default": "首页",
           "address_label": "搜索地址",
           "search_results": "搜索结果",
+          "selected_location": "已选 {location}",
+          "location_detected": "通过 IP 地址检测到你的位置",
           "button_detect": "检测",
           "finish": "下一步"
         },
@@ -10979,7 +11535,7 @@
               "action": "恢复备份",
               "encryption": {
                 "label": "加密",
-                "description_cloud": "Home Assistant Cloud 是注重隐私的云服务。我们不会存储您的加密密钥。请输入您保存的加密密钥，或使用您已下载的应急套件。"
+                "description_cloud": "Home Assistant Link 注重隐私。我们不存储你的加密密钥。请输入你保存的加密密钥，或使用已下载的应急套件。"
               }
             }
           },
@@ -10991,14 +11547,14 @@
             "text": "您确定要取消恢复过程并返回到引导流程吗？"
           },
           "ha-cloud": {
-            "description": "从您的 Home Assistant Cloud 备份恢复。",
+            "description": "从你的 Home Assistant Link 备份恢复。",
             "no_cloud_backup": "无可用备份",
-            "no_cloud_backup_description": "此 Home Assistant Cloud 账户中没有存储备份。您可以在 Nabu Casa 网站上了解更多关于 Cloud 备份的信息。",
-            "sign_out_progress": "Home Assistant Cloud 正在退出登录...",
-            "sign_out_success": "Home Assistant Cloud 已退出登录",
-            "sign_out_error": "无法从 Home Assistant Cloud 退出登录",
+            "no_cloud_backup_description": "此 Home Assistant Link 账户未存储备份。你可以在 Nabu Casa 网站上进一步了解 Home Assistant Link 备份的工作原理。",
+            "sign_out_progress": "正在退出 Home Assistant Link...",
+            "sign_out_success": "已退出 Home Assistant Link",
+            "sign_out_error": "退出 Home Assistant Link 失败",
             "learn_more": "了解更多",
-            "sign_in_description": "登录您的 Nabu Casa 账户并恢复您的 Home Assistant Cloud 备份。"
+            "sign_in_description": "登录你的 Nabu Casa 账户并恢复你的 Home Assistant Link 备份。"
           },
           "options": {
             "title": "如何恢复？",
@@ -11027,7 +11583,8 @@
           "electricity": "电力",
           "gas": "燃气",
           "water": "水",
-          "now": "当前"
+          "now": "当前",
+          "heat": "热量"
         },
         "setup": {
           "next": "下一步",
@@ -11058,12 +11615,14 @@
           "power_sankey_title": "当前功率流",
           "water_flow_sankey_title": "当前水流",
           "gas_flow_sankey_title": "当前燃气流量",
+          "heat_sankey_title": "热流",
           "power_sources_graph_title": "功率曲线",
           "energy_grid_balance_title": "电网能量平衡",
           "energy_grid_neutrality_gauge_title": "电网中性度仪表",
           "energy_solar_consumed_gauge_title": "太阳能自耗仪表",
           "energy_self_sufficiency_gauge_title": "自给自足度仪表",
-          "energy_carbon_consumed_gauge_title": "碳排放量仪表"
+          "energy_carbon_consumed_gauge_title": "碳排放量仪表",
+          "energy_heat_graph_title": "热量消耗"
         }
       },
       "history": {
@@ -11083,17 +11642,18 @@
         "error_no_data": "您需要先选择一些数据源。"
       },
       "marketplace": {
-        "title": "应用市场",
-        "not_loaded": "应用市场不可用。在恢复模式下或启动失败时，该市场无法加载，请查看 Home Assistant 日志以获取更多信息。",
-        "load_failed": "应用市场无法加载其数据: {error}",
+        "not_loaded": "{marketplace} 不可用。在恢复模式下或启动失败时，它不会加载；请查看 Home Assistant 日志以了解更多信息。",
+        "load_failed": "{marketplace} 无法加载其数据：{error}",
         "filters": {
           "status": "状态",
           "type": "类型",
-          "source": "来源"
+          "source": "来源",
+          "integration_category": "类别",
+          "connectivity": "连接性"
         },
         "dialog_custom_repositories": {
           "title": "通过 GitHub 链接添加",
-          "intro": "直接从其在 GitHub 上的页面，添加应用市场中尚未收录的内容。与应用市场中的所有内容一样，该内容由社区制作，未经 Home Assistant 项目测试或审核。",
+          "intro": "直接从 GitHub 上的相应页面添加尚未在 {marketplace} 中的内容。与 {marketplace} 中的所有内容一样，该内容由社区制作，未经 Home Assistant 项目测试或审核。",
           "link": "GitHub 链接",
           "link_helper": "其在 GitHub 上的页面地址，例如 https://github.com/owner/name",
           "type": "类型",
@@ -11104,8 +11664,8 @@
           "github_needed": "添加仓库需要连接 GitHub。选择“添加”后，系统会先要求你连接 GitHub。"
         },
         "warning": {
-          "title": "从应用市场安装前",
-          "intro": "应用市场中的项目由社区贡献者制作，未经过 Home Assistant 项目审核。请将其视为任何其他软件的插件。",
+          "title": "从 {marketplace} 安装之前",
+          "intro": "{marketplace} 项目由社区贡献者制作，未经过 Home Assistant 项目审核。请将其视为任何其他软件的插件来处理。",
           "risks_title": "您安装的任何内容都可能",
           "mindful_title": "因此请多加留意",
           "understand": "我理解相关风险并同意",
@@ -11141,8 +11701,8 @@
         },
         "dashboard": {
           "search": "搜索 {number} {number,plural,other{代码仓库}}",
-          "empty_header": "应用市场中暂时还没有内容",
-          "empty_text": "应用市场的列表来自社区目录，目前尚无法访问该目录。列表加载完成后会显示在这里。",
+          "empty_header": "{marketplace} 中尚无内容",
+          "empty_text": "{marketplace} 的列表来自社区目录，目前尚无法访问该目录。列表加载后会显示在这里。",
           "no_data": "没有符合搜索条件和筛选条件的代码仓库",
           "repository_not_found": "未找到代码仓库"
         },
@@ -11151,10 +11711,10 @@
           "github": "GitHub 仓库",
           "no_repositories": "你尚未通过链接添加过任何仓库。",
           "remove_title": "要从列表中移除 {name} 吗？",
-          "remove_text": "它将不再显示在应用市场中。之后你可以再次添加。",
+          "remove_text": "它不再显示在 {marketplace} 中。你之后可以再次添加它。",
           "remove_installed": "请先卸载",
           "remove_selected_title": "要移除选中的仓库吗？",
-          "remove_selected_text": "{count,plural,other{选中的 {count} 个仓库将不再显示在应用市场中。您稍后可以再次添加它们。}}",
+          "remove_selected_text": "{count,plural,other{{count} 中选中的仓库不再显示在 {marketplace} 中。你之后可以再次添加它们。}}",
           "remove_failed_title": "移除失败",
           "remove_failed": "部分仓库无法移除。"
         },
@@ -11162,7 +11722,7 @@
           "connect": "连接GitHub",
           "add_repository_needs_github": "连接 GitHub 以添加自定义代码仓库 {repository}，然后再次打开链接。",
           "rate_limited_title": "已达到 GitHub 限制",
-          "rate_limited": "在没有 GitHub 连接的情况下，GitHub 会限制应用市场访问它的频率。请稍后再试，或连接 GitHub 以提高限制。"
+          "rate_limited": "在没有 GitHub 连接的情况下，GitHub 限制了 {marketplace} 访问它的频率。请稍后再试，或连接 GitHub 以获得更高限制。"
         },
         "column": {
           "name": "仓库名称",
@@ -11174,6 +11734,8 @@
           "status": "状态",
           "type": "类型",
           "source": "来源",
+          "integration_categories": "类别",
+          "connectivity": "连接性",
           "last_updated": "活动记录",
           "actions": "操作"
         },
@@ -11284,9 +11846,9 @@
           },
           "uninstall": {
             "title": "要卸载 {name} 吗？",
-            "message": "这将移除应用商店为其安装的文件。",
+            "message": "这将移除 {marketplace} 为其安装的文件。",
             "selected_title": "要卸载选中的仓库吗？",
-            "selected": "{count,plural,other{所选的 {count} 仓库将被卸载。这将移除应用市场为这些仓库安装的文件。}}",
+            "selected": "{count,plural,other{将卸载 {count} 中选中的仓库。这将移除 {marketplace} 为其安装的文件。}}",
             "selected_in_use": "{count,plural,other{所选的 {count} 仓库}}将被卸载。{in_use,plural,other{其中 # 个的配置}}将连同其设备和实体一起被删除。此操作不可撤销。",
             "check_failed_title": "无法检查仓库",
             "check_failed": "部分所选仓库的配置无法验证。",
@@ -11294,17 +11856,17 @@
             "failed": "部分仓库无法卸载。"
           },
           "disabled": {
-            "title": "应用商店已禁用",
+            "title": "{marketplace} 已禁用",
             "reason": {
-              "invalid_token": "GitHub 连接不再有效。请重新配置应用商店集成，以便再次连接 GitHub。",
-              "rate_limit": "已达到 GitHub API 速率限制。速率限制重置后，应用商店将恢复运行。",
-              "removed": "应用商店集成已被移除。",
-              "unknown": "应用商店不可用，请查看 Home Assistant 日志以获取更多信息。"
+              "invalid_token": "GitHub 连接不再有效。请重新配置 {marketplace} 集成，以便再次连接 GitHub。",
+              "rate_limit": "已达到 GitHub API 速率限制。速率限制重置后，{marketplace} 将再次可用。",
+              "removed": "{marketplace} 集成已被移除。",
+              "unknown": "{marketplace} 不可用，请查看 Home Assistant 日志以获取更多信息。"
             }
           },
           "in_use": {
             "title": "{name} 正在使用中",
-            "message": "{name} 仍已设置，且该设置依赖于应用商店所安装的文件。如果没有这些文件，它将无法加载，并会留下其设备和实体。请先删除它，或让应用商店删除它并为您卸载 {name}。",
+            "message": "{name} 仍处于设置状态，该设置基于 {marketplace} 所安装的文件运行。若缺少这些文件，设置将无法加载，且其设备和实体会保留下来。请先删除它，或让 {marketplace} 为您删除它并卸载 {name}。",
             "ignored": "已忽略",
             "view_integration": "查看集成",
             "delete_and_uninstall": "删除并卸载",
@@ -11323,11 +11885,11 @@
           }
         },
         "entry": {
-          "disabled": "应用市场已禁用。请在集成页面中启用它才能使用。",
+          "disabled": "{marketplace} 已禁用。请在集成页面上启用它才能使用。",
           "open_integration": "打开集成页面",
-          "failed": "应用市场无法加载，请查看 Home Assistant 日志以获取更多信息。",
-          "failed_reason": "应用市场无法加载: {reason}",
-          "retrying": "应用市场目前还无法启动，稍后重试"
+          "failed": "{marketplace} 无法加载，请查看 Home Assistant 日志以了解更多信息。",
+          "failed_reason": "{marketplace} 无法加载：{reason}",
+          "retrying": "{marketplace} 目前还无法启动，稍后重试"
         },
         "my": {
           "not_supported": "此重定向不支持。请查看 {link}，了解支持的重定向及其引入版本。",
@@ -11335,7 +11897,7 @@
           "error": "发生未知错误",
           "repository_not_found": "未找到仓库 {repository}",
           "add_repository_title": "添加自定义仓库",
-          "add_repository_description": "要将自定义仓库 {repository} 添加到应用市场吗？"
+          "add_repository_description": "要将自定义仓库 {repository} 添加到 {marketplace} 吗？"
         },
         "repository_menu": {
           "dismiss_new": "忽略新项",
@@ -11410,15 +11972,17 @@
       "security": {
         "editor": {
           "title": "编辑安全与防护页面",
-          "description": "配置您的安全与防护显示偏好设置。",
           "favorite_entities_description": "将实体固定到页面顶部。",
           "active_alert_entities": "活动警报实体",
           "active_alert_entities_description": "显示任何需要关注的实体。",
           "add_alert_entity": "添加实体",
+          "active_alert_entities_home": "此处有实体处于活动状态时，该实体会显示在此页面和主页仪表板上。",
           "severity": {
             "label": "严重程度",
             "alert": "警报",
-            "warning": "警告"
+            "warning": "警告",
+            "alert_description": "以红色显示，并在主页仪表板摘要中拥有独立的卡片。",
+            "warning_description": "以琥珀色显示，并计入主页安全摘要中的警告数量。"
           },
           "load_failed": "加载安全与防护页面配置失败",
           "save_failed": "保存安全与防护页面配置失败"
@@ -11431,7 +11995,8 @@
         "information": "更多信息",
         "delete_confirm_title": "要移除 {name} 吗？",
         "delete_confirm_text": "您确定要移除此列表及其所有项目吗？",
-        "restart_confirm": "重启 Home Assistant 以完成此待办事项列表的移除"
+        "restart_confirm": "重启 Home Assistant 以完成此待办事项列表的移除",
+        "no_list_can_add_items": "你的待办事项列表均无法添加项目。"
       },
       "page-authorize": {
         "initializing": "正在初始化",
@@ -11590,6 +12155,15 @@
       "media-browser": {
         "error": {
           "player_not_exist": "媒体播放器 {name} 不存在"
+        },
+        "collection": {
+          "create": "创建集合",
+          "delete": "删除集合",
+          "delete_confirm_title": "删除集合？",
+          "delete_confirm_text": "{name} 将被永久删除。其媒体文件将保留在原始位置。",
+          "delete_failed": "删除收藏集失败",
+          "edit": "编辑收藏集",
+          "open_failed": "打开收藏集设置失败"
         }
       },
       "map": {
@@ -11611,6 +12185,27 @@
         "no_targets": "显示所有活动。添加目标以缩小范围。",
         "no_results": "当前选择范围内无活动。尝试更改目标、筛选条件或时间范围。",
         "error_no_data": "在所选时间范围内，所选目标无活动。"
+      },
+      "climate": {
+        "editor": {
+          "title": "编辑可见实体",
+          "load_failed": "加载气候页面配置失败",
+          "save_failed": "保存气候页面配置失败"
+        }
+      },
+      "light": {
+        "editor": {
+          "title": "编辑可见实体",
+          "load_failed": "加载灯光页面配置失败",
+          "save_failed": "保存灯光页面配置失败"
+        }
+      },
+      "maintenance": {
+        "editor": {
+          "title": "编辑可见实体",
+          "load_failed": "加载维护页面配置失败",
+          "save_failed": "保存维护页面配置失败"
+        }
       }
     },
     "dialogs": {
@@ -11693,6 +12288,34 @@
       "more_info_control": {
         "settings": "设置",
         "edit": "编辑实体",
+        "unavailable": {
+          "not_found_title": "实体未找到",
+          "not_found": "Home Assistant 不知道此实体。该实体可能已被删除，或其实体 ID 可能已更改。",
+          "not_provided_title": "实体不可用",
+          "not_provided": "{integration} 集成当前未提供此实体。如果您刚刚启用了该集成，待集成重新加载后，该实体就会出现。",
+          "disabled_title": "实体已禁用",
+          "enable_entity": "启用实体",
+          "open_device": "打开设备",
+          "open_integration": "打开集成",
+          "disabled_by": {
+            "user": "此实体处于禁用状态时，Home Assistant 不会跟踪或控制它。启用该实体即可再次使用。",
+            "integration": "{integration} 集成默认会禁用此实体。启用该集成即可使用。",
+            "config_entry": "此实体的 {integration} 集成条目已禁用。启用该条目即可再次使用此实体。",
+            "device": "此实体的设备已禁用。启用该设备即可再次使用此实体。"
+          },
+          "integration_state": {
+            "setup_retry": "{integration} 集成当前无法连接，正在持续尝试。",
+            "setup_error": "{integration} 集成无法设置。",
+            "setup_in_progress": "{integration} 集成仍在启动中。",
+            "not_loaded": "{integration} 集成未加载。",
+            "no_longer_provided": "{integration} 集成不再提供此实体。如果您刚刚启用了该集成，待集成重新加载后，该实体就会出现。如果您不再使用该集成，可在设置中将其删除。"
+          },
+          "details": {
+            "reason": "原因",
+            "unavailable_since": "自何时起不可用",
+            "last_known_state": "最后已知状态"
+          }
+        },
         "details": "详情",
         "entity": "实体",
         "state": "状态",
@@ -11700,6 +12323,7 @@
         "floor": "楼层",
         "entity_id": "ID",
         "copy_value": "复制 {label}: {value}",
+        "copy_label": "复制 {label}",
         "labels": "标签",
         "toggle_yaml_mode": "切换 YAML 模式",
         "back_to_info": "返回信息",
@@ -11758,6 +12382,7 @@
             "restore_backup": "Home Assistant 正在恢复备份，因此更新会暂停，直到恢复完成。完成后即可更新。{backups_link}",
             "backups_link": "查看备份"
           },
+          "open_marketplace": "在 {marketplace} 中打开",
           "create_backup": {
             "automatic": "更新前自动备份",
             "automatic_description_last": "上次自动备份 {relative_time}。",
@@ -11883,9 +12508,6 @@
         },
         "remote": {
           "activity": "当前活动"
-        },
-        "restored": {
-          "no_longer_provided": "此实体不再由 {integration} 集成提供。如果该实体已不再使用，请在设置中将其删除。"
         },
         "person": {
           "create_zone": "根据当前位置创建区域"
@@ -12095,7 +12717,7 @@
       },
       "recreate_entity_ids": {
         "confirm_rename_title": "您确定要重新创建实体 ID 吗？",
-        "confirm_rename_warning": "这不会更改当前使用这些实体的任何配置（例如自动化、脚本、场景、仪表板）！您必须自行手动编辑它们，才能使用新的实体 ID！",
+        "confirm_rename_warning": "此举不会更新当前使用这些实体的任何配置（如自动化、脚本、场景、仪表板）！您必须自行手动编辑这些配置，才能使用新的实体 ID！",
         "will_rename": "{count} {count,plural,other{实体 ID}} 将被重命名",
         "new": "新建",
         "old": "旧",
@@ -12178,7 +12800,7 @@
           "confirm_title": "要在安全模式下重启 Home Assistant 吗？",
           "confirm_description": "这将在不加载任何自定义集成和社区前端模块的情况下重启 Home Assistant。",
           "confirm_action": "重启",
-          "confirm_action_backup": "等待后重启",
+          "confirm_action_backup": "等待并重启",
           "failed": "重启 Home Assistant 失败"
         }
       },
@@ -12549,6 +13171,26 @@
         "release_items": "这包括以下内容的测试版发布：",
         "view_documentation": "查看文档",
         "join": "加入"
+      },
+      "camera_stream_info": {
+        "title": "流连接",
+        "intro": "Home Assistant 从最可靠的连接开始，一旦更快的连接就绪，就会切换到该连接。",
+        "still_images_only": "此摄像头没有视频流，因此显示一系列静态图像。",
+        "fallback_in_use": "此摄像头的视频流无法启动，因此改为显示静态图像。",
+        "unavailable": "摄像头不可用，因此无法启动流。摄像头恢复后，连接会重新建立。",
+        "in_use": "使用中",
+        "connecting": "连接中",
+        "not_supported_count": "此摄像头不支持 ({count})",
+        "enhanced_by_cloud": "由 Home Assistant 链接增强",
+        "disconnected": {
+          "home_assistant": "与 Home Assistant 的连接已断开，因此流已停止。Home Assistant 可访问后，流会重新开始。",
+          "stream_failed": "WebRTC 无法连接，且此摄像头没有其他可回退的流。播放器会显示出了什么问题。"
+        },
+        "description": {
+          "web_rtc": "实时视频，延迟最低，通常低于一秒。视频从摄像头到您的设备走最直接的路径，当您不在家时，可能需要额外的网络设置。需要与摄像头通信时才需要。",
+          "hls": "视频通过 Home Assistant 以短片段形式发送。几乎适用于所有网络和设备，但会有几秒的延迟。在 WebRTC 连接期间，或 WebRTC 不可用时使用。",
+          "mjpeg": "一系列静态图像，用于摄像头没有视频流或其他连接失败的情况。没有声音。"
+        }
       }
     },
     "weekdays": {
@@ -12579,7 +13221,6 @@
       "started_with_issues": "Home Assistant 已启动。{count,plural,other{# 个集成需要}}关注。",
       "details": "详情",
       "triggered": "已触发 {name}",
-      "dismiss": "忽略",
       "no_matching_link_found": "未找到与 {path} 匹配的 My 链接",
       "new_version_available": "前端有新版本可用。此页面将在 {seconds,plural,other{# 秒}} 后更新。",
       "new_version_available_reload": "前端有新版本可用。待您完成当前工作后，该版本将生效。",
@@ -12658,6 +13299,7 @@
         "configuration_error": "配置错误",
         "configuration_warning": "配置警告",
         "configuration_error_reason": "配置无效。请查看日志以获取更多信息。",
+        "entity_required": "指定一个实体",
         "no_type_provided": "未提供类型。",
         "editor_not_supported": "此配置不支持可视化编辑器",
         "key_missing": "缺少必需键 '‘{key}’'。",
@@ -12669,7 +13311,7 @@
       },
       "supervisor": {
         "title": "无法加载 Supervisor 面板！",
-        "wait": "如果您刚刚启动，请确保已给 Supervisor 足够的时间来启动。",
+        "wait": "如果您刚刚重启了主机，请确保已给 Supervisor 足够的时间来启动。",
         "ask": "寻求帮助。",
         "reboot": "尝试重启主机。",
         "observer": "检查观察器。",
@@ -12677,6 +13319,7 @@
       }
     },
     "sidebar": {
+      "title": "侧边栏",
       "external_app_configuration": "应用设置",
       "sidebar_toggle": "侧边栏切换",
       "edit_sidebar": "编辑侧边栏",

@@ -17,7 +17,6 @@
     "climate": "기후",
     "home": "개요",
     "maintenance": "유지보수",
-    "marketplace": "마켓플레이스",
     "notfound": "페이지를 찾을 수 없습니다."
   },
   "state": {
@@ -213,7 +212,8 @@
         "media_players": "미디어 플레이어",
         "select_all": "모두 선택",
         "idle": "유휴 상태",
-        "track_position": "트랙 위치"
+        "track_position": "트랙 위치",
+        "volume": "볼륨"
       },
       "persistent_notification": {
         "dismiss": "닫기"
@@ -386,12 +386,19 @@
       "tile": {
         "icon_activate": "{name} 활성화",
         "icon_press": "{name} 누르기"
+      },
+      "time": {
+        "hour": "시간",
+        "minute": "분",
+        "period": "오전 또는 오후"
       }
     },
     "common": {
       "and": "및",
       "continue": "계속하기",
       "previous": "이전",
+      "move_up": "위로 이동",
+      "move_down": "아래로 이동",
       "loading": "로딩 중",
       "refresh": "새로 고침",
       "cancel": "취소",
@@ -408,6 +415,8 @@
       "update": "업데이트",
       "hide": "숨기기",
       "close": "닫기",
+      "expand": "확장",
+      "collapse": "축소",
       "dismiss_alert": "경고 닫기",
       "clear": "지우기",
       "leave": "떠나기",
@@ -437,6 +446,7 @@
       "overflow_menu": "오버플로 메뉴",
       "overflow_menu_for": "{name}에 대한 작업",
       "help": "도움말",
+      "more_info": "더 보기",
       "successfully_saved": "저장되었습니다",
       "successfully_deleted": "삭제되었습니다",
       "successfully_replaced": "성공적으로 교체됨",
@@ -456,7 +466,8 @@
       "markdown": "마크다운",
       "none": "없음",
       "first": "첫 페이지",
-      "last": "마지막 페이지"
+      "last": "마지막 페이지",
+      "subpage_tabs": "페이지"
     },
     "components": {
       "safe_area_tool": {
@@ -480,6 +491,7 @@
       "selectors": {
         "serial_port": {
           "enter_manually": "직접 입력",
+          "choose_from_list": "목록에서 선택",
           "device_in_area": "{device}, {area}",
           "used_by": "{integrations}에서 사용 중",
           "type": {
@@ -634,6 +646,7 @@
           "pick_media_player": "미디어 플레이어 선택",
           "browse_not_supported": "미디어 플레이어가 미디어 탐색을 지원하지 않습니다.",
           "pick_media": "미디어 선택",
+          "reorder": "{name} 재정렬",
           "browse_media": "미디어 탐색",
           "manual": "미디어 ID 수동 입력",
           "media_content_id": "미디어 콘텐츠 ID",
@@ -657,6 +670,12 @@
         "template": {
           "yaml_warning": "이 템플릿 필드에 YAML을 작성하고 있는 것 같습니다('‘{string}’' 발견). 이는 아마 잘못된 것입니다. 이 필드는 템플릿 전용입니다(예: '{{ states(sensor.test) > 0 }}’).",
           "learn_more": "템플릿에 대해 자세히 알아보기"
+        },
+        "location": {
+          "search_disclosure": "검색어는 {openstreetmap}로 직접 전송되며, 해당 서비스는 사용자의 IP 주소를 받을 수 있습니다. 해당 서비스의 {osm_privacy_policy}을(를) 참조하세요.",
+          "osm_privacy_policy": "개인정보 처리방침",
+          "search_error": "이 위치를 검색할 수 없습니다. 다시 시도하세요.",
+          "search_results_label": "검색 결과"
         }
       },
       "logbook": {
@@ -692,7 +711,8 @@
           "spoke": "말함",
           "responded": "응답함",
           "ran": "실행됨",
-          "command_sent": "명령 전송됨"
+          "command_sent": "명령 전송됨",
+          "command_received": "명령 수신됨"
         },
         "cause_filter": {
           "caption": "트리거된 원인",
@@ -738,12 +758,7 @@
             "area_missing": "영역 할당 안 됨",
             "floor_missing": "층 할당 안 됨",
             "device_missing": "관련 장치 없음"
-          },
-          "mode_composed": "복합",
-          "mode_custom": "사용자 정의",
-          "search": "이름 검색",
-          "custom_name": "사용자 지정 이름",
-          "no_more_parts": "더 추가할 것이 없습니다"
+          }
         },
         "entity-state-picker": {
           "state": "상태",
@@ -761,6 +776,38 @@
           "toggle": "{name} 전환",
           "turn_on": "{name} 켜기",
           "turn_off": "{name} 끄기"
+        },
+        "entity-content-picker": {
+          "groups": {
+            "name": "이름",
+            "state": "상태",
+            "attribute": "속성",
+            "other": "기타"
+          },
+          "text": "텍스트",
+          "text_secondary": "직접 입력하세요",
+          "text_placeholder": "사용자 텍스트",
+          "add_text": "텍스트 추가",
+          "search": "검색",
+          "nothing_left": "추가할 항목이 없습니다",
+          "restore": "기본값 복원",
+          "parts": {
+            "name": {
+              "entity": "엔티티 이름",
+              "device": "장치 이름",
+              "parent_device": "상위 장치 이름",
+              "area": "영역 이름",
+              "floor": "층 이름"
+            },
+            "entity_id": "엔티티 ID",
+            "state": {
+              "state": "상태",
+              "last_changed": "마지막 변경",
+              "last_updated": "마지막 업데이트",
+              "remaining_time": "남은 시간",
+              "install_status": "설치 상태"
+            }
+          }
         }
       },
       "target-picker": {
@@ -821,15 +868,21 @@
       },
       "filter-entity-types": {
         "caption": "유형",
-        "no_device_class": "유형 없음",
-        "expand": "확장",
-        "collapse": "접기"
+        "no_device_class": "유형 없음"
       },
       "subpage-data-table": {
         "filters": "필터",
         "show_results": "{number} 결과 표시",
         "clear_filter": "필터 지우기",
         "close_filter": "필터 닫기",
+        "no_label": "레이블 없음",
+        "no_device": "장치 없음",
+        "no_category": "카테고리 없음",
+        "no_device_class": "장치 클래스 없음",
+        "no_voice_assistant": "음성 비서 없음",
+        "no_blueprint": "블루프린트 없음",
+        "match_pattern": "{pattern} 일치",
+        "pattern_helper": "목록에서 선택하거나 임의의 텍스트와 일치시킵니다. *는 모든 것과 일치합니다.",
         "exit_selection_mode": "선택 모드 종료",
         "enter_selection_mode": "선택 모드 진입",
         "sort_by": "{sortColumn} 기준 정렬",
@@ -1105,8 +1158,6 @@
         "hidden": "{number} 숨김",
         "clear": "지우기",
         "ungrouped": "그룹화 안 됨",
-        "collapse": "접기",
-        "expand": "확장",
         "settings": {
           "header": "사용자 지정",
           "hide": "열 {title} 숨기기",
@@ -1114,7 +1165,9 @@
           "done": "완료",
           "restore": "기본값 복원"
         },
-        "load_error": "데이터를 불러오지 못했습니다"
+        "load_error": "데이터를 불러오지 못했습니다",
+        "select_row": "{name} 선택",
+        "select_row_generic": "행 선택"
       },
       "siren": {
         "more_controls": "추가 제어",
@@ -1146,7 +1199,7 @@
         "not_shown": "{count} {count,plural,other{항목}} 현재 선택된 플레이어와 호환되지 않아 {count,plural,other{숨겨져 있음}}",
         "choose_player": "플레이어 선택",
         "media-player-browser": "미디어",
-        "web-browser": "웹 브라우저",
+        "this_device": "이 장치",
         "media_player": "미디어 플레이어",
         "audio_not_supported": "브라우저에서 오디오 요소를 지원하지 않습니다.",
         "video_not_supported": "브라우저에서 비디오 요소를 지원하지 않습니다.",
@@ -1217,8 +1270,10 @@
           "edit": "항목 편집",
           "save": "항목 저장",
           "due": "마감일",
+          "completed": "완료됨",
           "completed_time": "완료됨 {datetime}",
           "not_all_required_fields": "필수 필드가 모두 입력되지 않았습니다",
+          "list_rejected": "{requested}이(가) 존재하지 않거나 항목을 추가할 수 없어서 대신 {selected}이(가) 선택되었습니다.",
           "confirm_delete": {
             "delete": "항목 삭제",
             "prompt": "이 항목을 삭제하시겠습니까?"
@@ -1241,6 +1296,7 @@
           "invalid_duration": "이벤트 기간이 유효하지 않습니다. 시작일과 종료일을 확인하십시오.",
           "not_all_required_fields": "필수 필드가 모두 입력되지 않았습니다",
           "end_auto_adjusted": "음수 기간이 발생하지 않도록 이벤트 종료 시간이 조정되었습니다",
+          "calendar_rejected": "{requested}이(가) 존재하지 않거나 이벤트를 생성할 수 없어서 대신 {selected}이(가) 선택되었습니다.",
           "repeat": {
             "label": "반복",
             "freq": {
@@ -1326,7 +1382,8 @@
           "confirm_update": {
             "update": "이벤트 업데이트",
             "recurring_prompt": "어떤 이벤트를 업데이트하시겠습니까?"
-          }
+          },
+          "untitled": "제목 없는 이벤트"
         }
       },
       "attributes": {
@@ -1480,6 +1537,7 @@
         "syntax_error": "YAML 구문 오류",
         "error": "YAML 파싱 오류: {reason}",
         "error_location": "줄: {line}, 열: {column}",
+        "error_not_mapping": "YAML은 키와 값의 매핑이어야 합니다",
         "enter_fullscreen": "전체 화면으로 전환",
         "exit_fullscreen": "전체 화면 종료",
         "find_and_replace": "찾기 및 바꾸기",
@@ -1615,6 +1673,46 @@
       "number-buttons": {
         "increment": "증가",
         "decrement": "감소"
+      },
+      "timer-list": {
+        "name": "이름",
+        "start": "시작",
+        "add_timer": "타이머 추가",
+        "pause": "일시 정지",
+        "resume": "계속",
+        "cancel": "취소",
+        "add_minute": "1분 추가",
+        "add_minute_short": "+1:00",
+        "remove": "삭제",
+        "paused_name": "{name} (일시 정지됨)",
+        "finished_name": "{name} (완료됨)",
+        "no_timers": "활성 타이머 없음"
+      },
+      "markdown": {
+        "footnotes": "각주",
+        "footnote_back_reference": "참조 {reference}으로 돌아가기",
+        "diagram_error": "이 다이어그램을 그릴 수 없습니다"
+      },
+      "clock-time-format-picker": {
+        "auto": "사용자 설정 사용"
+      },
+      "camera-player": {
+        "play": "재생",
+        "mute": "음소거",
+        "unmute": "음소거 해제",
+        "picture_in_picture": "화면 속 화면",
+        "exit_picture_in_picture": "화면 속 화면 종료",
+        "fullscreen": "전체 화면",
+        "exit_fullscreen": "전체 화면 종료",
+        "reset_zoom": "줌 초기화",
+        "zoom_hint": "{modifier} + 스크롤로 확대/축소",
+        "connecting": "연결 중",
+        "live": "실시간",
+        "disconnected": "연결 끊김",
+        "show_details": "연결 세부 정보 표시"
+      },
+      "list-item-option": {
+        "partly_selected": "부분 선택됨"
       }
     },
     "panel": {
@@ -1709,7 +1807,7 @@
             "options_title": "옵션",
             "options_description": "네트워크 경로 관리 및 장치 제거",
             "network_info_title": "네트워크 정보",
-            "network_info_description": "드라이버, 서버 및 홈 ID 세부 정보 보기",
+            "network_info_description": "드라이버, 서버, 홈 ID 및 RF 지역 세부 정보 보기",
             "visualization_description": "네트워크 토폴로지와 장치 연결을 시각화합니다",
             "statistics_description": "어댑터 및 네트워크 통신 통계 보기",
             "logs_description": "Z-Wave 로그 보기 및 다운로드",
@@ -1720,6 +1818,7 @@
             "driver_version": "드라이버 버전",
             "server_version": "서버 버전",
             "home_id": "홈 ID",
+            "rf_region": "RF 지역",
             "server_url": "서버 URL",
             "devices": "{count} {count,plural,other{장치}}",
             "device_count": "{count} {count,plural,other{장치}}",
@@ -1803,6 +1902,7 @@
             "node_ready": "준비 완료",
             "device_config": "구성",
             "reinterview_device": "재인터뷰",
+            "refresh_values": "값 새로 고침",
             "rebuild_routes": "경로 재구성",
             "update_firmware": "업데이트",
             "highest_security": "최고 보안",
@@ -2300,6 +2400,34 @@
           "picker": {
             "title": "Z-Wave 네트워크 선택",
             "no_entries": "Z-Wave 네트워크가 구성되어 있지 않습니다. 먼저 Z-Wave 통합을 설정하세요."
+          },
+          "rf_regions": {
+            "europe": "유럽",
+            "usa": "미국",
+            "australia_new_zealand": "호주/뉴질랜드",
+            "hong_kong": "홍콩",
+            "india": "인도",
+            "israel": "이스라엘",
+            "russia": "러시아",
+            "china": "중국",
+            "usa_long_range": "미국 (장거리)",
+            "europe_long_range": "유럽 (장거리)",
+            "japan": "일본",
+            "korea": "한국",
+            "unknown": "알 수 없음",
+            "default_eu": "기본값 (유럽)"
+          },
+          "refresh_node_values": {
+            "title": "기기 값 새로 고침",
+            "introduction": "{device}에게 현재 값을 보고하도록 요청하세요. Home Assistant의 값이 오래된 경우 이 기능을 사용하세요. 이 방법은 기기를 다시 인터뷰하는 것보다 빠르며, 재인터뷰 시에는 기기가 지원하는 기능도 다시 발견됩니다.",
+            "values_to_refresh": "새로 고칠 값",
+            "all_values": "모든 값",
+            "battery_device_warning": "배터리로 작동하는 기기는 깨어 있을 때만 응답합니다. 기기를 깨우는 방법은 기기 설명서를 참조하세요.",
+            "start_refresh": "값 새로 고침",
+            "capabilities_failed": "이 기기의 명령 클래스를 로드할 수 없어 모든 값만 새로 고칠 수 있습니다: {error}",
+            "sending": "{device}에게 값을 새로 고치도록 요청 중입니다.",
+            "refresh_failed": "{device}의 값을 새로 고칠 수 없습니다.",
+            "refresh_requested": "{device}에게 현재 값을 보고하도록 요청했습니다. 기기가 값을 보고하면 Home Assistant에서 값이 업데이트됩니다."
           }
         },
         "logs": {
@@ -2563,7 +2691,7 @@
                 "debug": "디버그",
                 "set_as_preferred": "기본값으로 설정",
                 "add_streaming_wake_word": "스트리밍 웨이크워드 추가",
-                "no_cloud_message": "클라우드 음성 서비스를 사용하려면 활성 클라우드 구독이 있어야 합니다.",
+                "no_cloud_message": "음성 서비스를 사용하려면 활성화된 Home Assistant Link 구독이 있어야 합니다.",
                 "no_cloud_action": "구독하기",
                 "form": {
                   "conversation_engine": "대화 에이전트",
@@ -2706,6 +2834,7 @@
             }
           },
           "satellite_wizard": {
+            "title": "음성 위성 설정",
             "skip": "건너뛰기",
             "not_available": "음성 어시스턴트를 사용할 수 없습니다.",
             "update": {
@@ -2743,8 +2872,8 @@
               },
               "options": {
                 "cloud": {
-                  "label": "Home Assistant 클라우드",
-                  "description": "음성 처리를 빠르고 프라이빗한 클라우드로 오프로드합니다. 최고의 정확도와 가장 폭넓은 언어 지원을 제공합니다. Home Assistant 클라우드는 음성 처리가 포함된 구독 서비스입니다."
+                  "label": "Home Assistant Link",
+                  "description": "음성 처리를 빠르고 개인정보 보호가 보장되는 서버로 오프로드합니다. 최고의 정확도와 가장 폭넓은 언어 지원을 제공합니다. Home Assistant Link는 음성 처리가 포함된 구독 서비스입니다."
                 },
                 "focused_local": {
                   "label": "집중형 로컬 처리",
@@ -2785,7 +2914,7 @@
               "no_selection": "영역을 선택하세요"
             },
             "cloud": {
-              "title": "Home Assistant 클라우드의 힘"
+              "title": "Home Assistant Link의 힘"
             },
             "local": {
               "title": "앱 설치",
@@ -2867,15 +2996,21 @@
             },
             "triggers": {
               "no_triggers": "트리거 없음",
-              "unknown_trigger": "알 수 없는 트리거"
+              "unknown_trigger": "알 수 없는 트리거",
+              "required": "트리거를 선택하세요.",
+              "not_supported": "이 장치에는 트리거가 없습니다. 다른 장치를 선택하세요."
             },
             "conditions": {
               "no_conditions": "조건 없음",
-              "unknown_condition": "알 수 없는 조건"
+              "unknown_condition": "알 수 없는 조건",
+              "required": "조건을 선택하세요.",
+              "not_supported": "이 장치에는 조건이 없습니다. 다른 장치를 선택하세요."
             },
             "actions": {
               "no_actions": "작업 없음",
-              "unknown_action": "알 수 없는 작업"
+              "unknown_action": "알 수 없는 작업",
+              "required": "동작을 선택하세요.",
+              "not_supported": "이 장치에는 동작이 없습니다. 다른 장치를 선택하세요."
             }
           },
           "entities": {
@@ -3161,7 +3296,12 @@
               "no_category": "카테고리 없음",
               "add_label": "라벨 추가",
               "enable": "활성화",
-              "disable": "비활성화"
+              "disable": "비활성화",
+              "delete_selected": {
+                "confirm_title": "선택한 자동화를 삭제하시겠습니까?",
+                "confirm_text": "{count,plural,other{선택한 {count}개의 자동화가 영구적으로 삭제됩니다.}}",
+                "failed": "{count,plural,other{{count}개의 자동화를 삭제할 수 없습니다.}} automations.yaml에 저장된 자동화만 삭제할 수 있습니다."
+              }
             },
             "empty_header": "자동화 시작",
             "empty_text_1": "자동화를 사용하면 Home Assistant가 집 안팎에서 일어나는 일에 자동으로 반응하도록 할 수 있습니다.",
@@ -3194,6 +3334,7 @@
             "run": "액션 실행",
             "show_trace": "추적",
             "show_info": "자세히 보기",
+            "about_item": "{name} 소개",
             "default_name": "새 자동화",
             "missing_name": "이름 없이는 자동화를 저장할 수 없습니다",
             "traces_not_available": "기록을 추적하려면 자동화에 ID가 필요합니다. 추적에서 사용할 수 있도록 자동화에 ID를 추가하세요.",
@@ -3217,6 +3358,7 @@
             "edit_yaml": "YAML로 편집",
             "edit_ui": "시각적 편집기에서 편집",
             "sidebar_label": "항목 편집기",
+            "sidebar_subtitle": "{name} · {type}",
             "copy_to_clipboard": "클립보드에 복사",
             "unknown_entity": "알 수 없는 엔티티",
             "edit_unknown_device": "알 수 없는 장치에는 편집기가 사용할 수 없습니다",
@@ -3670,7 +3812,7 @@
                 "zone": {
                   "description": {
                     "picker": "누군가(또는 무언가)가 영역 안에 있는지 확인합니다.",
-                    "full": "{entity} {numberOfEntities,plural,other{is}} {zone} {numberOfZones,plural,other{zones}} 안에 있으면"
+                    "full": "{entity} {numberOfEntities,plural,other{가}} {zone} {numberOfZones,plural,other{개의 영역}}에 있는 경우"
                   }
                 }
               },
@@ -3865,6 +4007,9 @@
                 },
                 "wait_for_trigger": {
                   "label": "트리거 대기",
+                  "on_complete": "완료 시",
+                  "on_timeout": "시간 초과 시",
+                  "branches_need_timeout": "이 작업들에는 '시간 초과 시 계속'이 활성화된 시간 초과 설정이 필요합니다. 시간 초과를 설정하고 이 기능을 활성화하거나, 이 작업들을 제거하세요.",
                   "description": {
                     "picker": "트리거를 기다린 후 일련의 동작을 수행합니다.",
                     "wait_for_a_trigger": "트리거 대기",
@@ -3950,8 +4095,6 @@
               }
             },
             "alias": "이름",
-            "move_up": "위로 이동",
-            "move_down": "아래로 이동",
             "home": "홈",
             "unassigned": "미할당",
             "blocks": "차단",
@@ -4045,6 +4188,34 @@
             "paste_confirm": {
               "title": "붙여넣은 자동화",
               "text": "자동화를 어떻게 붙여넣으시겠습니까?"
+            },
+            "errors": {
+              "label": "문제",
+              "problems_found": "{count,plural,other{#개의 문제 발견}}",
+              "save_failed": "저장 실패: {problems}",
+              "target_required": "대상을 하나 이상 선택하세요.",
+              "target_invalid": "일부 대상이 유효하지 않습니다. 제거하거나 교체하세요.",
+              "device_required": "장치를 선택하세요.",
+              "field_message": "{field}: {message}",
+              "validation": {
+                "allowed_at_most_one_of": "다음 옵션 중 하나만 사용하세요: {keys}.",
+                "allowed_one_of": "다음 옵션 중 정확히 하나를 사용하세요: {keys}.",
+                "expected_boolean": "켜기 또는 끄기를 선택하세요.",
+                "expected_duration": "기간을 입력하세요.",
+                "expected_duration_detailed": "0:05:00처럼 기간을 입력하세요.",
+                "not_a_valid_option": "이 옵션은 여기서 지원되지 않습니다.",
+                "not_a_valid_value": "이 값은 유효하지 않습니다.",
+                "range_max": "{max} 이하의 값을 입력하세요.",
+                "range_max_exclusive": "{max}보다 작은 값을 입력하세요.",
+                "range_min": "{min} 이상의 값을 입력하세요.",
+                "range_min_exclusive": "{min}보다 큰 값을 입력하세요.",
+                "required": "이 필드는 필수입니다.",
+                "required_field": "{field}는 필수입니다.",
+                "required_any_of": "다음 옵션 중 하나 이상을 입력하세요: {keys}.",
+                "required_one_of": "다음 옵션 중 정확히 하나를 입력하세요: {keys}.",
+                "value_not_empty": "이 필드는 비워둘 수 없습니다.",
+                "value_one_of": "다음 값 중 하나를 선택하세요: {values}."
+              }
             }
           }
         },
@@ -4074,7 +4245,14 @@
             "empty_text": "스크립트는 대시보드나 자동화에서 실행하거나 음성으로 트리거할 수 있는 작업 시퀀스입니다. 예를 들어, 침실 조명을 점차 켜고 지연 후 블라인드를 여는 ''기상 루틴'' 스크립트가 있습니다.",
             "search": "{number} {number,plural,other{스크립트}} 검색",
             "migrate_script": "스크립트 마이그레이션?",
-            "migrate_script_description": "이 스크립트를 마이그레이션하면 UI에서 편집할 수 있습니다. 마이그레이션 후 저장하면 기존 스크립트를 구성에서 수동으로 삭제해야 합니다. 이 스크립트를 마이그레이션하시겠습니까?"
+            "migrate_script_description": "이 스크립트를 마이그레이션하면 UI에서 편집할 수 있습니다. 마이그레이션 후 저장하면 기존 스크립트를 구성에서 수동으로 삭제해야 합니다. 이 스크립트를 마이그레이션하시겠습니까?",
+            "bulk_actions": {
+              "delete_selected": {
+                "confirm_title": "선택한 스크립트를 삭제하시겠습니까?",
+                "confirm_text": "{count,plural,other{선택한 {count}개의 스크립트가 영구적으로 삭제됩니다.}}",
+                "failed": "{count,plural,other{{count}개의 스크립트를 삭제할 수 없습니다.}} scripts.yaml에 저장된 스크립트만 삭제할 수 있습니다."
+              }
+            }
           },
           "editor": {
             "alias": "이름",
@@ -4207,9 +4385,9 @@
         "cloud": {
           "description_login": "로그인됨 및 연결됨",
           "description_not_login": "로그인되지 않음",
-          "description_features": "외출 시에도 집을 제어하고 Alexa 및 Google Home과 연동",
+          "description_features": "집 밖에서도 시스템에 접근할 수 있습니다. Google Home 및 Alexa로 집을 제어하세요.",
           "login": {
-            "title": "클라우드 로그인",
+            "title": "Home Assistant Link 로그인",
             "hero_title": "귀하의 집을 위한 도구, 오픈 홈을 위한 지원",
             "hero_lead": "Home Assistant를 더 활용할 수 있는 간편하고 안전하며 개인정보 보호가 보장되는 방법이며, 그 개발 자금을 마련하는 가장 간단한 방법입니다.",
             "trial_note": "한 달 동안 무료로 체험해 보세요. 선결제 정보는 필요하지 않습니다.",
@@ -4246,7 +4424,7 @@
           "account": {
             "thank_you_title": "감사합니다!",
             "getting_renewal_date": "갱신 날짜를 가져오는 중…",
-            "funding_note": "모든 Cloud 구독은 Open Home Foundation에 자금을 지원하여 전임 개발자들이 Home Assistant 프로젝트를 독립적으로 유지하고 개발할 수 있도록 합니다. 사모펀드 없음, 광고 없음, 데이터 수집 없음.",
+            "funding_note": "모든 Home Assistant Link 구독은 Open Home Foundation에 자금을 지원하며, 전임 개발자들이 Home Assistant 프로젝트를 독립적으로 유지하고 개발할 수 있도록 합니다. 사모펀드 없음, 광고 없음, 데이터 수집 없음.",
             "email": "이메일",
             "show_email": "이메일 표시",
             "hide_email": "이메일 숨기기",
@@ -4258,18 +4436,18 @@
             "status_unknown": "알 수 없음",
             "overview": {
               "trial_title": "무료 체험판",
-              "trial_text": "클라우드 기능을 계속 사용하려면 체험판이 끝나기 전에 결제 수단을 추가하세요.",
+              "trial_text": "Home Assistant Link 기능을 계속 사용하려면 체험 기간이 끝나기 전에 결제 수단을 추가하세요.",
               "add_payment": "결제 수단 추가",
               "expired_title": "구독 만료",
               "expired_text": "원격 접속, 백업 및 음성 기능을 복원하려면 구독을 갱신하세요.",
               "renew": "구독 갱신",
               "canceled_title": "구독 취소됨",
-              "canceled_text": "구독이 취소되었습니다. {date}까지는 클라우드 기능을 계속 사용할 수 있습니다.",
+              "canceled_text": "구독이 취소되었습니다. {date}까지는 Home Assistant Link 기능을 계속 사용할 수 있습니다.",
               "resubscribe": "다시 구독하기",
-              "features_title": "클라우드 기능",
+              "features_title": "Home Assistant Link 기능",
               "features_intro": "Home Assistant의 장점을 누리면서 개발 자금도 지원할 수 있습니다. 어디서든 집에 안전하게 접속하고, 음성 비서를 추가하고, 외부 백업을 유지하는 등 다양한 기능을 이용할 수 있습니다. Home Assistant를 만든 팀이 제작했습니다.",
               "feature_remote": "원격 접속",
-              "feature_backups": "클라우드 백업",
+              "feature_backups": "오프사이트 백업",
               "feature_voice": "음성",
               "feature_voice_sub": "텍스트 음성 변환 및 음성 텍스트 변환",
               "feature_companion": "컴패니언 앱",
@@ -4287,26 +4465,26 @@
               "inactive": "비활성",
               "preparing": "준비 중",
               "error": "오류",
-              "no_cloud_backup": "클라우드 백업 없음",
+              "no_cloud_backup": "오프사이트 백업 없음",
               "backup_failed": "백업 실패",
               "last_backup": "마지막 백업: {relative}"
             },
             "download_support_package": "지원 패키지 다운로드",
             "support_package_generating_preview": "미리보기 생성 중",
             "support_package_privacy_warning": "이 파일에는 귀하의 집에 관한 개인 데이터가 포함될 수 있습니다. 검증되지 않았거나 신뢰할 수 없는 당사자와 공유하지 마세요.",
-            "reset_cloud_data": "클라우드 데이터 초기화",
-            "reset_data_confirm_title": "클라우드 데이터를 초기화할까요?",
-            "reset_data_confirm_text": "이 작업은 클라우드 설정을 모두 초기화합니다. 원격 연결, Google Home 및 Amazon Alexa 연동이 포함됩니다. 이 작업은 취소할 수 없습니다.",
+            "reset_cloud_data": "Home Assistant Link 데이터 초기화",
+            "reset_data_confirm_title": "Home Assistant Link 데이터를 초기화하시겠습니까?",
+            "reset_data_confirm_text": "이 작업을 수행하면 모든 Home Assistant Link 설정이 초기화됩니다. 원격 연결, Google Home 및 Amazon Alexa 연동도 포함됩니다. 이 작업은 취소할 수 없습니다.",
             "reset": "초기화",
-            "reset_data_failed": "클라우드 데이터 초기화 실패",
+            "reset_data_failed": "Home Assistant Link 데이터 초기화 실패",
             "thank_you_note": "여러분 같은 분들 덕분에 모든 사람을 위한 훌륭한 홈 자동화 경험을 만들어 갈 수 있습니다.",
             "nabu_casa_account": "Nabu Casa 계정",
-            "connection_status": "클라우드 연결 상태",
+            "connection_status": "Home Assistant Link 연결 상태",
             "manage_account": "계정 관리",
             "sign_out": "로그아웃",
             "sign_out_confirm": "정말 로그아웃하시겠습니까?",
             "integrations": "통합",
-            "integrations_introduction": "Home Assistant Cloud용 연동 기능을 사용하면 Home Assistant 인스턴스를 인터넷에 공개적으로 노출하지 않고도 클라우드 서비스와 연결할 수 있습니다.",
+            "integrations_introduction": "Home Assistant Link용 연동 기능을 사용하면 Home Assistant 인스턴스를 인터넷에 공개적으로 노출하지 않고도 온라인 서비스에 연결할 수 있습니다.",
             "integrations_introduction2": "웹사이트에서 확인하세요: ",
             "integrations_link_all_features": " 모든 사용 가능한 기능",
             "tip_moved_voice_assistants": "Google Home 및 Amazon Alexa 설정을 찾으시나요? 해당 설정은 새 음성 비서 페이지로 이동했습니다.",
@@ -4315,7 +4493,6 @@
             "fetching_subscription": "구독 정보 가져오는 중…",
             "remote": {
               "title": "원격 액세스",
-              "card_title": "원격 연결",
               "connected": "연결됨",
               "not_connected": "연결되지 않음",
               "reconnecting": "연결되지 않았습니다. 다시 연결을 시도하는 중입니다.",
@@ -4323,7 +4500,7 @@
               "cerificate_loading": "인증서를 불러오는 중입니다.",
               "cerificate_loaded": "인증서를 불러왔으며 검증을 기다리는 중입니다.",
               "cerificate_error": "인증서 생성 중 오류가 발생했습니다. 로그를 확인하세요.",
-              "info": "Home Assistant Cloud는 집을 떠나 있는 동안 인스턴스에 안전하게 원격 액세스할 수 있도록 해 줍니다. 원격 액세스 및 이 설정에 대한 자세한 내용은 당사의 보안 문서를 참조하세요.",
+              "info": "Home Assistant Link는 외출 중에도 인스턴스에 안전하게 원격 접근할 수 있게 해줍니다. 원격 접근 및 이러한 설정에 대한 자세한 내용은 보안 문서를 참조하세요.",
               "info_instance_will_be_available": "인스턴스는 Nabu Casa URL에서 이용할 수 있게 됩니다.",
               "link_learn_how_it_works": "작동 방식 알아보기",
               "security_options": "보안 옵션",
@@ -4337,34 +4514,34 @@
             },
             "not_connected": "연결되지 않음",
             "onboarding": {
-              "ready_title": "Home Assistant Cloud 준비 완료",
+              "ready_title": "Home Assistant Link 준비 완료",
               "ready_text": "구독하면 Home Assistant를 더 강력하고 개인정보 보호에 적합하며 연결된 상태로 만들어 주는 기능을 사용할 수 있습니다. 지금 설정하거나 나중에 언제든지 돌아오세요.",
               "start_setup": "설정 시작",
               "review_later": "나중에 검토하기",
               "chip_remote": "원격 접속",
-              "chip_backups": "클라우드 백업",
+              "chip_backups": "오프사이트 백업",
               "chip_voice": "음성 비서",
               "chip_streaming": "더 원활한 스트리밍",
-              "dialog_title": "Home Assistant Cloud를 최대한 활용하세요",
-              "dialog_intro": "Home Assistant Cloud는 여러 가지를 할 수 있습니다. 원할 때 언제든지 본인의 속도에 맞춰 설정할 수 있으며, 나중에 언제든지 여기로 돌아올 수 있습니다.",
+              "dialog_title": "Home Assistant Link를 최대한 활용하세요",
+              "dialog_intro": "Home Assistant Link로 할 수 있는 일이 여러 가지입니다. 원할 때 언제든지, 원하는 속도로 설정할 수 있으며, 언제든지 여기로 돌아올 수 있습니다.",
               "done": "완료",
               "turn_on": "켜기",
               "turn_off": "끄기",
               "remote_title": "원격 접속",
               "remote_helper": "어디서든 집에 접속하세요",
               "remote_body": "포트 포워딩이나 VPN 없이 어떤 기기에서든 Home Assistant에 안전하게 접속할 수 있습니다.",
-              "backup_title": "클라우드 백업",
+              "backup_title": "오프사이트 백업",
               "backup_helper": "백업의 외부 사본",
-              "backup_none_body": "아직 백업을 설정하지 않았습니다. 먼저 백업을 생성한 다음, 암호화된 사본을 클라우드에 저장하러 다시 오세요.",
+              "backup_none_body": "아직 백업을 설정하지 않았습니다. 먼저 백업을 생성한 다음, Home Assistant Link에 암호화된 복사본을 저장하러 다시 오세요.",
               "backup_set_up": "백업 설정",
               "backup_body": "최신 백업의 암호화된 외부 사본을 보관하여 첫 부팅 시 복원할 수 있도록 준비해 둡니다.",
               "voice_title": "음성 비서",
               "voice_helper": "Alexa, Google 및 Home Assistant 음성",
-              "voice_body": "원하는 방식으로 집과 대화하세요. Home Assistant Cloud는 Assist용 빠르고 개인정보 보호가 강화된 음성 기능을 기본 제공하며, Amazon Alexa 또는 Google Home을 추가할 수 있습니다.",
+              "voice_body": "원하는 방식으로 집과 대화하세요. Home Assistant Link는 Assist용 빠르고 개인정보 보호가 보장되는 음성을 기본으로 제공하며, Amazon Alexa 또는 Google Home을 추가할 수도 있습니다.",
               "streaming_title": "더 부드러운 스트리밍",
               "streaming_helper": "더 빠르고 더 안정적인 카메라 피드",
               "streaming_body": "보안 연결을 통해 카메라 피드와 Music Assistant 재생을 더 빠르고 더 안정적으로 만들어 보세요.",
-              "ha_cloud_title": "Home Assistant Cloud",
+              "ha_cloud_title": "Home Assistant Link",
               "ha_cloud_sub": "Assist를 위한 빠르고 자연스러운 텍스트 음성 변환 및 음성 텍스트 변환",
               "included": "포함됨",
               "learn_more": "자세히 알아보기",
@@ -4381,12 +4558,12 @@
               "google_bullet2": "카메라 화면을 Nest Hub 디스플레이로 캐스트하세요"
             },
             "backup": {
-              "title": "클라우드 백업",
-              "card_title": "클라우드 백업 정보",
-              "cloud_info": "암호화된 Home Assistant 백업을 Home Assistant Cloud에 저장할 수 있습니다. 이 기능은 구독에 포함되어 추가 비용 없이 이용할 수 있습니다.",
-              "cloud_info_one_backup": "클라우드에 암호화된 백업 하나가 저장됩니다. 새 백업이 생성되면 이전 버전은 자동으로 삭제됩니다.",
+              "title": "오프사이트 백업",
+              "card_title": "오프사이트 백업 안내",
+              "cloud_info": "Home Assistant 백업을 암호화된 상태로 Home Assistant Link에 저장할 수 있습니다. 이 기능은 구독에 포함되어 추가 비용이 없습니다.",
+              "cloud_info_one_backup": "암호화된 백업 하나가 오프사이트에 저장됩니다. 새 백업이 생성되면 이전 버전은 자동으로 삭제됩니다.",
               "cloud_info_size_limit": "최대 백업 크기는 5GB입니다. 백업이 이 한도를 초과하면 알림을 받게 됩니다.",
-              "cloud_info_encrypted": "클라우드에 저장되는 백업은 항상 암호화됩니다. 암호화 키는 긴급 키트에 포함되어 있습니다.",
+              "cloud_info_encrypted": "오프사이트에 저장된 백업은 항상 암호화됩니다. 암호화 키는 긴급 키트에 포함되어 있습니다.",
               "cloud_info_no_access": "Nabu Casa는 귀하의 데이터나 암호화 키에 접근할 수 없습니다.",
               "link_learn_more": "자세히 알아보기",
               "configure": "구성",
@@ -4398,8 +4575,8 @@
               "backup_not_encrypted": "암호화되지 않음",
               "next_backup": "다음 백업 {relative_time}",
               "no_next_backup": "예약된 자동 백업이 없습니다",
-              "setup_card_title": "클라우드 백업 설정",
-              "setup_info": "아직 클라우드로 자동 백업을 설정하지 않았습니다. Home Assistant를 안전하게 유지하려면 자동 백업을 구성하세요."
+              "setup_card_title": "오프사이트 백업 설정",
+              "setup_info": "아직 자동 오프사이트 백업을 설정하지 않았습니다. Home Assistant를 안전하게 유지하려면 자동 백업을 구성하세요."
             },
             "assist": {
               "card_title": "Assist",
@@ -4442,7 +4619,7 @@
               "manage": "관리",
               "disable_hook_error_msg": "웹훅 비활성화 실패:",
               "companion_title": "컴패니언 앱 웹훅",
-              "companion_info": "Home Assistant 앱은 연결하는 각 기기에 대해 이러한 웹훅 중 하나를 자동으로 생성합니다. 클라우드 구독을 이용하면 이 웹훅이 클라우드훅이 되어 휴대폰에서 어디서든 위치 및 센서 업데이트를 집으로 보낼 수 있습니다.",
+              "companion_info": "Home Assistant 앱은 연결하는 각 장치에 대해 이러한 웹훅 중 하나를 자동으로 생성합니다. Home Assistant Link 구독이 있으면 이 웹훅이 클라우드훅이 되므로 휴대폰에서 어디서든 위치 및 센서 업데이트를 집으로 보낼 수 있습니다.",
               "about_title": "웹훅으로 할 수 있는 일",
               "about_info": "외부 서비스가 Home Assistant로 데이터를 보내 자동화를 트리거하도록 할 수 있습니다. 각 웹훅에는 열린 포트 없이 고유한 비밀 URL이 할당됩니다.",
               "example_camera": "Netatmo 카메라가 움직임을 감지하면 Home Assistant가 즉시 반응합니다. 연동 기능이 자체 웹훅을 자동으로 설정합니다.",
@@ -4455,7 +4632,7 @@
             "companion": {
               "title": "동반 앱",
               "connected_title": "집 밖에서도 연결 유지",
-              "connected_intro": "Home Assistant Cloud를 사용하면 Home Assistant 앱이 외출 중에도 집과 계속 통신하므로, 자동화가 의존하는 데이터가 어디에 있든 최신 상태로 유지됩니다.",
+              "connected_intro": "Home Assistant Link를 사용하면 Home Assistant 앱이 외출 중에도 집과 계속 통신하므로, 자동화가 의존하는 데이터가 어디에 있든 최신 상태로 유지됩니다.",
               "bullet_sensors": "외출 중에도 센서와 위치 정보가 최신 상태로 유지됩니다.",
               "bullet_presence": "\"방금 집을 나섰어요\"와 같은 존재감 자동화는 외출 중에도 계속 실행됩니다.",
               "bullet_alerts": "\"배터리 부족\"처럼 휴대폰에 의존하는 알림은 정시에 계속 발송됩니다.",
@@ -4463,7 +4640,7 @@
               "bullet_push": "푸시 알림은 별도입니다. Apple과 Google를 통해 전달되며 이 연결이 없어도 휴대폰에 도착합니다.",
               "learn_more": "자세히 알아보기",
               "webhook_title": "자동 웹훅",
-              "webhook_info_one": "Home Assistant 앱을 설정하면 웹훅이 자동으로 등록됩니다. 클라우드 구독이 있으면 이 웹훅이 cloudhook이 되며, Home Assistant Cloud에서 호스팅되는 고유한 비밀 URL이 됩니다.",
+              "webhook_info_one": "Home Assistant 앱을 설정하면 웹훅이 자동으로 등록됩니다. Home Assistant Link 구독이 있으면 이 웹훅이 클라우드훅이 되며, Home Assistant Link에서 호스팅되는 고유한 비밀 URL이 됩니다.",
               "webhook_info_two": "휴대폰은 이를 사용해 어디서든 위치 및 센서 업데이트를 집으로 보낼 수 있으며, 포트를 열거나 인스턴스를 노출할 필요가 없습니다. 이 웹훅은 웹훅 목록에 표시되며 직접 관리할 필요가 없습니다."
             },
             "stt": {
@@ -4479,7 +4656,7 @@
             },
             "alexa": {
               "title": "Alexa",
-              "info": "Home Assistant 클라우드용 Alexa 연동 기능을 사용하면 모든 Home Assistant 기기를 Alexa 지원 기기에서 제어할 수 있습니다.",
+              "info": "Home Assistant Link용 Alexa 연동 기능을 사용하면 모든 Home Assistant 장치를 Alexa 지원 장치로 제어할 수 있습니다.",
               "enable_ha_skill": "Home Assistant Alexa 스킬 활성화",
               "config_documentation": "구성 문서",
               "enable_state_reporting": "상태 보고 활성화",
@@ -4493,7 +4670,7 @@
             },
             "google": {
               "title": "Google Home",
-              "info": "Home Assistant Cloud용 Google Home 연동을 사용하면 모든 Home Assistant 장치를 Google Home 지원 장치에서 제어할 수 있습니다.",
+              "info": "Home Assistant Link용 Google Home 연동 기능을 사용하면 모든 Home Assistant 장치를 Google Home 지원 장치로 제어할 수 있습니다.",
               "http_use_ssl_warning_title": "로컬 통신 사용 불가",
               "http_use_ssl_warning_text": "HTTP 연동에 SSL 인증서를 구성했으므로 Google 기기는 Home Assistant와 로컬로 통신할 수 없습니다.",
               "config_documentation": "구성 문서",
@@ -4508,7 +4685,7 @@
               "manual_config": "configuration.yaml에 엔티티 필터를 구성했으므로 UI를 통해 노출될 엔티티를 편집할 수 없습니다.",
               "enter_pin_error": "PIN 저장 실패:",
               "not_configured_title": "Google Home 설정 계속하기",
-              "not_configured_text": "Google Home 사용을 시작하려면 스마트폰의 Google Home 앱에 'Home Assistant Cloud by Nabu Casa' 서비스를 추가하세요.",
+              "not_configured_text": "Google Home을 시작하려면 스마트폰의 Google Home 앱에서 'Home Assistant Link by Nabu Casa' 서비스를 추가하세요.",
               "expose_new_entities": "새 엔티티 노출",
               "expose_new_entities_info": "새 엔티티를 Google Home에 자동으로 노출할까요? 보안 장치로 분류되지 않은 지원되는 장치를 노출합니다."
             }
@@ -4524,7 +4701,7 @@
           },
           "register": {
             "headline": "무료 체험 시작",
-            "information": "Home Assistant 클라우드의 무료 1개월 체험을 시작하려면 계정을 만들어야 합니다. 결제 정보는 필요하지 않습니다.",
+            "information": "Home Assistant Link의 무료 1개월 체험을 시작하려면 계정을 만드세요. 결제 정보는 필요하지 않습니다.",
             "terms_notice": "계정을 만들면 당사의 {terms} 및 {privacy_policy}에 동의하게 됩니다.",
             "link_terms_conditions": "이용 약관",
             "link_privacy_policy": "개인정보 처리방침",
@@ -4556,10 +4733,10 @@
           "dialog_already_connected": {
             "heading": "계정이 다른 Home Assistant에 연결됨",
             "info_backups": {
-              "title": "Home Assistant 클라우드 백업",
-              "description": "계속하면 클라우드 백업이 덮어쓰여질 수 있습니다. 계속하기 전에 Nabu Casa 계정 페이지에서 현재 백업을 다운로드할 것을 강력히 권장합니다."
+              "title": "Home Assistant Link 백업",
+              "description": "계속하면 Home Assistant Link 백업이 덮어쓰여질 수 있습니다. 계속하기 전에 Nabu Casa 계정 페이지에서 현재 백업을 다운로드할 것을 강력히 권장합니다."
             },
-            "description": "다른 인스턴스가 현재 사용자의 Home Assistant 클라우드 계정에 연결되어 있는 것을 확인했습니다. Home Assistant 클라우드 계정은 한 번에 하나의 Home Assistant 인스턴스로만 로그인할 수 있습니다. 여기에서 로그인하면 다른 인스턴스와 해당 클라우드 서비스가 연결 해제되며, 다시 연결하려면 직접 현장에 있어야 합니다. Nabu Casa 지원팀은 연결 해제된 Home Assistant 인스턴스를 원격으로 다시 연결해 줄 수 없습니다.",
+            "description": "다른 인스턴스가 현재 Home Assistant Link 계정에 연결되어 있는 것을 확인했습니다. Home Assistant Link 계정은 한 번에 하나의 Home Assistant 인스턴스만 로그인할 수 있습니다. 여기에 로그인하면 다른 인스턴스와 그 Home Assistant Link 서비스가 연결 해제되며, 다시 연결하려면 직접 현장에 있어야 합니다. Nabu Casa 지원팀은 연결이 해제된 Home Assistant 인스턴스를 원격으로 다시 연결해 줄 수 없습니다.",
             "other_home_assistant": "다른 Home Assistant",
             "instance_name": "인스턴스 이름",
             "instance_version": "인스턴스 버전",
@@ -4638,6 +4815,11 @@
           }
         },
         "dashboard": {
+          "restart_required": "변경 사항을 적용하려면 Home Assistant를 재시작하세요",
+          "reboot_required": "변경 사항을 적용하려면 시스템을 재부팅하세요",
+          "restart_sources": "요청자: {integrations}",
+          "restart": "재시작",
+          "reboot": "재부팅",
           "tags": {
             "main": "태그",
             "secondary": "NFC 태그와 QR 코드를 설정하세요"
@@ -4678,7 +4860,6 @@
             "secondary": "Home Assistant 옆에서 추가 애플리케이션을 실행하세요"
           },
           "marketplace": {
-            "main": "마켓플레이스",
             "secondary": "커뮤니티 통합, 대시보드 콘텐츠, 테마 및 템플릿 설치"
           },
           "dashboards": {
@@ -4727,7 +4908,7 @@
           },
           "thread": {
             "main": "Thread",
-            "secondary": "Matter 장치에 자주 사용되는 메시 네트워크"
+            "secondary": "Matter, ESPHome 및 기타 IoT 장치를 위한 메시 네트워크"
           },
           "bluetooth": {
             "main": "Bluetooth",
@@ -4808,7 +4989,6 @@
           "leave_beta": "베타 채널 탈퇴",
           "skipped": "건너뛰기",
           "update_in_progress": "업데이트 진행 중",
-          "no_area": "영역 없음",
           "update_integrations_not_loaded": {
             "description": "업데이트를 제공하는 통합이 로드되지 않았습니다. 나중에 다시 시도하세요."
           }
@@ -4895,6 +5075,8 @@
           "state": {
             "update_available": "업데이트 사용 가능",
             "updating": "업데이트 중...",
+            "installing": "설치 중...",
+            "uninstalling": "제거 중...",
             "installed": "설치됨",
             "not_installed": "설치되지 않음",
             "not_available": "사용 불가"
@@ -5148,7 +5330,9 @@
           },
           "installed": {
             "search": "{number} {number,plural,other{앱}} 검색",
-            "no_apps": "아직 설치된 앱이 없습니다. 여기를 클릭하여 사용 가능한 앱을 둘러보세요.",
+            "empty_header": "첫 앱을 설치하세요",
+            "empty_text": "앱은 Home Assistant와 함께 추가 소프트웨어를 실행합니다. 예를 들어 파일 편집기, MQTT 브로커 또는 미디어 서버입니다. 앱 스토어에서 가정에 맞는 앱을 찾아보세요.",
+            "no_results": "검색 조건에 맞는 앱이 없습니다",
             "add_app": "앱 설치",
             "app_stopped": "앱이 중지됨",
             "app_update_available": "업데이트 사용 가능",
@@ -5237,6 +5421,8 @@
             "temperature_entity_description": "영역 온도를 나타내는 센서입니다.",
             "humidity_entity": "습도 센서",
             "humidity_entity_description": "영역 습도를 나타내는 센서입니다.",
+            "occupancy_entity": "점유 센서",
+            "occupancy_entity_description": "영역이 사용 중인지 표시하는 PIR 또는 mmWave 센서입니다.",
             "related_entities_section": "관련 센서"
           },
           "delete": {
@@ -5250,12 +5436,17 @@
             "integrations_page": "통합 페이지",
             "no_areas": "아직 영역이 없는 것 같습니다!",
             "other_areas": "다른 영역",
-            "create_area": "영역 생성",
-            "create_floor": "층 생성",
             "area_reorder_failed": "영역 순서 변경 실패",
             "area_move_failed": "영역 이동 실패",
             "floor_reorder_failed": "층 순서 변경 실패",
             "reorder": "순서 변경",
+            "add_dialog": {
+              "title": "가정에 추가",
+              "floor": "층",
+              "floor_description": "지상층과 같은 영역 그룹입니다.",
+              "area": "영역",
+              "area_description": "주방과 같은 방 또는 공간입니다."
+            },
             "floor": {
               "edit_floor": "층 편집",
               "delete_floor": "층 삭제",
@@ -5323,7 +5514,7 @@
               "more_locations": "더 많은 위치 살펴보기",
               "manage_network_storage": "저장소 관리",
               "ha_cloud_backup": "{home_assistant_cloud} 백업",
-              "ha_cloud_description": "암호화된 백업을 원격으로 저장합니다. 로컬 백업에 접근할 수 없게 된 경우에 적합합니다. 클라우드는 최대 5GB 크기의 백업 하나를 저장하며, 오래된 백업은 자동으로 삭제됩니다."
+              "ha_cloud_description": "암호화된 백업을 원격 위치에 저장합니다. 로컬 백업에 접근할 수 없게 된 경우에 이상적입니다. Home Assistant 링크는 최대 5GB 크기의 백업 하나를 저장하며, 오래된 백업은 자동으로 삭제됩니다."
             },
             "encryption_key": {
               "title": "암호화 키",
@@ -5387,8 +5578,8 @@
                   "custom": "사용자 정의"
                 },
                 "ha_cloud_alert": {
-                  "title": "Home Assistant 클라우드 동기화 불가",
-                  "description": "이 백업을 Home Assistant 클라우드로 동기화하려면 Home Assistant 설정 데이터를 추가하세요."
+                  "title": "Home Assistant 링크 동기화 불가",
+                  "description": "이 백업을 Home Assistant 링크로 동기화하려면 Home Assistant 설정 데이터를 추가하세요."
                 }
               },
               "data": {
@@ -5589,7 +5780,7 @@
             },
             "custom_retention": "사용자 지정 보관 기간",
             "custom_retention_label": "보관할 항목만",
-            "retention_description": "최대 백업 수 또는 보관할 일수를 기준으로 합니다.",
+            "retention_description": "최대 백업 수 또는 보관 일수를 기준으로 합니다. 자동 백업에만 적용되며, 백업이 저장된 위치에서만 적용됩니다.",
             "retention_presets": {
               "global": "전역 설정 사용",
               "copies_3": "백업 3개",
@@ -5769,12 +5960,13 @@
             "save_error": "구성 저장 중 오류: {error}",
             "retention_for_this_system": "이 시스템에 대한 보존 기간",
             "retention_for_location": "{location}에 대한 보존 기간",
+            "retention_inactive": "이 위치에는 자동 백업이 저장되지 않으므로 보존 설정이 일시 중지됩니다. 이 위치에 이미 있는 백업은 삭제할 때까지 유지됩니다. 자동 백업을 위해 이 위치를 다시 켜면 보존 설정이 다시 적용됩니다.",
             "not_found": "찾을 수 없음",
             "not_found_description": "‘{backupId}’와 일치하는 위치를 찾을 수 없습니다",
             "error": "위치 세부 정보을 가져오지 못했습니다",
             "configuration": {
               "title": "구성",
-              "cloud_description": "Home Assistant 클라우드 백업은 백업을 하나만 저장합니다. 가장 오래된 백업은 삭제됩니다."
+              "cloud_description": "Home Assistant 링크 백업은 백업 하나만 저장합니다. 가장 오래된 백업부터 삭제됩니다."
             },
             "encryption": {
               "title": "암호화",
@@ -5782,7 +5974,7 @@
               "location_encrypted": "이 위치로 만드는 백업은 암호화됩니다",
               "location_unencrypted": "이 위치로 만드는 백업은 암호화되지 않습니다",
               "location_encrypted_description": "백업을 암호화 키로 암호화하여 데이터의 개인정보 보호와 보안을 유지합니다.",
-              "location_encrypted_cloud_description": "Home Assistant Cloud는 개인정보 보호에 중점을 둔 클라우드입니다. 그래서 암호화된 백업만 받아들이며, 당사는 사용자의 암호화 키를 저장하지 않습니다.",
+              "location_encrypted_cloud_description": "Home Assistant 링크는 개인정보 보호를 중시합니다. 그래서 암호화된 백업만 받아들이며, 암호화 키는 저장하지 않습니다.",
               "location_encrypted_cloud_learn_more": "자세히 알아보기",
               "location_unencrypted_description": "백업의 개인정보 보호와 보안을 유지해 주세요.",
               "encryption_turn_on": "켜기",
@@ -5799,15 +5991,17 @@
           },
           "agents": {
             "cloud_agent_description": "참고: 보존 설정과 관계없이 가장 최근 백업만 저장하며, 최대 크기는 5GB입니다.",
-            "cloud_agent_no_subcription": "현재 활성 Home Assistant 클라우드 구독이 없습니다.",
+            "cloud_agent_no_subcription": "현재 활성 Home Assistant 링크 구독이 없습니다.",
             "network_mount_agent_description": "추가 스토리지",
             "unavailable_agents": "사용 불가능한 위치",
             "no_agents": "위치가 구성되지 않았습니다",
             "encryption_turned_off": "암호화 비활성화됨",
             "local_agent": "이 시스템",
+            "location_settings": "위치 설정",
             "retention_all": "모든 백업 유지",
             "retention_backups": "보관할 {count} {count,plural,other{백업}}",
-            "retention_days": "보관할 {count} {count,plural,other{일}}"
+            "retention_days": "보관할 {count} {count,plural,other{일}}",
+            "retention_inactive": "보존 일시 중지됨"
           },
           "backups": {
             "header": "내 백업",
@@ -5931,17 +6125,22 @@
               "description2": "엔티티가 장치에 속한 경우 해당 장치와 실제 통신은 이루어지지 않습니다.",
               "entity": "엔티티",
               "state": "상태",
+              "current_state": "현재 상태",
+              "set_failed": "상태를 설정하지 못했습니다",
+              "discard_title": "변경 사항을 버리시겠습니까?",
+              "discard_text": "설정 중이던 상태는 아직 설정되지 않았습니다.",
+              "search": "엔티티, 상태 및 속성 검색",
+              "no_matches": "일치하는 엔티티가 없습니다",
+              "attribute": "속성",
+              "attribute_filter_hint": "속성 이름 또는 값, 또는 name:value 형식입니다. *는 모든 것과 일치합니다.",
+              "raw_state": "원시 상태",
+              "copy_entity_id": "엔티티 ID 복사",
+              "visual": "시각적",
+              "yaml": "YAML",
+              "history": "기록",
               "attributes": "속성",
               "state_attributes": "상태 속성(YAML, 선택 사항)",
-              "set_state": "상태 설정",
-              "current_entities": "현재 엔티티 상태",
-              "filter_entities": "엔티티 필터링",
-              "filter_states": "상태 필터링",
-              "filter_attributes": "속성 필터링",
-              "no_entities": "엔티티 없음",
-              "more_info": "자세히 보기",
-              "alert_entity_field": "엔티티는 필수 필드입니다.",
-              "copy_id": "ID를 클립보드에 복사"
+              "set_state": "상태 설정"
             },
             "templates": {
               "title": "템플릿",
@@ -5952,6 +6151,7 @@
               "editor": "템플릿 편집기",
               "result": "결과",
               "result_placeholder": "템플릿 결과가 여기에 표시됩니다.",
+              "copy_result": "결과 복사",
               "layout_stacked": "끌어서 크기 조정, 클릭하여 적층 보기",
               "layout_side_by_side": "끌어서 크기 조정, 클릭하여 나란히 보기",
               "reset": "데모 템플릿으로 재설정",
@@ -6063,7 +6263,9 @@
                   "valid": "구성으로 인해 Home Assistant가 시작되지는 않습니다!",
                   "invalid": "구성 유효하지 않음!",
                   "warnings": "구성 경고",
-                  "errors": "구성 오류"
+                  "errors": "구성 오류",
+                  "copy_warnings": "경고 복사",
+                  "copy_errors": "오류 복사"
                 }
               }
             },
@@ -6288,7 +6490,9 @@
               "power_to": "전력망으로 송출한 전력",
               "energy_sensors_needed": "수입 및 수출 에너지를 추적하려면 에너지 센서가 필요합니다.",
               "imported_energy_name": "{name} 수입 에너지",
-              "exported_energy_name": "{name} 수출 에너지"
+              "exported_energy_name": "{name} 수출 에너지",
+              "imported_power_name": "{name} 도입 전력",
+              "exported_power_name": "{name} 송출 전력"
             },
             "flow_dialog": {
               "from": {
@@ -6323,6 +6527,8 @@
               "capacity_sensor": "배터리 용량 센서",
               "capacity_sensor_helper": "Wh, kWh 또는 MWh 단위로 사용 가능한 배터리 용량을 보고하는 센서입니다. 잔여 에너지나 수명 동안 충전된 에너지가 아닌 총 용량을 사용하세요. 결합된 충전 상태에 가중치를 부여하는 데 사용됩니다.",
               "capacity_helper": "kWh 단위의 사용 가능한 배터리 용량입니다. 크기가 서로 다른 여러 배터리가 있을 때 결합된 충전 상태에 가중치를 부여하는 데 사용됩니다.",
+              "discharged_power_name": "{name} 방전 전력",
+              "charged_power_name": "{name} 충전 전력",
               "directions": {
                 "from_grid": {
                   "title": "계통에서 충전",
@@ -6396,7 +6602,8 @@
           "tabs": {
             "electricity": "전기",
             "gas": "가스",
-            "water": "물"
+            "water": "물",
+            "heat": "난방"
           },
           "solar": {
             "title": "태양광 패널",
@@ -6537,6 +6744,7 @@
               "create_title": "{count,plural,other{에너지 센서를 생성하시겠습니까?}}",
               "use_title": "{count,plural,other{기존 에너지 센서를 사용하시겠습니까?}}",
               "create_item": "Home Assistant가 {name}를 생성할 수 있으며, 이는 {rate}에서 에너지를 계산합니다.",
+              "create_items": "Home Assistant는 {first} 및 {second}를 생성할 수 있으며, 이 항목들은 {rate}에서 에너지를 계산합니다.",
               "use_item": "{total}이(가) 이미 {rate}에서 에너지를 계산합니다.",
               "sensor_name": "{name} 에너지"
             },
@@ -6556,6 +6764,91 @@
               "create_item": "Home Assistant가 {name}를 생성할 수 있으며, 이는 {rate}에서 물 부피를 계산합니다.",
               "use_item": "{total}이(가) 이미 {rate}에서 물 부피를 계산합니다.",
               "sensor_name": "{name} 물"
+            }
+          },
+          "suggestions": {
+            "title": "{count,plural,other{# 계량기가}} 아직 에너지 대시보드에 없습니다",
+            "sub": "각 계량기가 속할 위치를 선택해 추가하거나, 닫아버리세요.",
+            "slot": "다음으로 추가",
+            "add": "추가",
+            "dismiss": "닫기",
+            "dismiss_failed": "이 계량기를 닫지 못했습니다",
+            "dismiss_all": "모두 닫기",
+            "dismiss_all_failed": "이 계량기들을 닫지 못했습니다",
+            "show_more": "{count}개 더 보기",
+            "show_dismissed": "닫힌 계량기 보기({count})",
+            "hide_dismissed": "닫힌 계량기 숨기기",
+            "dismissed": "닫힘",
+            "dismissed_title": "닫힌 계량기",
+            "dismissed_sub": "계량기를 복원하면 다시 제안되며, 바로 추가할 수도 있습니다.",
+            "restore": "복원",
+            "restore_failed": "이 계량기를 복원할 수 없습니다",
+            "load_failed": "에너지 대시보드에 아직 없는 계량기를 확인할 수 없습니다.",
+            "slots": {
+              "grid_import": "그리드 소비",
+              "grid_export": "그리드로 반환",
+              "solar": "태양광 발전",
+              "battery_charge": "배터리 충전",
+              "battery_discharge": "배터리 방전",
+              "gas": "가스 소비",
+              "water": "물 소비",
+              "device": "개별 장치"
+            }
+          },
+          "device_consumption_heat": {
+            "title": "개별 난방 장치",
+            "sub": "개별 장치의 난방 사용량을 추적하면 Home Assistant가 장치별로 난방 사용량을 분류할 수 있습니다.",
+            "dialog": {
+              "header": "난방 장치 추가",
+              "device_consumption_energy": "장치 난방 소비",
+              "device_consumption_power": "장치 난방 전력",
+              "selected_stat_intro": "장치의 난방 사용량을 측정하는 센서를 {unit} 중 하나로 선택하세요.",
+              "included_in_device_helper": "이 장치가 다른 장치(예: 열량계로 측정되는 라디에이터)에 이미 포함되어 있는 경우, 상위 장치를 선택하면 난방 추적이 중복되는 것을 방지할 수 있습니다."
+            }
+          },
+          "fixed_costs": {
+            "title": "고정 비용",
+            "sub": "기본 요금처럼 사용량과 관계없이 발생하는 비용을 추적하세요. 각 고정 비용은 해당 기간의 시작 시점에 추가됩니다.",
+            "add_fixed_cost": "고정 비용 추가",
+            "delete_fixed_cost": "고정 비용 삭제",
+            "delete_confirm_title": "고정 비용을 삭제하시겠습니까?",
+            "delete_confirm_text": "{name}이(가) 영구적으로 삭제됩니다.",
+            "amount_per_period": {
+              "day": "{amount}/일",
+              "month": "{amount}/월",
+              "year": "{amount}/년"
+            },
+            "dialog": {
+              "header": "고정 비용 구성",
+              "amount_type": "금액",
+              "amount_number": "고정 금액 사용",
+              "amount_entity": "현재 금액을 가진 엔티티 사용",
+              "amount_number_label": "고정 금액",
+              "amount_number_helper": "환급 또는 크레딧의 경우 음수 금액을 사용하세요.",
+              "amount_entity_label": "현재 금액을 가진 엔티티",
+              "amount_entity_helper": "이 엔티티의 상태가 각 기간의 금액입니다. 단위는 `{currency}` 또는 `{currency}/{period}`여야 합니다.",
+              "period": "기간",
+              "period_day": "매일",
+              "period_month": "매월",
+              "period_year": "매년",
+              "period_helper": "금액은 각 기간의 시작 시점에 추가됩니다. 예를 들어 일 단위 비용의 경우 자정에, 월 단위 비용의 경우 월초에 추가됩니다."
+            }
+          },
+          "heat": {
+            "title": "난방 소비",
+            "sub": "Home Assistant가 지역 난방망 등을 통해 가정에 공급되는 난방을 모니터링하도록 하세요.",
+            "learn_more": "시작 방법에 대한 자세한 정보",
+            "delete_heat_source": "난방 원천 제거",
+            "add_heat_source": "난방 원천 추가",
+            "dialog": {
+              "header": "난방 소비 구성",
+              "paragraph": "열 에너지를 측정하는 센서를 사용하여 가정에 공급되는 난방을 추적하세요.",
+              "entity_para": "{unit} 중 하나로 난방 소비를 측정하는 센서를 선택하세요.",
+              "cost_para": "Home Assistant가 소비된 난방의 비용을 어떻게 추적할지 선택하세요.",
+              "cost_entity_helper": "{currency}/(유효한 에너지 단위) 단위(예: {currency}/kWh 또는 {currency}/GJ)를 가진 모든 엔티티를 사용할 수 있으며 자동으로 변환됩니다.",
+              "heat_usage": "난방 소비",
+              "heat_power": "난방 전력",
+              "power_para": "가정에 공급되는 열 전력을 측정하는 센서를 선택하세요. 이 항목은 선택 사항입니다."
             }
           }
         },
@@ -6684,10 +6977,10 @@
           "description": "Home Assistant이(가) 다른 기기에서 Home Assistant로부터 데이터를 가져와야 할 때(예: 텍스트 음성 변환 또는 기타 호스팅 미디어 재생) 다른 기기와 공유해야 하는 웹사이트 주소를 구성하세요.",
           "internal_url_label": "로컬 네트워크",
           "external_url_label": "인터넷",
-          "external_use_ha_cloud": "Home Assistant 클라우드 사용",
-          "manage_ha_cloud": "Home Assistant 클라우드 관리",
-          "external_get_ha_cloud": "어디에 있든 Home Assistant에 연결할 빠르고 안전한 방법을 찾고 있다면, 오늘 Home Assistant 클라우드 체험판을 시작하세요. 모든 구매는 Home Assistant 개발을 지원합니다.",
-          "ha_cloud_remote_not_enabled": "현재 Home Assistant 클라우드 원격 연결이 활성화되어 있지 않습니다.",
+          "external_use_ha_cloud": "Home Assistant 링크 사용",
+          "manage_ha_cloud": "Home Assistant 링크 관리",
+          "external_get_ha_cloud": "어디에 있든 Home Assistant에 빠르고 안전하게 연결할 방법을 찾고 있다면, 오늘 바로 Home Assistant Link 체험판을 시작하세요. 모든 구매는 Home Assistant 개발을 지원합니다.",
+          "ha_cloud_remote_not_enabled": "현재 Home Assistant Link 원격 연결이 활성화되어 있지 않습니다.",
           "internal_url_automatic": "자동",
           "internal_url_https_error_title": "잘못된 로컬 네트워크 URL",
           "internal_url_https_error_description": "Home Assistant에 HTTPS 인증서가 구성되어 있습니다. 이 경우 내부 URL은 인증서로 커버되는 도메인으로 설정해야 합니다.",
@@ -6758,6 +7051,9 @@
             "community_forums": "커뮤니티 포럼에서 블루프린트 보기",
             "url": "Blueprint address",
             "raw_blueprint": "블루프린트 내용",
+            "raw_blueprint_description": "가져오기 전에 코드를 확인하세요.",
+            "view_raw_blueprint": "보기",
+            "view_raw_blueprint_label": "블루프린트 내용 보기",
             "importing": "블루프린트 불러오는 중…",
             "import_btn": "미리보기",
             "saving": "블루프린트 가져오는 중…",
@@ -6911,9 +7207,15 @@
         "integrations": {
           "caption": "통합",
           "description": "서비스 또는 기기와의 통합 관리",
+          "search_section": {
+            "brand": "브랜드",
+            "category": "카테고리",
+            "integration": "통합",
+            "helper": "헬퍼"
+          },
           "integration": "통합",
           "discovered": "발견됨",
-          "discovered_devices": "{count,plural,other{# 발견된 기기}}",
+          "discovered_devices": "{count} {count,plural,other{장치}}",
           "manage_discovered": "발견된 기기 관리",
           "manage_discovered_description": "이전에 발견된 기기를 무시하거나 구성하세요",
           "disabled": "비활성화됨",
@@ -6921,7 +7223,7 @@
           "new_flow": "{integration}의 다른 인스턴스 설정",
           "attention": "주의 필요",
           "configured": "구성됨",
-          "new": "브랜드 선택",
+          "add_device_or_integration": "장치 또는 통합 추가",
           "confirm_new": "{integration}를 설정하시겠습니까?",
           "add_integration": "통합 추가",
           "no_integrations": "아직 통합이 하나도 구성되지 않은 것 같습니다. 아래 버튼을 눌러 첫 번째 통합을 추가하세요!",
@@ -6940,7 +7242,15 @@
           "rename_input_label": "항목 이름",
           "search": "통합 검색",
           "filters_disabled_hidden": "필터, {number} 비활성화됨 {number,plural,other{통합} } 숨김",
-          "search_brand": "브랜드 이름 검색",
+          "all_integrations": "모든 통합",
+          "add_a_device": "장치 추가",
+          "browse": "찾아보기",
+          "all_brands": "모든 브랜드",
+          "featured": "추천",
+          "search_all": "모든 브랜드 및 통합 검색",
+          "search_show_more": "{count}개 더 보기",
+          "subcategories": "하위 카테고리",
+          "search_no_results": "“{term}”에 대한 결과 없음",
           "search_helper": "헬퍼 검색",
           "add_zwave_js_device": "Z-Wave 기기 추가",
           "add_zha_device": "Zigbee 기기 추가",
@@ -6950,6 +7260,7 @@
           "confirm_add_discovered": "이 발견된 기기들을 추가하시겠습니까?",
           "config_entry": {
             "devices": "{count} {count,plural,other{장치}}",
+            "delete_confirm_dependents": "{integrations} {count,plural,other{{name}에 의존하며 작동을 멈출 수 있습니다.}}",
             "health": {
               "menu": "상태",
               "title": "{title}의 상태",
@@ -6960,9 +7271,9 @@
               "entities": "{available}의 {total} 엔티티 사용 가능",
               "entities_link": "엔티티 보기",
               "and_more": "및 {count} 더",
-              "repairs": "{count,plural,=0{{integration}에 대한 열린 수리 없음} other{#개의 {integration}에 대한 열린 수리}}",
+              "repairs": "{count,plural,=0{{integration}에 대해 열린 수리 사항 없음} other{#개의 열린 수리 사항이 {integration}에 있습니다}}",
               "repairs_link": "수리 보기",
-              "logs": "{integration}에서 최근 로그에 {errors,plural,other{# 오류}} 및 {warnings,plural,other{# 경고}} 있음",
+              "logs": "{errors,plural,other{#개의 오류}} 및 {warnings,plural,other{#개의 경고}}가 최근 로그에서 {integration}에 대해 발생했습니다",
               "logs_link": "로그 보기",
               "setup_time": "{integration} 시작에 {seconds}초 걸림",
               "setup_time_fast": "{integration} 시작에 0.1초 미만 걸림",
@@ -6970,7 +7281,8 @@
                 "ok": "모든 것이 정상입니다.",
                 "warning": "몇 가지를 확인해야 합니다.",
                 "error": "이 통합에 문제가 있습니다."
-              }
+              },
+              "system_health": "{integration}에서 보고됨"
             },
             "entities": "{count} {count,plural,other{엔티티}}",
             "services": "{count} {count,plural,other{서비스}}",
@@ -7026,6 +7338,7 @@
             "custom_overwrites_core": "핵심 구성 요소를 대체하는 사용자 지정 통합",
             "depends_on_cloud": "인터넷 필요",
             "yaml_only": "이 통합은 UI에서 설정할 수 없습니다",
+            "yaml_label": "YAML",
             "no_config_flow": "이 통합은 UI에서 설정되지 않았습니다",
             "disabled_polling": "업데이트된 데이터에 대한 자동 폴링 비활성화됨",
             "debug_logging_enabled": "디버그 로깅 활성화됨",
@@ -7069,7 +7382,7 @@
             },
             "marketplace_uninstall": {
               "title": "{name}도 제거하시겠습니까?",
-              "text": "{name}는 마켓플레이스에서 제공되었습니다. 파일은 시스템에 남아 있으며, 마켓플레이스는 제거할 때까지 업데이트를 계속 확인합니다.",
+              "text": "{name}은(는) {marketplace}에서 제공되었습니다. 파일은 시스템에 남아 있으며, {marketplace}은(는) 제거할 때까지 업데이트 확인을 계속합니다.",
               "confirm": "제거",
               "dismiss": "유지",
               "failed": "제거 실패. 자세한 내용은 Home Assistant 로그를 확인하세요."
@@ -7131,6 +7444,7 @@
             "helper_area": "이 도우미는 장치의 일부가 아니므로 영역에 추가할 수 있습니다.",
             "error": "오류",
             "could_not_load": "구성 흐름을 불러올 수 없습니다",
+            "manifest_error": "{integration}을(를) 불러올 수 없습니다.",
             "not_loaded": "통합을 불러올 수 없습니다. Home Assistant를 다시 시작해 보세요.",
             "supported_brand_flow": "{supported_brand} 장치에 대한 지원은 {flow_domain_name}에서 제공합니다. 계속하시겠습니까?",
             "missing_zwave_zigbee_title": "{integration}가 설정되지 않았습니다",
@@ -7153,13 +7467,29 @@
           },
           "ignore": {
             "ignore": "무시",
+            "ignore_all": "모두 무시",
+            "ignore_all_title": "발견된 항목을 모두 무시하시겠습니까?",
+            "ignore_all_text": "이 {number} 통합을 설정하지 않으려는 것이 확실합니까? 필터 메뉴에서 '무시된 통합 표시'를 선택하면 이 작업을 취소할 수 있습니다.",
+            "ignore_all_failed_title": "통합 무시 실패",
+            "ignore_all_failed_text": "하나 이상의 통합을 무시하지 못했습니다.",
             "confirm_ignore_title": "{name} 발견을 무시하시겠습니까?",
-            "confirm_ignore": "이 통합을 설정하지 않으시겠습니까? 오른쪽 상단의 확장 메뉴에서 '무시된 통합 표시'를 선택하면 이 작업을 취소할 수 있습니다.",
+            "confirm_ignore": "이 통합을 설정하지 않으려는 것이 확실합니까? 필터 메뉴에서 '무시된 통합 표시'를 선택하면 이 작업을 취소할 수 있습니다.",
             "show_ignored": "무시된 통합 표시",
             "ignored": "무시됨",
             "confirm_delete_ignore_title": "{name} 무시 중지하시겠습니까?",
             "confirm_delete_ignore": "이렇게 하면 해당 통합이 발견될 때 다시 발견된 통합 목록에 나타납니다. 재시작이 필요하거나 시간이 걸릴 수 있습니다.",
             "stop_ignore": "무시 중지"
+          },
+          "browse_by": {
+            "label": "찾아보기 기준: {value}",
+            "brand": "브랜드",
+            "category": "카테고리"
+          },
+          "connection": {
+            "label": "연결: {value}",
+            "all": "전체",
+            "local": "로컬",
+            "cloud": "클라우드"
           }
         },
         "users": {
@@ -7245,6 +7575,7 @@
           "status_online": "온라인",
           "status_offline": "오프라인",
           "my_network_title": "내 네트워크",
+          "show_map": "지도 표시",
           "devices": "{count,plural,other{# 장치}}",
           "device_count": "{count,plural,other{# 장치}}",
           "entity_count": "{count,plural,other{# 엔티티}}",
@@ -7260,7 +7591,79 @@
           "stop_listening": "수신 중지",
           "message_received": "메시지 {id}를 {topic}에서 {time}에 수신함:",
           "qos": "QoS",
-          "retain": "보존"
+          "retain": "보존",
+          "visualization": {
+            "header": "MQTT 지도",
+            "toggle_tree_layout": "트리 보기",
+            "show_more_info": "더 많은 정보 표시",
+            "go_to_device": "장치로 이동",
+            "show_config": "구성 표시",
+            "not_loaded": "MQTT이(가) 로드되지 않았습니다.",
+            "not_supported": "Home Assistant의 이 버전에서는 아직 MQTT 지도를 지원하지 않습니다.",
+            "broker": "브로커",
+            "connected": "연결됨",
+            "disconnected": "연결 끊김",
+            "source": "원본",
+            "source_yaml": "YAML",
+            "source_discovery": "기타 발견된 항목",
+            "source_subentries": "UI에서 추가됨",
+            "device": "장치",
+            "child_device": "자식 장치",
+            "no_linked_device": "연결된 장치 없음",
+            "entity": "엔티티",
+            "artifact_device_trigger": "장치 트리거",
+            "artifact_tag": "태그",
+            "subscribe_topic": "구독 주제",
+            "publish_topic": "게시 주제",
+            "unavailable": "사용 불가",
+            "version": "버전",
+            "topic_count": "{count,plural,other{#개의 주제}}",
+            "select_topic": "실시간 메시지를 표시하려면 선택하세요",
+            "state": "상태",
+            "node_id": "노드 ID",
+            "last_received": "마지막 수신",
+            "last_sent": "마지막 전송",
+            "config_view": {
+              "discovery_topic": "발견 주제",
+              "device_discovery_topic": "장치 발견 주제",
+              "origin": "원본",
+              "support": "지원",
+              "show_as_yaml": "YAML로 표시",
+              "copy_config": "구성 복사",
+              "device_config": "장치 구성",
+              "device_discovery_payload": "장치 발견 페이로드",
+              "discovery_payload": "발견 페이로드",
+              "entity_config": "엔티티 구성",
+              "copy_discovery_topic": "발견 주제 복사",
+              "no_config": "이 항목에 대해 알려진 구성이 없습니다.",
+              "no_unique_id": "이 엔티티에 YAML의 unique_id가 없으므로 구성을 표시할 수 없습니다.",
+              "yaml_device": "이 장치는 해당 엔티티들의 YAML 구성에서 설정됩니다.",
+              "subentry_device": "이 장치는 UI에서 추가되었습니다.",
+              "reconfigure_subentry": "장치 재구성",
+              "load_failed": "구성을 불러올 수 없습니다."
+            },
+            "topic_view": {
+              "listening": "QoS {qos}에서 수신 대기 중",
+              "qos": "QoS {qos}",
+              "not_listening": "수신 대기 중 아님",
+              "live": "실시간",
+              "messages": "{count,plural,other{# 메시지}}",
+              "no_messages": "아직 수신된 메시지가 없습니다. 새 메시지는 여기에 실시간으로 표시됩니다.",
+              "no_messages_sent": "아직 전송된 메시지가 없습니다. 새 메시지는 여기에 실시간으로 표시됩니다.",
+              "retained": "보존됨",
+              "payload": "페이로드",
+              "pretty_print": "JSON 서식 지정",
+              "copy_payload": "페이로드 복사",
+              "changes": "이전 메시지와의 변경 사항",
+              "no_previous": "비교할 이전 메시지가 없습니다.",
+              "unchanged": "페이로드가 변경되지 않았습니다.",
+              "change_added": "추가됨",
+              "change_removed": "제거됨",
+              "change_changed": "변경됨",
+              "change_previous": "이전",
+              "change_current": "현재"
+            }
+          }
         },
         "infrared": {
           "title": "적외선",
@@ -7325,6 +7728,9 @@
             "options_description": "기기 동작 및 네트워크 타임아웃 설정",
             "network_info_title": "네트워크 정보",
             "network_info_description": "채널 및 코디네이터 세부 정보 보기",
+            "network_health_title": "네트워크 상태",
+            "network_health_description": "장치들의 신호 강도와 도달 가능성을 확인하세요",
+            "network_health_attention": "{count,plural,other{# 장치가}} 주의가 필요합니다",
             "backup_restore_title": "백업 및 복원",
             "backup_restore_description_short": "Zigbee 네트워크 백업을 다운로드하거나 마이그레이션하세요",
             "backup_restore_description": "Zigbee 어댑터를 백업하거나 복원하세요. 백업에는 네트워크 정보만 포함됩니다.",
@@ -7506,6 +7912,37 @@
             "channel_has_been_changed": "네트워크 채널이 변경되었습니다",
             "devices_will_rejoin": "장치들은 시간이 지나면서 네트워크에 다시 참여할 것입니다. 몇 분이 걸릴 수 있습니다.",
             "channel_auto": "스마트"
+          },
+          "network_health": {
+            "title": "네트워크 상태",
+            "loading_error": "장치 목록을 불러오지 못했습니다",
+            "network_title": "사용자의 Zigbee 네트워크",
+            "snapshot": "사용자의 Zigbee 네트워크 스냅샷입니다. 신호 강도는 자주 변하므로 단일 약한 값은 문제가 되지 않습니다.",
+            "signal_strong": "{count} 강함",
+            "signal_fair": "{count} 보통",
+            "signal_weak": "{count} 약함",
+            "signal_offline": "{count} 오프라인",
+            "updated": "업데이트됨 {relative_time}",
+            "lqi_value": "LQI {lqi}",
+            "attention_title": "{count,plural,other{# 장치가 주의가 필요합니다}}",
+            "worth_a_look": "살펴볼 만함",
+            "no_devices": "장치 없음",
+            "via_router": "{router} 경유",
+            "last_seen": "마지막 확인 {time}",
+            "joined": "참여됨 {time}",
+            "power_mains": "상용 전원",
+            "power_battery": "배터리",
+            "offline": "오프라인",
+            "setup_unfinished": "설정 미완료",
+            "weak_signal": "약한 신호",
+            "weak_signal_count": "{count,plural,other{# 약한 신호를 가진 장치}}",
+            "weak_signal_advice": "보통은 무해합니다. 사이에 상용 전원 장치를 두면 도움이 됩니다.",
+            "weak_signal_tip": "보통은 무해합니다. 약한 장치와 해당 라우터 사이에 상용 전원 장치를 두면 링크가 안정됩니다.",
+            "low_battery": "배터리 부족",
+            "low_battery_count": "{count,plural,other{# 배터리 부족인 장치}}",
+            "low_battery_advice": "기기가 오프라인이 되기 전에 배터리를 교체하세요.",
+            "low_battery_tip": "배터리 잔량은 갑자기 떨어질 수 있습니다. 신호가 약하면 배터리가 더 빨리 소모됩니다.",
+            "show_map": "지도 표시"
           }
         },
         "application_credentials": {
@@ -7773,7 +8210,7 @@
             "set_wifi_credentials_description": "Matter 기기에 대한 Wi-Fi 자격 증명을 설정합니다.",
             "set_wifi_credentials_action": "설정",
             "set_thread_credentials": "Thread 자격 증명 설정",
-            "set_thread_credentials_description": "Matter 기기에 대한 Thread 운영 데이터 세트를 설정합니다.",
+            "set_thread_credentials_description": "Matter 기기에 대한 활성 운영 데이터 세트 설정",
             "set_thread_credentials_action": "설정",
             "prompts": {
               "network_name": {
@@ -7797,8 +8234,8 @@
                 "confirm": "기기 수락"
               },
               "set_thread": {
-                "title": "Thread 운영 설정",
-                "input_label": "데이터 세트",
+                "title": "Thread 자격 증명 설정",
+                "input_label": "활성 운영 데이터 세트(TLV)",
                 "confirm": "Thread 설정"
               }
             }
@@ -8136,6 +8573,7 @@
             "open": "미결제",
             "wep": "WEP",
             "wpa": "WPA-PSK",
+            "wpa3": "WPA3-SAE",
             "wifi": "Wi-Fi",
             "wifi_password": "Wi-Fi 비밀번호",
             "warning": "Wi-Fi, IP 또는 게이트웨이 주소를 변경하면 연결이 끊길 수 있습니다!",
@@ -8205,6 +8643,7 @@
               "ssl_certificate": "SSL 인증서 경로",
               "ssl_key": "SSL 키 경로",
               "ssl_peer_certificate": "SSL 피어 인증서 경로",
+              "ssl_peer_certificate_remote": "원격 액세스에 클라이언트 인증서 필요",
               "ssl_profile": "SSL 프로필",
               "cors_allowed_origins": "CORS 허용 출처",
               "use_x_forwarded_for": "X-Forwarded-For 신뢰",
@@ -8219,7 +8658,8 @@
               "server_host": "바인딩할 IP 주소 또는 호스트 이름입니다. 비워 두면 모든 인터페이스에서 수신 대기합니다.",
               "ssl_certificate": "TLS 인증서의 절대 경로입니다(예: /ssl/fullchain.pem).",
               "ssl_key": "TLS 개인 키의 절대 경로입니다(예: /ssl/privkey.pem).",
-              "ssl_peer_certificate": "보안 연결에 대해 Home Assistant가 요구해야 하는 클라이언트 인증서의 절대 경로입니다.",
+              "ssl_peer_certificate": "클라이언트 인증서에 서명하는 인증 기관의 절대 경로입니다. SSL이 설정된 로컬 연결에서는 Home Assistant가 이 인증서를 필요로 합니다.",
+              "ssl_peer_certificate_remote": "Home Assistant 링크를 통한 원격 액세스에 클라이언트 인증서가 필요합니다. SSL 피어 인증서가 필요합니다.",
               "ssl_profile": "Mozilla 서버 측 TLS 프로필로, 따르는 지침 버전의 이름을 따서 명명되었습니다.",
               "cors_allowed_origins": "교차 출처 요청을 할 수 있는 출처입니다. 스킴을 포함하세요. 예: https://example.com.",
               "use_x_forwarded_for": "리버스 프록시 뒤에서 X-Forwarded-For 헤더를 신뢰합니다. 아래 신뢰할 수 있는 프록시 목록이 필요합니다.",
@@ -8257,10 +8697,10 @@
           },
           "database": {
             "title": "데이터베이스",
-            "description": "데이터베이스를 분석하여 어떤 테이블, 엔티티 및 통계가 가장 많은 공간을 사용하는지 확인하세요.",
+            "description": "데이터베이스에서 어떤 테이블, 엔티티 및 통계가 가장 많은 공간을 차지하는지 확인하세요.",
             "analyzing": "데이터베이스를 분석 중입니다. 데이터베이스가 크면 시간이 다소 걸릴 수 있습니다...",
-            "analyze": "분석",
-            "analyze_again": "다시 분석",
+            "calculate": "계산",
+            "recalculate": "다시 계산",
             "as_of": "{time} 기준",
             "tables": "테이블",
             "other_tables": "기타 테이블",
@@ -8536,7 +8976,11 @@
             "devices": "장치",
             "other_devices": "기타 장치",
             "active_alerts": "활성 알림",
-            "activity": "활동 내역"
+            "activity": "활동 내역",
+            "edit_favorites": "즐겨찾기 편집",
+            "edit_alerts": "활성 알림 편집",
+            "add_favorites": "즐겨찾기 추가",
+            "add_alert_entities": "엔티티 추가"
           },
           "original-states": {
             "empty_state_title": "집에 오신 것을 환영합니다",
@@ -8638,11 +9082,14 @@
               "named_battery_charged": "{name} 충전됨",
               "named_battery_discharged": "{name} 방전됨",
               "named_grid_imported": "{name} 수입됨",
-              "named_grid_exported": "{name} 수출됨"
+              "named_grid_exported": "{name} 수출됨",
+              "heat_total": "열 총합"
             },
             "energy_devices_graph": {
               "energy_usage": "에너지",
               "previous_energy_usage": "이전 에너지",
+              "consumption": "소비량",
+              "previous_consumption": "이전 소비량",
               "total_energy_usage": "합계",
               "change_chart_type": "차트 유형 변경",
               "untracked_consumption": "추적되지 않는 소비량",
@@ -8659,6 +9106,7 @@
             "energy_usage_graph": {
               "total_consumed": "총 {num}kWh",
               "total_usage": "{num}kWh",
+              "total_cost": "순 그리드 비용 {cost}",
               "combined_from_grid": "그리드",
               "consumed_solar": "태양광",
               "consumed_battery": "배터리",
@@ -8670,7 +9118,8 @@
               "total_produced": "총 생산량 {num} kWh"
             },
             "energy_gas_graph": {
-              "total_consumed": "총 {num} {unit}"
+              "total_consumed": "총 {num} {unit}",
+              "total_cost": "총 비용 {cost}"
             },
             "solar_consumed_gauge": {
               "card_indicates_solar_energy_used": "이 카드는 사용자가 생산한 태양광 에너지 중 얼마가 전력망으로 수출되지 않고 가정에서 사용되었는지를 나타냅니다.",
@@ -8706,7 +9155,8 @@
               "solar": "태양광",
               "low_carbon": "저탄소",
               "battery": "배터리",
-              "go_to_energy_dashboard": "에너지 대시보드로 이동"
+              "go_to_energy_dashboard": "에너지 대시보드로 이동",
+              "heat": "열"
             },
             "carbon_consumed_gauge": {
               "card_indicates_energy_used": "이 카드는 가정에서 소비한 전력 중 태양광, 풍력, 원자력 같은 비화석 연료로 생산된 전력의 비율을 나타냅니다. 수치가 높을수록 좋습니다!",
@@ -8790,7 +9240,7 @@
           "exit_edit_mode": "완료",
           "close": "닫기",
           "add": "Home Assistant에 추가",
-          "add_device": "장치 추가",
+          "add_device_or_integration": "기기 또는 통합 추가",
           "create_automation": "자동화 생성",
           "create_area": "영역 생성",
           "create_area_success": "영역이 생성되었습니다",
@@ -8974,6 +9424,8 @@
             "pick_card": "대시보드에 추가",
             "pick_card_title": "{name}에 어떤 카드를 추가하시겠습니까?",
             "toggle_editor": "편집기 전환",
+            "enlarge": "확대",
+            "shrink": "축소",
             "unsaved_changes": "저장되지 않은 변경 사항이 있습니다.",
             "confirm_cancel": "정말 취소하시겠습니까?",
             "show_visual_editor": "시각적 편집기 표시",
@@ -8989,6 +9441,7 @@
             "cut_to_clipboard": "카드가 클립보드에 잘려 넣어졌습니다",
             "paste": "붙여넣기",
             "paste_error": "카드 붙여넣기 중 오류 발생",
+            "preview_error": "카드를 업데이트할 수 없습니다",
             "replaced": "카드가 교체되었습니다",
             "duplicate": "중복",
             "move": "보기로 이동",
@@ -9002,6 +9455,9 @@
             "tab_config": "설정",
             "tab_visibility": "공개 범위",
             "tab_layout": "레이아웃",
+            "tab_essentials": "필수 항목",
+            "tab_appearance": "모양",
+            "tab_extras": "추가 항목",
             "paste_condition": "조건 붙여넣기",
             "layout": {
               "recommended_size": "권장 크기 사용",
@@ -9064,6 +9520,7 @@
             "save": "직접 관리"
           },
           "action-editor": {
+            "about": "{name}에 대해",
             "navigation_path": "탐색 경로",
             "url_path": "URL 경로",
             "start_listening": "수신 대기 시작",
@@ -9077,6 +9534,10 @@
               "assist": "어시스트",
               "url": "URL",
               "none": "없음"
+            },
+            "descriptions": {
+              "hold_action": "길게 누르거나 마우스로 클릭한 채로 유지할 때.",
+              "double_tap_action": "빠르게 두 번 탭하거나 클릭할 때. 단일 탭은 두 번째 탭을 기다리므로 조금 늦게 반응합니다."
             }
           },
           "condition-editor": {
@@ -9225,7 +9686,7 @@
               "median": "중앙값",
               "description": "이 카드는 특정 영역의 엔티티를 자동으로 표시합니다.",
               "display_type": "표시 유형",
-              "image_tap_action": "이미지 탭 동작",
+              "image_tap_action": "이미지 탭 시",
               "display_type_options": {
                 "compact": "컴팩트",
                 "icon": "영역 아이콘",
@@ -9339,6 +9800,7 @@
               "max_devices": "상위 항목당 최대 기기 수",
               "max_devices_description": "이 한도를 초과하는 기기는 가장 작은 것부터 순서대로 \"기타\" 노드로 그룹화됩니다. 한도는 층이나 구역이 아닌 상위 기기별로 적용됩니다. 기본값은 20입니다.",
               "show_values": "값 표시",
+              "show_untracked": "추적되지 않은 소비량 표시",
               "layout": "그래프 방향",
               "layout_directions": {
                 "auto": "자동",
@@ -9425,12 +9887,12 @@
               "collection_key": "에너지 카드 컬렉션 키",
               "collection_key_description": "에너지 카드 컬렉션을 일치하는 날짜 선택기와 연결하기 위한 선택적 키입니다. 이 대시보드의 키가 없는 에너지 카드는 자동으로 서로 연결됩니다.",
               "combine_sources": "소스 결합",
-              "double_tap_action": "두 번 탭 동작",
+              "double_tap_action": "두 번 탭 시",
               "entities": "엔티티",
               "entity": "엔티티",
               "expand_legend": "범례 확장",
               "fit_mode": "맞춤 모드",
-              "hold_action": "길게 누르기 동작",
+              "hold_action": "길게 누르면",
               "hours_to_show": "표시할 시간",
               "days_to_show": "표시할 일수",
               "icon": "아이콘",
@@ -9449,7 +9911,7 @@
               "show_name": "이름 표시",
               "show_state": "상태 표시",
               "show_last_changed": "마지막 변경 시점 표시",
-              "tap_action": "탭 동작",
+              "tap_action": "탭 시",
               "time_format": "시간 형식",
               "interactions": "상호작용",
               "title": "제목",
@@ -9494,10 +9956,8 @@
               },
               "badges": "배지",
               "entity_config": {
-                "name_helper": "상태 콘텐츠에서 선택된 경우 표시",
                 "visibility": "공개 범위",
-                "visibility_explanation": "아래의 모든 조건이 충족되면 엔티티가 표시됩니다. 조건이 설정되지 않은 경우 엔티티는 항상 표시됩니다.",
-                "state_content": "상태 콘텐츠"
+                "visibility_explanation": "아래의 모든 조건이 충족되면 엔티티가 표시됩니다. 조건이 설정되지 않은 경우 엔티티는 항상 표시됩니다."
               },
               "button_config": {
                 "text": "텍스트",
@@ -9678,9 +10138,6 @@
                 "digital": "디지털",
                 "analog": "아날로그"
               },
-              "time_formats": {
-                "auto": "사용자 설정 사용"
-              },
               "time_zones": {
                 "auto": "사용자 설정 사용"
               }
@@ -9708,7 +10165,7 @@
               "display_order": "표시 순서",
               "due_date_period": "마감일",
               "due_date_period_helper": "선택한 기간 내에 마감일이 있는 항목만 필터링합니다.",
-              "item_tap_action": "항목 탭 동작",
+              "item_tap_action": "항목 탭 시",
               "sort_modes": {
                 "none": "기본",
                 "manual": "수동",
@@ -9748,9 +10205,6 @@
             "entity-filter": {
               "name": "엔티티 필터",
               "description": "이 카드를 사용하면 특정 상태일 때만 추적하려는 엔티티 목록을 정의할 수 있습니다."
-            },
-            "entity-row": {
-              "secondary_info": "보조 정보"
             },
             "gauge": {
               "name": "게이지",
@@ -9837,6 +10291,7 @@
                 "solar": "태양광",
                 "battery": "배터리",
                 "gas": "가스",
+                "heat": "열",
                 "water": "물",
                 "home": "가정"
               }
@@ -9955,12 +10410,23 @@
               "description": "이 카드는 엔티티를 빠르게 개괄적으로 보여줍니다. 엔티티를 전환하거나, 자세히 보기 대화 상자를 표시하거나, 사용자 지정 작업을 트리거할 수 있습니다.",
               "color": "색상",
               "color_helper": "비활성 상태(예: 꺼짐 또는 닫힘)는 색상이 적용되지 않습니다.",
-              "icon_tap_action": "아이콘 탭 동작",
-              "icon_hold_action": "아이콘 길게 누르기 동작",
-              "icon_double_tap_action": "아이콘 두 번 탭 동작",
+              "tap_action": "카드 탭 시",
+              "hold_action": "카드 길게 누르면",
+              "double_tap_action": "카드 두 번 탭 시",
+              "icon_tap_action": "아이콘 탭 시",
+              "icon_hold_action": "아이콘 길게 누르면",
+              "icon_double_tap_action": "아이콘 두 번 탭 시",
+              "tap_action_description": "기능 영역이 아닌 카드의 어느 곳이든 탭하거나 클릭할 때 발생합니다. 이는 아이콘에도 적용되지만, 아이콘에 자체 탭 동작이 있는 경우는 제외됩니다.",
+              "hold_action_description": "기능 영역이 아닌 카드의 어느 곳이든 길게 누르거나 마우스로 클릭한 채로 길게 누를 때 발생합니다. 이는 아이콘에도 적용되며, 아이콘이 탭, 길게 누르기 또는 두 번 탭에 아무 반응도 하지 않는 경우에 한합니다.",
+              "double_tap_action_description": "기능 영역이 아닌 카드의 어느 곳이든 빠르게 두 번 탭하거나 클릭할 때 발생합니다. 이는 아이콘에도 적용되며, 아이콘이 탭, 길게 누르기 또는 두 번 탭에 아무 반응도 하지 않는 경우에 한합니다. 그런 다음 단일 탭은 카드가 두 번째 탭을 기다리므로 조금 늦게 반응합니다.",
+              "icon_tap_action_description": "아이콘을 탭하거나 클릭할 때 발생합니다. 기본적으로 이 동작은 조명 및 스위치처럼 켜고 끌 수 있는 엔티티를 전환하고, 버튼을 누르며, 장면을 활성화합니다. 다른 엔티티의 경우 아이콘을 탭하면 카드를 탭했을 때와 같은 동작이 수행됩니다.",
+              "icon_hold_action_description": "아이콘을 길게 누르거나 마우스로 클릭한 채로 길게 누를 때 발생합니다.",
+              "icon_double_tap_action_description": "아이콘을 빠르게 두 번 탭하거나 클릭할 때 발생합니다. 그런 다음 아이콘의 단일 탭은 아이콘이 두 번째 탭을 기다리므로 조금 늦게 반응합니다.",
               "show_entity_picture": "엔티티 사진 표시",
               "hide_state": "상태 숨기기",
               "state_content": "상태 콘텐츠",
+              "primary": "주요 정보",
+              "secondary": "보조 정보",
               "features_position": "기능 위치",
               "features_position_helper_vertical": "콘텐츠 레이아웃이 세로 방향이면 항상 아래쪽에 표시됩니다.",
               "content_layout": "콘텐츠 레이아웃",
@@ -9973,6 +10439,28 @@
               "content_layout_options": {
                 "horizontal": "가로",
                 "vertical": "세로"
+              },
+              "sections": {
+                "icon_color": {
+                  "name": "아이콘 및 색상"
+                },
+                "structure": {
+                  "name": "구조"
+                },
+                "more": {
+                  "name": "추가"
+                }
+              },
+              "data_description": {
+                "show_entity_picture": "엔티티에 이미지가 있으면 아이콘을 대체합니다"
+              },
+              "selector": {
+                "content_layout": {
+                  "options_description": {
+                    "horizontal": "아이콘을 이름 옆에 표시합니다",
+                    "vertical": "아이콘을 이름 위에 표시합니다"
+                  }
+                }
               }
             },
             "vertical-stack": {
@@ -10008,6 +10496,43 @@
                 "medium": "중간",
                 "large": "큼"
               }
+            },
+            "water-devices-detail-graph": {
+              "name": "기기 물 상세 그래프",
+              "description": "이 카드는 시간 경과에 따른 기기별 물 사용량을 보여 줍니다."
+            },
+            "water-devices-graph": {
+              "name": "기기별 물 사용량 그래프",
+              "description": "이 카드는 기기별 물 사용량을 보여 주며, 사용량 기준으로 정렬됩니다."
+            },
+            "gas-devices-graph": {
+              "name": "기기별 가스 사용량 그래프",
+              "description": "이 카드는 기기별 가스 사용량을 보여 주며, 사용량 기준으로 정렬됩니다."
+            },
+            "gas-devices-detail-graph": {
+              "name": "기기별 가스 상세 그래프",
+              "description": "이 카드는 시간 경과에 따른 기기별 가스 사용량을 보여 줍니다."
+            },
+            "heat-devices-graph": {
+              "name": "기기별 열 사용량 그래프",
+              "description": "이 카드는 기기별 열 사용량을 보여 주며, 사용량 기준으로 정렬됩니다."
+            },
+            "heat-devices-detail-graph": {
+              "name": "기기별 열 상세 그래프",
+              "description": "이 카드는 시간 경과에 따른 기기별 열 사용량을 보여 줍니다."
+            },
+            "heat-sankey": {
+              "name": "열 Sankey 그래프",
+              "description": "이 카드는 Sankey 그래프로 가정 내 열 소비 분포를 보여 줍니다."
+            },
+            "timer-list": {
+              "name": "타이머 목록",
+              "description": "이 카드에서 타이머 목록의 타이머를 시작, 일시 중지 및 취소할 수 있습니다.",
+              "hide_create": "타이머 추가 버튼 숨기기"
+            },
+            "energy-heat-graph": {
+              "name": "열 소비량 그래프",
+              "description": "이 카드는 공급원별 열 소비량을 보여 줍니다."
             }
           },
           "elements": {
@@ -10022,12 +10547,20 @@
               "name": "엔티티",
               "description": "엔티티 배지는 엔티티에 대한 빠른 개요를 제공합니다.",
               "show_entity_picture": "엔티티 사진 표시",
-              "state_content": "상태 콘텐츠",
+              "label": "레이블",
+              "content": "내용",
               "displayed_elements": "표시된 요소",
+              "tap_action_description": "배지를 탭하거나 클릭할 때 발생합니다.",
+              "hold_action_description": "배지를 길게 누르거나 마우스로 클릭한 채로 길게 누를 때 발생합니다.",
+              "double_tap_action_description": "배지를 빠르게 두 번 탭하거나 클릭할 때 발생합니다. 그런 다음 배지가 두 번째 탭을 기다리므로 단일 탭은 조금 늦게 반응합니다.",
               "displayed_elements_options": {
                 "icon": "아이콘",
                 "name": "이름",
                 "state": "상태"
+              },
+              "data_description": {
+                "label": "내용 위에 표시되는 작은 텍스트입니다. 내용이 비어 있으면 표시되지 않습니다.",
+                "show_icon": "끄면 배지는 텍스트만 표시합니다"
               }
             },
             "generic": {
@@ -10335,6 +10868,12 @@
               "trend-graph": {
                 "label": "추세 그래프",
                 "detail": "더 자세히 보기"
+              },
+              "time-set": {
+                "label": "시간 설정"
+              },
+              "timer-progress": {
+                "label": "타이머 진행률"
               }
             }
           },
@@ -10480,6 +11019,7 @@
             "copied_to_clipboard": "배지가 클립보드에 복사되었습니다",
             "cut_to_clipboard": "배지가 클립보드에 잘려 넣어졌습니다",
             "paste_error": "배지 붙여넣기 중 오류 발생",
+            "preview_error": "배지를 업데이트할 수 없습니다",
             "replaced": "배지가 교체되었습니다"
           },
           "move_section": {
@@ -10712,7 +11252,17 @@
           "primary_color": "기본 색상",
           "accent_color": "강조 색상",
           "reset": "색상 초기화",
-          "use_default": "기본 테마 사용"
+          "use_default": "기본 테마 사용",
+          "mode_set_by_theme": {
+            "light": "\"{theme}\"는 라이트 모드만 있습니다.",
+            "dark": "\"{theme}\"는 다크 모드만 있습니다.",
+            "none": "\"{theme}\"는 색상이 고정되어 있으며 라이트 모드와 다크 모드 간 전환을 하지 않습니다."
+          },
+          "colors_set_by_theme": {
+            "both": "두 색상 모두 \"{theme}\"에 의해 설정됩니다.",
+            "primary": "기본 색상은 \"{theme}\"에 의해 설정됩니다.",
+            "accent": "강조 색상은 \"{theme}\"에 의해 설정됩니다."
+          }
         },
         "mfa": {
           "header": "다중 인증 모듈",
@@ -10872,8 +11422,12 @@
             "system": "시스템 로캘 사용",
             "DMY": "일-월-년",
             "MDY": "월-일-년",
-            "YMD": "년-월-일"
-          }
+            "YMD": "년-월-일",
+            "custom": "사용자 지정"
+          },
+          "custom_label": "사용자 지정 날짜 형식",
+          "custom_preview": "미리보기: {date}",
+          "custom_invalid": "YYYY 또는 YY, MM 또는 M, DD 또는 D를 각각 한 번씩 사용하세요. 이 값들을 -, /, . 또는 공백으로 구분하세요."
         },
         "first_weekday": {
           "header": "한 주의 첫째 날",
@@ -10933,6 +11487,8 @@
           "location_name_default": "홈",
           "address_label": "주소 검색",
           "search_results": "검색 결과",
+          "selected_location": "선택된 {location}",
+          "location_detected": "IP 주소로 위치를 감지했습니다",
           "button_detect": "감지",
           "finish": "다음"
         },
@@ -10979,7 +11535,7 @@
               "action": "백업 복원",
               "encryption": {
                 "label": "암호화",
-                "description_cloud": "Home Assistant Cloud는 개인정보 보호 중심의 클라우드입니다. 암호화 키는 저장하지 않습니다. 저장한 암호화 키를 입력하거나 다운로드한 비상 키트를 사용하세요."
+                "description_cloud": "Home Assistant Link는 개인정보 보호에 중점을 둡니다. 당사는 사용자의 암호화 키를 저장하지 않습니다. 저장한 암호화 키를 입력하거나 다운로드한 비상 키트를 사용하세요."
               }
             }
           },
@@ -10991,14 +11547,14 @@
             "text": "복원 프로세스를 취소하고 온보딩으로 돌아가시겠습니까?"
           },
           "ha-cloud": {
-            "description": "Home Assistant Cloud 백업에서 복원합니다.",
+            "description": "Home Assistant Link 백업에서 복원합니다.",
             "no_cloud_backup": "백업 없음",
-            "no_cloud_backup_description": "이 Home Assistant Cloud 계정에는 저장된 백업이 없습니다. Cloud 백업 작동 방식에 대한 자세한 내용은 Nabu Casa 웹사이트에서 확인할 수 있습니다.",
-            "sign_out_progress": "Home Assistant 클라우드에서 로그아웃 중...",
-            "sign_out_success": "Home Assistant 클라우드에서 로그아웃됨",
-            "sign_out_error": "Home Assistant 클라우드에서 로그아웃하지 못했습니다",
+            "no_cloud_backup_description": "이 Home Assistant Link 계정에는 저장된 백업이 없습니다. Home Assistant Link 백업의 작동 방식에 대해 자세히 알아보려면 Nabu Casa 웹사이트를 참조하세요.",
+            "sign_out_progress": "Home Assistant Link에서 로그아웃하는 중...",
+            "sign_out_success": "Home Assistant Link에서 로그아웃되었습니다",
+            "sign_out_error": "Home Assistant Link에서 로그아웃하지 못했습니다",
             "learn_more": "자세히 알아보기",
-            "sign_in_description": "Nabu Casa 계정에 로그인하여 Home Assistant Cloud 백업을 복원하세요."
+            "sign_in_description": "Nabu Casa 계정에 로그인하여 Home Assistant Link 백업을 복원하세요."
           },
           "options": {
             "title": "복원 방법?",
@@ -11027,7 +11583,8 @@
           "electricity": "전기",
           "gas": "가스",
           "water": "물",
-          "now": "현재"
+          "now": "현재",
+          "heat": "열"
         },
         "setup": {
           "next": "다음",
@@ -11058,12 +11615,14 @@
           "power_sankey_title": "현재 전력 흐름",
           "water_flow_sankey_title": "현재 물 흐름",
           "gas_flow_sankey_title": "현재 가스 흐름",
+          "heat_sankey_title": "열 흐름",
           "power_sources_graph_title": "전력 프로필",
           "energy_grid_balance_title": "그리드 에너지 균형",
           "energy_grid_neutrality_gauge_title": "그리드 중립성 게이지",
           "energy_solar_consumed_gauge_title": "소비 태양광 게이지",
           "energy_self_sufficiency_gauge_title": "자급률 게이지",
-          "energy_carbon_consumed_gauge_title": "탄소 소비량 게이지"
+          "energy_carbon_consumed_gauge_title": "탄소 소비량 게이지",
+          "energy_heat_graph_title": "열 소비량"
         }
       },
       "history": {
@@ -11083,17 +11642,18 @@
         "error_no_data": "먼저 데이터 소스를 몇 개 선택해야 합니다."
       },
       "marketplace": {
-        "title": "마켓플레이스",
-        "not_loaded": "마켓플레이스를 사용할 수 없습니다. 복구 모드에서는 로드되지 않으며, 시작에 실패한 경우에도 로드되지 않습니다. 자세한 내용은 Home Assistant 로그를 확인하세요.",
-        "load_failed": "마켓플레이스에서 데이터를 로드하지 못했습니다: {error}",
+        "not_loaded": "{marketplace}을(를) 사용할 수 없습니다. 복구 모드에서는 로드되지 않으며 시작에 실패한 경우에도 로드되지 않습니다. 자세한 내용은 Home Assistant 로그를 확인하세요.",
+        "load_failed": "{marketplace}가 데이터을(를) 로드하지 못했습니다: {error}",
         "filters": {
           "status": "상태",
           "type": "유형",
-          "source": "출처"
+          "source": "출처",
+          "integration_category": "카테고리",
+          "connectivity": "연결성"
         },
         "dialog_custom_repositories": {
           "title": "GitHub 링크에서 추가",
-          "intro": "아직 마켓플레이스에 없는 항목을 GitHub 페이지에서 바로 추가할 수 있습니다. 마켓플레이스의 모든 항목과 마찬가지로 이 항목도 커뮤니티에서 제작한 것이며 Home Assistant 프로젝트에서 테스트하거나 검토하지 않았습니다.",
+          "intro": "{marketplace}에 아직 없는 항목을 GitHub의 해당 페이지에서 바로 추가할 수 있습니다. {marketplace}의 모든 항목과 마찬가지로 이 항목도 커뮤니티에서 만들었으며 Home Assistant 프로젝트에서 테스트하거나 검토하지 않았습니다.",
           "link": "GitHub 링크",
           "link_helper": "GitHub 페이지 주소입니다. 예: https://github.com/owner/name",
           "type": "유형",
@@ -11104,8 +11664,8 @@
           "github_needed": "저장소를 추가하려면 GitHub 연결이 필요합니다. 추가를 선택하면 먼저 GitHub에 연결하라는 메시지가 표시됩니다."
         },
         "warning": {
-          "title": "마켓플레이스에서 설치하기 전에",
-          "intro": "마켓플레이스 항목은 커뮤니티 기여자가 만들며 Home Assistant 프로젝트의 검토를 받지 않습니다. 다른 소프트웨어의 플러그인처럼 취급하세요.",
+          "title": "{marketplace}에서 설치하기 전에",
+          "intro": "{marketplace} 항목은 커뮤니티 기여자가 만든 것이며 Home Assistant 프로젝트에서 검토하지 않았습니다. 다른 모든 소프트웨어의 플러그인처럼 취급하세요.",
           "risks_title": "설치하는 모든 항목은 다음을 할 수 있습니다",
           "mindful_title": "따라서 주의하세요",
           "understand": "위험을 이해하고 동의합니다",
@@ -11141,8 +11701,8 @@
         },
         "dashboard": {
           "search": "{number} {number,plural,other{저장소}} 검색",
-          "empty_header": "아직 마켓플레이스에 아무것도 없습니다",
-          "empty_text": "마켓플레이스는 커뮤니티 카탈로그에서 목록을 가져오는데, 아직 해당 카탈로그에 접근할 수 없습니다. 목록은 로드되면 여기에 표시됩니다.",
+          "empty_header": "{marketplace}에 아직 아무것도 없음",
+          "empty_text": "{marketplace}는 커뮤니티 카탈로그에서 목록을 가져오는데, 아직 해당 카탈로그에 접속할 수 없습니다. 목록이 로드되면 여기에 표시됩니다.",
           "no_data": "검색 및 필터와 일치하는 저장소가 없습니다",
           "repository_not_found": "저장소를 찾을 수 없습니다"
         },
@@ -11151,10 +11711,10 @@
           "github": "GitHub 저장소",
           "no_repositories": "아직 링크로 저장소를 추가하지 않았습니다.",
           "remove_title": "{name}를 목록에서 제거하시겠습니까?",
-          "remove_text": "마켓플레이스에 더 이상 표시되지 않습니다. 나중에 다시 추가할 수 있습니다.",
+          "remove_text": "더 이상 {marketplace}에 표시되지 않습니다. 나중에 다시 추가할 수 있습니다.",
           "remove_installed": "먼저 제거하세요",
           "remove_selected_title": "선택한 저장소를 제거하시겠습니까?",
-          "remove_selected_text": "{count,plural,other{선택한 {count}개의 저장소는 더 이상 마켓플레이스에 표시되지 않습니다. 나중에 다시 추가할 수 있습니다.}}",
+          "remove_selected_text": "{count,plural,other{{count}에서 선택한 저장소가 더 이상 {marketplace}에 표시되지 않습니다. 나중에 다시 추가할 수 있습니다.}}",
           "remove_failed_title": "제거 실패",
           "remove_failed": "일부 저장소를 제거하지 못했습니다."
         },
@@ -11162,7 +11722,7 @@
           "connect": "GitHub 연결",
           "add_repository_needs_github": "GitHub에 연결하여 사용자 지정 저장소 {repository}를 추가한 다음 링크를 다시 여세요.",
           "rate_limited_title": "GitHub 한도 도달",
-          "rate_limited": "GitHub는 GitHub 연결 없이는 마켓플레이스가 GitHub에 접근할 수 있는 빈도를 제한합니다. 나중에 다시 시도하거나, 더 높은 한도를 위해 GitHub에 연결하세요."
+          "rate_limited": "GitHub 연결이 없으면 {marketplace}이(가) GitHub에 접속할 수 있는 빈도가 제한됩니다. 나중에 다시 시도하거나, 더 높은 한도를 받으려면 GitHub에 연결하세요."
         },
         "column": {
           "name": "리포지토리 이름",
@@ -11174,6 +11734,8 @@
           "status": "상태",
           "type": "유형",
           "source": "출처",
+          "integration_categories": "카테고리",
+          "connectivity": "연결성",
           "last_updated": "활동 내역",
           "actions": "작업"
         },
@@ -11284,9 +11846,9 @@
           },
           "uninstall": {
             "title": "{name}를 제거하시겠습니까?",
-            "message": "마켓플레이스에서 해당 항목을 위해 설치한 파일이 제거됩니다.",
+            "message": "이 작업은 {marketplace}가 해당 항목을 위해 설치한 파일을 제거합니다.",
             "selected_title": "선택한 저장소를 제거하시겠습니까?",
-            "selected": "{count,plural,other{선택한 {count} 저장소가 제거됩니다. 이 작업을 수행하면 마켓플레이스에서 해당 저장소를 위해 설치한 파일이 삭제됩니다.}}",
+            "selected": "{count,plural,other{{count}에서 선택한 저장소가 제거됩니다. 이 작업은 {marketplace}가 해당 저장소들을 위해 설치한 파일을 제거합니다.}}",
             "selected_in_use": "{count,plural,other{선택한 {count} 저장소}}가 제거됩니다. {in_use,plural,other{그중 #개의 설정}}은(는) 해당 장치 및 엔티티와 함께 삭제됩니다. 이 작업은 취소할 수 없습니다.",
             "check_failed_title": "저장소 확인 불가",
             "check_failed": "일부 선택한 저장소의 설정을 확인할 수 없었습니다.",
@@ -11294,17 +11856,17 @@
             "failed": "일부 저장소를 제거할 수 없었습니다."
           },
           "disabled": {
-            "title": "마켓플레이스가 비활성화되었습니다",
+            "title": "{marketplace}이(가) 비활성화되어 있습니다",
             "reason": {
-              "invalid_token": "GitHub 연결이 더 이상 작동하지 않습니다. GitHub에 다시 연결하려면 마켓플레이스 통합을 재구성하세요.",
-              "rate_limit": "GitHub API 요청 한도에 도달했습니다. 한도가 초기화되면 마켓플레이스가 다시 작동합니다.",
-              "removed": "마켓플레이스 통합이 제거되었습니다.",
-              "unknown": "마켓플레이스를 사용할 수 없습니다. 자세한 내용은 Home Assistant 로그를 확인하세요."
+              "invalid_token": "GitHub 연결이 더 이상 작동하지 않습니다. GitHub에 다시 연결하려면 {marketplace} 통합을 재구성하세요.",
+              "rate_limit": "GitHub API 요청 한도에 도달했습니다. 한도가 초기화되면 {marketplace}가 다시 작동합니다.",
+              "removed": "{marketplace} 통합이 제거되었습니다.",
+              "unknown": "{marketplace}를 사용할 수 없습니다. 자세한 내용은 Home Assistant 로그에서 확인하세요."
             }
           },
           "in_use": {
             "title": "{name}가 사용 중입니다",
-            "message": "{name}는 아직 설정되어 있으며, 그 설정은 마켓플레이스가 설치한 파일을 기반으로 실행됩니다. 해당 파일이 없으면 로드에 실패하고 장치와 엔티티가 남게 됩니다. 먼저 삭제하거나, 마켓플레이스가 삭제한 뒤 {name}를 제거하도록 하세요.",
+            "message": "{name}는 아직 설정되어 있으며, 해당 설정은 {marketplace}가 설치한 파일을 기반으로 실행됩니다. 이 파일들이 없으면 로드에 실패하고 장치와 엔티티가 남게 됩니다. 먼저 삭제하거나, {marketplace}가 대신 삭제하여 {name}를 제거하도록 하세요.",
             "ignored": "무시",
             "view_integration": "통합 보기",
             "delete_and_uninstall": "삭제 후 제거",
@@ -11323,11 +11885,11 @@
           }
         },
         "entry": {
-          "disabled": "마켓플레이스가 비활성화되어 있습니다. 사용하려면 통합 페이지에서 활성화하세요.",
+          "disabled": "{marketplace}이(가) 비활성화되어 있습니다. 사용하려면 통합 페이지에서 활성화하세요.",
           "open_integration": "통합 페이지 열기",
-          "failed": "마켓플레이스를 로드할 수 없습니다. 자세한 내용은 Home Assistant 로그를 확인하세요.",
-          "failed_reason": "마켓플레이스를 로드할 수 없습니다: {reason}",
-          "retrying": "마켓플레이스를 아직 시작할 수 없습니다. 잠시 후 다시 시도합니다"
+          "failed": "{marketplace}을(를) 로드하지 못했습니다. 자세한 내용은 Home Assistant 로그를 확인하세요.",
+          "failed_reason": "{marketplace}을(를) 로드하지 못했습니다: {reason}",
+          "retrying": "{marketplace}이(가) 아직 시작되지 못했으므로 잠시 후 다시 시도합니다"
         },
         "my": {
           "not_supported": "이 리디렉션은 지원되지 않습니다. 지원되는 리디렉션과 도입된 버전은 {link}에서 확인하세요.",
@@ -11335,7 +11897,7 @@
           "error": "알 수 없는 오류가 발생했습니다",
           "repository_not_found": "저장소 {repository}를 찾을 수 없습니다",
           "add_repository_title": "사용자 정의 저장소 추가",
-          "add_repository_description": "사용자 정의 저장소 {repository}를 마켓플레이스에 추가하시겠습니까?"
+          "add_repository_description": "사용자 지정 저장소 {repository}을(를) {marketplace}에 추가할까요?"
         },
         "repository_menu": {
           "dismiss_new": "새 항목 닫기",
@@ -11410,15 +11972,17 @@
       "security": {
         "editor": {
           "title": "보안 및 안전 페이지 편집",
-          "description": "보안 및 안전 표시 기본 설정을 구성하세요.",
           "favorite_entities_description": "엔티티를 페이지 상단에 고정하세요.",
           "active_alert_entities": "활성 경고 엔티티",
           "active_alert_entities_description": "주의가 필요한 모든 엔티티를 표시합니다.",
           "add_alert_entity": "엔티티 추가",
+          "active_alert_entities_home": "여기 있는 엔티티가 활성 상태일 때는 이 페이지와 홈 대시보드에 표시됩니다.",
           "severity": {
             "label": "심각도",
             "alert": "경고",
-            "warning": "경고"
+            "warning": "경고",
+            "alert_description": "빨간색으로 표시되며 홈 대시보드 요약에 별도의 카드로 나타납니다.",
+            "warning_description": "앰버색으로 표시되며 홈 보안 요약의 경고 항목에 포함됩니다."
           },
           "load_failed": "보안 및 안전 페이지 구성을 불러오지 못했습니다.",
           "save_failed": "보안 및 안전 페이지 구성을 저장하지 못했습니다."
@@ -11431,7 +11995,8 @@
         "information": "자세히 보기",
         "delete_confirm_title": "{name}을(를) 제거하시겠습니까?",
         "delete_confirm_text": "이 목록과 모든 항목을 제거하시겠습니까?",
-        "restart_confirm": "이 할 일 목록 제거를 완료하려면 Home Assistant를 재시작하십시오"
+        "restart_confirm": "이 할 일 목록 제거를 완료하려면 Home Assistant를 재시작하십시오",
+        "no_list_can_add_items": "사용자의 할 일 목록 중 어느 것도 항목을 추가할 수 없습니다."
       },
       "page-authorize": {
         "initializing": "초기화 중",
@@ -11590,6 +12155,15 @@
       "media-browser": {
         "error": {
           "player_not_exist": "미디어 플레이어 {name}이(가) 존재하지 않습니다"
+        },
+        "collection": {
+          "create": "컬렉션 만들기",
+          "delete": "컬렉션 삭제",
+          "delete_confirm_title": "컬렉션을 삭제하시겠습니까?",
+          "delete_confirm_text": "{name}가 영구적으로 삭제됩니다. 해당 미디어 파일은 원래 위치에 그대로 남습니다.",
+          "delete_failed": "컬렉션 삭제 실패",
+          "edit": "컬렉션 편집",
+          "open_failed": "컬렉션 설정 열기 실패"
         }
       },
       "map": {
@@ -11611,6 +12185,27 @@
         "no_targets": "모든 활동을 표시합니다. 범위를 좁히려면 대상을 추가하세요.",
         "no_results": "현재 선택 항목에 대한 활동이 없습니다. 대상, 필터 또는 시간 범위를 변경해 보세요.",
         "error_no_data": "선택한 시간 범위 내에서 선택한 대상에 대한 활동이 없습니다."
+      },
+      "climate": {
+        "editor": {
+          "title": "표시할 엔티티 편집",
+          "load_failed": "기후 페이지 구성을 불러오지 못했습니다",
+          "save_failed": "기후 페이지 구성을 저장하지 못했습니다"
+        }
+      },
+      "light": {
+        "editor": {
+          "title": "표시할 엔티티 편집",
+          "load_failed": "조명 페이지 구성을 불러오지 못했습니다",
+          "save_failed": "조명 페이지 구성을 저장하지 못했습니다"
+        }
+      },
+      "maintenance": {
+        "editor": {
+          "title": "표시 엔티티 편집",
+          "load_failed": "유지보수 페이지 구성을 불러오지 못했습니다",
+          "save_failed": "유지보수 페이지 구성을 저장하지 못했습니다"
+        }
       }
     },
     "dialogs": {
@@ -11693,6 +12288,34 @@
       "more_info_control": {
         "settings": "설정",
         "edit": "엔티티 편집",
+        "unavailable": {
+          "not_found_title": "엔티티를 찾을 수 없음",
+          "not_found": "Home Assistant가 이 엔티티를 알지 못합니다. 삭제되었거나 엔티티 ID가 변경되었을 수 있습니다.",
+          "not_provided_title": "엔티티 사용 불가",
+          "not_provided": "{integration} 통합 기능이 현재 이 엔티티를 제공하지 않습니다. 방금 활성화했다면 통합 기능이 다시 로드된 후 표시됩니다.",
+          "disabled_title": "엔티티 비활성화됨",
+          "enable_entity": "엔티티 활성화",
+          "open_device": "장치 열기",
+          "open_integration": "통합 기능 열기",
+          "disabled_by": {
+            "user": "Home Assistant는 비활성화된 동안 이 엔티티를 추적하거나 제어하지 않습니다. 다시 사용하려면 활성화하세요.",
+            "integration": "{integration} 통합 기능이 기본적으로 이 엔티티를 비활성화합니다. 사용하려면 활성화하세요.",
+            "config_entry": "이 엔티티의 {integration} 통합 기능 항목이 비활성화되어 있습니다. 이 엔티티를 다시 사용하려면 항목을 활성화하세요.",
+            "device": "이 엔티티의 장치가 비활성화되어 있습니다. 이 엔티티를 다시 사용하려면 장치를 활성화하세요."
+          },
+          "integration_state": {
+            "setup_retry": "{integration} 통합 기능이 지금은 연결할 수 없으며 계속 시도 중입니다.",
+            "setup_error": "{integration} 통합 기능을 설정할 수 없습니다.",
+            "setup_in_progress": "{integration} 통합 기능이 아직 시작 중입니다.",
+            "not_loaded": "{integration} 통합 기능이 로드되지 않았습니다.",
+            "no_longer_provided": "{integration} 통합 기능이 이 엔티티를 제공하지 않습니다. 방금 활성화했다면 통합 기능이 다시 로드된 후 표시됩니다. 더 이상 사용하지 않는다면 설정에서 삭제할 수 있습니다."
+          },
+          "details": {
+            "reason": "이유",
+            "unavailable_since": "사용 불가 시작 시점",
+            "last_known_state": "마지막으로 알려진 상태"
+          }
+        },
         "details": "세부 정보",
         "entity": "엔티티",
         "state": "상태",
@@ -11700,6 +12323,7 @@
         "floor": "층",
         "entity_id": "ID",
         "copy_value": "{label} 복사: {value}",
+        "copy_label": "{label} 복사",
         "labels": "레이블",
         "toggle_yaml_mode": "YAML 모드 전환",
         "back_to_info": "정보으로 돌아가기",
@@ -11758,6 +12382,7 @@
             "restore_backup": "Home Assistant가 백업을 복원 중이므로 복원이 완료될 때까지 업데이트가 일시 중단됩니다. 완료되면 업데이트할 수 있습니다. {backups_link}",
             "backups_link": "백업 보기"
           },
+          "open_marketplace": "{marketplace}에서 열기",
           "create_backup": {
             "automatic": "업데이트 전 자동 백업",
             "automatic_description_last": "마지막 자동 백업 {relative_time}.",
@@ -11883,9 +12508,6 @@
         },
         "remote": {
           "activity": "현재 활동"
-        },
-        "restored": {
-          "no_longer_provided": "이 엔티티는 더 이상 {integration} 통합에서 제공되지 않습니다. 이 엔티티를 더 이상 사용하지 않는다면 설정에서 삭제하세요."
         },
         "person": {
           "create_zone": "현재 위치에서 구역 생성"
@@ -12095,7 +12717,7 @@
       },
       "recreate_entity_ids": {
         "confirm_rename_title": "엔티티 ID를 다시 생성하시겠습니까?",
-        "confirm_rename_warning": "이 작업은 현재 이러한 엔티티를 사용 중인 모든 구성(자동화, 스크립트, 장면, 대시보드 등)을 변경하지 않습니다! 새 엔티티 ID를 사용하려면 직접 수동으로 편집해야 합니다!",
+        "confirm_rename_warning": "이 작업은 현재 이러한 엔티티를 사용 중인 자동화, 스크립트, 장면, 대시보드 등의 구성을 업데이트하지 않습니다! 새 엔티티 ID를 사용하려면 직접 수동으로 편집해야 합니다!",
         "will_rename": "{count} {count,plural,other{엔티티 ID}}가 이름이 바뀝니다",
         "new": "신규",
         "old": "기존",
@@ -12178,7 +12800,7 @@
           "confirm_title": "Home Assistant를 안전 모드로 재시작하시겠습니까?",
           "confirm_description": "사용자 정의 통합 기능과 커뮤니티 프론트엔드 모듈을 로드하지 않고 Home Assistant를 재시작합니다.",
           "confirm_action": "재시작",
-          "confirm_action_backup": "기다린 후 재시작",
+          "confirm_action_backup": "기다렸다가 재시작",
           "failed": "Home Assistant 재시작 실패"
         }
       },
@@ -12549,6 +13171,26 @@
         "release_items": "다음에 대한 베타 릴리스가 포함됩니다:",
         "view_documentation": "문서 보기",
         "join": "참여"
+      },
+      "camera_stream_info": {
+        "title": "스트림 연결",
+        "intro": "Home Assistant는 가장 안정적으로 작동하는 연결로 시작하며, 준비되는 즉시 더 빠른 연결으로 전환합니다.",
+        "still_images_only": "이 카메라에는 비디오 스트림이 없으므로 정지 이미지 시리즈가 표시됩니다.",
+        "fallback_in_use": "이 카메라의 비디오 스트림을 시작할 수 없어 대신 정지 이미지가 표시됩니다.",
+        "unavailable": "카메라를 사용할 수 없어 스트림을 시작할 수 없습니다. 카메라가 다시 연결되면 다시 연결됩니다.",
+        "in_use": "사용 중",
+        "connecting": "연결 중",
+        "not_supported_count": "이 카메라에서는 지원되지 않음 ({count})",
+        "enhanced_by_cloud": "Home Assistant 링크로 향상됨",
+        "disconnected": {
+          "home_assistant": "Home Assistant와의 연결이 끊겨 스트림이 중지되었습니다. Home Assistant에 접근할 수 있게 되면 다시 시작됩니다.",
+          "stream_failed": "WebRTC 연결에 실패했고 이 카메라에는 대체할 다른 스트림이 없습니다. 플레이어에 오류 내용이 표시됩니다."
+        },
+        "description": {
+          "web_rtc": "지연 시간이 가장 낮은 실시간 비디오로, 보통 1초 미만입니다. 비디오는 카메라에서 기기로 가장 직접적인 경로를 거쳐 전송되며, 집 밖에 있을 때는 추가 네트워크 설정이 필요할 수 있습니다. 카메라와 통신하는 데 필요합니다.",
+          "hls": "비디오는 Home Assistant를 통해 짧은 조각 단위로 전송됩니다. 거의 모든 네트워크와 기기에서 작동하지만 몇 초 정도 지연됩니다. WebRTC 연결 중이거나 WebRTC를 사용할 수 없을 때 사용됩니다.",
+          "mjpeg": "정지 이미지 시리즈로, 카메라에 비디오 스트림이 없거나 다른 연결이 실패한 경우 사용됩니다. 소리는 없습니다."
+        }
       }
     },
     "weekdays": {
@@ -12579,7 +13221,6 @@
       "started_with_issues": "Home Assistant가 시작되었습니다. {count,plural,other{# 통합}} 주의가 필요합니다.",
       "details": "세부 정보",
       "triggered": "{name}가 트리거되었습니다",
-      "dismiss": "닫기",
       "no_matching_link_found": "{path}에 맞는 My 링크를 찾을 수 없습니다",
       "new_version_available": "프론트엔드의 새 버전을 사용할 수 있습니다. 이 페이지는 {seconds,plural,other{# 초}} 후에 업데이트됩니다.",
       "new_version_available_reload": "프론트엔드의 새 버전을 사용할 수 있습니다. 작업을 마치면 적용됩니다.",
@@ -12658,6 +13299,7 @@
         "configuration_error": "구성 오류",
         "configuration_warning": "구성 경고",
         "configuration_error_reason": "구성이 유효하지 않습니다. 자세한 내용은 로그를 확인하세요.",
+        "entity_required": "엔티티를 지정하세요",
         "no_type_provided": "유형이 제공되지 않았습니다.",
         "editor_not_supported": "이 구성에는 시각적 편집기가 지원되지 않습니다.",
         "key_missing": "필수 키 '‘{key}’'가 누락되었습니다.",
@@ -12669,7 +13311,7 @@
       },
       "supervisor": {
         "title": "Supervisor 패널을 불러올 수 없습니다!",
-        "wait": "방금 시작했다면 Supervisor가 충분히 시작될 시간을 준 상태인지 확인하세요.",
+        "wait": "호스트를 방금 재부팅했다면 Supervisor가 시작될 충분한 시간을 준 상태인지 확인하세요.",
         "ask": "도움을 요청하세요.",
         "reboot": "호스트를 재부팅해 보세요.",
         "observer": "옵저버를 확인하세요.",
@@ -12677,6 +13319,7 @@
       }
     },
     "sidebar": {
+      "title": "측면 표시줄",
       "external_app_configuration": "앱 설정",
       "sidebar_toggle": "사이드바 전환",
       "edit_sidebar": "사이드바 편집",

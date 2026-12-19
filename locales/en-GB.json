@@ -17,7 +17,6 @@
     "climate": "Climate",
     "home": "Overview",
     "maintenance": "Maintenance",
-    "marketplace": "Marketplace",
     "notfound": "Page not found"
   },
   "state": {
@@ -281,7 +280,8 @@
         "media_players": "Media players",
         "select_all": "Select all",
         "idle": "Idle",
-        "track_position": "Track position"
+        "track_position": "Track position",
+        "volume": "Volume"
       },
       "persistent_notification": {
         "dismiss": "Dismiss"
@@ -389,6 +389,11 @@
       "tile": {
         "icon_activate": "Activate {name}",
         "icon_press": "Press {name}"
+      },
+      "time": {
+        "hour": "Hour",
+        "minute": "Minute",
+        "period": "AM or PM"
       }
     },
     "card_features": {
@@ -451,6 +456,8 @@
       "and": "and",
       "continue": "Continue",
       "previous": "Previous",
+      "move_up": "Move up",
+      "move_down": "Move down",
       "loading": "Loading",
       "refresh": "Refresh",
       "cancel": "Cancel",
@@ -467,6 +474,8 @@
       "update": "Update",
       "hide": "Hide",
       "close": "Close",
+      "expand": "Expand",
+      "collapse": "Collapse",
       "dismiss_alert": "Dismiss alert",
       "clear": "Clear",
       "leave": "Leave",
@@ -496,6 +505,7 @@
       "overflow_menu": "Overflow menu",
       "overflow_menu_for": "Actions for {name}",
       "help": "Help",
+      "more_info": "More info",
       "successfully_saved": "Successfully saved",
       "successfully_deleted": "Successfully deleted",
       "successfully_replaced": "Successfully replaced",
@@ -515,7 +525,8 @@
       "markdown": "Markdown",
       "none": "None",
       "first": "First",
-      "last": "Last"
+      "last": "Last",
+      "subpage_tabs": "Pages"
     },
     "components": {
       "safe_area_tool": {
@@ -542,6 +553,7 @@
       "selectors": {
         "serial_port": {
           "enter_manually": "Enter manually",
+          "choose_from_list": "Choose from list",
           "device_in_area": "{device}, {area}",
           "used_by": "Used by {integrations}",
           "type": {
@@ -558,6 +570,7 @@
           "pick_media_player": "Select media player",
           "browse_not_supported": "Media player does not support browsing media.",
           "pick_media": "Pick media",
+          "reorder": "Reorder {name}",
           "browse_media": "Browse media",
           "manual": "Manually enter media ID",
           "media_content_id": "Media content ID",
@@ -719,6 +732,12 @@
               }
             }
           }
+        },
+        "location": {
+          "search_disclosure": "Searches are sent directly to {openstreetmap}, which may receive your IP address. See its {osm_privacy_policy}.",
+          "osm_privacy_policy": "privacy policy",
+          "search_error": "Unable to search for this location. Try again.",
+          "search_results_label": "Search results"
         }
       },
       "logbook": {
@@ -754,7 +773,8 @@
           "spoke": "Spoke",
           "responded": "Responded",
           "ran": "Ran",
-          "command_sent": "Command sent"
+          "command_sent": "Command sent",
+          "command_received": "Command received"
         },
         "cause_filter": {
           "caption": "Triggered by",
@@ -800,12 +820,7 @@
             "area_missing": "No area assigned",
             "floor_missing": "No floor assigned",
             "device_missing": "No related device"
-          },
-          "mode_composed": "Composed",
-          "mode_custom": "Custom",
-          "search": "Search name",
-          "custom_name": "Custom name",
-          "no_more_parts": "Nothing left to add"
+          }
         },
         "entity-attribute-picker": {
           "attribute": "Attribute",
@@ -823,6 +838,38 @@
           "toggle": "Toggle {name}",
           "turn_on": "Turn {name} on",
           "turn_off": "Turn {name} off"
+        },
+        "entity-content-picker": {
+          "groups": {
+            "name": "Names",
+            "state": "State",
+            "attribute": "Attributes",
+            "other": "Other"
+          },
+          "text": "Text",
+          "text_secondary": "Type your own",
+          "text_placeholder": "Your text",
+          "add_text": "Add text",
+          "search": "Search",
+          "nothing_left": "Nothing left to add",
+          "restore": "Restore default",
+          "parts": {
+            "name": {
+              "entity": "Entity name",
+              "device": "Device name",
+              "parent_device": "Parent device name",
+              "area": "Area name",
+              "floor": "Floor name"
+            },
+            "entity_id": "Entity ID",
+            "state": {
+              "state": "State",
+              "last_changed": "Last changed",
+              "last_updated": "Last updated",
+              "remaining_time": "Remaining time",
+              "install_status": "Install status"
+            }
+          }
         }
       },
       "target-picker": {
@@ -883,15 +930,21 @@
       },
       "filter-entity-types": {
         "caption": "Type",
-        "no_device_class": "No type",
-        "expand": "Expand",
-        "collapse": "Collapse"
+        "no_device_class": "No type"
       },
       "subpage-data-table": {
         "filters": "Filters",
         "show_results": "Show {number} results",
         "clear_filter": "Clear filter",
         "close_filter": "Close filters",
+        "no_label": "No label",
+        "no_device": "No device",
+        "no_category": "No category",
+        "no_device_class": "No device class",
+        "no_voice_assistant": "No voice assistant",
+        "no_blueprint": "No blueprint",
+        "match_pattern": "Match {pattern}",
+        "pattern_helper": "Pick from the list, or match any text. * matches anything.",
         "exit_selection_mode": "Exit selection mode",
         "enter_selection_mode": "Enter selection mode",
         "sort_by": "Sort by {sortColumn}",
@@ -1239,8 +1292,6 @@
         "hidden": "{number} hidden",
         "clear": "Clear",
         "ungrouped": "Ungrouped",
-        "collapse": "Collapse",
-        "expand": "Expand",
         "load_error": "Failed to load data",
         "settings": {
           "header": "Customise",
@@ -1248,7 +1299,9 @@
           "show": "Show column {title}",
           "done": "Done",
           "restore": "Restore defaults"
-        }
+        },
+        "select_row": "Select {name}",
+        "select_row_generic": "Select row"
       },
       "web-rtc-player": {
         "not_supported": "WebRTC is not supported in this browser.",
@@ -1284,6 +1337,7 @@
         "play-media": "Play media",
         "pick-media": "Pick media",
         "filter_media_type": "Filter by media type",
+        "this_device": "This device",
         "file_management": {
           "title": "Media management",
           "manage": "Manage",
@@ -1303,7 +1357,6 @@
         "not_shown": "{count} {count, plural,\n  one {item}\n  other {items}\n} incompatible with the currently selected player {count, plural,\n  one {is}\n  other {are}\n} hidden",
         "choose_player": "Choose player",
         "media-player-browser": "Media",
-        "web-browser": "Web browser",
         "media_player": "Media player",
         "audio_not_supported": "Your browser does not support the audio element.",
         "video_not_supported": "Your browser does not support the video element.",
@@ -1359,8 +1412,10 @@
           "edit": "Edit item",
           "save": "Save item",
           "due": "Due date",
+          "completed": "Completed",
           "completed_time": "Completed { datetime }",
           "not_all_required_fields": "Not all required fields are filled in",
+          "list_rejected": "{requested} doesn't exist or can't add items, so {selected} was selected instead.",
           "confirm_delete": {
             "delete": "Delete item",
             "prompt": "Do you want to delete this item?"
@@ -1380,6 +1435,7 @@
           "save": "Save event",
           "all_day": "All day",
           "start": "Start",
+          "calendar_rejected": "{requested} doesn't exist or can't create events, so {selected} was selected instead.",
           "repeat": {
             "freq": {
               "none": "No repeat",
@@ -1468,7 +1524,8 @@
             "last": "last",
             "time": "time",
             "times": "times"
-          }
+          },
+          "untitled": "Untitled event"
         }
       },
       "attributes": {
@@ -1519,6 +1576,7 @@
         "syntax_error": "YAML syntax error",
         "error": "Error in parsing YAML: {reason}",
         "error_location": "line: {line}, column: {column}",
+        "error_not_mapping": "The YAML must be a mapping of keys and values",
         "enter_fullscreen": "Enter fullscreen",
         "exit_fullscreen": "Exit fullscreen",
         "find_and_replace": "Find and replace",
@@ -1674,6 +1732,46 @@
       "number-buttons": {
         "increment": "Increment",
         "decrement": "Decrement"
+      },
+      "markdown": {
+        "footnotes": "Footnotes",
+        "footnote_back_reference": "Back to reference {reference}",
+        "diagram_error": "Couldn't draw this diagram"
+      },
+      "clock-time-format-picker": {
+        "auto": "Use user settings"
+      },
+      "camera-player": {
+        "play": "Play",
+        "mute": "Mute",
+        "unmute": "Unmute",
+        "picture_in_picture": "Picture in picture",
+        "exit_picture_in_picture": "Exit picture in picture",
+        "fullscreen": "Full screen",
+        "exit_fullscreen": "Exit full screen",
+        "reset_zoom": "Reset zoom",
+        "zoom_hint": "Use {modifier} + scroll to zoom",
+        "connecting": "Connecting",
+        "live": "Live",
+        "disconnected": "Disconnected",
+        "show_details": "Show connection details"
+      },
+      "timer-list": {
+        "name": "Name",
+        "start": "Start",
+        "add_timer": "Add timer",
+        "pause": "Pause",
+        "resume": "Resume",
+        "cancel": "Cancel",
+        "add_minute": "Add 1 minute",
+        "add_minute_short": "+1:00",
+        "remove": "Remove",
+        "paused_name": "{name} (paused)",
+        "finished_name": "{name} (finished)",
+        "no_timers": "No active timers"
+      },
+      "list-item-option": {
+        "partly_selected": "Partly selected"
       }
     },
     "dialogs": {
@@ -1899,6 +1997,34 @@
       "more_info_control": {
         "settings": "Settings",
         "edit": "Edit entity",
+        "unavailable": {
+          "not_found_title": "Entity not found",
+          "not_found": "Home Assistant doesn't know this entity. It might have been deleted, or its entity ID might have changed.",
+          "not_provided_title": "Entity isn't available",
+          "not_provided": "The {integration} integration isn't providing this entity right now. If you just enabled it, it shows up once the integration has reloaded.",
+          "disabled_title": "Entity is disabled",
+          "enable_entity": "Enable entity",
+          "open_device": "Open device",
+          "open_integration": "Open integration",
+          "disabled_by": {
+            "user": "Home Assistant doesn't track or control this entity while it's disabled. Enable it to use it again.",
+            "integration": "The {integration} integration disables this entity by default. Enable it to use it.",
+            "config_entry": "The {integration} integration entry of this entity is disabled. Enable the entry to use this entity again.",
+            "device": "The device of this entity is disabled. Enable the device to use this entity again."
+          },
+          "integration_state": {
+            "setup_retry": "The {integration} integration can't connect right now and keeps trying.",
+            "setup_error": "The {integration} integration couldn't be set up.",
+            "setup_in_progress": "The {integration} integration is still starting.",
+            "not_loaded": "The {integration} integration isn't loaded.",
+            "no_longer_provided": "The {integration} integration isn't providing this entity. If you just enabled it, it shows up once the integration has reloaded. If you don't use it anymore, you can delete it in the settings."
+          },
+          "details": {
+            "reason": "Reason",
+            "unavailable_since": "Unavailable since",
+            "last_known_state": "Last known state"
+          }
+        },
         "details": "Details",
         "entity": "Entity",
         "state": "State",
@@ -1906,6 +2032,7 @@
         "floor": "Floor",
         "entity_id": "ID",
         "copy_value": "Copy {label}: {value}",
+        "copy_label": "Copy {label}",
         "labels": "Labels",
         "toggle_yaml_mode": "Toggle YAML mode",
         "back_to_info": "Back to info",
@@ -1968,6 +2095,7 @@
             "restore_backup": "Home Assistant is restoring a backup, so updates are paused until it finishes. You can update once it is done. {backups_link}",
             "backups_link": "View backups"
           },
+          "open_marketplace": "Open in {marketplace}",
           "create_backup": {
             "automatic": "Automatic backup before update",
             "automatic_description_last": "Last automatic backup {relative_time}.",
@@ -1984,9 +2112,6 @@
         },
         "remote": {
           "activity": "Current activity"
-        },
-        "restored": {
-          "no_longer_provided": "This entity is no longer being provided by the {integration} integration. If the entity is no longer in use, delete it in settings."
         },
         "vacuum": {
           "status": "Status",
@@ -2301,7 +2426,7 @@
       },
       "recreate_entity_ids": {
         "confirm_rename_title": "Are you sure you want to recreate your entity IDs?",
-        "confirm_rename_warning": "This will not change any configuration (like automations, scripts, scenes, dashboards) that is currently using these entities! You will have to manually edit them yourself to use the new entity IDs!",
+        "confirm_rename_warning": "This will not update any configuration (like automations, scripts, scenes, dashboards) that is currently using these entities! You will have to manually edit them yourself to use the new entity IDs!",
         "will_rename": "{count} {count, plural,\n  one {entity ID}\n  other {entity IDs}\n} will be renamed",
         "new": "New",
         "old": "Old",
@@ -2398,7 +2523,7 @@
           "confirm_title": "Restart Home Assistant in safe mode?",
           "confirm_description": "This will restart Home Assistant without loading any custom integrations and community frontend modules.",
           "confirm_action": "Restart",
-          "confirm_action_backup": "Wait and Restart",
+          "confirm_action_backup": "Wait and restart",
           "failed": "Failed to restart Home Assistant"
         }
       },
@@ -2612,6 +2737,26 @@
           "show_shortcuts": "show keyboard shortcuts",
           "toggle_yaml": "switch between visual and YAML editor"
         }
+      },
+      "camera_stream_info": {
+        "title": "Stream connection",
+        "intro": "Home Assistant starts with the connection that works most reliably and switches to a faster one as soon as it is ready.",
+        "still_images_only": "This camera has no video stream, so it shows a series of still images.",
+        "fallback_in_use": "The video streams of this camera could not be started, so still images are shown instead.",
+        "unavailable": "The camera is unavailable, so no stream can start. It connects again as soon as the camera is back.",
+        "in_use": "In use",
+        "connecting": "Connecting",
+        "not_supported_count": "Not supported by this camera ({count})",
+        "enhanced_by_cloud": "Enhanced by Home Assistant Link",
+        "disconnected": {
+          "home_assistant": "The connection to Home Assistant was lost, so the stream stopped. It starts again as soon as Home Assistant is reachable.",
+          "stream_failed": "WebRTC could not connect, and this camera has no other stream to fall back to. The player shows what went wrong."
+        },
+        "description": {
+          "web_rtc": "Real-time video with the lowest delay, usually below a second. The video takes the most direct way from the camera to your device, which can need extra network setup when you are away from home. Needed to talk to the camera.",
+          "hls": "The video is sent in short pieces through Home Assistant. It works on almost every network and device, but is a few seconds behind. Used while WebRTC connects, or when WebRTC is not available.",
+          "mjpeg": "A series of still images, used when the camera has no video stream or the other connections failed. It has no sound."
+        }
       }
     },
     "weekdays": {
@@ -2631,6 +2776,7 @@
         "configuration_error": "Configuration error",
         "configuration_warning": "Configuration warning",
         "configuration_error_reason": "The configuration is not valid. Check the logs for more information.",
+        "entity_required": "Specify an entity",
         "no_type_provided": "No type provided.",
         "editor_not_supported": "Visual editor is not supported for this configuration",
         "key_missing": "Required key ''{key}'' is missing.",
@@ -2642,7 +2788,7 @@
       },
       "supervisor": {
         "title": "Could not load the Supervisor panel!",
-        "wait": "If you just started, make sure you have given the Supervisor enough time to start.",
+        "wait": "If you just rebooted the host, make sure you have given the Supervisor enough time to start.",
         "ask": "Ask for help.",
         "reboot": "Try a reboot of the host.",
         "observer": "Check the observer.",
@@ -2668,7 +2814,6 @@
       "started_with_issues": "Home Assistant has started. {count, plural,\n  one {# integration needs}\n  other {# integrations need}\n} attention.",
       "details": "Details",
       "triggered": "Triggered {name}",
-      "dismiss": "Dismiss",
       "no_matching_link_found": "No matching My link found for {path}",
       "new_version_available": "A new version of the frontend is available. This page will update in {seconds, plural, one {# second} other {# seconds}}.",
       "new_version_available_reload": "A new version of the frontend is available. It will be applied once you have finished what you are working on.",
@@ -2681,6 +2826,7 @@
       }
     },
     "sidebar": {
+      "title": "Sidebar",
       "external_app_configuration": "App settings",
       "sidebar_toggle": "Sidebar toggle",
       "edit_sidebar": "Edit sidebar",
@@ -2750,27 +2896,28 @@
       "security": {
         "editor": {
           "title": "Edit security and safety page",
-          "description": "Configure your security and safety display preferences.",
           "favorite_entities_description": "Pin entities to the top of the page.",
           "active_alert_entities": "Active alert entities",
           "active_alert_entities_description": "Display any entities that require attention.",
           "add_alert_entity": "Add entity",
+          "active_alert_entities_home": "While an entity here is active, it shows on this page and on the Home dashboard.",
           "load_failed": "Failed to load security and safety page configuration",
           "save_failed": "Failed to save security and safety page configuration",
           "severity": {
             "label": "Severity",
             "alert": "Alert",
-            "warning": "Warning"
+            "warning": "Warning",
+            "alert_description": "Shows in red, and gets its own card in the Home dashboard summaries.",
+            "warning_description": "Shows in amber, and counts toward the warnings in the Home security summary."
           }
         }
       },
       "marketplace": {
-        "title": "Marketplace",
-        "not_loaded": "The Marketplace is not available. It does not load in recovery mode or when it failed to start, check the Home Assistant logs for more information.",
-        "load_failed": "The Marketplace could not load its data: {error}",
+        "not_loaded": "The {marketplace} is not available. It does not load in recovery mode or when it failed to start, check the Home Assistant logs for more information.",
+        "load_failed": "The {marketplace} could not load its data: {error}",
         "warning": {
-          "title": "Before you install from the Marketplace",
-          "intro": "Marketplace items are made by community contributors and are not reviewed by the Home Assistant project. Treat them like plugins for any other software.",
+          "title": "Before you install from the {marketplace}",
+          "intro": "{marketplace} items are made by community contributors and are not reviewed by the Home Assistant project. Treat them like plugins for any other software.",
           "risks_title": "Anything you install can",
           "mindful_title": "So be mindful",
           "understand": "I understand the risks and agree",
@@ -2806,27 +2953,27 @@
         },
         "dashboard": {
           "search": "Search {number} {number, plural,\n  one {repository}\n  other {repositories}\n}",
-          "empty_header": "Nothing in the Marketplace yet",
-          "empty_text": "The Marketplace gets its list from the community catalog, which could not be reached yet. The list shows up here once it loads.",
+          "empty_header": "Nothing in the {marketplace} yet",
+          "empty_text": "The {marketplace} gets its list from the community catalog, which could not be reached yet. The list shows up here once it loads.",
           "no_data": "No repositories matching search and filters",
           "repository_not_found": "Repository not found"
         },
         "entry": {
-          "disabled": "The Marketplace is disabled. Enable it on the integration page to use it.",
+          "disabled": "The {marketplace} is disabled. Enable it on the integration page to use it.",
           "open_integration": "Open integration page",
-          "failed": "The Marketplace could not be loaded, check the Home Assistant logs for more information.",
-          "failed_reason": "The Marketplace could not be loaded: {reason}",
-          "retrying": "The Marketplace could not start yet, retrying in a moment"
+          "failed": "The {marketplace} could not be loaded, check the Home Assistant logs for more information.",
+          "failed_reason": "The {marketplace} could not be loaded: {reason}",
+          "retrying": "The {marketplace} could not start yet, retrying in a moment"
         },
         "custom_repositories": {
           "title": "Custom repositories",
           "github": "GitHub repository",
           "no_repositories": "You have not added any repositories from a link yet.",
           "remove_title": "Remove {name} from the list?",
-          "remove_text": "It no longer shows in the Marketplace. You can add it again later.",
+          "remove_text": "It no longer shows in the {marketplace}. You can add it again later.",
           "remove_installed": "Uninstall it first",
           "remove_selected_title": "Remove selected repositories?",
-          "remove_selected_text": "{count, plural,\n  one {The selected repository no longer shows in the Marketplace. You can add it again later.}\n  other {The {count} selected repositories no longer show in the Marketplace. You can add them again later.}\n}",
+          "remove_selected_text": "{count, plural,\n  one {The selected repository no longer shows in the {marketplace}. You can add it again later.}\n  other {The {count} selected repositories no longer show in the {marketplace}. You can add them again later.}\n}",
           "remove_failed_title": "Remove failed",
           "remove_failed": "Some repositories could not be removed."
         },
@@ -2834,7 +2981,7 @@
           "connect": "Connect GitHub",
           "add_repository_needs_github": "Connect GitHub to add the custom repository {repository}, then open the link again.",
           "rate_limited_title": "GitHub limit reached",
-          "rate_limited": "GitHub limits how often the Marketplace can reach it without a GitHub connection. Try again later, or connect GitHub for a higher limit."
+          "rate_limited": "GitHub limits how often the {marketplace} can reach it without a GitHub connection. Try again later, or connect GitHub for a higher limit."
         },
         "column": {
           "name": "Repository name",
@@ -2846,6 +2993,8 @@
           "status": "Status",
           "type": "Type",
           "source": "Source",
+          "integration_categories": "Categories",
+          "connectivity": "Connectivity",
           "last_updated": "Activity",
           "actions": "Actions"
         },
@@ -2855,16 +3004,18 @@
           "error": "An unknown error occurred",
           "repository_not_found": "Repository {repository} not found",
           "add_repository_title": "Add custom repository",
-          "add_repository_description": "Add the custom repository {repository} to the Marketplace?"
+          "add_repository_description": "Add the custom repository {repository} to the {marketplace}?"
         },
         "filters": {
           "status": "Status",
           "type": "Type",
-          "source": "Source"
+          "source": "Source",
+          "integration_category": "Category",
+          "connectivity": "Connectivity"
         },
         "dialog_custom_repositories": {
           "title": "Add from a GitHub link",
-          "intro": "Add something that is not in the Marketplace yet, straight from its page on GitHub. Like everything in the Marketplace, it is made by the community and not tested or reviewed by the Home Assistant project.",
+          "intro": "Add something that is not in the {marketplace} yet, straight from its page on GitHub. Like everything in the {marketplace}, it is made by the community and not tested or reviewed by the Home Assistant project.",
           "link": "GitHub link",
           "link_helper": "The address of its page on GitHub, like https://github.com/owner/name",
           "type": "Type",
@@ -2994,9 +3145,9 @@
           },
           "uninstall": {
             "title": "Uninstall {name}?",
-            "message": "This removes the files the Marketplace installed for it.",
+            "message": "This removes the files the {marketplace} installed for it.",
             "selected_title": "Uninstall selected repositories?",
-            "selected": "{count, plural,\n  one {The selected repository will be uninstalled. This removes the files the Marketplace installed for it.}\n  other {The {count} selected repositories will be uninstalled. This removes the files the Marketplace installed for them.}\n}",
+            "selected": "{count, plural,\n  one {The selected repository will be uninstalled. This removes the files the {marketplace} installed for it.}\n  other {The {count} selected repositories will be uninstalled. This removes the files the {marketplace} installed for them.}\n}",
             "selected_in_use": "{count, plural, one {The selected repository} other {The {count} selected repositories}} will be uninstalled. {in_use, plural, one {The setup of one of them} other {The setups of # of them}} will be deleted with their devices and entities. This cannot be undone.",
             "check_failed_title": "Unable to check repositories",
             "check_failed": "The setups of some selected repositories could not be verified.",
@@ -3004,17 +3155,17 @@
             "failed": "Some repositories could not be uninstalled."
           },
           "disabled": {
-            "title": "The Marketplace is disabled",
+            "title": "The {marketplace} is disabled",
             "reason": {
-              "invalid_token": "The GitHub connection no longer works. Reconfigure the Marketplace integration to connect GitHub again.",
-              "rate_limit": "The GitHub API rate limit has been reached. The Marketplace works again once the limit resets.",
-              "removed": "The Marketplace integration has been removed.",
-              "unknown": "The Marketplace is unavailable, check the Home Assistant logs for more information."
+              "invalid_token": "The GitHub connection no longer works. Reconfigure the {marketplace} integration to connect GitHub again.",
+              "rate_limit": "The GitHub API rate limit has been reached. The {marketplace} works again once the limit resets.",
+              "removed": "The {marketplace} integration has been removed.",
+              "unknown": "The {marketplace} is unavailable, check the Home Assistant logs for more information."
             }
           },
           "in_use": {
             "title": "{name} is in use",
-            "message": "{name} is still set up, and that setup runs on the files the Marketplace installed. Without them it would fail to load and leave its devices and entities behind. Delete it first, or let the Marketplace delete it and uninstall {name} for you.",
+            "message": "{name} is still set up, and that setup runs on the files the {marketplace} installed. Without them it would fail to load and leave its devices and entities behind. Delete it first, or let the {marketplace} delete it and uninstall {name} for you.",
             "ignored": "Ignored",
             "view_integration": "View integration",
             "delete_and_uninstall": "Delete and uninstall",
@@ -3113,13 +3264,17 @@
           "state": {
             "update_available": "Update available",
             "updating": "Updating...",
+            "installing": "Installing...",
+            "uninstalling": "Uninstalling...",
             "installed": "Installed",
             "not_installed": "Not installed",
             "not_available": "Not available"
           },
           "installed": {
             "search": "Search {number} {number, plural,\n  one {app}\n  other {apps}\n}",
-            "no_apps": "You don't have any apps installed yet. Click here to browse available apps.",
+            "empty_header": "Install your first app",
+            "empty_text": "Apps run extra software alongside Home Assistant, like a file editor, an MQTT broker, or a media server. Find the ones that fit your home in the app store.",
+            "no_results": "No apps match your search",
             "add_app": "Install app",
             "app_stopped": "App is stopped",
             "app_update_available": "Update available",
@@ -3375,6 +3530,11 @@
           }
         },
         "dashboard": {
+          "restart_required": "Restart Home Assistant to apply changes",
+          "reboot_required": "Reboot your system to apply changes",
+          "restart_sources": "Requested by: {integrations}",
+          "restart": "Restart",
+          "reboot": "Reboot",
           "devices": {
             "main": "Devices & services",
             "secondary": "Integrations, devices, entities, and helpers"
@@ -3392,7 +3552,6 @@
             "secondary": "Run extra applications next to Home Assistant"
           },
           "marketplace": {
-            "main": "Marketplace",
             "secondary": "Install community integrations, dashboard content, themes, and templates"
           },
           "dashboards": {
@@ -3464,7 +3623,7 @@
           },
           "thread": {
             "main": "Thread",
-            "secondary": "Mesh network often used for Matter devices"
+            "secondary": "Mesh network for Matter, ESPHome, and other IoT devices"
           },
           "bluetooth": {
             "main": "Bluetooth",
@@ -3545,7 +3704,6 @@
           "leave_beta": "Leave beta channel",
           "skipped": "Skipped",
           "update_in_progress": "Update in progress",
-          "no_area": "No area",
           "update_integrations_not_loaded": {
             "description": "The integrations that provide updates are not loaded. Try again later."
           }
@@ -3684,12 +3842,17 @@
             "integrations_page": "Integrations page",
             "no_areas": "Looks like you have no areas yet!",
             "other_areas": "Other areas",
-            "create_area": "Create area",
-            "create_floor": "Create floor",
             "area_reorder_failed": "Failed to reorder areas",
             "area_move_failed": "Failed to move area",
             "floor_reorder_failed": "Failed to reorder floors",
             "reorder": "Reorder",
+            "add_dialog": {
+              "title": "Add to your home",
+              "floor": "Floor",
+              "floor_description": "A group of areas, like the ground floor.",
+              "area": "Area",
+              "area_description": "A room or space, like the kitchen."
+            },
             "floor": {
               "edit_floor": "Edit floor",
               "delete_floor": "Delete floor",
@@ -3726,6 +3889,8 @@
             "temperature_entity_description": "Sensor that represents the area temperature.",
             "humidity_entity": "Humidity sensor",
             "humidity_entity_description": "Sensor that represents the area humidity.",
+            "occupancy_entity": "Occupancy sensor",
+            "occupancy_entity_description": "PIR or mmWave sensor that shows whether the area is in use.",
             "related_entities_section": "Related sensors"
           },
           "delete": {
@@ -3794,8 +3959,8 @@
                   "custom": "Custom"
                 },
                 "ha_cloud_alert": {
-                  "title": "Home Assistant Cloud cannot synchronise",
-                  "description": "Add Home Assistant settings data to synchronise this backup to Home Assistant Cloud."
+                  "title": "Home Assistant Link cannot synchronise",
+                  "description": "Add Home Assistant settings data to synchronise this backup to Home Assistant Link."
                 }
               },
               "data": {
@@ -3955,7 +4120,7 @@
               "more_locations": "Explore more locations",
               "manage_network_storage": "Manage storage",
               "ha_cloud_backup": "{home_assistant_cloud} backup",
-              "ha_cloud_description": "Stores an encrypted backup offsite. This is ideal in case your local backup becomes inaccessible. The cloud stores one backup with a maximum size of 5 GB, and older backups are automatically deleted."
+              "ha_cloud_description": "Stores an encrypted backup offsite. This is ideal in case your local backup becomes inaccessible. Home Assistant Link stores one backup with a maximum size of 5 GB, and older backups are automatically deleted."
             },
             "encryption_key": {
               "title": "Encryption key",
@@ -4010,15 +4175,17 @@
           },
           "agents": {
             "cloud_agent_description": "Note: It stores only the most recent backup, regardless of your retention settings, with a maximum size of 5 GB.",
-            "cloud_agent_no_subcription": "You currently do not have an active Home Assistant Cloud subscription.",
+            "cloud_agent_no_subcription": "You currently do not have an active Home Assistant Link subscription.",
             "network_mount_agent_description": "Additional storage",
             "unavailable_agents": "Unavailable locations",
             "no_agents": "No locations configured",
             "encryption_turned_off": "Encryption turned off",
             "local_agent": "This system",
+            "location_settings": "Location settings",
             "retention_all": "Keep all backups",
             "retention_backups": "Keep {count} {count, plural,\n one {backup}\n other {backups}\n}",
-            "retention_days": "Keep {count} {count, plural,\n one {day}\n other {days}\n}"
+            "retention_days": "Keep {count} {count, plural,\n one {day}\n other {days}\n}",
+            "retention_inactive": "Retention paused"
           },
           "data": {
             "ha_settings": "Home Assistant settings",
@@ -4065,7 +4232,7 @@
             "retention": "Retention",
             "custom_retention": "Custom retention",
             "custom_retention_label": "Keep only",
-            "retention_description": "Based on the maximum number of backups or how many days they should be kept.",
+            "retention_description": "Based on the maximum number of backups or how many days they should be kept. Only applies to automatic backups, in the locations they are stored in.",
             "schedule_options": {
               "never": "Never",
               "daily": "Daily",
@@ -4252,12 +4419,13 @@
             "save_error": "Error saving configuration: {error}",
             "retention_for_this_system": "Retention for this system",
             "retention_for_location": "Retention for {location}",
+            "retention_inactive": "Automatic backups aren't stored in this location, so its retention settings are paused. Backups already in this location are kept until you delete them. Retention applies again when you turn the location back on for automatic backups.",
             "not_found": "Not found",
             "not_found_description": "Location matching ''{backupId}'' not found",
             "error": "Could not fetch location details",
             "configuration": {
               "title": "Configuration",
-              "cloud_description": "Home Assistant Cloud backup stores only one backup. The oldest backups are deleted."
+              "cloud_description": "Home Assistant Link backup stores only one backup. The oldest backups are deleted."
             },
             "encryption": {
               "title": "Encryption",
@@ -4265,7 +4433,7 @@
               "location_encrypted": "Backups made to this location will be encrypted",
               "location_unencrypted": "Backups made to this location will be unencrypted",
               "location_encrypted_description": "Your data is private and secure by encrypting backups with your encryption key.",
-              "location_encrypted_cloud_description": "Home Assistant Cloud is the privacy-focused cloud. This is why it will only accept encrypted backups and why we don’t store your encryption key.",
+              "location_encrypted_cloud_description": "Home Assistant Link is privacy-focused. This is why it will only accept encrypted backups and why we don’t store your encryption key.",
               "location_encrypted_cloud_learn_more": "Learn more",
               "location_unencrypted_description": "Please keep your backups private and secure.",
               "encryption_turn_on": "Turn on",
@@ -4424,17 +4592,22 @@
               "description2": "If the entity belongs to a device, there will be no actual communication with that device.",
               "entity": "Entity",
               "state": "State",
+              "current_state": "Current state",
+              "set_failed": "The state could not be set",
+              "discard_title": "Discard changes?",
+              "discard_text": "The state you were setting hasn't been set yet.",
+              "search": "Search entities, states and attributes",
+              "no_matches": "No entities match",
+              "attribute": "Attribute",
+              "attribute_filter_hint": "An attribute name or value, or name:value. * matches anything.",
+              "raw_state": "Raw state",
+              "copy_entity_id": "Copy entity ID",
+              "visual": "Visual",
+              "yaml": "YAML",
+              "history": "History",
               "attributes": "Attributes",
               "state_attributes": "State attributes (YAML, optional)",
-              "set_state": "Set state",
-              "current_entities": "Current entity states",
-              "filter_entities": "Filter entities",
-              "filter_states": "Filter states",
-              "filter_attributes": "Filter attributes",
-              "no_entities": "No entities",
-              "more_info": "More info",
-              "alert_entity_field": "Entity is a mandatory field",
-              "copy_id": "Copy ID to clipboard"
+              "set_state": "Set state"
             },
             "templates": {
               "title": "Template",
@@ -4445,6 +4618,7 @@
               "editor": "Template editor",
               "result": "Result",
               "result_placeholder": "Your template result will appear here.",
+              "copy_result": "Copy result",
               "layout_stacked": "Drag to resize, click for stacked view",
               "layout_side_by_side": "Drag to resize, click for side-by-side view",
               "reset": "Reset to demo template",
@@ -4621,7 +4795,9 @@
                   "valid": "Configuration will not prevent Home Assistant from starting!",
                   "invalid": "Configuration invalid!",
                   "warnings": "Configuration warnings",
-                  "errors": "Configuration errors"
+                  "errors": "Configuration errors",
+                  "copy_warnings": "Copy warnings",
+                  "copy_errors": "Copy errors"
                 },
                 "reloading": {
                   "all": "All YAML configuration",
@@ -4698,7 +4874,8 @@
           "tabs": {
             "electricity": "Electricity",
             "gas": "Gas",
-            "water": "Water"
+            "water": "Water",
+            "heat": "Heat"
           },
           "customise": {
             "toolbar_action": "Customise cards",
@@ -4754,7 +4931,9 @@
               "power_to": "Power exported to grid",
               "energy_sensors_needed": "To track the energy you import and export, you need energy sensors.",
               "imported_energy_name": "{name} imported energy",
-              "exported_energy_name": "{name} exported energy"
+              "exported_energy_name": "{name} exported energy",
+              "imported_power_name": "{name} import power",
+              "exported_power_name": "{name} export power"
             },
             "flow_dialog": {
               "from": {
@@ -4810,6 +4989,8 @@
               "capacity_sensor": "Battery capacity sensor",
               "capacity_sensor_helper": "Sensor reporting usable battery capacity in Wh, kWh, or MWh. Use total capacity, not remaining energy or lifetime charged energy. Used to weight the combined state of charge.",
               "capacity_helper": "Usable battery capacity in kWh. Used to weight the combined state of charge when you have multiple batteries of different sizes.",
+              "discharged_power_name": "{name} discharge power",
+              "charged_power_name": "{name} charge power",
               "directions": {
                 "from_grid": {
                   "title": "Charging from the grid",
@@ -4998,6 +5179,7 @@
               "create_title": "{count, plural,\n one {Create energy sensor?}\n other {Create energy sensors?}\n}",
               "use_title": "{count, plural,\n one {Use existing energy sensor?}\n other {Use existing energy sensors?}\n}",
               "create_item": "Home Assistant can create {name}, which calculates the energy from {rate}.",
+              "create_items": "Home Assistant can create {first} and {second}, which calculate the energy from {rate}.",
               "use_item": "{total} already calculates the energy from {rate}.",
               "sensor_name": "{name} energy"
             },
@@ -5017,6 +5199,91 @@
               "create_item": "Home Assistant can create {name}, which calculates the water volume from {rate}.",
               "use_item": "{total} already calculates the water volume from {rate}.",
               "sensor_name": "{name} water"
+            }
+          },
+          "suggestions": {
+            "title": "{count, plural,\n  one {# meter isn't}\n  other {# meters aren't}\n} in your energy dashboard yet",
+            "sub": "Choose where each meter belongs and add it, or dismiss it.",
+            "slot": "Add as",
+            "add": "Add",
+            "dismiss": "Dismiss",
+            "dismiss_failed": "Couldn't dismiss this meter",
+            "dismiss_all": "Dismiss all",
+            "dismiss_all_failed": "Couldn't dismiss these meters",
+            "show_more": "Show {count} more",
+            "show_dismissed": "Show dismissed meters ({count})",
+            "hide_dismissed": "Hide dismissed meters",
+            "dismissed": "Dismissed",
+            "dismissed_title": "Dismissed meters",
+            "dismissed_sub": "Restore a meter to have it suggested again, or add it right away.",
+            "restore": "Restore",
+            "restore_failed": "Couldn't restore this meter",
+            "load_failed": "Couldn't check for meters that aren't in your energy dashboard yet.",
+            "slots": {
+              "grid_import": "Grid consumption",
+              "grid_export": "Return to grid",
+              "solar": "Solar production",
+              "battery_charge": "Battery charging",
+              "battery_discharge": "Battery discharging",
+              "gas": "Gas consumption",
+              "water": "Water consumption",
+              "device": "Individual device"
+            }
+          },
+          "device_consumption_heat": {
+            "title": "Individual heat devices",
+            "sub": "Tracking the heat usage of individual devices allows Home Assistant to break down your heat usage by device.",
+            "dialog": {
+              "header": "Add a heat device",
+              "device_consumption_energy": "Device heat consumption",
+              "device_consumption_power": "Device heat power",
+              "selected_stat_intro": "Select the sensor that measures the device's heat usage in either of {unit}.",
+              "included_in_device_helper": "If this device is already counted by another device (such as a radiator measured by a heat meter), selecting the upstream device prevents duplicate heat tracking."
+            }
+          },
+          "fixed_costs": {
+            "title": "Fixed costs",
+            "sub": "Track costs that don't depend on how much you use, like a standing charge. Each one is added at the start of its period.",
+            "add_fixed_cost": "Add fixed cost",
+            "delete_fixed_cost": "Delete fixed cost",
+            "delete_confirm_title": "Delete fixed cost?",
+            "delete_confirm_text": "{name} will be permanently deleted.",
+            "amount_per_period": {
+              "day": "{amount} per day",
+              "month": "{amount} per month",
+              "year": "{amount} per year"
+            },
+            "dialog": {
+              "header": "Configure fixed cost",
+              "amount_type": "Amount",
+              "amount_number": "Use a fixed amount",
+              "amount_entity": "Use an entity with the current amount",
+              "amount_number_label": "Fixed amount",
+              "amount_number_helper": "Use a negative amount for a rebate or credit.",
+              "amount_entity_label": "Entity with the current amount",
+              "amount_entity_helper": "The state of this entity is the amount for each period. Its unit must be `{currency}` or `{currency}/{period}`.",
+              "period": "Period",
+              "period_day": "Every day",
+              "period_month": "Every month",
+              "period_year": "Every year",
+              "period_helper": "The amount is added at the start of each period, for example at midnight for a daily cost or on the first of the month for a monthly cost."
+            }
+          },
+          "heat": {
+            "title": "Heat consumption",
+            "sub": "Let Home Assistant monitor the heat supplied to your home, for example by a district heating network.",
+            "learn_more": "More information on how to get started",
+            "delete_heat_source": "Remove heat source",
+            "add_heat_source": "Add heat source",
+            "dialog": {
+              "header": "Configure heat consumption",
+              "paragraph": "Track the heat supplied to your home using a sensor that measures thermal energy.",
+              "entity_para": "Pick a sensor which measures heat consumption in either of {unit}.",
+              "cost_para": "Select how Home Assistant should keep track of the costs of the consumed heat.",
+              "cost_entity_helper": "Any entity with a unit of {currency}/(valid energy unit) (like {currency}/kWh or {currency}/GJ) may be used and will be automatically converted.",
+              "heat_usage": "Heat consumption",
+              "heat_power": "Heat power",
+              "power_para": "Pick a sensor which measures the thermal power supplied to your home. This is optional."
             }
           }
         },
@@ -5145,10 +5412,10 @@
           "description": "Configure what website addresses Home Assistant should share with other devices when they need to fetch data from Home Assistant (for example, to play text-to-speech or other hosted media).",
           "internal_url_label": "Local network",
           "external_url_label": "Internet",
-          "external_use_ha_cloud": "Use Home Assistant Cloud",
-          "manage_ha_cloud": "Manage Home Assistant Cloud",
-          "external_get_ha_cloud": "If you're looking for a fast and secure way to connect to Home Assistant no matter where you are, start a trial for Home Assistant Cloud today. Every purchase supports the development of Home Assistant.",
-          "ha_cloud_remote_not_enabled": "Your Home Assistant Cloud remote connection is currently not enabled.",
+          "external_use_ha_cloud": "Use Home Assistant Link",
+          "manage_ha_cloud": "Manage Home Assistant Link",
+          "external_get_ha_cloud": "If you're looking for a fast and secure way to connect to Home Assistant no matter where you are, start a trial for Home Assistant Link today. Every purchase supports the development of Home Assistant.",
+          "ha_cloud_remote_not_enabled": "Your Home Assistant Link remote connection is currently not enabled.",
           "internal_url_automatic": "Automatic",
           "internal_url_https_error_title": "Invalid local network URL",
           "internal_url_https_error_description": "You have configured an HTTPS certificate in Home Assistant. This means that your internal URL needs to be set to a domain covered by the certificate.",
@@ -5246,7 +5513,7 @@
             "options_title": "Options",
             "options_description": "Manage network routes and remove devices",
             "network_info_title": "Network information",
-            "network_info_description": "View driver, server, and home ID details",
+            "network_info_description": "View driver, server, home ID, and RF region details",
             "visualization_description": "Visualise the network topology and device connections",
             "statistics_description": "View adapter and network communication statistics",
             "logs_description": "View and download Z-Wave logs",
@@ -5257,6 +5524,7 @@
             "driver_version": "Driver version",
             "server_version": "Server version",
             "home_id": "Home ID",
+            "rf_region": "RF region",
             "server_url": "Server URL",
             "devices": "{count} {count, plural,\n  one {device}\n  other {devices}\n}",
             "device_count": "{count} {count, plural,\n  one {device}\n  other {devices}\n}",
@@ -5340,6 +5608,7 @@
             "node_ready": "Ready",
             "device_config": "Configure",
             "reinterview_device": "Re-interview",
+            "refresh_values": "Refresh values",
             "rebuild_routes": "Rebuild routes",
             "update_firmware": "Update",
             "highest_security": "Highest security",
@@ -5837,6 +6106,34 @@
               "pin_digits_only": "PIN code must contain only numbers.",
               "add_user_failed": "Could not add user. {message}."
             }
+          },
+          "rf_regions": {
+            "europe": "Europe",
+            "usa": "USA",
+            "australia_new_zealand": "Australia/New Zealand",
+            "hong_kong": "Hong Kong",
+            "india": "India",
+            "israel": "Israel",
+            "russia": "Russia",
+            "china": "China",
+            "usa_long_range": "USA (Long Range)",
+            "europe_long_range": "Europe (Long Range)",
+            "japan": "Japan",
+            "korea": "Korea",
+            "unknown": "Unknown",
+            "default_eu": "Default (Europe)"
+          },
+          "refresh_node_values": {
+            "title": "Refresh device values",
+            "introduction": "Ask {device} to report its current values. Use this if values in Home Assistant are out of date. This is quicker than a re-interview, which also rediscovers what the device supports.",
+            "values_to_refresh": "Values to refresh",
+            "all_values": "All values",
+            "battery_device_warning": "Battery-powered devices only respond when they are awake. Refer to your device's manual for instructions on how to wake the device.",
+            "start_refresh": "Refresh values",
+            "capabilities_failed": "The command classes of this device could not be loaded, so you can only refresh all values: {error}",
+            "sending": "Asking {device} to refresh its values.",
+            "refresh_failed": "The values of {device} could not be refreshed.",
+            "refresh_requested": "{device} has been asked to report its current values. They will update in Home Assistant as the device reports them."
           }
         },
         "logs": {
@@ -6100,7 +6397,7 @@
                 "debug": "Debug",
                 "set_as_preferred": "Set as preferred",
                 "add_streaming_wake_word": "Add streaming wake word",
-                "no_cloud_message": "You should have an active cloud subscription to use cloud speech services.",
+                "no_cloud_message": "You should have an active Home Assistant Link subscription to use its speech services.",
                 "no_cloud_action": "Subscribe",
                 "form": {
                   "conversation_engine": "Conversation agent",
@@ -6243,6 +6540,7 @@
             }
           },
           "satellite_wizard": {
+            "title": "Voice satellite setup",
             "skip": "Skip",
             "not_available": "Your voice assistant is not available.",
             "update": {
@@ -6293,8 +6591,8 @@
               },
               "options": {
                 "cloud": {
-                  "label": "Home Assistant Cloud",
-                  "description": "Offloads speech processing to a fast, private cloud. Offering the highest accuracy and widest language support. Home Assistant Cloud is a subscription service that includes voice processing."
+                  "label": "Home Assistant Link",
+                  "description": "Offloads speech processing to fast, private servers. Offering the highest accuracy and widest language support. Home Assistant Link is a subscription service that includes voice processing."
                 },
                 "focused_local": {
                   "label": "Focused local processing",
@@ -6313,7 +6611,7 @@
               }
             },
             "cloud": {
-              "title": "The power of Home Assistant Cloud"
+              "title": "The power of Home Assistant Link"
             },
             "local": {
               "title": "Installing apps",
@@ -6364,6 +6662,7 @@
           "status_online": "Online",
           "status_offline": "Offline",
           "my_network_title": "My network",
+          "show_map": "Show map",
           "devices": "{count, plural,\n  one {# device}\n  other {# devices}\n}",
           "device_count": "{count, plural,\n  one {# device}\n  other {# devices}\n}",
           "entity_count": "{count, plural,\n  one {# entity}\n  other {# entities}\n}",
@@ -6379,7 +6678,79 @@
           "stop_listening": "Stop listening",
           "message_received": "Message {id} received on {topic} at {time}:",
           "qos": "QoS",
-          "retain": "Retain"
+          "retain": "Retain",
+          "visualization": {
+            "header": "MQTT map",
+            "toggle_tree_layout": "Tree view",
+            "show_more_info": "Show more info",
+            "go_to_device": "Go to device",
+            "show_config": "Show configuration",
+            "not_loaded": "MQTT is not loaded.",
+            "not_supported": "This version of Home Assistant does not support the MQTT map yet.",
+            "broker": "Broker",
+            "connected": "Connected",
+            "disconnected": "Disconnected",
+            "source": "Source",
+            "source_yaml": "YAML",
+            "source_discovery": "Other discovered",
+            "source_subentries": "Added in the UI",
+            "device": "Device",
+            "child_device": "Child device",
+            "no_linked_device": "No linked device",
+            "entity": "Entity",
+            "artifact_device_trigger": "Device trigger",
+            "artifact_tag": "Tag",
+            "subscribe_topic": "Subscribed topic",
+            "publish_topic": "Published topic",
+            "unavailable": "Unavailable",
+            "version": "Version",
+            "topic_count": "{count, plural,\n  one {# topic}\n  other {# topics}\n}",
+            "select_topic": "Select to show live messages",
+            "state": "State",
+            "node_id": "Node ID",
+            "last_received": "Last received",
+            "last_sent": "Last sent",
+            "config_view": {
+              "discovery_topic": "Discovery topic",
+              "device_discovery_topic": "Device discovery topic",
+              "origin": "Origin",
+              "support": "Support",
+              "show_as_yaml": "Show as YAML",
+              "copy_config": "Copy configuration",
+              "device_config": "Device configuration",
+              "device_discovery_payload": "Device discovery payload",
+              "discovery_payload": "Discovery payload",
+              "entity_config": "Entity configuration",
+              "copy_discovery_topic": "Copy discovery topic",
+              "no_config": "There is no known configuration for this item.",
+              "no_unique_id": "The configuration cannot be shown, because this entity has no unique_id in YAML.",
+              "yaml_device": "This device is set up in the YAML configuration of its entities.",
+              "subentry_device": "This device was added in the UI.",
+              "reconfigure_subentry": "Reconfigure device",
+              "load_failed": "The configuration could not be loaded."
+            },
+            "topic_view": {
+              "listening": "Listening at QoS {qos}",
+              "qos": "QoS {qos}",
+              "not_listening": "Not listening",
+              "live": "Live",
+              "messages": "{count, plural,\n  one {# message}\n  other {# messages}\n}",
+              "no_messages": "No messages received yet. New messages show up here live.",
+              "no_messages_sent": "No messages sent yet. New messages show up here live.",
+              "retained": "Retained",
+              "payload": "Payload",
+              "pretty_print": "Format JSON",
+              "copy_payload": "Copy payload",
+              "changes": "Changes from the previous message",
+              "no_previous": "There is no previous message to compare with.",
+              "unchanged": "The payload did not change.",
+              "change_added": "Added",
+              "change_removed": "Removed",
+              "change_changed": "Changed",
+              "change_previous": "Previous",
+              "change_current": "Current"
+            }
+          }
         },
         "matter": {
           "panel": {
@@ -6408,7 +6779,7 @@
             "set_wifi_credentials_description": "Set the Wi-Fi credentials for Matter devices",
             "set_wifi_credentials_action": "Set",
             "set_thread_credentials": "Set Thread credentials",
-            "set_thread_credentials_description": "Set the Thread operation dataset for Matter devices",
+            "set_thread_credentials_description": "Set the Active Operational Dataset for Matter devices",
             "set_thread_credentials_action": "Set",
             "prompts": {
               "network_name": {
@@ -6432,8 +6803,8 @@
                 "confirm": "Accept device"
               },
               "set_thread": {
-                "title": "Set Thread operation",
-                "input_label": "Dataset",
+                "title": "Set Thread credentials",
+                "input_label": "Active Operational Dataset (TLV)",
                 "confirm": "Set Thread"
               }
             }
@@ -6754,15 +7125,21 @@
             },
             "triggers": {
               "no_triggers": "No triggers",
-              "unknown_trigger": "Unknown trigger"
+              "unknown_trigger": "Unknown trigger",
+              "required": "Choose a trigger.",
+              "not_supported": "This device has no triggers. Choose another device."
             },
             "conditions": {
               "no_conditions": "No conditions",
-              "unknown_condition": "Unknown condition"
+              "unknown_condition": "Unknown condition",
+              "required": "Choose a condition.",
+              "not_supported": "This device has no conditions. Choose another device."
             },
             "actions": {
               "no_actions": "No actions",
-              "unknown_action": "Unknown action"
+              "unknown_action": "Unknown action",
+              "required": "Choose an action.",
+              "not_supported": "This device has no actions. Choose another device."
             }
           },
           "script": {
@@ -6878,6 +7255,8 @@
         "automation": {
           "caption": "Automations",
           "editor": {
+            "about_item": "About {name}",
+            "sidebar_subtitle": "{name} · {type}",
             "other": "Other",
             "recently_used": "Recently used",
             "clear_recently_used": "Clear recently used",
@@ -6937,6 +7316,9 @@
                 },
                 "wait_for_trigger": {
                   "label": "Wait for a trigger",
+                  "on_complete": "On complete",
+                  "on_timeout": "On timeout",
+                  "branches_need_timeout": "These actions need a timeout with \"Continue on timeout\" enabled. Set a timeout and enable it, or remove these actions.",
                   "description": {
                     "picker": "Waits for a trigger to perform a sequence of actions.",
                     "wait_for_a_trigger": "Wait for a trigger",
@@ -7552,7 +7934,7 @@
                 "zone": {
                   "description": {
                     "picker": "Tests if someone (or something) is in a zone.",
-                    "full": "If {entity} {numberOfEntities, plural,\n one {is}\n other {is}\n} in {zone} {numberOfZones, plural,\n one {zone} \n other {zones}\n}"
+                    "full": "If {entity} {numberOfEntities, plural,\n one {is}\n other {are}\n} in {zone} {numberOfZones, plural,\n one {zone} \n other {zones}\n}"
                   }
                 }
               },
@@ -7614,8 +7996,6 @@
             "alias": "Name",
             "automation_alias": "Automation name",
             "automation_settings": "Automation settings",
-            "move_up": "Move up",
-            "move_down": "Move down",
             "collapse_all": "Collapse all",
             "expand_all": "Expand all",
             "icon": "Icon",
@@ -7738,6 +8118,34 @@
             "paste_confirm": {
               "title": "Pasted automation",
               "text": "How do you want to paste your automation?"
+            },
+            "errors": {
+              "label": "Problem",
+              "problems_found": "{count, plural,\n  one {# problem found}\n  other {# problems found}\n}",
+              "save_failed": "Saving failed: {problems}",
+              "target_required": "Choose at least one target.",
+              "target_invalid": "Some targets aren't valid. Remove or replace them.",
+              "device_required": "Choose a device.",
+              "field_message": "{field}: {message}",
+              "validation": {
+                "allowed_at_most_one_of": "Use only one of these options: {keys}.",
+                "allowed_one_of": "Use exactly one of these options: {keys}.",
+                "expected_boolean": "Choose on or off.",
+                "expected_duration": "Enter a duration.",
+                "expected_duration_detailed": "Enter a duration, like 0:05:00.",
+                "not_a_valid_option": "This option isn't supported here.",
+                "not_a_valid_value": "This value isn't valid.",
+                "range_max": "Enter a value of {max} or lower.",
+                "range_max_exclusive": "Enter a value lower than {max}.",
+                "range_min": "Enter a value of {min} or higher.",
+                "range_min_exclusive": "Enter a value higher than {min}.",
+                "required": "This field is required.",
+                "required_field": "{field} is required.",
+                "required_any_of": "Fill in at least one of these options: {keys}.",
+                "required_one_of": "Fill in exactly one of these options: {keys}.",
+                "value_not_empty": "This field can't be empty.",
+                "value_one_of": "Choose one of these values: {values}."
+              }
             }
           },
           "description": "Create custom behaviour rules for your home",
@@ -7877,7 +8285,12 @@
               "no_category": "No category",
               "add_label": "Add label",
               "enable": "Enable",
-              "disable": "Disable"
+              "disable": "Disable",
+              "delete_selected": {
+                "confirm_title": "Delete selected automations?",
+                "confirm_text": "{count, plural,\n  one {The selected automation will be permanently deleted.}\n  other {The {count} selected automations will be permanently deleted.}\n}",
+                "failed": "{count, plural,\n  one {1 automation could not be deleted.}\n  other {{count} automations could not be deleted.}\n} Only automations stored in automations.yaml can be deleted."
+              }
             }
           },
           "dialog_new": {
@@ -7958,6 +8371,9 @@
             "community_forums": "View blueprints on the community forums",
             "url": "Blueprint address",
             "raw_blueprint": "Blueprint content",
+            "raw_blueprint_description": "Check the code before you import it.",
+            "view_raw_blueprint": "View",
+            "view_raw_blueprint_label": "View blueprint content",
             "importing": "Loading blueprint…",
             "import_btn": "Preview",
             "saving": "Importing blueprint…",
@@ -7994,6 +8410,13 @@
               "name": "Name",
               "state": "State",
               "icon": "Icon"
+            },
+            "bulk_actions": {
+              "delete_selected": {
+                "confirm_title": "Delete selected scripts?",
+                "confirm_text": "{count, plural,\n  one {The selected script will be permanently deleted.}\n  other {The {count} selected scripts will be permanently deleted.}\n}",
+                "failed": "{count, plural,\n  one {1 script could not be deleted.}\n  other {{count} scripts could not be deleted.}\n} Only scripts stored in scripts.yaml can be deleted."
+              }
             }
           },
           "dialog_new": {
@@ -8131,9 +8554,9 @@
         "cloud": {
           "description_login": "Logged in and connected",
           "description_not_login": "Not logged in",
-          "description_features": "Control home when away and integrate with Alexa and Google Home",
+          "description_features": "Access your system away from home. Control your home with Google Home and Alexa.",
           "login": {
-            "title": "Cloud login",
+            "title": "Home Assistant Link login",
             "hero_title": "Tools for your home, support for the Open Home",
             "hero_lead": "The easy, secure, and private way to get more out of Home Assistant, and the simplest way to fund its development.",
             "trial_note": "Try free for a month. No payment information required up front.",
@@ -8178,7 +8601,7 @@
           },
           "register": {
             "headline": "Start free trial",
-            "information": "Create an account to start your free one-month trial with Home Assistant Cloud. No payment information necessary.",
+            "information": "Create an account to start your free one-month trial with Home Assistant Link. No payment information necessary.",
             "terms_notice": "By creating an account, you agree to our {terms} and {privacy_policy}.",
             "link_terms_conditions": "Terms and conditions",
             "link_privacy_policy": "Privacy policy",
@@ -8202,7 +8625,7 @@
           "account": {
             "thank_you_title": "Thank you!",
             "getting_renewal_date": "Getting renewal date…",
-            "funding_note": "Every Cloud subscription funds the Open Home Foundation, paying full-time developers to work on and keep the Home Assistant project independent. No private equity, no ads, no data harvesting.",
+            "funding_note": "Every Home Assistant Link subscription funds the Open Home Foundation, paying full-time developers to work on and keep the Home Assistant project independent. No private equity, no ads, no data harvesting.",
             "email": "Email",
             "show_email": "Show email",
             "hide_email": "Hide email",
@@ -8215,25 +8638,24 @@
             "download_support_package": "Download support package",
             "support_package_generating_preview": "Generating preview",
             "support_package_privacy_warning": "This file may contain personal data about your home. Avoid sharing them with unverified or untrusted parties.",
-            "reset_cloud_data": "Reset cloud data",
-            "reset_data_confirm_title": "Reset cloud data?",
-            "reset_data_confirm_text": "This will reset all your cloud settings. This includes your remote connection, Google Home, and Amazon Alexa integrations. This action cannot be undone.",
+            "reset_cloud_data": "Reset Home Assistant Link data",
+            "reset_data_confirm_title": "Reset Home Assistant Link data?",
+            "reset_data_confirm_text": "This will reset all your Home Assistant Link settings. This includes your remote connection, Google Home, and Amazon Alexa integrations. This action cannot be undone.",
             "reset": "Reset",
-            "reset_data_failed": "Failed to reset cloud data",
+            "reset_data_failed": "Failed to reset Home Assistant Link data",
             "thank_you_note": "It's because of people like you that we are able to make a great home automation experience for everyone.",
             "nabu_casa_account": "Nabu Casa account",
-            "connection_status": "Cloud connection status",
+            "connection_status": "Home Assistant Link connection status",
             "manage_account": "Manage account",
             "sign_out": "Sign out",
             "sign_out_confirm": "Are you sure you want to sign out?",
             "integrations": "Integrations",
-            "integrations_introduction": "Integrations for Home Assistant Cloud allow you to connect with services in the cloud without having to expose your Home Assistant instance publicly on the internet.",
+            "integrations_introduction": "Integrations for Home Assistant Link allow you to connect with online services without having to expose your Home Assistant instance publicly on the internet.",
             "integrations_introduction2": "Check the website for ",
             "integrations_link_all_features": " all available features",
             "tip_moved_voice_assistants": "Looking for Google Home and Amazon Alexa settings? They are moved to the new voice assistants page.",
             "remote": {
               "title": "Remote access",
-              "card_title": "Remote connection",
               "connected": "Connected",
               "not_connected": "Not connected",
               "reconnecting": "Not connected. Trying to reconnect.",
@@ -8241,7 +8663,7 @@
               "cerificate_loading": "Your certificate is loading.",
               "cerificate_loaded": "Your certificate is loaded, waiting for validation.",
               "cerificate_error": "There was an error generating the certificate, check your logs.",
-              "info": "Home Assistant Cloud provides secure remote access to your instance while away from home. For more information on remote access and these settings, visit our security documentation.",
+              "info": "Home Assistant Link provides secure remote access to your instance while away from home. For more information on remote access and these settings, visit our security documentation.",
               "info_instance_will_be_available": "Your instance will be available at your Nabu Casa URL.",
               "link_learn_how_it_works": "Learn how it works",
               "security_options": "Security options",
@@ -8259,18 +8681,18 @@
             "fetching_subscription": "Fetching subscription…",
             "overview": {
               "trial_title": "Free trial",
-              "trial_text": "Add a payment method before your trial ends to keep your cloud features.",
+              "trial_text": "Add a payment method before your trial ends to keep your Home Assistant Link features.",
               "add_payment": "Add payment method",
               "expired_title": "Subscription expired",
               "expired_text": "Renew your subscription to restore remote access, backups, and voice.",
               "renew": "Renew subscription",
               "canceled_title": "Subscription cancelled",
-              "canceled_text": "Your subscription is cancelled. You'll keep your cloud features until {date}.",
+              "canceled_text": "Your subscription is cancelled. You'll keep your Home Assistant Link features until {date}.",
               "resubscribe": "Resubscribe",
-              "features_title": "Cloud features",
+              "features_title": "Home Assistant Link features",
               "features_intro": "The best of Home Assistant, while funding its development. Securely reach your home from anywhere, add voice assistants, keep an off-site backup, and more. Built by the team behind Home Assistant.",
               "feature_remote": "Remote access",
-              "feature_backups": "Cloud backups",
+              "feature_backups": "Off-site backups",
               "feature_voice": "Voice",
               "feature_voice_sub": "Text-to-speech and speech-to-text",
               "feature_companion": "Companion app",
@@ -8288,39 +8710,39 @@
               "inactive": "Inactive",
               "preparing": "Preparing",
               "error": "Error",
-              "no_cloud_backup": "No cloud backup",
+              "no_cloud_backup": "No off-site backup",
               "backup_failed": "Backup failed",
               "last_backup": "Last backup {relative}"
             },
             "onboarding": {
-              "ready_title": "Home Assistant Cloud is ready",
+              "ready_title": "Home Assistant Link is ready",
               "ready_text": "Your subscription unlocks features that make Home Assistant more powerful, private, and connected. Set them up now, or come back any time.",
               "start_setup": "Start setup",
               "review_later": "Review later",
               "chip_remote": "Remote access",
-              "chip_backups": "Cloud backups",
+              "chip_backups": "Off-site backups",
               "chip_voice": "Voice assistants",
               "chip_streaming": "Smoother streaming",
-              "dialog_title": "Make the most of Home Assistant Cloud",
-              "dialog_intro": "Home Assistant Cloud can do several things. Set them up whenever you like, at your own pace, and come back here any time.",
+              "dialog_title": "Make the most of Home Assistant Link",
+              "dialog_intro": "Home Assistant Link can do several things. Set them up whenever you like, at your own pace, and come back here any time.",
               "done": "Done",
               "turn_on": "Turn on",
               "turn_off": "Turn off",
               "remote_title": "Remote access",
               "remote_helper": "Reach your home from anywhere",
               "remote_body": "Securely reach your Home Assistant from any device, with no port forwarding or VPN.",
-              "backup_title": "Cloud backups",
+              "backup_title": "Off-site backups",
               "backup_helper": "Off-site copy of your backups",
-              "backup_none_body": "You don't have backups set up yet. Create a backup first, then come back to store an encrypted copy in the cloud.",
+              "backup_none_body": "You don't have backups set up yet. Create a backup first, then come back to store an encrypted copy with Home Assistant Link.",
               "backup_set_up": "Set up backups",
               "backup_body": "Keep an encrypted off-site copy of your latest backup, ready to restore on first boot.",
               "voice_title": "Voice assistants",
               "voice_helper": "Alexa, Google, and Home Assistant voice",
-              "voice_body": "Talk to your home your way. Home Assistant Cloud powers fast, private voice for Assist out of the box, and you can add Amazon Alexa or Google Home.",
+              "voice_body": "Talk to your home your way. Home Assistant Link powers fast, private voice for Assist out of the box, and you can add Amazon Alexa or Google Home.",
               "streaming_title": "Smoother streaming",
               "streaming_helper": "Faster, more reliable camera feeds",
               "streaming_body": "Make camera feeds and Music Assistant playback faster and more reliable, over a secure connection.",
-              "ha_cloud_title": "Home Assistant Cloud",
+              "ha_cloud_title": "Home Assistant Link",
               "ha_cloud_sub": "Fast, natural text-to-speech and speech-to-text for Assist",
               "included": "Included",
               "learn_more": "Learn more",
@@ -8337,12 +8759,12 @@
               "google_bullet2": "Cast your cameras to a Nest Hub display"
             },
             "backup": {
-              "title": "Cloud backup",
-              "card_title": "About cloud backup",
-              "cloud_info": "You have the option to store an encrypted Home Assistant backup on Home Assistant Cloud. This is included in your subscription at no extra cost.",
-              "cloud_info_one_backup": "One encrypted backup is stored in the cloud. When a new backup is created, the older version is automatically deleted.",
+              "title": "Off-site backup",
+              "card_title": "About off-site backup",
+              "cloud_info": "You have the option to store an encrypted Home Assistant backup on Home Assistant Link. This is included in your subscription at no extra cost.",
+              "cloud_info_one_backup": "One encrypted backup is stored off-site. When a new backup is created, the older version is automatically deleted.",
               "cloud_info_size_limit": "The maximum backup size is 5 GB. If the backup exceeds this limit, you will receive a notification.",
-              "cloud_info_encrypted": "Backups stored in the cloud are always encrypted. The encryption key is included in the emergency kit.",
+              "cloud_info_encrypted": "Backups stored off-site are always encrypted. The encryption key is included in the emergency kit.",
               "cloud_info_no_access": "Nabu Casa has no access to your data or encryption key.",
               "link_learn_more": "Learn more",
               "configure": "Configure",
@@ -8354,13 +8776,13 @@
               "backup_not_encrypted": "Not encrypted",
               "next_backup": "Next backup {relative_time}",
               "no_next_backup": "No automatic backup scheduled",
-              "setup_card_title": "Set up cloud backup",
-              "setup_info": "You haven't set up automatic backups to the cloud yet. Configure automatic backups to keep your Home Assistant safe."
+              "setup_card_title": "Set up off-site backup",
+              "setup_info": "You haven't set up automatic off-site backups yet. Configure automatic backups to keep your Home Assistant safe."
             },
             "companion": {
               "title": "Companion app",
               "connected_title": "Stay connected away from home",
-              "connected_intro": "With Home Assistant Cloud, the Home Assistant app keeps talking to your home even when you're away, so the data your automations rely on stays current wherever you are.",
+              "connected_intro": "With Home Assistant Link, the Home Assistant app keeps talking to your home even when you're away, so the data your automations rely on stays current wherever you are.",
               "bullet_sensors": "Up-to-date sensors and location, even when you're away from home.",
               "bullet_presence": "Presence automations like \"I just left home\" keep running while you're out.",
               "bullet_alerts": "Alerts that depend on your phone, like \"battery low\", keep firing on time.",
@@ -8368,7 +8790,7 @@
               "bullet_push": "Push notifications are separate. They're delivered by Apple and Google and reach your phone even without this connection.",
               "learn_more": "Learn more",
               "webhook_title": "Automatic webhook",
-              "webhook_info_one": "When you set up the Home Assistant app, it registers a webhook automatically. With your cloud subscription that becomes a cloudhook, a unique secret URL hosted on Home Assistant Cloud.",
+              "webhook_info_one": "When you set up the Home Assistant app, it registers a webhook automatically. With your Home Assistant Link subscription that becomes a cloudhook, a unique secret URL hosted on Home Assistant Link.",
               "webhook_info_two": "Your phone uses it to send location and sensor updates back home from anywhere, without opening ports or exposing your instance. You'll see it listed under Webhooks; there's no need to manage it yourself."
             },
             "assist": {
@@ -8413,7 +8835,7 @@
             },
             "alexa": {
               "title": "Alexa",
-              "info": "With the Alexa integration for Home Assistant Cloud you'll be able to control all your Home Assistant devices via any Alexa-enabled device.",
+              "info": "With the Alexa integration for Home Assistant Link you'll be able to control all your Home Assistant devices via any Alexa-enabled device.",
               "enable_ha_skill": "Enable the Home Assistant skill for Alexa",
               "config_documentation": "Configuration documentation",
               "enable_state_reporting": "Enable state reporting",
@@ -8427,7 +8849,7 @@
             },
             "google": {
               "title": "Google Home",
-              "info": "With the Google Home integration for Home Assistant Cloud, you'll be able to control all your Home Assistant devices via any Google Home-enabled device.",
+              "info": "With the Google Home integration for Home Assistant Link, you'll be able to control all your Home Assistant devices via any Google Home-enabled device.",
               "http_use_ssl_warning_title": "Local communication unavailable",
               "http_use_ssl_warning_text": "Google devices will not be able to talk locally with Home Assistant, because you have configured an SSL certificate for your HTTP integration.",
               "config_documentation": "Configuration documentation",
@@ -8442,7 +8864,7 @@
               "manual_config": "Editing which entities are exposed via the UI is disabled because you have configured entity filters in configuration.yaml.",
               "enter_pin_error": "Unable to store PIN:",
               "not_configured_title": "Continue setting up Google Home",
-              "not_configured_text": "To start using Google Home, add the 'Home Assistant Cloud by Nabu Casa' service in the Google Home app on your smartphone.",
+              "not_configured_text": "To start using Google Home, add the 'Home Assistant Link by Nabu Casa' service in the Google Home app on your smartphone.",
               "expose_new_entities": "Expose new entities",
               "expose_new_entities_info": "Should new entities be exposed to Google Home automatically? Exposes supported devices that are not classified as security devices."
             },
@@ -8458,7 +8880,7 @@
               "manage": "Manage",
               "disable_hook_error_msg": "Failed to disable webhook:",
               "companion_title": "Companion app webhooks",
-              "companion_info": "The Home Assistant app creates one of these automatically for each device you connect. With your cloud subscription they become cloudhooks, so your phone can send location and sensor updates home from anywhere.",
+              "companion_info": "The Home Assistant app creates one of these automatically for each device you connect. With your Home Assistant Link subscription they become cloudhooks, so your phone can send location and sensor updates home from anywhere.",
               "about_title": "What you can do with webhooks",
               "about_info": "Let an outside service send data into Home Assistant to trigger an automation. Each gets its own secret URL, with no open ports.",
               "example_camera": "A Netatmo camera spots motion and Home Assistant reacts instantly. The integration sets up its own webhook automatically.",
@@ -8480,10 +8902,10 @@
           "dialog_already_connected": {
             "heading": "Account linked to other Home Assistant",
             "info_backups": {
-              "title": "Home Assistant Cloud backups",
-              "description": "Your Cloud backup may be overwritten if you proceed. We strongly recommend downloading your current backup from your Nabu Casa account page before continuing."
+              "title": "Home Assistant Link backups",
+              "description": "Your Home Assistant Link backup may be overwritten if you proceed. We strongly recommend downloading your current backup from your Nabu Casa account page before continuing."
             },
-            "description": "We noticed that another instance is currently connected to your Home Assistant Cloud account. Your Home Assistant Cloud account can only be signed in to one Home Assistant instance at a time. If you log in here, the other instance will be disconnected along with its Cloud services and you will need to be physically present to reconnect it.  Nabu Casa support is unable to remotely reconnect a disconnected Home Assistant instance.",
+            "description": "We noticed that another instance is currently connected to your Home Assistant Link account. Your Home Assistant Link account can only be signed in to one Home Assistant instance at a time. If you log in here, the other instance will be disconnected along with its Home Assistant Link services and you will need to be physically present to reconnect it.  Nabu Casa support is unable to remotely reconnect a disconnected Home Assistant instance.",
             "other_home_assistant": "Other Home Assistant",
             "instance_name": "Instance name",
             "instance_version": "Instance version",
@@ -8650,9 +9072,15 @@
         "integrations": {
           "caption": "Integrations",
           "description": "Manage integrations with services or devices",
+          "search_section": {
+            "brand": "Brands",
+            "category": "Categories",
+            "integration": "Integrations",
+            "helper": "Helpers"
+          },
           "integration": "integration",
           "discovered": "Discovered",
-          "discovered_devices": "{count, plural,\n one {# discovered device}\n other {# discovered devices}\n}",
+          "discovered_devices": "{count} {count, plural,\n one {device}\n other {devices}\n}",
           "manage_discovered": "Manage discovered devices",
           "manage_discovered_description": "Ignore or configure previously discovered devices",
           "disabled": "Disabled",
@@ -8660,7 +9088,7 @@
           "new_flow": "Set up another instance of {integration}",
           "attention": "Attention required",
           "configured": "Configured",
-          "new": "Select brand",
+          "add_device_or_integration": "Add device or integration",
           "confirm_new": "Do you want to set up {integration}?",
           "add_integration": "Add integration",
           "no_integrations": "Seems like you don't have any integrations configured yet. Press the button below to add your first integration!",
@@ -8680,7 +9108,15 @@
           "rename_input_label": "Entry name",
           "search": "Search integrations",
           "filters_disabled_hidden": "Filters, {number} disabled {number, plural,\n one {integration}\n other {integrations}\n} hidden",
-          "search_brand": "Search for a brand name",
+          "all_integrations": "All integrations",
+          "add_a_device": "Add a device",
+          "browse": "Browse",
+          "all_brands": "All brands",
+          "featured": "Featured",
+          "search_all": "Search all brands and integrations",
+          "search_show_more": "Show {count} more",
+          "subcategories": "Subcategories",
+          "search_no_results": "No results for “{term}”",
           "search_helper": "Search for a helper",
           "add_zwave_js_device": "Add Z-Wave device",
           "add_zha_device": "Add Zigbee device",
@@ -8695,8 +9131,13 @@
           },
           "ignore": {
             "ignore": "Ignore",
+            "ignore_all": "Ignore all",
+            "ignore_all_title": "Ignore all discoveries?",
+            "ignore_all_text": "Are you sure you don't want to set up these {number} integrations? You can undo this by selecting 'Show ignored integrations' in the filter menu.",
+            "ignore_all_failed_title": "Failed to ignore integration(s)",
+            "ignore_all_failed_text": "Failed to ignore one or more integrations.",
             "confirm_ignore_title": "Ignore discovery of {name}?",
-            "confirm_ignore": "Are you sure you don't want to set up this integration? You can undo this by selecting 'Show ignored integrations' in the overflow menu on the top right.",
+            "confirm_ignore": "Are you sure you don't want to set up this integration? You can undo this by selecting 'Show ignored integrations' in the filter menu.",
             "show_ignored": "Show ignored integrations",
             "ignored": "Ignored",
             "confirm_delete_ignore_title": "Stop ignoring {name}?",
@@ -8732,6 +9173,7 @@
               "learn_more": "Learn more about application credentials"
             },
             "devices": "{count} {count, plural,\n  one {device}\n  other {devices}\n}",
+            "delete_confirm_dependents": "{integrations} {count, plural,\n  one {depends on {name} and may stop working.}\n  other {depend on {name} and may stop working.}\n}",
             "health": {
               "menu": "Health",
               "title": "Health of {title}",
@@ -8742,9 +9184,9 @@
               "entities": "{available} of {total} entities available",
               "entities_link": "View entities",
               "and_more": "and {count} more",
-              "repairs": "{count, plural,\n  =0 {No open repairs for {integration}}\n  one {1 open repair for {integration}}\n  other {# open repairs for {integration}}\n}",
+              "repairs": "{count, plural,\n  =0 {No open repairs for {integration}}\n  one {# open repair for {integration}}\n  other {# open repairs for {integration}}\n}",
               "repairs_link": "View repairs",
-              "logs": "{errors, plural,\n  one {1 error}\n  other {# errors}\n} and {warnings, plural,\n  one {1 warning}\n  other {# warnings}\n} from {integration} in the recent log",
+              "logs": "{errors, plural,\n  one {# error}\n  other {# errors}\n} and {warnings, plural,\n  one {# warning}\n  other {# warnings}\n} from {integration} in the recent log",
               "logs_link": "View logs",
               "setup_time": "{integration} took {seconds} s to start",
               "setup_time_fast": "{integration} took less than 0.1 s to start",
@@ -8752,7 +9194,8 @@
                 "ok": "Everything looks fine.",
                 "warning": "Some things need a look.",
                 "error": "This integration has a problem."
-              }
+              },
+              "system_health": "Reported by {integration}"
             },
             "entities": "{count} {count, plural,\n  one {entity}\n  other {entities}\n}",
             "services": "{count} {count, plural,\n  one {service}\n  other {services}\n}",
@@ -8801,6 +9244,7 @@
             "unknown_via_device": "Unknown device",
             "area": "In {area}",
             "no_area": "No area",
+            "yaml_label": "YAML",
             "debug_log_ready": "Debug log ready",
             "debug_log_ready_description": "Debug logging is disabled. Download the log to attach it to your issue report.",
             "state": {
@@ -8834,7 +9278,7 @@
             "platinum_quality": "Platinum quality",
             "marketplace_uninstall": {
               "title": "Also uninstall {name}?",
-              "text": "{name} came from the Marketplace. Its files stay on your system, and the Marketplace keeps checking for updates until you uninstall it.",
+              "text": "{name} came from the {marketplace}. Its files stay on your system, and the {marketplace} keeps checking for updates until you uninstall it.",
               "confirm": "Uninstall",
               "dismiss": "Keep",
               "failed": "Uninstall failed. Check the Home Assistant logs for details."
@@ -8880,6 +9324,7 @@
             "helper_area": "This helper isn't part of a device, so you can add it to an area.",
             "error": "Error",
             "could_not_load": "Config flow could not be loaded",
+            "manifest_error": "Couldn't load {integration}",
             "not_loaded": "The integration could not be loaded, try to restart Home Assistant.",
             "supported_brand_flow": "Support for {supported_brand} devices is provided by {flow_domain_name}. Do you want to continue?",
             "missing_zwave_zigbee_title": "{integration} is not set up",
@@ -8899,6 +9344,17 @@
               "loading_step": "Loading next step for {integration}",
               "fallback_title": "the integration"
             }
+          },
+          "browse_by": {
+            "label": "Browse by: {value}",
+            "brand": "Brand",
+            "category": "Category"
+          },
+          "connection": {
+            "label": "Connection: {value}",
+            "all": "All",
+            "local": "Local",
+            "cloud": "Cloud"
           }
         },
         "users": {
@@ -9281,6 +9737,9 @@
             "options_description": "Configure device behaviour and network timeouts",
             "network_info_title": "Network information",
             "network_info_description": "View channel and coordinator details",
+            "network_health_title": "Network health",
+            "network_health_description": "Check signal strength and reachability of your devices",
+            "network_health_attention": "{count, plural,\n  one {# device needs}\n  other {# devices need}\n} attention",
             "backup_restore_title": "Backup and restore",
             "backup_restore_description_short": "Download or migrate your Zigbee network backup",
             "backup_restore_description": "Back up or restore your Zigbee adapter. The backup only contains your network information.",
@@ -9461,6 +9920,37 @@
             "channel_has_been_changed": "Network channel has been changed",
             "devices_will_rejoin": "Devices will re-join the network over time. This may take a few minutes.",
             "channel_auto": "Smart"
+          },
+          "network_health": {
+            "title": "Network health",
+            "loading_error": "Failed to load the device list",
+            "network_title": "Your Zigbee network",
+            "snapshot": "Snapshot of your Zigbee network. Signal strength changes often, so a single weak value is not a problem.",
+            "signal_strong": "{count} strong",
+            "signal_fair": "{count} fair",
+            "signal_weak": "{count} weak",
+            "signal_offline": "{count} offline",
+            "updated": "Updated {relative_time}",
+            "lqi_value": "LQI {lqi}",
+            "attention_title": "{count, plural,\n  one {# device needs attention}\n  other {# devices need attention}\n}",
+            "worth_a_look": "Worth a look",
+            "no_devices": "No devices",
+            "via_router": "via {router}",
+            "last_seen": "last seen {time}",
+            "joined": "joined {time}",
+            "power_mains": "mains",
+            "power_battery": "battery",
+            "offline": "Offline",
+            "setup_unfinished": "Setup not finished",
+            "weak_signal": "Weak signal",
+            "weak_signal_count": "{count, plural,\n  one {# device with a weak signal}\n  other {# devices with a weak signal}\n}",
+            "weak_signal_advice": "Usually harmless. A mains-powered device in between helps.",
+            "weak_signal_tip": "Usually harmless. A mains-powered device between a weak device and its router steadies the link.",
+            "low_battery": "Low battery",
+            "low_battery_count": "{count, plural,\n  one {# device with a low battery}\n  other {# devices with a low battery}\n}",
+            "low_battery_advice": "Replace the battery before the device goes offline.",
+            "low_battery_tip": "Battery levels can drop suddenly. A weak signal drains them faster.",
+            "show_map": "Show map"
           }
         },
         "tips": {
@@ -9610,6 +10100,7 @@
               "ssl_certificate": "SSL certificate path",
               "ssl_key": "SSL key path",
               "ssl_peer_certificate": "SSL peer certificate path",
+              "ssl_peer_certificate_remote": "Require client certificates for remote access",
               "ssl_profile": "SSL profile",
               "cors_allowed_origins": "CORS allowed origins",
               "use_x_forwarded_for": "Trust X-Forwarded-For",
@@ -9624,7 +10115,8 @@
               "server_host": "IP addresses or hostnames to bind to. Leave empty to listen on all interfaces.",
               "ssl_certificate": "Absolute path to your TLS certificate (for example, /ssl/fullchain.pem).",
               "ssl_key": "Absolute path to your TLS private key (for example, /ssl/privkey.pem).",
-              "ssl_peer_certificate": "Absolute path to a client certificate Home Assistant should require for secure connections.",
+              "ssl_peer_certificate": "Absolute path to the certificate authority that signs your client certificates. Home Assistant requires them on local connections when SSL is set up.",
+              "ssl_peer_certificate_remote": "Require client certificates on remote access through Home Assistant Link. Needs an SSL peer certificate.",
               "ssl_profile": "Mozilla server side TLS profile, named after the guideline version it follows.",
               "cors_allowed_origins": "Origins that may make cross-origin requests. Include the scheme, for example https://example.com.",
               "use_x_forwarded_for": "Trust the X-Forwarded-For header behind a reverse proxy. Requires the trusted proxies list below.",
@@ -9647,6 +10139,7 @@
             "open": "Open",
             "wep": "WEP",
             "wpa": "WPA-PSK",
+            "wpa3": "WPA3-SAE",
             "wifi": "Wi-Fi",
             "wifi_password": "Wi-Fi password",
             "warning": "If you are changing the Wi-Fi, IP or gateway addresses, you might lose the connection!",
@@ -9697,10 +10190,10 @@
           },
           "database": {
             "title": "Database",
-            "description": "Analyse the database to see which tables, entities and statistics use the most space.",
+            "description": "See which tables, entities and statistics use the most space in the database.",
             "analyzing": "Analysing the database, this can take a while on a large database...",
-            "analyze": "Analyse",
-            "analyze_again": "Analyse again",
+            "calculate": "Calculate",
+            "recalculate": "Recalculate",
             "as_of": "as of {time}",
             "tables": "Tables",
             "other_tables": "Other tables",
@@ -10091,6 +10584,8 @@
             "pick_card": "Add to dashboard",
             "pick_card_title": "Which card would you like to add to {name}",
             "toggle_editor": "Toggle editor",
+            "enlarge": "Enlarge",
+            "shrink": "Shrink",
             "unsaved_changes": "You have unsaved changes",
             "confirm_cancel": "Are you sure you want to cancel?",
             "show_visual_editor": "Show visual editor",
@@ -10106,6 +10601,7 @@
             "cut_to_clipboard": "Card cut to clipboard",
             "paste": "Paste",
             "paste_error": "Error while pasting card",
+            "preview_error": "Can't update card",
             "replaced": "Card replaced",
             "duplicate": "Duplicate",
             "move": "Move to view",
@@ -10119,6 +10615,9 @@
             "tab_config": "Config",
             "tab_visibility": "Visibility",
             "tab_layout": "Layout",
+            "tab_essentials": "Essentials",
+            "tab_appearance": "Appearance",
+            "tab_extras": "Extras",
             "paste_condition": "Paste condition",
             "layout": {
               "recommended_size": "Use recommended size",
@@ -10140,6 +10639,7 @@
             "copied_to_clipboard": "Badge copied to clipboard",
             "cut_to_clipboard": "Badge cut to clipboard",
             "paste_error": "Error while pasting badge",
+            "preview_error": "Can't update badge",
             "replaced": "Badge replaced"
           },
           "move_section": {
@@ -10245,6 +10745,7 @@
             "migrate": "Migrate configuration"
           },
           "action-editor": {
+            "about": "About {name}",
             "navigation_path": "Navigation path",
             "url_path": "URL path",
             "start_listening": "Start listening",
@@ -10258,6 +10759,10 @@
               "assist": "Assist",
               "url": "URL",
               "none": "Nothing"
+            },
+            "descriptions": {
+              "hold_action": "When you press and hold it, or click and hold with a mouse.",
+              "double_tap_action": "When you tap or click it twice quickly. Single taps then react a little later, as it waits for a second tap."
             }
           },
           "condition-editor": {
@@ -10382,7 +10887,7 @@
               "median": "median",
               "description": "This card automatically displays entities of a specific area.",
               "display_type": "Display type",
-              "image_tap_action": "Image tap behaviour",
+              "image_tap_action": "On image tap",
               "display_type_options": {
                 "compact": "Compact",
                 "icon": "Area icon",
@@ -10442,12 +10947,12 @@
               "collection_key": "Energy card collection key",
               "collection_key_description": "Optional key to connect a collection of energy cards to any matching date picker. Energy cards on this dashboard with no key will automatically be linked together.",
               "combine_sources": "Combine sources",
-              "double_tap_action": "Double tap behaviour",
+              "double_tap_action": "On double tap",
               "entities": "Entities",
               "entity": "Entity",
               "expand_legend": "Expand legend",
               "fit_mode": "Fit mode",
-              "hold_action": "Hold behaviour",
+              "hold_action": "On hold",
               "hours_to_show": "Hours to show",
               "days_to_show": "Days to show",
               "icon": "Icon",
@@ -10466,7 +10971,7 @@
               "show_name": "Show name",
               "show_state": "Show state",
               "show_last_changed": "Show last changed",
-              "tap_action": "Tap behaviour",
+              "tap_action": "On tap",
               "time_format": "Time format",
               "interactions": "Interactions",
               "title": "Title",
@@ -10556,9 +11061,6 @@
             "entity-filter": {
               "name": "Entity filter",
               "description": "This card allows you to define a list of entities that you want to track only when in a certain state."
-            },
-            "entity-row": {
-              "secondary_info": "Secondary information"
             },
             "gauge": {
               "name": "Gauge",
@@ -10689,6 +11191,7 @@
                 "solar": "Solar",
                 "battery": "Battery",
                 "gas": "Gas",
+                "heat": "Heat",
                 "water": "Water",
                 "home": "Home"
               }
@@ -10709,6 +11212,7 @@
               "max_devices": "Maximum devices per parent",
               "max_devices_description": "Devices beyond this limit are grouped into an \"Other\" node, smallest first. The limit applies per upstream device, not per floor or area. Defaults to 20.",
               "show_values": "Show values",
+              "show_untracked": "Show untracked consumption",
               "layout": "Graph direction",
               "layout_directions": {
                 "auto": "Automatic",
@@ -10844,10 +11348,8 @@
                 "subtitle": "Subtitle"
               },
               "entity_config": {
-                "name_helper": "Visible if selected in state content",
                 "visibility": "Visibility",
-                "visibility_explanation": "The entity will be shown when ALL conditions below are fulfilled. If no conditions are set, the entity will always be shown.",
-                "state_content": "State content"
+                "visibility_explanation": "The entity will be shown when ALL conditions below are fulfilled. If no conditions are set, the entity will always be shown."
               },
               "button_config": {
                 "text": "Text",
@@ -11027,9 +11529,6 @@
                 "medium": "Medium",
                 "large": "Large"
               },
-              "time_formats": {
-                "auto": "Use user settings"
-              },
               "time_zones": {
                 "auto": "Use user settings"
               }
@@ -11102,7 +11601,7 @@
               "display_order": "Display order",
               "due_date_period": "Due date",
               "due_date_period_helper": "Filter items to those which have a due date in the selected period.",
-              "item_tap_action": "Item tap behaviour",
+              "item_tap_action": "On item tap",
               "actions": {
                 "edit": "Default (edit item)",
                 "toggle": "Toggle item"
@@ -11126,12 +11625,23 @@
               "description": "This card gives you a quick overview of an entity. It allows you to toggle the entity, show the More info dialog or trigger custom actions.",
               "color": "Colour",
               "color_helper": "Inactive state (for example, off or closed) will not be coloured.",
-              "icon_tap_action": "Icon tap behaviour",
-              "icon_hold_action": "Icon hold behaviour",
-              "icon_double_tap_action": "Icon double tap behaviour",
+              "tap_action": "On card tap",
+              "hold_action": "On card hold",
+              "double_tap_action": "On card double tap",
+              "icon_tap_action": "On icon tap",
+              "icon_hold_action": "On icon hold",
+              "icon_double_tap_action": "On icon double tap",
+              "tap_action_description": "When you tap or click the card anywhere except on a feature. This includes the icon, unless the icon has a tap behaviour of its own.",
+              "hold_action_description": "When you press and hold the card anywhere except on a feature, or click and hold with a mouse. This includes the icon, as long as the icon does nothing on tap, hold, or double tap.",
+              "double_tap_action_description": "When you tap or click the card twice quickly anywhere except on a feature. This includes the icon, as long as the icon does nothing on tap, hold, or double tap. Single taps then react a little later, as the card waits for a second tap.",
+              "icon_tap_action_description": "When you tap or click the icon. By default, this toggles entities that can be turned on and off, like lights and switches, presses buttons, and activates scenes. For other entities, tapping the icon does what tapping the card does.",
+              "icon_hold_action_description": "When you press and hold the icon, or click and hold with a mouse.",
+              "icon_double_tap_action_description": "When you tap or click the icon twice quickly. Single taps on the icon then react a little later, as it waits for a second tap.",
               "show_entity_picture": "Show entity picture",
               "hide_state": "Hide state",
               "state_content": "State content",
+              "primary": "Primary information",
+              "secondary": "Secondary information",
               "features_position": "Features position",
               "features_position_helper_vertical": "Always displayed at the bottom if the content layout is vertical",
               "content_layout": "Content layout",
@@ -11144,6 +11654,28 @@
               "content_layout_options": {
                 "horizontal": "Horizontal",
                 "vertical": "Vertical"
+              },
+              "sections": {
+                "icon_color": {
+                  "name": "Icon and colour"
+                },
+                "structure": {
+                  "name": "Structure"
+                },
+                "more": {
+                  "name": "More"
+                }
+              },
+              "data_description": {
+                "show_entity_picture": "Replaces the icon when the entity has a picture"
+              },
+              "selector": {
+                "content_layout": {
+                  "options_description": {
+                    "horizontal": "Displays the icon next to the name",
+                    "vertical": "Displays the icon above the name"
+                  }
+                }
               }
             },
             "vertical-stack": {
@@ -11193,6 +11725,43 @@
                 "medium": "Medium",
                 "large": "Large"
               }
+            },
+            "water-devices-detail-graph": {
+              "name": "Device water detail graph",
+              "description": "This card shows water usage per device over time."
+            },
+            "water-devices-graph": {
+              "name": "Device water graph",
+              "description": "This card shows the water usage per device, it is sorted by usage."
+            },
+            "gas-devices-graph": {
+              "name": "Device gas graph",
+              "description": "This card shows the gas usage per device, it is sorted by usage."
+            },
+            "gas-devices-detail-graph": {
+              "name": "Device gas detail graph",
+              "description": "This card shows gas usage per device over time."
+            },
+            "heat-devices-graph": {
+              "name": "Device heat graph",
+              "description": "This card shows the heat usage per device, it is sorted by usage."
+            },
+            "heat-devices-detail-graph": {
+              "name": "Device heat detail graph",
+              "description": "This card shows heat usage per device over time."
+            },
+            "heat-sankey": {
+              "name": "Heat Sankey graph",
+              "description": "This card shows the distribution of heat consumption in your home on a Sankey graph."
+            },
+            "timer-list": {
+              "name": "Timer list",
+              "description": "This card allows you to start, pause, and cancel the timers in a timer list.",
+              "hide_create": "Hide the add timer button"
+            },
+            "energy-heat-graph": {
+              "name": "Heat consumption graph",
+              "description": "This card shows the amount of heat consumed per source."
             }
           },
           "elements": {
@@ -11204,6 +11773,11 @@
           },
           "badge": {
             "entity": {
+              "label": "Label",
+              "content": "Content",
+              "tap_action_description": "When you tap or click the badge.",
+              "hold_action_description": "When you press and hold the badge, or click and hold with a mouse.",
+              "double_tap_action_description": "When you tap or click the badge twice quickly. Single taps then react a little later, as the badge waits for a second tap.",
               "displayed_elements_options": {
                 "icon": "Icon",
                 "name": "Name",
@@ -11212,8 +11786,11 @@
               "name": "Entity",
               "description": "The Entity badge gives you a quick overview of an entity.",
               "show_entity_picture": "Show entity picture",
-              "state_content": "State content",
-              "displayed_elements": "Displayed elements"
+              "displayed_elements": "Displayed elements",
+              "data_description": {
+                "label": "Small text shown above the content. It is not shown when the content is empty.",
+                "show_icon": "When turned off, the badge only shows its text"
+              }
             },
             "shortcut": {
               "name": "Shortcut",
@@ -11628,6 +12205,12 @@
                   "amount": "Amount",
                   "probability": "Probability"
                 }
+              },
+              "time-set": {
+                "label": "Set time"
+              },
+              "timer-progress": {
+                "label": "Timer progress"
               }
             }
           },
@@ -11783,7 +12366,11 @@
             "devices": "Devices",
             "other_devices": "Other devices",
             "active_alerts": "Active alerts",
-            "activity": "Activity"
+            "activity": "Activity",
+            "edit_favorites": "Edit favourites",
+            "edit_alerts": "Edit active alerts",
+            "add_favorites": "Add favourites",
+            "add_alert_entities": "Add entities"
           },
           "climate": {
             "devices": "Devices",
@@ -11896,6 +12483,7 @@
             "energy_usage_graph": {
               "total_consumed": "Total {num} kWh",
               "total_usage": "{num} kWh",
+              "total_cost": "Net grid cost {cost}",
               "combined_from_grid": "Grid",
               "consumed_solar": "Solar",
               "consumed_battery": "Battery",
@@ -11916,7 +12504,8 @@
               "named_battery_charged": "{name} charged",
               "named_battery_discharged": "{name} discharged",
               "named_grid_imported": "{name} imported",
-              "named_grid_exported": "{name} exported"
+              "named_grid_exported": "{name} exported",
+              "heat_total": "Heat total"
             },
             "energy_solar_graph": {
               "production": "Production {name}",
@@ -11924,7 +12513,8 @@
               "total_produced": "Total produced {num} kWh"
             },
             "energy_gas_graph": {
-              "total_consumed": "Total {num} {unit}"
+              "total_consumed": "Total {num} {unit}",
+              "total_cost": "Total cost {cost}"
             },
             "solar_consumed_gauge": {
               "card_indicates_solar_energy_used": "This card indicates how much of the solar energy you produced was used by your home instead of being exported to the grid.",
@@ -11960,11 +12550,14 @@
               "solar": "Solar",
               "low_carbon": "Low-carbon",
               "battery": "Battery",
-              "go_to_energy_dashboard": "Go to the energy dashboard"
+              "go_to_energy_dashboard": "Go to the energy dashboard",
+              "heat": "Heat"
             },
             "energy_devices_graph": {
               "energy_usage": "Energy",
               "previous_energy_usage": "Previous energy",
+              "consumption": "Consumption",
+              "previous_consumption": "Previous consumption",
               "total_energy_usage": "Total",
               "change_chart_type": "Change chart type",
               "untracked_consumption": "Untracked consumption",
@@ -12047,7 +12640,7 @@
           "exit_edit_mode": "Done",
           "close": "Close",
           "add": "Add to Home Assistant",
-          "add_device": "Add device",
+          "add_device_or_integration": "Add device or integration",
           "create_automation": "Create automation",
           "create_area": "Create area",
           "create_area_success": "Area created",
@@ -12090,6 +12683,15 @@
       "media-browser": {
         "error": {
           "player_not_exist": "Media player {name} does not exist"
+        },
+        "collection": {
+          "create": "Create collection",
+          "delete": "Delete collection",
+          "delete_confirm_title": "Delete collection?",
+          "delete_confirm_text": "{name} will be permanently deleted. Its media files will stay in their original locations.",
+          "delete_failed": "Failed to delete collection",
+          "edit": "Edit collection",
+          "open_failed": "Failed to open collection settings"
         }
       },
       "map": {
@@ -12210,8 +12812,12 @@
             "system": "Use system locale",
             "DMY": "Day-Month-Year",
             "MDY": "Month-Day-Year",
-            "YMD": "Year-Month-Day"
-          }
+            "YMD": "Year-Month-Day",
+            "custom": "Custom"
+          },
+          "custom_label": "Custom date format",
+          "custom_preview": "Preview: {date}",
+          "custom_invalid": "Use YYYY or YY, MM or M, and DD or D once each. Separate them with -, /, ., or a space."
         },
         "first_weekday": {
           "header": "First day of the week",
@@ -12241,6 +12847,16 @@
             "auto": "Auto",
             "light": "Light",
             "dark": "Dark"
+          },
+          "mode_set_by_theme": {
+            "light": "\"{theme}\" only has a light mode.",
+            "dark": "\"{theme}\" only has a dark mode.",
+            "none": "\"{theme}\" has fixed colours and doesn't switch between light and dark mode."
+          },
+          "colors_set_by_theme": {
+            "both": "Both colours are set by \"{theme}\".",
+            "primary": "The primary colour is set by \"{theme}\".",
+            "accent": "The accent colour is set by \"{theme}\"."
           }
         },
         "dashboard": {
@@ -12334,7 +12950,8 @@
         "information": "More info",
         "delete_confirm_title": "Remove {name}?",
         "delete_confirm_text": "Are you sure you want to remove this list and all of its items?",
-        "restart_confirm": "Restart Home Assistant to finish removing this to-do list"
+        "restart_confirm": "Restart Home Assistant to finish removing this to-do list",
+        "no_list_can_add_items": "None of your to-do lists can add items."
       },
       "page-authorize": {
         "initializing": "Initialising",
@@ -12522,6 +13139,8 @@
           "location_name_default": "Home",
           "address_label": "Search address",
           "search_results": "Search results",
+          "selected_location": "Selected {location}",
+          "location_detected": "Detected your location by IP address",
           "button_detect": "Detect",
           "finish": "Next"
         },
@@ -12582,7 +13201,7 @@
               "action": "Restore backup",
               "encryption": {
                 "label": "Encryption",
-                "description_cloud": "Home Assistant Cloud is the privacy-focused cloud. We don’t store your encryption key. Enter the encryption key you saved or use the emergency kit you have downloaded."
+                "description_cloud": "Home Assistant Link is privacy-focused. We don’t store your encryption key. Enter the encryption key you saved or use the emergency kit you have downloaded."
               }
             }
           },
@@ -12596,14 +13215,14 @@
             "text": "Are you sure you want to cancel the restore process and return to the onboarding?"
           },
           "ha-cloud": {
-            "description": "Restore from your Home Assistant Cloud backup.",
+            "description": "Restore from your Home Assistant Link backup.",
             "no_cloud_backup": "No backup available",
-            "no_cloud_backup_description": "This Home Assistant Cloud account doesn’t have a backup stored. You can learn more how Cloud backups work at the Nabu Casa website.",
-            "sign_out_progress": "Home Assistant cloud signing out...",
-            "sign_out_success": "Home Assistant cloud signed out",
-            "sign_out_error": "Failed to sign out from Home Assistant cloud",
+            "no_cloud_backup_description": "This Home Assistant Link account doesn’t have a backup stored. You can learn more how Home Assistant Link backups work at the Nabu Casa website.",
+            "sign_out_progress": "Signing out of Home Assistant Link...",
+            "sign_out_success": "Signed out of Home Assistant Link",
+            "sign_out_error": "Failed to sign out of Home Assistant Link",
             "learn_more": "Learn more",
-            "sign_in_description": "Sign in to your Nabu Casa account and restore your Home Assistant Cloud backup."
+            "sign_in_description": "Sign in to your Nabu Casa account and restore your Home Assistant Link backup."
           },
           "options": {
             "title": "How to restore?",
@@ -12625,7 +13244,8 @@
           "electricity": "Electricity",
           "gas": "Gas",
           "water": "Water",
-          "now": "Now"
+          "now": "Now",
+          "heat": "Heat"
         },
         "setup": {
           "next": "Next",
@@ -12656,12 +13276,14 @@
           "power_sankey_title": "Current power flow",
           "water_flow_sankey_title": "Current water flow",
           "gas_flow_sankey_title": "Current gas flow",
+          "heat_sankey_title": "Heat flow",
           "power_sources_graph_title": "Power profile",
           "energy_grid_balance_title": "Grid energy balance",
           "energy_grid_neutrality_gauge_title": "Grid neutrality gauge",
           "energy_solar_consumed_gauge_title": "Solar consumed gauge",
           "energy_self_sufficiency_gauge_title": "Self-sufficiency gauge",
-          "energy_carbon_consumed_gauge_title": "Carbon consumed gauge"
+          "energy_carbon_consumed_gauge_title": "Carbon consumed gauge",
+          "energy_heat_graph_title": "Heat consumption"
         }
       },
       "history": {
@@ -12684,6 +13306,27 @@
         "no_targets": "Showing all activity. Add targets to narrow it down.",
         "no_results": "No activity for the current selection. Try changing the targets, filters, or time range.",
         "error_no_data": "No activity for the selected target in the selected time range."
+      },
+      "climate": {
+        "editor": {
+          "title": "Edit visible entities",
+          "load_failed": "Failed to load climate page configuration",
+          "save_failed": "Failed to save climate page configuration"
+        }
+      },
+      "light": {
+        "editor": {
+          "title": "Edit visible entities",
+          "load_failed": "Failed to load lights page configuration",
+          "save_failed": "Failed to save lights page configuration"
+        }
+      },
+      "maintenance": {
+        "editor": {
+          "title": "Edit visible entities",
+          "load_failed": "Failed to load maintenance page configuration",
+          "save_failed": "Failed to save maintenance page configuration"
+        }
       }
     },
     "tips": {
