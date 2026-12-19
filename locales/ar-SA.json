@@ -17,7 +17,6 @@
     "climate": "المناخ",
     "home": "نظرة عامة",
     "maintenance": "الصيانة",
-    "marketplace": "المتجر",
     "notfound": "الصفحة غير موجودة"
   },
   "state": {
@@ -213,7 +212,8 @@
         "media_players": "مشغلات الوسائط",
         "select_all": "تحديد الكل",
         "idle": "خامل",
-        "track_position": "موضع المقطع"
+        "track_position": "موضع المقطع",
+        "volume": "مستوى الصوت"
       },
       "persistent_notification": {
         "dismiss": "تجاهل"
@@ -386,12 +386,19 @@
       "tile": {
         "icon_activate": "تفعيل {name}",
         "icon_press": "اضغط على {name}"
+      },
+      "time": {
+        "hour": "ساعة",
+        "minute": "دقيقة",
+        "period": "صباحًا أو مساءً"
       }
     },
     "common": {
       "and": "و",
       "continue": "متابعة",
       "previous": "السابق",
+      "move_up": "انقل لأعلى",
+      "move_down": "انقل لأسفل",
       "loading": "جاري التحميل",
       "refresh": "تحديث",
       "cancel": "إلغاء",
@@ -408,6 +415,8 @@
       "update": "تحديث",
       "hide": "إخفاء",
       "close": "إغلاق",
+      "expand": "وسّع",
+      "collapse": "اطوِ",
       "dismiss_alert": "إغلاق التنبيه",
       "clear": "مسح",
       "leave": "مغادرة",
@@ -437,6 +446,7 @@
       "overflow_menu": "قائمة إضافية",
       "overflow_menu_for": "إجراءات لـ {name}",
       "help": "مساعدة",
+      "more_info": "مزيد من المعلومات",
       "successfully_saved": "تم الحفظ بنجاح",
       "successfully_deleted": "تم الحذف بنجاح",
       "successfully_replaced": "تم الاستبدال بنجاح",
@@ -456,7 +466,8 @@
       "markdown": "ماركداون",
       "none": "لا يوجد",
       "first": "الأولى",
-      "last": "الأخيرة"
+      "last": "الأخيرة",
+      "subpage_tabs": "الصفحات"
     },
     "components": {
       "safe_area_tool": {
@@ -480,6 +491,7 @@
       "selectors": {
         "serial_port": {
           "enter_manually": "إدخال يدوي",
+          "choose_from_list": "اختر من القائمة",
           "device_in_area": "{device}، {area}",
           "used_by": "يستخدمه {integrations}",
           "type": {
@@ -640,6 +652,7 @@
           "pick_media_player": "اختيار مشغل الوسائط",
           "browse_not_supported": "مشغل الوسائط لا يدعم تصفح الوسائط.",
           "pick_media": "اختيار وسائط",
+          "reorder": "أعد ترتيب {name}",
           "browse_media": "تصفح الوسائط",
           "manual": "إدخال معرّف الوسائط يدويًا",
           "media_content_id": "معرّف محتوى الوسائط",
@@ -657,6 +670,12 @@
         "template": {
           "yaml_warning": "يبدو أنك قد تكتب YAML في حقل القالب هذا (تم رصد '‘{string}’')، وهذا على الأرجح غير صحيح. هذا الحقل مخصص للقالبات فقط (على سبيل المثال، '{{ states(sensor.test) > 0 }}’).",
           "learn_more": "اعرف المزيد عن القوالبات"
+        },
+        "location": {
+          "search_disclosure": "تُرسل عمليات البحث مباشرةً إلى {openstreetmap}، وقد يتلقى عنوان IP الخاص بك. راجع {osm_privacy_policy} الخاص به.",
+          "osm_privacy_policy": "سياسة الخصوصية",
+          "search_error": "تعذر البحث عن هذا الموقع. حاول مرة أخرى.",
+          "search_results_label": "نتائج البحث"
         }
       },
       "logbook": {
@@ -692,7 +711,8 @@
           "spoke": "تحدث",
           "responded": "ردّ",
           "ran": "تم تشغيله",
-          "command_sent": "تم إرسال الأمر"
+          "command_sent": "تم إرسال الأمر",
+          "command_received": "تم استلام الأمر"
         },
         "cause_filter": {
           "caption": "تم التشغيل بواسطة",
@@ -738,12 +758,7 @@
             "area_missing": "لا يوجد منطقة معينة",
             "floor_missing": "لا يوجد طابق معين",
             "device_missing": "لا يوجد جهاز مرتبط"
-          },
-          "mode_composed": "مركب",
-          "mode_custom": "مخصص",
-          "search": "ابحث عن الاسم",
-          "custom_name": "اسم مخصص",
-          "no_more_parts": "لم يعد هناك ما يمكن إضافته"
+          }
         },
         "entity-state-picker": {
           "state": "الحالة",
@@ -761,6 +776,38 @@
           "toggle": "تبديل {name}",
           "turn_on": "تشغيل {name}",
           "turn_off": "إيقاف {name}"
+        },
+        "entity-content-picker": {
+          "groups": {
+            "name": "الأسماء",
+            "state": "الحالة",
+            "attribute": "السمات",
+            "other": "أخرى"
+          },
+          "text": "نص",
+          "text_secondary": "اكتب نصك الخاص",
+          "text_placeholder": "نصك",
+          "add_text": "أضف نصًا",
+          "search": "بحث",
+          "nothing_left": "لا يوجد شيء آخر لإضافته",
+          "restore": "استعادة الإعداد الافتراضي",
+          "parts": {
+            "name": {
+              "entity": "اسم الكيان",
+              "device": "اسم الجهاز",
+              "parent_device": "اسم الجهاز الأصل",
+              "area": "اسم المنطقة",
+              "floor": "اسم الطابق"
+            },
+            "entity_id": "معرّف الكيان",
+            "state": {
+              "state": "الحالة",
+              "last_changed": "آخر تغيير",
+              "last_updated": "آخر تحديث",
+              "remaining_time": "الوقت المتبقي",
+              "install_status": "حالة التثبيت"
+            }
+          }
         }
       },
       "target-picker": {
@@ -821,15 +868,21 @@
       },
       "filter-entity-types": {
         "caption": "نوع",
-        "no_device_class": "لا يوجد نوع",
-        "expand": "توسيع",
-        "collapse": "اطوِ"
+        "no_device_class": "لا يوجد نوع"
       },
       "subpage-data-table": {
         "filters": "عوامل التصفية",
         "show_results": "اعرض {number} نتائج",
         "clear_filter": "مسح التصفية",
         "close_filter": "أغلق عوامل التصفية",
+        "no_label": "لا توجد تسمية",
+        "no_device": "لا يوجد جهاز",
+        "no_category": "لا توجد فئة",
+        "no_device_class": "لا توجد فئة جهاز",
+        "no_voice_assistant": "لا يوجد مساعد صوتي",
+        "no_blueprint": "لا توجد خطة عمل",
+        "match_pattern": "طابق {pattern}",
+        "pattern_helper": "اختر من القائمة، أو طابق أي نص. * يطابق أي شيء.",
         "exit_selection_mode": "اخرج من وضع الاختيار",
         "enter_selection_mode": "ادخل في وضع الاختيار",
         "sort_by": "رتّب حسب {sortColumn}",
@@ -1105,8 +1158,6 @@
         "hidden": "{number} مخفي",
         "clear": "مسح",
         "ungrouped": "غير مجمّع",
-        "collapse": "طي",
-        "expand": "توسيع",
         "settings": {
           "header": "تخصيص",
           "hide": "إخفاء العمود {title}",
@@ -1114,7 +1165,9 @@
           "done": "مكتمل",
           "restore": "استعادة الإعدادات الافتراضية"
         },
-        "load_error": "تعذر تحميل البيانات"
+        "load_error": "تعذر تحميل البيانات",
+        "select_row": "حدد {name}",
+        "select_row_generic": "حدد الصف"
       },
       "siren": {
         "more_controls": "المزيد من التحكمات",
@@ -1146,7 +1199,7 @@
         "not_shown": "{count} {count,plural,zero{items} one{item} two{items} few{items} many{items} other{items}} غير متوافق مع المشغل المحدد حاليًا {count,plural,zero{are} one{is} two{are} few{are} many{are} other{are}} مخفي",
         "choose_player": "اختيار المشغل",
         "media-player-browser": "الوسائط",
-        "web-browser": "متصفح الويب",
+        "this_device": "هذا الجهاز",
         "media_player": "مشغل الوسائط",
         "audio_not_supported": "متصفحك لا يدعم عنصر الصوت.",
         "video_not_supported": "متصفحك لا يدعم عنصر الفيديو.",
@@ -1217,8 +1270,10 @@
           "edit": "تحرير العنصر",
           "save": "حفظ العنصر",
           "due": "تاريخ الاستحقاق",
+          "completed": "مكتمل",
           "completed_time": "تم إكمال {datetime}",
           "not_all_required_fields": "لم يتم ملء جميع الحقول الإلزامية",
+          "list_rejected": "{requested} غير موجود أو لا يمكنه إضافة عناصر، لذا تم اختيار {selected} بدلًا منه.",
           "confirm_delete": {
             "delete": "حذف العنصر",
             "prompt": "هل تريد حذف هذا العنصر؟"
@@ -1241,6 +1296,7 @@
           "invalid_duration": "مدة الحدث غير صالحة. يرجى التحقق من تاريخ البدء والانتهاء.",
           "not_all_required_fields": "لم يتم ملء جميع الحقول الإلزامية",
           "end_auto_adjusted": "تم تعديل نهاية الحدث لمنع مدة سالبة",
+          "calendar_rejected": "{requested} غير موجود أو لا يمكنه إنشاء أحداث، لذا تم اختيار {selected} بدلًا منه.",
           "repeat": {
             "label": "التكرار",
             "freq": {
@@ -1326,7 +1382,8 @@
           "confirm_update": {
             "update": "تحديث الحدث",
             "recurring_prompt": "أي الأحداث تريد تحديثها؟"
-          }
+          },
+          "untitled": "حدث بلا عنوان"
         }
       },
       "attributes": {
@@ -1480,6 +1537,7 @@
         "syntax_error": "خطأ في بناء جملة YAML",
         "error": "خطأ في تحليل YAML: {reason}",
         "error_location": "السطر: {line}، العمود: {column}",
+        "error_not_mapping": "يجب أن يكون ملف YAML تعيينًا من المفاتيح والقيم",
         "enter_fullscreen": "ادخل إلى وضع ملء الشاشة",
         "exit_fullscreen": "اخرج من وضع ملء الشاشة",
         "find_and_replace": "بحث واستبدال",
@@ -1615,6 +1673,46 @@
       "number-buttons": {
         "increment": "زيادة",
         "decrement": "تخفيض"
+      },
+      "timer-list": {
+        "name": "الاسم",
+        "start": "ابدأ",
+        "add_timer": "أضف مؤقتًا",
+        "pause": "توقف مؤقتًا",
+        "resume": "استأنف",
+        "cancel": "ألغِ",
+        "add_minute": "أضف دقيقة واحدة",
+        "add_minute_short": "+1:00",
+        "remove": "أزل",
+        "paused_name": "{name} (متوقف مؤقتًا)",
+        "finished_name": "{name} (انتهى)",
+        "no_timers": "لا توجد مؤقتات نشطة"
+      },
+      "markdown": {
+        "footnotes": "الحواشي",
+        "footnote_back_reference": "العودة إلى المرجع {reference}",
+        "diagram_error": "تعذر رسم هذا المخطط"
+      },
+      "clock-time-format-picker": {
+        "auto": "استخدم إعدادات المستخدم"
+      },
+      "camera-player": {
+        "play": "شغّل",
+        "mute": "كمّت",
+        "unmute": "ألغِ كتم الصوت",
+        "picture_in_picture": "صورة داخل صورة",
+        "exit_picture_in_picture": "اخرج من وضع صورة داخل صورة",
+        "fullscreen": "ملء الشاشة",
+        "exit_fullscreen": "اخرج من ملء الشاشة",
+        "reset_zoom": "أعد ضبط التكبير",
+        "zoom_hint": "استخدم {modifier} + التمرير للتكبير",
+        "connecting": "جاري الاتصال",
+        "live": "مباشر",
+        "disconnected": "غير متصل",
+        "show_details": "اعرض تفاصيل الاتصال"
+      },
+      "list-item-option": {
+        "partly_selected": "محدد جزئيًا"
       }
     },
     "panel": {
@@ -1684,7 +1782,7 @@
             "options_title": "خيارات",
             "options_description": "إدارة مسارات الشبكة وإزالة الأجهزة",
             "network_info_title": "معلومات الشبكة",
-            "network_info_description": "عرض تفاصيل برنامج التشغيل والخادم ومعرّف المنزل",
+            "network_info_description": "اعرض تفاصيل برنامج التشغيل، والخادم، ومعرّف المنزل، ومنطقة الترددات الراديوية",
             "visualization_description": "تصور طوبولوجيا الشبكة واتصالات الأجهزة",
             "statistics_description": "عرض إحصاءات محول الاتصال واتصالات الشبكة",
             "logs_description": "عرض سجلات Z-Wave وتنزيلها",
@@ -1695,6 +1793,7 @@
             "driver_version": "إصدار برنامج التشغيل",
             "server_version": "إصدار الخادم",
             "home_id": "معرّف المنزل",
+            "rf_region": "منطقة الترددات الراديوية",
             "server_url": "عنوان URL للخادم",
             "devices": "{count} {count,plural,zero{أجهزة} one{جهاز} two{أجهزة} few{أجهزة} many{أجهزة} other{أجهزة}}",
             "device_count": "{count} {count,plural,zero{أجهزة} one{جهاز} two{أجهزة} few{أجهزة} many{أجهزة} other{أجهزة}}",
@@ -1778,6 +1877,7 @@
             "node_ready": "جاهز",
             "device_config": "تهيئة",
             "reinterview_device": "إعادة المقابلة",
+            "refresh_values": "تحديث القيم",
             "rebuild_routes": "إعادة بناء المسارات",
             "update_firmware": "تحديث",
             "highest_security": "أعلى مستوى أمان",
@@ -2275,6 +2375,34 @@
           "picker": {
             "title": "اختر شبكة Z-Wave",
             "no_entries": "لا توجد شبكات Z-Wave مهيأة. قم أولًا بإعداد تكامل Z-Wave."
+          },
+          "rf_regions": {
+            "europe": "أوروبا",
+            "usa": "الولايات المتحدة الأمريكية",
+            "australia_new_zealand": "أستراليا/نيوزيلندا",
+            "hong_kong": "هونغ كونغ",
+            "india": "الهند",
+            "israel": "إسرائيل",
+            "russia": "روسيا",
+            "china": "الصين",
+            "usa_long_range": "الولايات المتحدة الأمريكية (المدى الطويل)",
+            "europe_long_range": "أوروبا (المدى الطويل)",
+            "japan": "اليابان",
+            "korea": "كوريا",
+            "unknown": "غير معروف",
+            "default_eu": "افتراضي (أوروبا)"
+          },
+          "refresh_node_values": {
+            "title": "تحديث قيم الجهاز",
+            "introduction": "اطلب من {device} الإبلاغ عن قيمه الحالية. استخدم هذا إذا كانت القيم في Home Assistant قديمة. هذا أسرع من إعادة المقابلة، التي تعيد أيضًا اكتشاف ما يدعمه الجهاز.",
+            "values_to_refresh": "القيم المراد تحديثها",
+            "all_values": "كل القيم",
+            "battery_device_warning": "الأجهزة التي تعمل بالبطارية لا تستجيب إلا عندما تكون مستيقظة. راجع دليل الجهاز للحصول على تعليمات حول كيفية إيقاظ الجهاز.",
+            "start_refresh": "تحديث القيم",
+            "capabilities_failed": "تعذر تحميل فئات الأوامر لهذا الجهاز، لذا يمكنك تحديث كل القيم فقط: {error}",
+            "sending": "طلب من {device} تحديث قيمه.",
+            "refresh_failed": "تعذر تحديث قيم {device}.",
+            "refresh_requested": "تم طلب من {device} الإبلاغ عن قيمه الحالية. ستتحدث في Home Assistant عندما يبلغ الجهاز عنها."
           }
         },
         "logs": {
@@ -2538,7 +2666,7 @@
                 "debug": "تصحيح الأخطاء",
                 "set_as_preferred": "تعيين كمفضل",
                 "add_streaming_wake_word": "إضافة كلمة إيقاظ البث",
-                "no_cloud_message": "يجب أن يكون لديك اشتراك سحابي نشط لاستخدام خدمات الكلام السحابية.",
+                "no_cloud_message": "يجب أن يكون لديك اشتراك نشط في Home Assistant Link لاستخدام خدمات الكلام الخاصة به.",
                 "no_cloud_action": "اشتراك",
                 "form": {
                   "conversation_engine": "وكيل المحادثة",
@@ -2681,6 +2809,7 @@
             }
           },
           "satellite_wizard": {
+            "title": "إعداد القمر الصناعي الصوتي",
             "skip": "تخطي",
             "not_available": "المساعد الصوتي الخاص بك غير متاح.",
             "update": {
@@ -2718,8 +2847,8 @@
               },
               "options": {
                 "cloud": {
-                  "label": "Home Assistant Cloud",
-                  "description": "ينقل معالجة الكلام إلى سحابة خاصة سريعة. يوفر أعلى درجة من الدقة وأوسع دعم للغات. Home Assistant Cloud هو خدمة اشتراك تشمل معالجة الصوت."
+                  "label": "Home Assistant Link",
+                  "description": "ينقل معالجة الكلام إلى خوادم سريعة وخاصة. يوفر أعلى دقة وأوسع دعم للغات. Home Assistant Link خدمة اشتراك تشمل معالجة الصوت."
                 },
                 "focused_local": {
                   "label": "معالجة محلية مركزة",
@@ -2760,7 +2889,7 @@
               "no_selection": "يرجى اختيار منطقة"
             },
             "cloud": {
-              "title": "قوة سحابة Home Assistant"
+              "title": "قوة Home Assistant Link"
             },
             "local": {
               "title": "تثبيت التطبيقات",
@@ -2842,15 +2971,21 @@
             },
             "triggers": {
               "no_triggers": "لا توجد مشغلات",
-              "unknown_trigger": "مشغل غير معروف"
+              "unknown_trigger": "مشغل غير معروف",
+              "required": "اختر مشغّلًا.",
+              "not_supported": "لا توجد مشغّلات لهذا الجهاز. اختر جهازًا آخر."
             },
             "conditions": {
               "no_conditions": "لا توجد شروط",
-              "unknown_condition": "شرط غير معروف"
+              "unknown_condition": "شرط غير معروف",
+              "required": "اختر شرطًا.",
+              "not_supported": "لا توجد شروط لهذا الجهاز. اختر جهازًا آخر."
             },
             "actions": {
               "no_actions": "لا توجد إجراءات",
-              "unknown_action": "إجراء غير معروف"
+              "unknown_action": "إجراء غير معروف",
+              "required": "اختر إجراءً.",
+              "not_supported": "لا توجد إجراءات لهذا الجهاز. اختر جهازًا آخر."
             }
           },
           "entities": {
@@ -3042,7 +3177,12 @@
               "no_category": "لا فئة",
               "add_label": "إضافة تسمية",
               "enable": "تمكين",
-              "disable": "تعطيل"
+              "disable": "تعطيل",
+              "delete_selected": {
+                "confirm_title": "هل تحذف عمليات الأتمتة المحددة؟",
+                "confirm_text": "{count,plural,zero{ستُحذف عمليات الأتمتة المحددة {count} بشكل دائم.} one{ستُحذف عملية الأتمتة المحددة بشكل دائم.} two{ستُحذف عمليات الأتمتة المحددة {count} بشكل دائم.} few{ستُحذف عمليات الأتمتة المحددة {count} بشكل دائم.} many{ستُحذف عمليات الأتمتة المحددة {count} بشكل دائم.} other{ستُحذف عمليات الأتمتة المحددة {count} بشكل دائم.}}",
+                "failed": "{count,plural,zero{تعذر حذف عمليات الأتمتة {count}.} one{تعذر حذف أتمتة واحدة.} two{تعذر حذف عمليات الأتمتة {count}.} few{تعذر حذف عمليات الأتمتة {count}.} many{تعذر حذف عمليات الأتمتة {count}.} other{تعذر حذف عمليات الأتمتة {count}.} } يمكن حذف عمليات الأتمتة المخزنة في automations.yaml فقط."
+              }
             },
             "empty_header": "ابدأ الأتمتة",
             "empty_text_1": "الأتمتات تجعل Home Assistant يستجيب تلقائيًا للأحداث التي تحدث داخل منزلك وحوله.",
@@ -3075,6 +3215,7 @@
             "run": "تشغيل الإجراءات",
             "show_trace": "التتبعات",
             "show_info": "مزيد من المعلومات",
+            "about_item": "حول {name}",
             "default_name": "أتمتة جديدة",
             "missing_name": "لا يمكن حفظ الأتمتة بدون اسم",
             "traces_not_available": "تحتاج الأتمتات إلى معرّف لتتبع السجل. أضف معرّفًا إلى أتمتتك لتجعلها متاحة في التتبعات.",
@@ -3098,6 +3239,7 @@
             "edit_yaml": "تحرير باستخدام YAML",
             "edit_ui": "تحرير في المحرر المرئي",
             "sidebar_label": "محرر العنصر",
+            "sidebar_subtitle": "{name} · {type}",
             "copy_to_clipboard": "نسخ إلى الحافظة",
             "unknown_entity": "كيان غير معروف",
             "edit_unknown_device": "المحرر غير متاح للجهاز غير المعروف",
@@ -3551,7 +3693,7 @@
                 "zone": {
                   "description": {
                     "picker": "يتحقق مما إذا كان شخص ما (أو شيء ما) موجودًا في منطقة.",
-                    "full": "إذا {entity} {numberOfEntities,plural,zero{is} one{is} two{is} few{is} many{is} other{is}} في {zone} {numberOfZones,plural,zero{zones} one{zone} two{zones} few{zones} many{zones} other{zones}}"
+                    "full": "إذا كان {entity} {numberOfEntities,plural,zero{هم} one{هو} two{هم} few{هم} many{هم} other{هم}} في {zone} {numberOfZones,plural,zero{مناطق} one{zone} two{مناطق} few{مناطق} many{مناطق} other{مناطق}}"
                   }
                 }
               },
@@ -3746,6 +3888,9 @@
                 },
                 "wait_for_trigger": {
                   "label": "انتظر مشغّلًا",
+                  "on_complete": "عند الانتهاء",
+                  "on_timeout": "عند انتهاء المهلة",
+                  "branches_need_timeout": "تحتاج هذه الإجراءات إلى مهلة مع تفعيل «المتابعة عند انتهاء المهلة». اضبط مهلة وفعّلها، أو أزل هذه الإجراءات.",
                   "description": {
                     "picker": "ينتظر مشغّلًا لتنفيذ تسلسل من الإجراءات.",
                     "wait_for_a_trigger": "انتظر مشغّلًا",
@@ -3831,8 +3976,6 @@
               }
             },
             "alias": "الاسم",
-            "move_up": "انقل لأعلى",
-            "move_down": "انقل لأسفل",
             "home": "الرئيسية",
             "unassigned": "غير مخصصة",
             "blocks": "تحجب",
@@ -3926,6 +4069,34 @@
             "paste_confirm": {
               "title": "أتمتة ملصقة",
               "text": "كيف تريد لصق أتمتتك؟"
+            },
+            "errors": {
+              "label": "مشكلة",
+              "problems_found": "{count,plural,zero{# مشكلة تم العثور عليها} one{# مشكلة تم العثور عليها} two{# مشكلتان تم العثور عليهما} few{# مشاكل تم العثور عليها} many{# مشاكل تم العثور عليها} other{# مشاكل تم العثور عليها}}",
+              "save_failed": "فشل الحفظ: {problems}",
+              "target_required": "اختر هدفًا واحدًا على الأقل.",
+              "target_invalid": "بعض الأهداف غير صالحة. أزلها أو استبدلها.",
+              "device_required": "اختر جهازًا.",
+              "field_message": "{field}: {message}",
+              "validation": {
+                "allowed_at_most_one_of": "استخدم خيارًا واحدًا فقط من هذه الخيارات: {keys}.",
+                "allowed_one_of": "استخدم خيارًا واحدًا بالضبط من هذه الخيارات: {keys}.",
+                "expected_boolean": "اختر التشغيل أو الإيقاف.",
+                "expected_duration": "أدخل مدة.",
+                "expected_duration_detailed": "أدخل مدة، مثل 0:05:00.",
+                "not_a_valid_option": "هذا الخيار غير مدعوم هنا.",
+                "not_a_valid_value": "هذه القيمة غير صالحة.",
+                "range_max": "أدخل قيمة تساوي {max} أو أقل.",
+                "range_max_exclusive": "أدخل قيمة أقل من {max}.",
+                "range_min": "أدخل قيمة تساوي {min} أو أكبر.",
+                "range_min_exclusive": "أدخل قيمة أكبر من {min}.",
+                "required": "هذا الحقل إلزامي.",
+                "required_field": "{field} إلزامي.",
+                "required_any_of": "املأ خيارًا واحدًا على الأقل من هذه الخيارات: {keys}.",
+                "required_one_of": "املأ خيارًا واحدًا بالضبط من هذه الخيارات: {keys}.",
+                "value_not_empty": "لا يمكن أن يكون هذا الحقل فارغًا.",
+                "value_one_of": "اختر قيمة واحدة من هذه القيم: {values}."
+              }
             }
           },
           "trace": {
@@ -4092,9 +4263,9 @@
         "cloud": {
           "description_login": "مسجل الدخول ومتصل",
           "description_not_login": "لم يتم تسجيل الدخول",
-          "description_features": "تحكم في المنزل أثناء الغياب وادمج مع Alexa وGoogle Home",
+          "description_features": "وصل بنظامك بعيدًا عن المنزل. تحكم في منزلك باستخدام Google Home وAlexa.",
           "login": {
-            "title": "تسجيل الدخول إلى السحابة",
+            "title": "تسجيل الدخول إلى Home Assistant Link",
             "hero_title": "أدوات لمنزلك، دعم للمنزل المفتوح",
             "hero_lead": "الطريقة السهلة الآمنة والخاصة للاستفادة أكثر من Home Assistant، وأبسط طريقة لتمويل تطويره.",
             "trial_note": "جرّبه مجانًا لمدة شهر. لا حاجة لتقديم معلومات الدفع مسبقًا.",
@@ -4131,7 +4302,7 @@
           "account": {
             "thank_you_title": "شكرًا لك!",
             "getting_renewal_date": "جاري الحصول على تاريخ التجديد…",
-            "funding_note": "كل اشتراك سحابي يموّل مؤسسة Open Home Foundation، ويدفع لمطورين متفرغين للعمل على مشروع Home Assistant والحفاظ على استقلاله. لا أسهم خاصة، ولا إعلانات، ولا جمع بيانات.",
+            "funding_note": "كل اشتراك Home Assistant Link يمول مؤسسة Open Home Foundation، ويدفع لأجراء متفرغين للعمل على مشروع Home Assistant والحفاظ عليه مستقلاً. لا استثمار خاص، ولا إعلانات، ولا جمع بيانات.",
             "email": "البريد الإلكتروني",
             "show_email": "إظهار البريد الإلكتروني",
             "hide_email": "إخفاء البريد الإلكتروني",
@@ -4143,18 +4314,18 @@
             "status_unknown": "غير معروف",
             "overview": {
               "trial_title": "تجربة مجانية",
-              "trial_text": "أضف طريقة دفع قبل انتهاء التجربة للاحتفاظ بميزات السحابة.",
+              "trial_text": "أضف طريقة دفع قبل انتهاء فترة التجربة لتستمر في الحصول على ميزات Home Assistant Link.",
               "add_payment": "إضافة طريقة دفع",
               "expired_title": "انتهى الاشتراك",
               "expired_text": "جدّد اشتراكك لاستعادة الوصول عن بُعد والنسخ الاحتياطية والتحكم الصوتي.",
               "renew": "تجديد الاشتراك",
               "canceled_title": "تم إلغاء الاشتراك",
-              "canceled_text": "تم إلغاء اشتراكك. ستحتفظ بميزات السحابة حتى {date}.",
+              "canceled_text": "تم إلغاء اشتراكك. ستحتفظ بميزات Home Assistant Link حتى {date}.",
               "resubscribe": "إعادة الاشتراك",
-              "features_title": "ميزات السحابة",
+              "features_title": "ميزات Home Assistant Link",
               "features_intro": "أفضل ما في Home Assistant، مع تمويل تطويره. وصل إلى منزلك بشكل آمن من أي مكان، وأضف مساعدات صوتية، واحتفظ بنسخة احتياطية خارج الموقع، وغير ذلك. صنعه الفريق المسؤول عن Home Assistant.",
               "feature_remote": "الوصول عن بُعد",
-              "feature_backups": "النسخ الاحتياطية السحابية",
+              "feature_backups": "نسخ احتياطية خارج الموقع",
               "feature_voice": "التحكم الصوتي",
               "feature_voice_sub": "تحويل النص إلى كلام وتحويل الكلام إلى نص",
               "feature_companion": "التطبيق المصاحب",
@@ -4172,26 +4343,26 @@
               "inactive": "غير نشط",
               "preparing": "جاري الإعداد",
               "error": "خطأ",
-              "no_cloud_backup": "لا يوجد نسخ احتياطي سحابي",
+              "no_cloud_backup": "لا يوجد نسخ احتياطي خارج الموقع",
               "backup_failed": "فشل النسخ الاحتياطي",
               "last_backup": "آخر نسخة احتياطية {relative}"
             },
             "download_support_package": "تنزيل حزمة الدعم",
             "support_package_generating_preview": "جارٍ إنشاء المعاينة",
             "support_package_privacy_warning": "قد يحتوي هذا الملف على بيانات شخصية تتعلق بمنزلك. تجنب مشاركته مع أطراف غير موثوقة أو غير مُحققة.",
-            "reset_cloud_data": "إعادة تعيين بيانات السحابة",
-            "reset_data_confirm_title": "هل تريد إعادة تعيين بيانات السحابة؟",
-            "reset_data_confirm_text": "سيؤدي هذا إلى إعادة تعيين جميع إعدادات السحابة الخاصة بك. ويشمل ذلك اتصالك عن بُعد وتكاملات Google Home وAmazon Alexa. لا يمكن التراجع عن هذا الإجراء.",
+            "reset_cloud_data": "إعادة تعيين بيانات Home Assistant Link",
+            "reset_data_confirm_title": "هل تريد إعادة تعيين بيانات Home Assistant Link؟",
+            "reset_data_confirm_text": "سيؤدي هذا إلى إعادة تعيين جميع إعدادات Home Assistant Link الخاصة بك. ويشمل ذلك اتصالك عن بُعد، وتكاملات Google Home وAmazon Alexa. لا يمكن التراجع عن هذا الإجراء.",
             "reset": "إعادة ضبط",
-            "reset_data_failed": "تعذر إعادة تعيين بيانات السحابة",
+            "reset_data_failed": "تعذر إعادة تعيين بيانات Home Assistant Link",
             "thank_you_note": "بفضل أشخاص مثلك، نستطيع توفير تجربة أتمتة منزلية رائعة للجميع.",
             "nabu_casa_account": "حساب Nabu Casa",
-            "connection_status": "حالة اتصال السحابة",
+            "connection_status": "حالة اتصال Home Assistant Link",
             "manage_account": "إدارة الحساب",
             "sign_out": "تسجيل الخروج",
             "sign_out_confirm": "هل أنت متأكد من أنك تريد تسجيل الخروج؟",
             "integrations": "التكاملات",
-            "integrations_introduction": "تكاملات سحابة Home Assistant تتيح لك الاتصال بالخدمات السحابية دون الحاجة إلى عرض مثيل Home Assistant علنًا على الإنترنت.",
+            "integrations_introduction": "تتيح لك تكاملات Home Assistant Link الاتصال بالخدمات عبر الإنترنت دون الحاجة إلى عرض مثيل Home Assistant الخاص بك علنًا على الإنترنت.",
             "integrations_introduction2": "راجع الموقع الإلكتروني للحصول على ",
             "integrations_link_all_features": " جميع الميزات المتاحة",
             "tip_moved_voice_assistants": "هل تبحث عن إعدادات Google Home وAmazon Alexa؟ تم نقلها إلى صفحة المساعدين الصوتيين الجديدة.",
@@ -4200,7 +4371,6 @@
             "fetching_subscription": "جارٍ جلب الاشتراك…",
             "remote": {
               "title": "الوصول عن بُعد",
-              "card_title": "الاتصال عن بُعد",
               "connected": "متصل",
               "not_connected": "غير متصل",
               "reconnecting": "غير متصل. جارٍ محاولة إعادة الاتصال.",
@@ -4208,7 +4378,7 @@
               "cerificate_loading": "شهادتك جارٍ تحميلها.",
               "cerificate_loaded": "تم تحميل شهادتك، جارٍ انتظار التحقق منها.",
               "cerificate_error": "حدث خطأ أثناء إنشاء الشهادة، راجع سجلاتك.",
-              "info": "توفر سحابة Home Assistant وصولًا آمنًا عن بُعد إلى مثيلك أثناء تواجدك بعيدًا عن المنزل. لمزيد من المعلومات حول الوصول عن بُعد وهذه الإعدادات، زُر وثائق الأمان الخاصة بنا.",
+              "info": "يوفر Home Assistant Link وصولًا عن بُعد آمنًا إلى مثيلك عندما تكون بعيدًا عن المنزل. لمزيد من المعلومات حول الوصول عن بُعد وهذه الإعدادات، زُر وثائق الأمان الخاصة بنا.",
               "info_instance_will_be_available": "سيكون مثيلك متاحًا عند عنوان URL الخاص بـ Nabu Casa الخاص بك.",
               "link_learn_how_it_works": "تعرف على طريقة عمله",
               "security_options": "خيارات الأمان",
@@ -4222,34 +4392,34 @@
             },
             "not_connected": "غير متصل",
             "onboarding": {
-              "ready_title": "سحابة Home Assistant جاهزة",
+              "ready_title": "Home Assistant Link جاهز",
               "ready_text": "يشغّل اشتراكك ميزات تجعل Home Assistant أكثر قوة وخصوصية وترابطًا. اضبطها الآن، أو عد في أي وقت.",
               "start_setup": "ابدأ الإعداد",
               "review_later": "مراجعة لاحقًا",
               "chip_remote": "الوصول عن بُعد",
-              "chip_backups": "النسخ الاحتياطية السحابية",
+              "chip_backups": "نسخ احتياطية خارج الموقع",
               "chip_voice": "المساعدات الصوتية",
               "chip_streaming": "بث أكثر سلاسة",
-              "dialog_title": "استفد إلى أقصى حد من سحابة Home Assistant",
-              "dialog_intro": "يمكن لسحابة Home Assistant القيام بعدة أشياء. اضبطها متى شئت وبوتيرتك الخاصة، وعد إلى هنا في أي وقت.",
+              "dialog_title": "استفد إلى أقصى حد من Home Assistant Link",
+              "dialog_intro": "يمكن لـ Home Assistant Link أن يفعل عدة أشياء. يمكنك إعدادها متى شئت وبوتيرتك الخاصة، ويمكنك العودة إلى هنا في أي وقت.",
               "done": "مكتمل",
               "turn_on": "تفعيل",
               "turn_off": "إيقاف",
               "remote_title": "الوصول عن بُعد",
               "remote_helper": "وصل إلى منزلك من أي مكان",
               "remote_body": "وصل إلى Home Assistant الخاص بك بشكل آمن من أي جهاز، دون إعادة توجيه المنافذ أو شبكة VPN.",
-              "backup_title": "النسخ الاحتياطية السحابية",
+              "backup_title": "نسخ احتياطية خارج الموقع",
               "backup_helper": "نسخة احتياطية خارج الموقع من نسخك الاحتياطية",
-              "backup_none_body": "لم تقم بعد بإعداد النسخ الاحتياطية. أنشئ نسخة احتياطية أولاً، ثم عد لتخزين نسخة مشفرة في السحابة.",
+              "backup_none_body": "لم تقم بعد بإعداد النسخ الاحتياطية. أنشئ نسخة احتياطية أولاً، ثم عُد لتخزين نسخة مشفرة مع Home Assistant Link.",
               "backup_set_up": "إعداد النسخ الاحتياطية",
               "backup_body": "احتفظ بنسخة مشفرة خارج الموقع من أحدث نسخة احتياطية، جاهزة للاستعادة عند التمهيد الأول.",
               "voice_title": "مساعدو الصوت",
               "voice_helper": "صوت Alexa وGoogle وHome Assistant",
-              "voice_body": "تحدث إلى منزلك بالطريقة التي تفضلها. تتيح لك سحابة Home Assistant التحكم الصوتي السريع والخاص لـ Assist منذ البداية، ويمكنك إضافة Amazon Alexa أو Google Home.",
+              "voice_body": "تحدث إلى منزلك بالطريقة التي تفضلها. يوفر Home Assistant Link صوتًا سريعًا وخاصًا لـ Assist من البداية، ويمكنك إضافة Amazon Alexa أو Google Home.",
               "streaming_title": "بث أكثر سلاسة",
               "streaming_helper": "بثات الكاميرات أسرع وأكثر موثوقية",
               "streaming_body": "اجعل بثات الكاميرات وتشغيل Music Assistant أسرع وأكثر موثوقية عبر اتصال آمن.",
-              "ha_cloud_title": "Home Assistant Cloud",
+              "ha_cloud_title": "Home Assistant Link",
               "ha_cloud_sub": "تحويل النص إلى كلام وكلام إلى نص سريع وطبيعي لـ Assist",
               "included": "مدرج",
               "learn_more": "اعرف المزيد",
@@ -4266,12 +4436,12 @@
               "google_bullet2": "بث الكاميرات إلى شاشة Nest Hub"
             },
             "backup": {
-              "title": "النسخ الاحتياطي السحابي",
-              "card_title": "حول النسخ الاحتياطي السحابي",
-              "cloud_info": "لديك خيار تخزين نسخة احتياطية مشفرة من Home Assistant على Home Assistant Cloud. هذا متضمن في اشتراكك دون أي تكلفة إضافية.",
-              "cloud_info_one_backup": "تُخزن نسخة احتياطية مشفرة واحدة في السحابة. عند إنشاء نسخة احتياطية جديدة، يتم حذف النسخة الأقدم تلقائيًا.",
+              "title": "نسخ احتياطي خارج الموقع",
+              "card_title": "حول النسخ الاحتياطي خارج الموقع",
+              "cloud_info": "لديك خيار تخزين نسخة احتياطية مشفرة من Home Assistant على Home Assistant Link. هذه الميزة مشمولة في اشتراكك دون تكلفة إضافية.",
+              "cloud_info_one_backup": "تُخزن نسخة احتياطية مشفرة واحدة خارج الموقع. عند إنشاء نسخة احتياطية جديدة، تُحذف النسخة الأقدم تلقائيًا.",
               "cloud_info_size_limit": "الحد الأقصى لحجم النسخة الاحتياطية هو 5 GB. إذا تجاوزت النسخة الاحتياطية هذا الحد، فستتلقى إشعارًا.",
-              "cloud_info_encrypted": "النسخ الاحتياطية المخزنة في السحابة مشفرة دائمًا. مفتاح التشفير مضمن في مجموعة الطوارئ.",
+              "cloud_info_encrypted": "النسخ الاحتياطية المخزنة خارج الموقع تكون دائمًا مشفرة. مفتاح التشفير مضمن في مجموعة الطوارئ.",
               "cloud_info_no_access": "لا تملك Nabu Casa أي وصول إلى بياناتك أو مفتاح التشفير الخاص بك.",
               "link_learn_more": "اعرف المزيد",
               "configure": "تهيئة",
@@ -4283,8 +4453,8 @@
               "backup_not_encrypted": "غير مشفرة",
               "next_backup": "النسخة الاحتياطية التالية {relative_time}",
               "no_next_backup": "لا توجد نسخة احتياطية تلقائية مجدولة",
-              "setup_card_title": "إعداد النسخ الاحتياطي السحابي",
-              "setup_info": "لم تقم بعد بإعداد النسخ الاحتياطية التلقائية في السحابة. قم بتكوين النسخ الاحتياطية التلقائية للحفاظ على أمان Home Assistant الخاص بك."
+              "setup_card_title": "إعداد النسخ الاحتياطي خارج الموقع",
+              "setup_info": "لم تقم بعد بإعداد النسخ الاحتياطية التلقائية خارج الموقع. قم بتهيئة النسخ الاحتياطية التلقائية للحفاظ على أمان Home Assistant الخاص بك."
             },
             "assist": {
               "card_title": "المساعد",
@@ -4327,7 +4497,7 @@
               "manage": "إدارة",
               "disable_hook_error_msg": "تعذر تعطيل webhook:",
               "companion_title": "webhooks تطبيق Companion",
-              "companion_info": "ينشئ تطبيق Home Assistant واحدًا من هذه تلقائيًا لكل جهاز تتصل به. مع اشتراكك السحابي، تصبح هذه webhooks سحابية، لذا يمكن لهاتفك إرسال تحديثات الموقع والمستشعرات إلى المنزل من أي مكان.",
+              "companion_info": "ينشئ تطبيق Home Assistant واحدًا من هذه تلقائيًا لكل جهاز تتصل به. ومع اشتراك Home Assistant Link الخاص بك، تصبح هذه webhooks cloudhooks، بحيث يمكن لهاتفك إرسال تحديثات الموقع والمستشعرات إلى المنزل من أي مكان.",
               "about_title": "ما يمكنك فعله باستخدام webhooks",
               "about_info": "دع خدمة خارجية ترسل البيانات إلى Home Assistant لتشغيل أتمتة. يحصل كل منها على عنوان URL سري خاص به، دون منافذ مفتوحة.",
               "example_camera": "كاميرا Netatmo تكتشف الحركة وHome Assistant تتفاعل فورًا. التكامل يضبط webhook خاصًا به تلقائيًا.",
@@ -4340,7 +4510,7 @@
             "companion": {
               "title": "التطبيق المصاحب",
               "connected_title": "ابقَ متصلًا بعيدًا عن المنزل",
-              "connected_intro": "مع Home Assistant Cloud، يواصل تطبيق Home Assistant التواصل مع منزلك حتى عندما تكون بعيدًا، حتى تظل البيانات التي تعتمد عليها الأتمتة محدثة أينما كنت.",
+              "connected_intro": "باستخدام Home Assistant Link، يواصل تطبيق Home Assistant التواصل مع منزلك حتى عندما تكون بعيدًا، بحيث تبقى البيانات التي تعتمد عليها الأتمتة محدثة أينما كنت.",
               "bullet_sensors": "مستشعرات وموقع محدثان، حتى عندما تكون بعيدًا عن المنزل.",
               "bullet_presence": "أتمتات الحضور مثل «لقد غادرت المنزل للتو» تستمر في العمل أثناء تواجدك خارج المنزل.",
               "bullet_alerts": "التنبيهات التي تعتمد على هاتفك، مثل «انخفاض البطارية»، تستمر في الظهور في الوقت المحدد.",
@@ -4348,7 +4518,7 @@
               "bullet_push": "إشعارات الدفع منفصلة. تُسلَّم بواسطة Apple وGoogle وتصل إلى هاتفك حتى بدون هذا الاتصال.",
               "learn_more": "اعرف المزيد",
               "webhook_title": "webhook تلقائي",
-              "webhook_info_one": "عند إعداد تطبيق Home Assistant، فإنه يسجل webhook تلقائيًا. مع اشتراكك السحابي، يتحول ذلك إلى cloudhook، وهو عنوان URL سري فريد يستضيفه Home Assistant Cloud.",
+              "webhook_info_one": "عند إعداد تطبيق Home Assistant، فإنه يسجل webhook تلقائيًا. ومع اشتراك Home Assistant Link الخاص بك، يتحول ذلك إلى cloudhook، وهو عنوان URL سري فريد يستضيفه Home Assistant Link.",
               "webhook_info_two": "يستخدم هاتفك هذا العنوان لإرسال تحديثات الموقع والمستشعرات إلى المنزل من أي مكان، دون فتح منافذ أو كشف مثيلك. ستجده مدرجًا ضمن Webhooks؛ لا حاجة لإدارته بنفسك."
             },
             "stt": {
@@ -4364,7 +4534,7 @@
             },
             "alexa": {
               "title": "Alexa",
-              "info": "باستخدام تكامل Alexa لـ Home Assistant Cloud، ستتمكن من التحكم في جميع أجهزة Home Assistant عبر أي جهاز يدعم Alexa.",
+              "info": "باستخدام تكامل Alexa لـ Home Assistant Link، ستتمكن من التحكم في جميع أجهزة Home Assistant الخاصة بك عبر أي جهاز مدعوم بـ Alexa.",
               "enable_ha_skill": "فعّل مهارة Home Assistant لـ Alexa",
               "config_documentation": "وثائق التكوين",
               "enable_state_reporting": "فعّل إبلاغ الحالة",
@@ -4378,7 +4548,7 @@
             },
             "google": {
               "title": "Google Home",
-              "info": "باستخدام تكامل Google Home لسحابة Home Assistant، ستتمكن من التحكم في جميع أجهزة Home Assistant عبر أي جهاز مدعوم بـ Google Home.",
+              "info": "باستخدام تكامل Google Home لـ Home Assistant Link، ستتمكن من التحكم في جميع أجهزة Home Assistant الخاصة بك عبر أي جهاز مدعوم بـ Google Home.",
               "http_use_ssl_warning_title": "الاتصال المحلي غير متاح",
               "http_use_ssl_warning_text": "لن تتمكن أجهزة Google من التواصل محليًا مع Home Assistant لأنك قمت بتكوين شهادة SSL لتكامل HTTP الخاص بك.",
               "config_documentation": "وثائق التكوين",
@@ -4393,7 +4563,7 @@
               "manual_config": "تعطيل تحرير الكيانات المعروضة عبر واجهة المستخدم لأنك قمت بتكوين مرشحات الكيانات في configuration.yaml.",
               "enter_pin_error": "تعذر تخزين رمز PIN:",
               "not_configured_title": "استمر في إعداد Google Home",
-              "not_configured_text": "لبدء استخدام Google Home، أضف خدمة 'Home Assistant Cloud by Nabu Casa' في تطبيق Google Home على هاتفك الذكي.",
+              "not_configured_text": "لبدء استخدام Google Home، أضف خدمة 'Home Assistant Link by Nabu Casa' في تطبيق Google Home على هاتفك الذكي.",
               "expose_new_entities": "اعرض الكيانات الجديدة",
               "expose_new_entities_info": "هل يجب الكشف عن الكيانات الجديدة لـ Google Home تلقائيًا؟ يكشف عن الأجهزة المدعومة التي لا تُصنف كأجهزة أمنية."
             }
@@ -4409,7 +4579,7 @@
           },
           "register": {
             "headline": "ابدأ التجربة المجانية",
-            "information": "أنشئ حسابًا لبدء تجربتك المجانية لمدة شهر واحد مع Home Assistant Cloud. لا حاجة لمعلومات الدفع.",
+            "information": "أنشئ حسابًا لتبدأ تجربتك المجانية لمدة شهر واحد مع Home Assistant Link. لا حاجة لمعلومات الدفع.",
             "terms_notice": "بإنشاء حساب، فإنك توافق على {terms} و{privacy_policy} الخاصين بنا.",
             "link_terms_conditions": "الشروط والأحكام",
             "link_privacy_policy": "سياسة الخصوصية",
@@ -4441,10 +4611,10 @@
           "dialog_already_connected": {
             "heading": "الحساب مرتبط بـ Home Assistant آخر",
             "info_backups": {
-              "title": "نسخ احتياطية لـ Home Assistant Cloud",
-              "description": "قد يتم الكتابة فوق نسختك الاحتياطية السحابية إذا واصلت. نوصي بشدة بتنزيل النسخة الاحتياطية الحالية من صفحة حساب Nabu Casa الخاص بك قبل المتابعة."
+              "title": "نسخ احتياطية Home Assistant Link",
+              "description": "قد يتم الكتابة فوق نسخة Home Assistant Link الاحتياطية الخاصة بك إذا واصلت. نوصي بشدة بتنزيل نسختك الاحتياطية الحالية من صفحة حساب Nabu Casa الخاص بك قبل المتابعة."
             },
-            "description": "لاحظنا أن مثيلًا آخر متصل حاليًا بحساب Home Assistant Cloud الخاص بك. لا يمكن تسجيل الدخول إلى حساب Home Assistant Cloud الخاص بك إلا في مثيل Home Assistant واحد في كل مرة. إذا سجلت الدخول هنا، فسيتم قطع الاتصال عن المثيل الآخر مع خدمات Cloud الخاصة به، وسيتعين عليك أن تكون حاضرًا جسديًا لإعادة توصيله. دعم Nabu Casa لا يستطيع إعادة توصيل مثيل Home Assistant غير متصل عن بُعد.",
+            "description": "لاحظنا أن مثيلًا آخر متصل حاليًا بحساب Home Assistant Link الخاص بك. لا يمكن تسجيل الدخول إلى حساب Home Assistant Link الخاص بك في أكثر من مثيل Home Assistant في الوقت نفسه. إذا سجلت الدخول هنا، فسيتم فصل المثيل الآخر مع خدمات Home Assistant Link الخاصة به، وسيتعين عليك أن تكون موجودًا جسديًا لإعادة توصيله. لا يمكن لدعم Nabu Casa إعادة توصيل مثيل Home Assistant المفصول عن بُعد.",
             "other_home_assistant": "Home Assistant آخر",
             "instance_name": "اسم المثيل",
             "instance_version": "إصدار المثيل",
@@ -4484,6 +4654,11 @@
           }
         },
         "dashboard": {
+          "restart_required": "أعد تشغيل Home Assistant لتطبيق التغييرات",
+          "reboot_required": "أعد تشغيل نظامك لتطبيق التغييرات",
+          "restart_sources": "طلب من قِبل: {integrations}",
+          "restart": "إعادة التشغيل",
+          "reboot": "إعادة التشغيل",
           "tags": {
             "main": "الوسوم",
             "secondary": "اضبط علامات NFC ورموز QR"
@@ -4524,7 +4699,6 @@
             "secondary": "شغّل تطبيقات إضافية إلى جانب Home Assistant"
           },
           "marketplace": {
-            "main": "السوق",
             "secondary": "ثبّت تكاملات المجتمع، ومحتوى لوحات التحكم، والسمات، والقوالب"
           },
           "dashboards": {
@@ -4573,7 +4747,7 @@
           },
           "thread": {
             "main": "Thread",
-            "secondary": "شبكة متداخلة تُستخدم غالبًا لأجهزة Matter"
+            "secondary": "شبكة شبكية لـ Matter وESPHome وأجهزة إنترنت الأشياء الأخرى"
           },
           "bluetooth": {
             "main": "Bluetooth",
@@ -4654,7 +4828,6 @@
           "leave_beta": "مغادرة قناة بيتا",
           "skipped": "تم تخطيه",
           "update_in_progress": "جاري التحديث",
-          "no_area": "لا توجد منطقة",
           "update_integrations_not_loaded": {
             "description": "التكاملات التي توفر التحديثات غير محمّلة. حاول مرة أخرى لاحقًا."
           }
@@ -4741,6 +4914,8 @@
           "state": {
             "update_available": "تحديث متاح",
             "updating": "جاري التحديث...",
+            "installing": "جاري التثبيت...",
+            "uninstalling": "جاري إلغاء التثبيت...",
             "installed": "مثبت",
             "not_installed": "غير مثبت",
             "not_available": "غير متاح"
@@ -4994,7 +5169,9 @@
           },
           "installed": {
             "search": "بحث في {number} {number,plural,zero{تطبيقات} one{تطبيق} two{تطبيقين} few{تطبيقات} many{تطبيقات} other{تطبيقات}}",
-            "no_apps": "لم تثبّت أي تطبيقات بعد. انقر هنا لتصفح التطبيقات المتاحة.",
+            "empty_header": "ثبّت تطبيقك الأول",
+            "empty_text": "تشغّل التطبيقات برامج إضافية إلى جانب Home Assistant، مثل محرر ملفات أو وسيط MQTT أو خادم وسائط. ابحث عن التطبيقات التي تناسب منزلك في متجر التطبيقات.",
+            "no_results": "لا توجد تطبيقات تطابق بحثك",
             "add_app": "تثبيت تطبيق",
             "app_stopped": "التطبيق متوقف",
             "app_update_available": "تحديث متاح",
@@ -5083,6 +5260,8 @@
             "temperature_entity_description": "المستشعر الذي يمثل درجة حرارة المنطقة.",
             "humidity_entity": "مستشعر الرطوبة",
             "humidity_entity_description": "المستشعر الذي يمثل رطوبة المنطقة.",
+            "occupancy_entity": "مستشعر الإشغال",
+            "occupancy_entity_description": "مستشعر PIR أو mmWave يوضح ما إذا كانت المنطقة قيد الاستخدام.",
             "related_entities_section": "المستشعرات المرتبطة"
           },
           "delete": {
@@ -5096,12 +5275,17 @@
             "integrations_page": "صفحة التكاملات",
             "no_areas": "يبدو أنه ليس لديك أي مناطق بعد!",
             "other_areas": "مناطق أخرى",
-            "create_area": "إنشاء منطقة",
-            "create_floor": "إنشاء طابق",
             "area_reorder_failed": "تعذر إعادة ترتيب المناطق",
             "area_move_failed": "تعذر نقل المنطقة",
             "floor_reorder_failed": "تعذر إعادة ترتيب الطوابق",
             "reorder": "إعادة الترتيب",
+            "add_dialog": {
+              "title": "أضف إلى منزلك",
+              "floor": "الطابق",
+              "floor_description": "مجموعة من المناطق، مثل الطابق الأرضي.",
+              "area": "المنطقة",
+              "area_description": "غرفة أو مساحة، مثل المطبخ."
+            },
             "floor": {
               "edit_floor": "تحرير الطابق",
               "delete_floor": "حذف الطابق",
@@ -5169,7 +5353,7 @@
               "more_locations": "استكشف المزيد من المواقع",
               "manage_network_storage": "إدارة التخزين",
               "ha_cloud_backup": "{home_assistant_cloud} نسخة احتياطية",
-              "ha_cloud_description": "يخزّن نسخة احتياطية مشفرة خارج الموقع. هذا الخيار مثالي في حال أصبحت نسختك الاحتياطية المحلية غير قابلة للوصول. يخزّن السحابة نسخة احتياطية واحدة بحد أقصى 5 غيغابايت، ويتم حذف النسخ الاحتياطية الأقدم تلقائيًا."
+              "ha_cloud_description": "يخزّن نسخة احتياطية مشفرة خارج الموقع. هذا مثالي في حال أصبحت نسختك الاحتياطية المحلية غير قابلة للوصول. يخزّن رابط Home Assistant نسخة احتياطية واحدة بحد أقصى 5 غيغابايت، وتُحذف النسخ الاحتياطية الأقدم تلقائيًا."
             },
             "encryption_key": {
               "title": "مفتاح التشفير",
@@ -5233,8 +5417,8 @@
                   "custom": "مخصص"
                 },
                 "ha_cloud_alert": {
-                  "title": "تعذر مزامنة سحابة Home Assistant",
-                  "description": "أضف بيانات إعدادات Home Assistant لمزامنة هذه النسخة الاحتياطية مع سحابة Home Assistant."
+                  "title": "لا يمكن مزامنة رابط Home Assistant",
+                  "description": "أضف بيانات إعدادات Home Assistant لمزامنة هذه النسخة الاحتياطية مع رابط Home Assistant."
                 }
               },
               "data": {
@@ -5435,7 +5619,7 @@
             },
             "custom_retention": "احتفاظ مخصص",
             "custom_retention_label": "احتفظ فقط بـ",
-            "retention_description": "بناءً على العدد الأقصى للنسخ الاحتياطية أو عدد الأيام التي يجب الاحتفاظ بها خلالها.",
+            "retention_description": "بناءً على الحد الأقصى لعدد النسخ الاحتياطية أو عدد الأيام التي يجب الاحتفاظ بها خلالها. ينطبق فقط على النسخ الاحتياطية التلقائية، في المواقع التي تُخزَّن فيها.",
             "retention_presets": {
               "global": "استخدام الإعدادات العامة",
               "copies_3": "3 نسخ احتياطية",
@@ -5615,12 +5799,13 @@
             "save_error": "خطأ في حفظ الإعدادات: {error}",
             "retention_for_this_system": "الاحتفاظ لهذا النظام",
             "retention_for_location": "الاحتفاظ لـ {location}",
+            "retention_inactive": "لا تُخزَّن النسخ الاحتياطية التلقائية في هذا الموقع، لذا فإن إعدادات الاحتفاظ به متوقفة. تبقى النسخ الاحتياطية الموجودة بالفعل في هذا الموقع حتى تحذفها. يعود الاحتفاظ إلى العمل عندما تعيد تشغيل الموقع للنسخ الاحتياطية التلقائية.",
             "not_found": "لم يتم العثور عليه",
             "not_found_description": "لم يتم العثور على موقع مطابق لـ '‘{backupId}’'",
             "error": "تعذر جلب تفاصيل الموقع",
             "configuration": {
               "title": "إعدادات",
-              "cloud_description": "Home Assistant النسخ الاحتياطية السحابية تخزن نسخة احتياطية واحدة فقط. تُحذف أقدم النسخ الاحتياطية."
+              "cloud_description": "تخزّن نسخة احتياطية رابط Home Assistant نسخة احتياطية واحدة فقط. تُحذف النسخ الاحتياطية الأقدم."
             },
             "encryption": {
               "title": "التشفير",
@@ -5628,7 +5813,7 @@
               "location_encrypted": "ستكون النسخ الاحتياطية التي تُجرى إلى هذا الموقع مشفرة",
               "location_unencrypted": "ستكون النسخ الاحتياطية التي تُجرى إلى هذا الموقع غير مشفرة",
               "location_encrypted_description": "بياناتك تظل خاصة وآمنة عبر تشفير النسخ الاحتياطية بمفتاح التشفير الخاص بك.",
-              "location_encrypted_cloud_description": "Home Assistant Cloud هو السحابة التي تركز على الخصوصية. لهذا السبب لن يقبل إلا النسخ الاحتياطية المشفرة، ولهذا السبب لا نخزن مفتاح التشفير الخاص بك.",
+              "location_encrypted_cloud_description": "رابط Home Assistant يركز على الخصوصية. لهذا السبب لن يقبل سوى النسخ الاحتياطية المشفرة، ولهذا السبب لا نخزّن مفتاح التشفير الخاص بك.",
               "location_encrypted_cloud_learn_more": "اعرف المزيد",
               "location_unencrypted_description": "يرجى الحفاظ على خصوصية نسخك الاحتياطية وأمانها.",
               "encryption_turn_on": "تفعيل",
@@ -5645,15 +5830,17 @@
           },
           "agents": {
             "cloud_agent_description": "ملاحظة: يخزّن النسخة الاحتياطية الأحدث فقط، بغض النظر عن إعدادات الاحتفاظ بك، بحد أقصى 5 غيغابايت.",
-            "cloud_agent_no_subcription": "ليس لديك حاليًا اشتراك نشط في سحابة Home Assistant.",
+            "cloud_agent_no_subcription": "ليس لديك حاليًا اشتراك نشط في رابط Home Assistant.",
             "network_mount_agent_description": "تخزين إضافي",
             "unavailable_agents": "مواقع غير متاحة",
             "no_agents": "لا توجد مواقع مهيأة",
             "encryption_turned_off": "التشفير معطّل",
             "local_agent": "هذا النظام",
+            "location_settings": "إعدادات الموقع",
             "retention_all": "احتفظ بجميع النسخ الاحتياطية",
             "retention_backups": "احتفظ بـ {count} {count,plural,zero{نسخ احتياطية} one{نسخة احتياطية} two{نسختين احتياطيتين} few{نسخ احتياطية} many{نسخ احتياطية} other{نسخ احتياطية}}",
-            "retention_days": "احتفظ بـ {count} {count,plural,zero{أيام} one{يوم} two{يومين} few{أيام} many{أيام} other{أيام}}"
+            "retention_days": "احتفظ بـ {count} {count,plural,zero{أيام} one{يوم} two{يومين} few{أيام} many{أيام} other{أيام}}",
+            "retention_inactive": "الاحتفاظ متوقف"
           },
           "backups": {
             "header": "نسخي الاحتياطية",
@@ -5777,17 +5964,22 @@
               "description2": "إذا كان الكيان ينتمي إلى جهاز، فلن يكون هناك اتصال فعلي مع ذلك الجهاز.",
               "entity": "الكيان",
               "state": "الحالة",
+              "current_state": "الحالة الحالية",
+              "set_failed": "تعذر ضبط الحالة",
+              "discard_title": "هل ترغب في تجاهل التغييرات؟",
+              "discard_text": "لم يتم بعد ضبط الحالة التي كنت تضبطها.",
+              "search": "ابحث عن الكيانات والحالات والسمات",
+              "no_matches": "لا توجد كيانات تطابق البحث",
+              "attribute": "السمة",
+              "attribute_filter_hint": "اسم السمة أو قيمتها، أو name:value. * يطابق أي شيء.",
+              "raw_state": "الحالة الأولية",
+              "copy_entity_id": "انسخ معرّف الكيان",
+              "visual": "مرئي",
+              "yaml": "YAML",
+              "history": "السجل",
               "attributes": "السمات",
               "state_attributes": "سمات الحالة (YAML، اختياري)",
-              "set_state": "اضبط الحالة",
-              "current_entities": "حالات الكيانات الحالية",
-              "filter_entities": "فلترة الكيانات",
-              "filter_states": "فلترة الحالات",
-              "filter_attributes": "فلترة السمات",
-              "no_entities": "لا توجد كيانات",
-              "more_info": "مزيد من المعلومات",
-              "alert_entity_field": "الكيان حقل إلزامي",
-              "copy_id": "انسخ المعرّف إلى الحافظة"
+              "set_state": "اضبط الحالة"
             },
             "templates": {
               "title": "القالب",
@@ -5798,6 +5990,7 @@
               "editor": "محرر القوالب",
               "result": "نتيجة",
               "result_placeholder": "ستظهر نتيجة قالبك هنا.",
+              "copy_result": "انسخ النتيجة",
               "layout_stacked": "اسحب لتغيير الحجم، انقر لعرض مكدّس",
               "layout_side_by_side": "اسحب لتغيير الحجم، انقر لعرض جنبًا إلى جنب",
               "reset": "أعد الضبط إلى قالب العرض التوضيحي",
@@ -5909,7 +6102,9 @@
                   "valid": "لن يمنع التكوين Home Assistant من البدء!",
                   "invalid": "التكوين غير صالح!",
                   "warnings": "تحذيرات التكوين",
-                  "errors": "أخطاء التكوين"
+                  "errors": "أخطاء التكوين",
+                  "copy_warnings": "انسخ التحذيرات",
+                  "copy_errors": "انسخ الأخطاء"
                 }
               }
             },
@@ -6134,7 +6329,9 @@
               "power_to": "الطاقة المصدرة إلى الشبكة",
               "energy_sensors_needed": "لتتبع الطاقة التي تستوردها وتصدّرها، تحتاج إلى مستشعرات طاقة.",
               "imported_energy_name": "{name} طاقة مستوردة",
-              "exported_energy_name": "{name} طاقة مصدّرة"
+              "exported_energy_name": "{name} طاقة مصدّرة",
+              "imported_power_name": "{name} طاقة مستوردة",
+              "exported_power_name": "{name} طاقة مصدرة"
             },
             "flow_dialog": {
               "from": {
@@ -6169,6 +6366,8 @@
               "capacity_sensor": "مستشعر سعة البطارية",
               "capacity_sensor_helper": "مستشعر يبلغ عن السعة القابلة للاستخدام للبطارية بوحدة Wh أو kWh أو MWh. استخدم السعة الإجمالية، لا الطاقة المتبقية ولا الطاقة المشحونة طوال العمر. يُستخدم لوزن حالة الشحن المركبة.",
               "capacity_helper": "السعة القابلة للاستخدام للبطارية بالكيلوواط/ساعة. تُستخدم لوزن حالة الشحن المجمعة عند وجود عدة بطاريات بأحجام مختلفة.",
+              "discharged_power_name": "{name} طاقة التفريغ",
+              "charged_power_name": "{name} طاقة الشحن",
               "directions": {
                 "from_grid": {
                   "title": "الشحن من الشبكة",
@@ -6242,7 +6441,8 @@
           "tabs": {
             "electricity": "الكهرباء",
             "gas": "الغاز",
-            "water": "الماء"
+            "water": "الماء",
+            "heat": "الحرارة"
           },
           "solar": {
             "title": "الألواح الشمسية",
@@ -6383,6 +6583,7 @@
               "create_title": "{count,plural,zero{إنشاء مستشعرات الطاقة؟} one{إنشاء مستشعر الطاقة؟} two{إنشاء مستشعرات الطاقة؟} few{إنشاء مستشعرات الطاقة؟} many{إنشاء مستشعرات الطاقة؟} other{إنشاء مستشعرات الطاقة؟}}",
               "use_title": "{count,plural,zero{استخدام مستشعرات الطاقة الموجودة؟} one{استخدام مستشعر الطاقة الموجود؟} two{استخدام مستشعرات الطاقة الموجودة؟} few{استخدام مستشعرات الطاقة الموجودة؟} many{استخدام مستشعرات الطاقة الموجودة؟} other{استخدام مستشعرات الطاقة الموجودة؟}}",
               "create_item": "Home Assistant يمكنه إنشاء {name}، الذي يحسب الطاقة من {rate}.",
+              "create_items": "Home Assistant يمكنه إنشاء {first} و{second}، اللذين يحسبان الطاقة من {rate}.",
               "use_item": "{total} يحسب الطاقة من {rate} بالفعل.",
               "sensor_name": "{name} طاقة"
             },
@@ -6402,6 +6603,91 @@
               "create_item": "Home Assistant يمكنه إنشاء {name}، الذي يحسب حجم الماء من {rate}.",
               "use_item": "{total} يحسب حجم الماء من {rate} بالفعل.",
               "sensor_name": "{name} ماء"
+            }
+          },
+          "suggestions": {
+            "title": "{count,plural,zero{# عدادات ليست} one{# عداد ليس} two{# عدادات ليست} few{# عدادات ليست} many{# عدادات ليست} other{# عدادات ليست}} في لوحة الطاقة الخاصة بك بعد",
+            "sub": "اختر أين ستنتمي كل عدادة وأضفها، أو تجاهلها.",
+            "slot": "أضف باعتباره",
+            "add": "أضف",
+            "dismiss": "تجاهل",
+            "dismiss_failed": "تعذر تجاهل هذا العداد",
+            "dismiss_all": "تجاهل الكل",
+            "dismiss_all_failed": "تعذر تجاهل هذه العدادات",
+            "show_more": "اعرض {count} المزيد",
+            "show_dismissed": "اعرض العدادات المتجاهلة ({count})",
+            "hide_dismissed": "أخفِ العدادات المتجاهلة",
+            "dismissed": "تم تجاهله",
+            "dismissed_title": "العدادات المتجاهلة",
+            "dismissed_sub": "أعد تعيين عداد لكي يُقترح مرة أخرى، أو أضفه فورًا.",
+            "restore": "استعادة",
+            "restore_failed": "تعذر استعادة هذا العداد",
+            "load_failed": "تعذر التحقق من العدادات التي ليست بعد في لوحة الطاقة الخاصة بك.",
+            "slots": {
+              "grid_import": "استهلاك الشبكة",
+              "grid_export": "إعادة إلى الشبكة",
+              "solar": "إنتاج الطاقة الشمسية",
+              "battery_charge": "شحن البطارية",
+              "battery_discharge": "تفريغ البطارية",
+              "gas": "استهلاك الغاز",
+              "water": "استهلاك الماء",
+              "device": "جهاز فردي"
+            }
+          },
+          "device_consumption_heat": {
+            "title": "أجهزة التدفئة الفردية",
+            "sub": "تتبع استخدام التدفئة للأجهزة الفردية يتيح لـ Home Assistant تقسيم استخدام التدفئة حسب الجهاز.",
+            "dialog": {
+              "header": "إضافة جهاز تدفئة",
+              "device_consumption_energy": "استهلاك التدفئة للجهاز",
+              "device_consumption_power": "طاقة التدفئة للجهاز",
+              "selected_stat_intro": "اختر المستشعر الذي يقيس استخدام التدفئة للجهاز بإحدى وحدات {unit}.",
+              "included_in_device_helper": "إذا كان هذا الجهاز محسوبًا بالفعل بواسطة جهاز آخر (مثل رادياتير يتم قياسه بواسطة عداد تدفئة)، فإن اختيار الجهاز الأعلى في التسلسل يمنع تتبع التدفئة المكرر."
+            }
+          },
+          "fixed_costs": {
+            "title": "التكاليف الثابتة",
+            "sub": "تتبع التكاليف التي لا تعتمد على مقدار الاستخدام، مثل الرسم الثابت. يُضاف كل منها في بداية فترته.",
+            "add_fixed_cost": "إضافة تكلفة ثابتة",
+            "delete_fixed_cost": "حذف التكلفة الثابتة",
+            "delete_confirm_title": "حذف التكلفة الثابتة؟",
+            "delete_confirm_text": "{name} سيتم حذفه نهائيًا.",
+            "amount_per_period": {
+              "day": "{amount} يوميًا",
+              "month": "{amount} شهريًا",
+              "year": "{amount} سنويًا"
+            },
+            "dialog": {
+              "header": "تكوين التكلفة الثابتة",
+              "amount_type": "المبلغ",
+              "amount_number": "استخدام مبلغ ثابت",
+              "amount_entity": "استخدام كيان يحمل المبلغ الحالي",
+              "amount_number_label": "مبلغ ثابت",
+              "amount_number_helper": "استخدم مبلغًا سالبًا للحصول على خصم أو ائتمان.",
+              "amount_entity_label": "الكيان الذي يحمل المبلغ الحالي",
+              "amount_entity_helper": "حالة هذا الكيان هي المبلغ لكل فترة. يجب أن تكون وحدته `{currency}` أو `{currency}/{period}`.",
+              "period": "الفترة",
+              "period_day": "كل يوم",
+              "period_month": "كل شهر",
+              "period_year": "كل سنة",
+              "period_helper": "يُضاف المبلغ في بداية كل فترة، مثلاً عند منتصف الليل بالنسبة لتكلفة يومية، أو في اليوم الأول من الشهر بالنسبة لتكلفة شهرية."
+            }
+          },
+          "heat": {
+            "title": "استهلاك التدفئة",
+            "sub": "دع Home Assistant يراقب التدفئة المزودة لمنزلك، مثلاً عبر شبكة تدفئة منطقة.",
+            "learn_more": "مزيد من المعلومات حول كيفية البدء",
+            "delete_heat_source": "إزالة مصدر التدفئة",
+            "add_heat_source": "إضافة مصدر التدفئة",
+            "dialog": {
+              "header": "تكوين استهلاك التدفئة",
+              "paragraph": "تتبع التدفئة المزودة لمنزلك باستخدام مستشعر يقيس الطاقة الحرارية.",
+              "entity_para": "اختر مستشعرًا يقيس استهلاك التدفئة بإحدى وحدات {unit}.",
+              "cost_para": "اختر كيف ينبغي لـ Home Assistant تتبع تكاليف التدفئة المستهلكة.",
+              "cost_entity_helper": "يمكن استخدام أي كيان بوحدة {currency}/(وحدة طاقة صالحة) (مثل {currency}/kWh أو {currency}/GJ)، وسيتم تحويله تلقائيًا.",
+              "heat_usage": "استهلاك التدفئة",
+              "heat_power": "طاقة التدفئة",
+              "power_para": "اختر مستشعرًا يقيس الطاقة الحرارية المزودة لمنزلك. هذا اختياري."
             }
           }
         },
@@ -6530,10 +6816,10 @@
           "description": "اضبط عناوين المواقع الإلكترونية التي يجب أن يشاركها Home Assistant مع الأجهزة الأخرى عندما تحتاج إلى جلب البيانات من Home Assistant (على سبيل المثال، لتشغيل النص إلى كلام أو وسائط مستضافة أخرى).",
           "internal_url_label": "الشبكة المحلية",
           "external_url_label": "الإنترنت",
-          "external_use_ha_cloud": "استخدم Home Assistant Cloud",
-          "manage_ha_cloud": "إدارة Home Assistant Cloud",
-          "external_get_ha_cloud": "إذا كنت تبحث عن طريقة سريعة وآمنة للاتصال بـ Home Assistant أينما كنت، فابدأ تجربة Home Assistant Cloud اليوم. كل عملية شراء تدعم تطوير Home Assistant.",
-          "ha_cloud_remote_not_enabled": "اتصال Home Assistant Cloud عن بُعد غير مفعّل حاليًا.",
+          "external_use_ha_cloud": "استخدم Home Assistant Link",
+          "manage_ha_cloud": "إدارة Home Assistant Link",
+          "external_get_ha_cloud": "إذا كنت تبحث عن طريقة سريعة وآمنة للاتصال بـ Home Assistant أينما كنت، فابدأ تجربة Home Assistant Link اليوم. كل عملية شراء تدعم تطوير Home Assistant.",
+          "ha_cloud_remote_not_enabled": "اتصال Home Assistant Link البعيد غير مفعّل حاليًا.",
           "internal_url_automatic": "تلقائي",
           "internal_url_https_error_title": "URL الشبكة المحلية غير صالح",
           "internal_url_https_error_description": "لقد قمت بتهيئة شهادة HTTPS في Home Assistant. هذا يعني أنه يجب ضبط URL الداخلي على نطاق مشمول بالشهادة.",
@@ -6629,6 +6915,9 @@
             "community_forums": "عرض البلوبرنتات في منتديات المجتمع",
             "url": "Blueprint address",
             "raw_blueprint": "محتوى البلوبرنت",
+            "raw_blueprint_description": "راجع الكود قبل استيراده.",
+            "view_raw_blueprint": "عرض",
+            "view_raw_blueprint_label": "عرض محتوى المخطط",
             "importing": "جارٍ تحميل البلوبرنت…",
             "import_btn": "معاينة",
             "saving": "جارٍ استيراد البلوبرنت…",
@@ -6665,7 +6954,14 @@
             "empty_text": "السكريبت هو تسلسل من الإجراءات التي يمكن تشغيلها من لوحة التحكم أو من أتمتة أو عبر الصوت. على سبيل المثال، سكريبت ''روتين الاستيقاظ'' الذي يشغّل الضوء في غرفة النوم تدريجيًا ويفتح الستائر بعد تأخير.",
             "search": "ابحث في {number} {number,plural,zero{scripts} one{script} two{scripts} few{scripts} many{scripts} other{scripts}}",
             "migrate_script": "ترحيل السكريبت؟",
-            "migrate_script_description": "يمكنك ترحيل هذا السكريبت حتى يمكن تحريره من واجهة المستخدم. بعد ترحيله وحفظه، سيتعين عليك حذف السكريبت القديم يدويًا من تكوينك. هل تريد ترحيل هذا السكريبت؟"
+            "migrate_script_description": "يمكنك ترحيل هذا السكريبت حتى يمكن تحريره من واجهة المستخدم. بعد ترحيله وحفظه، سيتعين عليك حذف السكريبت القديم يدويًا من تكوينك. هل تريد ترحيل هذا السكريبت؟",
+            "bulk_actions": {
+              "delete_selected": {
+                "confirm_title": "هل تحذف السكربتات المحددة؟",
+                "confirm_text": "{count,plural,zero{ستُحذف السكربتات المحددة {count} بشكل دائم.} one{ستُحذف السكربت المحدد بشكل دائم.} two{ستُحذف السكربتات المحددة {count} بشكل دائم.} few{ستُحذف السكربتات المحددة {count} بشكل دائم.} many{ستُحذف السكربتات المحددة {count} بشكل دائم.} other{ستُحذف السكربتات المحددة {count} بشكل دائم.}}",
+                "failed": "{count,plural,zero{تعذر حذف السكربتات {count}.} one{تعذر حذف سكربت واحد.} two{تعذر حذف السكربتات {count}.} few{تعذر حذف السكربتات {count}.} many{تعذر حذف السكربتات {count}.} other{تعذر حذف السكربتات {count}.} } يمكن حذف السكربتات المخزنة في scripts.yaml فقط."
+              }
+            }
           },
           "editor": {
             "alias": "الاسم",
@@ -6872,9 +7168,15 @@
         "integrations": {
           "caption": "التكاملات",
           "description": "إدارة التكاملات مع الخدمات أو الأجهزة",
+          "search_section": {
+            "brand": "العلامات التجارية",
+            "category": "الفئات",
+            "integration": "التكاملات",
+            "helper": "المساعدات"
+          },
           "integration": "تكامل",
           "discovered": "تم اكتشافه",
-          "discovered_devices": "{count,plural,zero{# أجهزة تم اكتشافها} one{# جهاز تم اكتشافه} two{# أجهزة تم اكتشافها} few{# أجهزة تم اكتشافها} many{# أجهزة تم اكتشافها} other{# أجهزة تم اكتشافها}}",
+          "discovered_devices": "{count} {count,plural,zero{أجهزة} one{جهاز} two{أجهزة} few{أجهزة} many{أجهزة} other{أجهزة}}",
           "manage_discovered": "إدارة الأجهزة المكتشفة",
           "manage_discovered_description": "تجاهل أو تهيئة الأجهزة التي تم اكتشافها سابقًا",
           "disabled": "معطل",
@@ -6882,7 +7184,7 @@
           "new_flow": "إعداد مثيل آخر من {integration}",
           "attention": "يلزم الانتباه",
           "configured": "مُهيأ",
-          "new": "اختر العلامة التجارية",
+          "add_device_or_integration": "أضف جهازًا أو تكاملًا",
           "confirm_new": "هل تريد إعداد {integration}؟",
           "add_integration": "إضافة تكامل",
           "no_integrations": "يبدو أنك لم تهيّئ أي تكاملات بعد. اضغط على الزر أدناه لإضافة أول تكامل لك!",
@@ -6901,7 +7203,15 @@
           "rename_input_label": "اسم الإدخال",
           "search": "بحث عن التكاملات",
           "filters_disabled_hidden": "المرشحات، {number} معطّلة {number,plural,zero{التكاملات} one{تكامل} two{التكاملات} few{التكاملات} many{التكاملات} other{التكاملات}} مخفية",
-          "search_brand": "ابحث عن اسم علامة تجارية",
+          "all_integrations": "كل التكاملات",
+          "add_a_device": "أضف جهازًا",
+          "browse": "تصفح",
+          "all_brands": "كل العلامات التجارية",
+          "featured": "مميز",
+          "search_all": "ابحث في كل العلامات التجارية والتكاملات",
+          "search_show_more": "اعرض {count} المزيد",
+          "subcategories": "الفئات الفرعية",
+          "search_no_results": "لا توجد نتائج لـ «{term}»",
           "search_helper": "ابحث عن مساعد",
           "add_zwave_js_device": "إضافة جهاز Z-Wave",
           "add_zha_device": "إضافة جهاز Zigbee",
@@ -6911,6 +7221,7 @@
           "confirm_add_discovered": "هل تريد إضافة هذه الأجهزة المكتشفة؟",
           "config_entry": {
             "devices": "{count} {count,plural,zero{أجهزة} one{جهاز} two{أجهزة} few{أجهزة} many{أجهزة} other{أجهزة}}",
+            "delete_confirm_dependents": "{integrations} {count,plural,zero{تعتمد على {name} وقد تتوقف عن العمل.} one{تعتمد على {name} وقد تتوقف عن العمل.} two{تعتمد على {name} وقد تتوقف عن العمل.} few{تعتمد على {name} وقد تتوقف عن العمل.} many{تعتمد على {name} وقد تتوقف عن العمل.} other{تعتمد على {name} وقد تتوقف عن العمل.}}",
             "health": {
               "menu": "الصحة",
               "title": "صحة {title}",
@@ -6921,9 +7232,9 @@
               "entities": "{available} من كيانات {total} متاحة",
               "entities_link": "عرض الكيانات",
               "and_more": "و{count} آخرون",
-              "repairs": "{count,plural,=0{لا توجد إصلاحات مفتوحة لـ {integration}} zero{# إصلاح مفتوح لـ {integration}} one{إصلاح مفتوح واحد لـ {integration}} two{# إصلاحات مفتوحة لـ {integration}} few{# إصلاحات مفتوحة لـ {integration}} many{# إصلاحات مفتوحة لـ {integration}} other{# إصلاحات مفتوحة لـ {integration}}}",
+              "repairs": "{count,plural,=0{لا توجد إصلاحات مفتوحة لـ {integration}} zero{# إصلاحات مفتوحة لـ {integration}} one{# إصلاح مفتوح لـ {integration}} two{# إصلاحات مفتوحة لـ {integration}} few{# إصلاحات مفتوحة لـ {integration}} many{# إصلاحات مفتوحة لـ {integration}} other{# إصلاحات مفتوحة لـ {integration}}}",
               "repairs_link": "عرض الإصلاحات",
-              "logs": "{errors,plural,zero{# أخطاء} one{خطأ واحد} two{# أخطاء} few{# أخطاء} many{# أخطاء} other{# أخطاء}} و{warnings,plural,zero{# تحذيرات} one{تحذير واحد} two{# تحذيرات} few{# تحذيرات} many{# تحذيرات} other{# تحذيرات}} من {integration} في السجل الأخير",
+              "logs": "{errors,plural,zero{# أخطاء} one{# خطأ} two{# أخطاء} few{# أخطاء} many{# أخطاء} other{# أخطاء}} و {warnings,plural,zero{# تحذيرات} one{# تحذير} two{# تحذيرات} few{# تحذيرات} many{# تحذيرات} other{# تحذيرات}} من {integration} في السجل الأخير",
               "logs_link": "عرض السجلات",
               "setup_time": "استغرق {integration} {seconds} ثانية ليبدأ",
               "setup_time_fast": "استغرق {integration} أقل من 0.1 ثانية ليبدأ",
@@ -6931,7 +7242,8 @@
                 "ok": "كل شيء يبدو على ما يرام.",
                 "warning": "بعض الأمور تحتاج إلى مراجعة.",
                 "error": "هناك مشكلة في هذا التكامل."
-              }
+              },
+              "system_health": "أبلغ عنه {integration}"
             },
             "entities": "{count} {count,plural,zero{كيانات} one{كيان} two{كيانات} few{كيانات} many{كيانات} other{كيانات}}",
             "services": "{count} {count,plural,zero{خدمات} one{خدمة} two{خدمات} few{خدمات} many{خدمات} other{خدمات}}",
@@ -6987,6 +7299,7 @@
             "custom_overwrites_core": "تكامل مخصص يحل محل مكوّن أساسي",
             "depends_on_cloud": "يتطلب اتصالًا بالإنترنت",
             "yaml_only": "لا يمكن إعداد هذا التكامل من واجهة المستخدم",
+            "yaml_label": "YAML",
             "no_config_flow": "لم يتم إعداد هذا التكامل من واجهة المستخدم",
             "disabled_polling": "استقصاء البيانات المحدثة تلقائيًا معطّل",
             "debug_logging_enabled": "تسجيل التصحيح مفعّل",
@@ -7030,7 +7343,7 @@
             },
             "marketplace_uninstall": {
               "title": "هل تريد أيضًا إلغاء تثبيت {name}؟",
-              "text": "{name} جاء من السوق. ستبقى ملفاته على نظامك، وسيواصل السوق التحقق من التحديثات حتى تلغي تثبيته.",
+              "text": "جاء {name} من {marketplace}. ستبقى ملفاته على نظامك، وستواصل {marketplace} فحص التحديثات حتى تقوم بإلغاء تثبيته.",
               "confirm": "إلغاء التثبيت",
               "dismiss": "الإبقاء",
               "failed": "فشل إلغاء التثبيت. تحقق من سجلات Home Assistant للحصول على التفاصيل."
@@ -7092,6 +7405,7 @@
             "helper_area": "هذا المساعد ليس جزءًا من جهاز، لذا يمكنك إضافته إلى منطقة.",
             "error": "خطأ",
             "could_not_load": "تعذر تحميل معالج الإعداد",
+            "manifest_error": "تعذر تحميل {integration}",
             "not_loaded": "تعذر تحميل التكامل، جرّب إعادة تشغيل Home Assistant.",
             "supported_brand_flow": "دعم أجهزة {supported_brand} يوفره {flow_domain_name}. هل تريد المتابعة؟",
             "missing_zwave_zigbee_title": "{integration} غير مُعدّ",
@@ -7114,13 +7428,29 @@
           },
           "ignore": {
             "ignore": "تجاهل",
+            "ignore_all": "تجاهل الكل",
+            "ignore_all_title": "هل تريد تجاهل كل الاكتشافات؟",
+            "ignore_all_text": "هل أنت متأكد من أنك لا تريد إعداد تكاملات {number} هذه؟ يمكنك التراجع عن هذا باختيار «إظهار التكاملات المتجاهلة» في قائمة الفلترة.",
+            "ignore_all_failed_title": "تعذر تجاهل التكاملات",
+            "ignore_all_failed_text": "تعذر تجاهل تكامل واحد أو أكثر.",
             "confirm_ignore_title": "هل تريد تجاهل اكتشاف {name}؟",
-            "confirm_ignore": "هل أنت متأكد من أنك لا تريد إعداد هذا التكامل؟ يمكنك التراجع عن ذلك باختيار 'إظهار التكاملات التي تم تجاهلها' من قائمة الخيارات الإضافية أعلى اليمين.",
+            "confirm_ignore": "هل أنت متأكد من أنك لا تريد إعداد هذا التكامل؟ يمكنك التراجع عن ذلك باختيار «إظهار التكاملات المتجاهلة» من قائمة عوامل التصفية.",
             "show_ignored": "إظهار التكاملات التي تم تجاهلها",
             "ignored": "تم تجاهله",
             "confirm_delete_ignore_title": "هل تريد التوقف عن تجاهل {name}؟",
             "confirm_delete_ignore": "سيؤدي هذا إلى ظهور التكامل مجددًا ضمن التكاملات المكتشفة عند اكتشافه. قد يتطلب ذلك إعادة تشغيل أو يستغرق بعض الوقت.",
             "stop_ignore": "توقف عن التجاهل"
+          },
+          "browse_by": {
+            "label": "تصفح حسب: {value}",
+            "brand": "العلامة التجارية",
+            "category": "الفئة"
+          },
+          "connection": {
+            "label": "الاتصال: {value}",
+            "all": "كلها",
+            "local": "محلي",
+            "cloud": "سحابي"
           }
         },
         "users": {
@@ -7257,6 +7587,9 @@
             "options_description": "تهيئة سلوك الجهاز ومهلات الشبكة",
             "network_info_title": "معلومات الشبكة",
             "network_info_description": "عرض تفاصيل القناة والمنسق",
+            "network_health_title": "صحة الشبكة",
+            "network_health_description": "تحقق من قوة الإشارة وإمكانية الوصول للأجهزة لديك",
+            "network_health_attention": "{count,plural,zero{# أجهزة تحتاج} one{# جهاز يحتاج} two{# أجهزة تحتاج} few{# أجهزة تحتاج} many{# أجهزة تحتاج} other{# أجهزة تحتاج}} انتباهًا",
             "backup_restore_title": "النسخ الاحتياطي والاستعادة",
             "backup_restore_description_short": "نزّل أو انقل نسختك الاحتياطية لشبكة Zigbee",
             "backup_restore_description": "أنشئ نسخة احتياطية من محوّل Zigbee أو استعدها. النسخة الاحتياطية تحتوي فقط على معلومات الشبكة الخاصة بك.",
@@ -7438,6 +7771,37 @@
             "channel_has_been_changed": "تم تغيير قناة الشبكة",
             "devices_will_rejoin": "ستعيد الأجهزة الانضمام إلى الشبكة بمرور الوقت. قد يستغرق ذلك بضع دقائق.",
             "channel_auto": "ذكي"
+          },
+          "network_health": {
+            "title": "صحة الشبكة",
+            "loading_error": "تعذر تحميل قائمة الأجهزة",
+            "network_title": "شبكة Zigbee الخاصة بك",
+            "snapshot": "لقطة لشبكة Zigbee الخاصة بك. غالبًا ما تتغير قوة الإشارة، لذا فإن قيمة ضعيفة واحدة ليست مشكلة.",
+            "signal_strong": "{count} قوية",
+            "signal_fair": "{count} متوسطة",
+            "signal_weak": "{count} ضعيفة",
+            "signal_offline": "{count} غير متصل",
+            "updated": "تم التحديث {relative_time}",
+            "lqi_value": "LQI {lqi}",
+            "attention_title": "{count,plural,zero{# أجهزة تحتاج إلى انتباه} one{# جهاز يحتاج إلى انتباه} two{# أجهزة تحتاج إلى انتباه} few{# أجهزة تحتاج إلى انتباه} many{# أجهزة تحتاج إلى انتباه} other{# أجهزة تحتاج إلى انتباه}}",
+            "worth_a_look": "جدير بالنظر",
+            "no_devices": "لا توجد أجهزة",
+            "via_router": "عبر {router}",
+            "last_seen": "آخر ظهور {time}",
+            "joined": "انضمام {time}",
+            "power_mains": "طاقة الشبكة",
+            "power_battery": "بطارية",
+            "offline": "غير متصل",
+            "setup_unfinished": "لم يكتمل الإعداد",
+            "weak_signal": "إشارة ضعيفة",
+            "weak_signal_count": "{count,plural,zero{# أجهزة ذات إشارة ضعيفة} one{# جهاز ذو إشارة ضعيفة} two{# أجهزة ذات إشارة ضعيفة} few{# أجهزة ذات إشارة ضعيفة} many{# أجهزة ذات إشارة ضعيفة} other{# أجهزة ذات إشارة ضعيفة}}",
+            "weak_signal_advice": "عادةً لا يشكل ذلك خطرًا. وجود جهاز يعمل بالشبكة بينهما يساعد.",
+            "weak_signal_tip": "عادةً لا يشكل ذلك خطرًا. وجود جهاز يعمل بالشبكة بين الجهاز الضعيف والموجه يثبّت الاتصال.",
+            "low_battery": "بطارية منخفضة",
+            "low_battery_count": "{count,plural,zero{# أجهزة ذات بطارية منخفضة} one{# جهاز ذو بطارية منخفضة} two{# أجهزة ذات بطارية منخفضة} few{# أجهزة ذات بطارية منخفضة} many{# أجهزة ذات بطارية منخفضة} other{# أجهزة ذات بطارية منخفضة}}",
+            "low_battery_advice": "استبدل البطارية قبل أن يصبح الجهاز غير متصل بالشبكة.",
+            "low_battery_tip": "قد تنخفض مستويات البطارية فجأة. الإشارة الضعيفة تستنزفها بسرعة أكبر.",
+            "show_map": "عرض الخريطة"
           }
         },
         "application_credentials": {
@@ -7490,6 +7854,7 @@
           "status_online": "على الإنترنت",
           "status_offline": "غير متصل",
           "my_network_title": "شبكتي",
+          "show_map": "اعرض الخريطة",
           "devices": "{count,plural,zero{# devices} one{# device} two{# devices} few{# devices} many{# devices} other{# devices}}",
           "device_count": "{count,plural,zero{# devices} one{# device} two{# devices} few{# devices} many{# devices} other{# devices}}",
           "entity_count": "{count,plural,zero{# كيانات} one{# كيان} two{# كيانات} few{# كيانات} many{# كيانات} other{# كيانات}}",
@@ -7505,7 +7870,79 @@
           "stop_listening": "إيقاف الاستماع",
           "message_received": "تم استلام الرسالة {id} على {topic} عند {time}:",
           "qos": "QoS",
-          "retain": "الاحتفاظ"
+          "retain": "الاحتفاظ",
+          "visualization": {
+            "header": "خريطة MQTT",
+            "toggle_tree_layout": "عرض الشجرة",
+            "show_more_info": "اعرض مزيدًا من المعلومات",
+            "go_to_device": "انتقل إلى الجهاز",
+            "show_config": "اعرض الإعدادات",
+            "not_loaded": "MQTT غير محمّل.",
+            "not_supported": "هذه النسخة من Home Assistant لا تدعم خريطة MQTT بعد.",
+            "broker": "الوسيط",
+            "connected": "متصل",
+            "disconnected": "غير متصل",
+            "source": "المصدر",
+            "source_yaml": "YAML",
+            "source_discovery": "مكتشف آخر",
+            "source_subentries": "أُضيف في واجهة المستخدم",
+            "device": "الجهاز",
+            "child_device": "الجهاز الفرعي",
+            "no_linked_device": "لا يوجد جهاز مرتبط",
+            "entity": "الكيان",
+            "artifact_device_trigger": "مشغّل الجهاز",
+            "artifact_tag": "الوسم",
+            "subscribe_topic": "موضوع الاشتراك",
+            "publish_topic": "موضوع النشر",
+            "unavailable": "غير متاح",
+            "version": "الإصدار",
+            "topic_count": "{count,plural,zero{# مواضيع} one{# موضوع} two{# مواضيع} few{# مواضيع} many{# مواضيع} other{# مواضيع}}",
+            "select_topic": "اختر لعرض الرسائل الحية",
+            "state": "الحالة",
+            "node_id": "معرّف العقدة",
+            "last_received": "آخر استلام",
+            "last_sent": "آخر إرسال",
+            "config_view": {
+              "discovery_topic": "موضوع الاكتشاف",
+              "device_discovery_topic": "موضوع اكتشاف الجهاز",
+              "origin": "المصدر",
+              "support": "الدعم",
+              "show_as_yaml": "عرض كـ YAML",
+              "copy_config": "نسخ الإعدادات",
+              "device_config": "إعدادات الجهاز",
+              "device_discovery_payload": "حمولة اكتشاف الجهاز",
+              "discovery_payload": "حمولة الاكتشاف",
+              "entity_config": "إعدادات الكيان",
+              "copy_discovery_topic": "نسخ موضوع الاكتشاف",
+              "no_config": "لا توجد إعدادات معروفة لهذا العنصر.",
+              "no_unique_id": "لا يمكن عرض الإعدادات لأن هذا الكيان لا يحتوي على unique_id في YAML.",
+              "yaml_device": "تم إعداد هذا الجهاز في إعدادات YAML الخاصة بكياناته.",
+              "subentry_device": "تم إضافة هذا الجهاز عبر واجهة المستخدم.",
+              "reconfigure_subentry": "إعادة تهيئة الجهاز",
+              "load_failed": "تعذر تحميل الإعدادات."
+            },
+            "topic_view": {
+              "listening": "جاري الاستماع عند QoS {qos}",
+              "qos": "QoS {qos}",
+              "not_listening": "لا يتم الاستماع",
+              "live": "مباشر",
+              "messages": "{count,plural,zero{# رسائل} one{# رسالة} two{# رسائل} few{# رسائل} many{# رسائل} other{# رسائل}}",
+              "no_messages": "لم يتم استلام أي رسائل بعد. ستظهر الرسائل الجديدة هنا مباشرةً.",
+              "no_messages_sent": "لم يتم إرسال أي رسائل بعد. ستظهر الرسائل الجديدة هنا مباشرةً.",
+              "retained": "محفوظ",
+              "payload": "الحمولة",
+              "pretty_print": "تنسيق JSON",
+              "copy_payload": "نسخ الحمولة",
+              "changes": "التغييرات عن الرسالة السابقة",
+              "no_previous": "لا توجد رسالة سابقة للمقارنة معها.",
+              "unchanged": "لم تتغير الحمولة.",
+              "change_added": "تمت الإضافة",
+              "change_removed": "تمت الإزالة",
+              "change_changed": "تم التغيير",
+              "change_previous": "سابق",
+              "change_current": "حالي"
+            }
+          }
         },
         "bluetooth": {
           "title": "Bluetooth",
@@ -7734,7 +8171,7 @@
             "set_wifi_credentials_description": "ضبط بيانات اعتماد Wi-Fi لأجهزة Matter",
             "set_wifi_credentials_action": "ضبط",
             "set_thread_credentials": "ضبط بيانات اعتماد Thread",
-            "set_thread_credentials_description": "ضبط مجموعة بيانات تشغيل Thread لأجهزة Matter",
+            "set_thread_credentials_description": "اضبط مجموعة البيانات التشغيلية النشطة لأجهزة Matter",
             "set_thread_credentials_action": "ضبط",
             "prompts": {
               "network_name": {
@@ -7758,8 +8195,8 @@
                 "confirm": "قبول الجهاز"
               },
               "set_thread": {
-                "title": "ضبط تشغيل Thread",
-                "input_label": "المجموعة البيانية",
+                "title": "ضبط بيانات اعتماد Thread",
+                "input_label": "مجموعة البيانات التشغيلية النشطة (TLV)",
                 "confirm": "ضبط Thread"
               }
             }
@@ -8136,6 +8573,7 @@
             "open": "مفتوح",
             "wep": "WEP",
             "wpa": "WPA-PSK",
+            "wpa3": "WPA3-SAE",
             "wifi": "Wi-Fi",
             "wifi_password": "كلمة مرور Wi-Fi",
             "warning": "إذا كنت تغيّر Wi-Fi أو عناوين IP أو البوابة، فقد تفقد الاتصال!",
@@ -8205,6 +8643,7 @@
               "ssl_certificate": "مسار شهادة SSL",
               "ssl_key": "مسار مفتاح SSL",
               "ssl_peer_certificate": "مسار شهادة الندّ SSL",
+              "ssl_peer_certificate_remote": "اشترط شهادات العميل للوصول عن بُعد",
               "ssl_profile": "ملف تعريف SSL",
               "cors_allowed_origins": "أصول CORS المسموح بها",
               "use_x_forwarded_for": "الثقة في X-Forwarded-For",
@@ -8219,7 +8658,8 @@
               "server_host": "عناوين IP أو أسماء المضيفين التي سيتم الربط بها. اتركها فارغة للاستماع على جميع الواجهات.",
               "ssl_certificate": "المسار المطلق لشهادة TLS الخاصة بك (مثال: /ssl/fullchain.pem).",
               "ssl_key": "المسار المطلق للمفتاح الخاص لـ TLS الخاص بك (مثال: /ssl/privkey.pem).",
-              "ssl_peer_certificate": "المسار المطلق لشهادة العميل التي يجب أن يطلبها Home Assistant للاتصالات الآمنة.",
+              "ssl_peer_certificate": "المسار المطلق إلى سلطة الشهادات التي توقّع شهادات العميل الخاصة بك. يتطلب Home Assistant وجودها في الاتصالات المحلية عند إعداد SSL.",
+              "ssl_peer_certificate_remote": "اشترط شهادات العميل للوصول عن بُعد عبر رابط Home Assistant. يتطلب شهادة عميل SSL.",
               "ssl_profile": "ملف تعريف TLS جانب الخادم من Mozilla، يُسمى نسبةً إلى إصدار الإرشادات التي يتبعها.",
               "cors_allowed_origins": "الأصول التي يمكنها إجراء طلبات عبر المصادر. أدرج المخطط، مثلاً https://example.com.",
               "use_x_forwarded_for": "الثقة في رأس X-Forwarded-For خلف بروكسي عكسي. يتطلب قائمة البروكسيات الموثوقة أدناه.",
@@ -8257,10 +8697,10 @@
           },
           "database": {
             "title": "قاعدة البيانات",
-            "description": "حلّل قاعدة البيانات لترى أي الجداول والكيانات والإحصاءات تستهلك أكبر مساحة.",
+            "description": "اطلع على الجداول والكيانات والإحصاءات التي تستهلك أكبر مساحة في قاعدة البيانات.",
             "analyzing": "جارٍ تحليل قاعدة البيانات؛ قد يستغرق ذلك بعض الوقت في حالة قاعدة البيانات الكبيرة...",
-            "analyze": "حلّل",
-            "analyze_again": "حلّل مرة أخرى",
+            "calculate": "حساب",
+            "recalculate": "إعادة الحساب",
             "as_of": "حتى تاريخ {time}",
             "tables": "الجداول",
             "other_tables": "جداول أخرى",
@@ -8495,7 +8935,11 @@
             "devices": "أجهزة",
             "other_devices": "أجهزة أخرى",
             "active_alerts": "تنبيهات نشطة",
-            "activity": "النشاط"
+            "activity": "النشاط",
+            "edit_favorites": "تحرير المفضلة",
+            "edit_alerts": "تحرير التنبيهات النشطة",
+            "add_favorites": "إضافة مفضلة",
+            "add_alert_entities": "إضافة كيانات"
           },
           "areas": {
             "sensors": "مستشعرات",
@@ -8647,11 +9091,14 @@
               "named_battery_charged": "{name} مشحون",
               "named_battery_discharged": "{name} مفرغ",
               "named_grid_imported": "{name} مستورد",
-              "named_grid_exported": "{name} مصدر"
+              "named_grid_exported": "{name} مصدر",
+              "heat_total": "إجمالي التدفئة"
             },
             "energy_devices_graph": {
               "energy_usage": "الطاقة",
               "previous_energy_usage": "الطاقة السابقة",
+              "consumption": "الاستهلاك",
+              "previous_consumption": "الاستهلاك السابق",
               "total_energy_usage": "المجموع",
               "change_chart_type": "تغيير نوع الرسم البياني",
               "untracked_consumption": "استهلاك غير متبع",
@@ -8668,6 +9115,7 @@
             "energy_usage_graph": {
               "total_consumed": "إجمالي {num} كيلوواط/ساعة",
               "total_usage": "{num} كيلوواط/ساعة",
+              "total_cost": "تكلفة الشبكة الصافية {cost}",
               "combined_from_grid": "الشبكة",
               "consumed_solar": "الطاقة الشمسية",
               "consumed_battery": "البطارية",
@@ -8679,7 +9127,8 @@
               "total_produced": "إجمالي الإنتاج {num} كيلوواط/ساعة"
             },
             "energy_gas_graph": {
-              "total_consumed": "إجمالي {num} {unit}"
+              "total_consumed": "إجمالي {num} {unit}",
+              "total_cost": "التكلفة الإجمالية {cost}"
             },
             "solar_consumed_gauge": {
               "card_indicates_solar_energy_used": "توضح هذه البطاقة مقدار الطاقة الشمسية التي أنتجتها والتي استخدمها منزلك بدلاً من تصديرها إلى الشبكة.",
@@ -8715,7 +9164,8 @@
               "solar": "شمسي",
               "low_carbon": "منخفض الكربون",
               "battery": "البطارية",
-              "go_to_energy_dashboard": "انتقل إلى لوحة تحكم الطاقة"
+              "go_to_energy_dashboard": "انتقل إلى لوحة تحكم الطاقة",
+              "heat": "التدفئة"
             },
             "carbon_consumed_gauge": {
               "card_indicates_energy_used": "توضح هذه البطاقة نسبة الكهرباء التي يستهلكها منزلك والتي تم توليدها باستخدام وقود غير أحفوري مثل الطاقة الشمسية وطاقة الرياح والطاقة النووية. كلما كانت النسبة أعلى، كان ذلك أفضل!",
@@ -8790,7 +9240,7 @@
           "exit_edit_mode": "مكتمل",
           "close": "إغلاق",
           "add": "أضف إلى Home Assistant",
-          "add_device": "أضف جهازًا",
+          "add_device_or_integration": "إضافة جهاز أو تكامل",
           "create_automation": "إنشاء أتمتة",
           "create_area": "أنشئ منطقة",
           "create_area_success": "تم إنشاء المنطقة",
@@ -8974,6 +9424,8 @@
             "pick_card": "أضف إلى لوحة التحكم",
             "pick_card_title": "أي بطاقة تريد إضافتها إلى {name}؟",
             "toggle_editor": "تبديل المحرر",
+            "enlarge": "تكبير",
+            "shrink": "تصغير",
             "unsaved_changes": "لديك تغييرات غير محفوظة",
             "confirm_cancel": "هل أنت متأكد من أنك تريد الإلغاء؟",
             "show_visual_editor": "عرض المحرر المرئي",
@@ -8989,6 +9441,7 @@
             "cut_to_clipboard": "تم قص البطاقة إلى الحافظة",
             "paste": "الصق",
             "paste_error": "خطأ أثناء لصق البطاقة",
+            "preview_error": "تعذر تحديث البطاقة",
             "replaced": "تم استبدال البطاقة",
             "duplicate": "تكرار",
             "move": "انقل إلى العرض",
@@ -9002,6 +9455,9 @@
             "tab_config": "إعدادات",
             "tab_visibility": "إمكانية الرؤية",
             "tab_layout": "تخطيط",
+            "tab_essentials": "أساسيات",
+            "tab_appearance": "المظهر",
+            "tab_extras": "إضافات",
             "paste_condition": "لصق الشرط",
             "layout": {
               "recommended_size": "استخدم الحجم الموصى به",
@@ -9064,6 +9520,7 @@
             "save": "تولَّ السيطرة"
           },
           "action-editor": {
+            "about": "حول {name}",
             "navigation_path": "مسار التنقل",
             "url_path": "مسار URL",
             "start_listening": "ابدأ الاستماع",
@@ -9077,6 +9534,10 @@
               "assist": "مساعدة",
               "url": "عنوان URL",
               "none": "لا شيء"
+            },
+            "descriptions": {
+              "hold_action": "عند الضغط باستمرار عليه، أو النقر باستمرار باستخدام الماوس.",
+              "double_tap_action": "عند النقر عليه مرتين بسرعة. بعد ذلك، تستجيب النقرات الفردية بعد فترة قصيرة، لأنها تنتظر نقرة ثانية."
             }
           },
           "condition-editor": {
@@ -9225,7 +9686,7 @@
               "median": "الوسيط",
               "description": "تعرض هذه البطاقة تلقائيًا كيانات منطقة معينة.",
               "display_type": "نوع العرض",
-              "image_tap_action": "سلوك النقر على الصورة",
+              "image_tap_action": "عند النقر على الصورة",
               "display_type_options": {
                 "compact": "مضغوط",
                 "icon": "أيقونة المنطقة",
@@ -9339,6 +9800,7 @@
               "max_devices": "الحد الأقصى للأجهزة لكل عنصر أصلي",
               "max_devices_description": "الأجهزة التي تتجاوز هذا الحد تُجمع في عقدة «أخرى»، بدءًا من الأصغر. ينطبق الحد على كل جهاز أصلي، لا على كل طابق أو منطقة. القيمة الافتراضية هي 20.",
               "show_values": "إظهار القيم",
+              "show_untracked": "إظهار الاستهلاك غير المتبع",
               "layout": "اتجاه الرسم البياني",
               "layout_directions": {
                 "auto": "تلقائي",
@@ -9425,12 +9887,12 @@
               "collection_key": "مفتاح مجموعة بطاقات الطاقة",
               "collection_key_description": "مفتاح اختياري لربط مجموعة بطاقات الطاقة بأي منتقي تاريخ مطابق. ستُربط تلقائيًا بطاقات الطاقة الموجودة على هذا لوحة القيادة والتي لا تحمل مفتاحًا.",
               "combine_sources": "دمج المصادر",
-              "double_tap_action": "سلوك النقر المزدوج",
+              "double_tap_action": "عند النقر المزدوج",
               "entities": "الكيانات",
               "entity": "كيان",
               "expand_legend": "توسيع المفتاح",
               "fit_mode": "وضع الملاءمة",
-              "hold_action": "سلوك الضغط المطول",
+              "hold_action": "عند الضغط المطوّل",
               "hours_to_show": "ساعات العرض",
               "days_to_show": "أيام العرض",
               "icon": "أيقونة",
@@ -9449,7 +9911,7 @@
               "show_name": "عرض الاسم",
               "show_state": "إظهار الحالة",
               "show_last_changed": "إظهار آخر تغيير",
-              "tap_action": "سلوك النقر",
+              "tap_action": "عند النقر",
               "time_format": "تنسيق الوقت",
               "interactions": "التفاعلات",
               "title": "عنوان",
@@ -9494,10 +9956,8 @@
               },
               "badges": "الشارات",
               "entity_config": {
-                "name_helper": "تظهر إذا تم تحديدها في محتوى الحالة",
                 "visibility": "إمكانية الرؤية",
-                "visibility_explanation": "ستظهر الكيانة عندما تتحقق جميع الشروط أدناه. إذا لم يتم تعيين أي شروط، فستظهر الكيانة دائمًا.",
-                "state_content": "محتوى الحالة"
+                "visibility_explanation": "ستظهر الكيانة عندما تتحقق جميع الشروط أدناه. إذا لم يتم تعيين أي شروط، فستظهر الكيانة دائمًا."
               },
               "button_config": {
                 "text": "نص",
@@ -9678,9 +10138,6 @@
                 "digital": "رقمي",
                 "analog": "تناظري"
               },
-              "time_formats": {
-                "auto": "استخدام إعدادات المستخدم"
-              },
               "time_zones": {
                 "auto": "استخدام إعدادات المستخدم"
               }
@@ -9708,7 +10165,7 @@
               "display_order": "ترتيب العرض",
               "due_date_period": "تاريخ الاستحقاق",
               "due_date_period_helper": "تصفية العناصر لتشمل فقط تلك التي لها تاريخ استحقاق ضمن الفترة المحددة.",
-              "item_tap_action": "سلوك النقر على العنصر",
+              "item_tap_action": "عند النقر على العنصر",
               "sort_modes": {
                 "none": "افتراضي",
                 "manual": "يدوي",
@@ -9748,9 +10205,6 @@
             "entity-filter": {
               "name": "مرشح الكيانات",
               "description": "تتيح لك هذه البطاقة تعريف قائمة بالكيانات التي تريد تتبعها فقط عندما تكون في حالة معينة."
-            },
-            "entity-row": {
-              "secondary_info": "معلومات ثانوية"
             },
             "gauge": {
               "name": "مقياس",
@@ -9837,6 +10291,7 @@
                 "solar": "طاقة شمسية",
                 "battery": "بطارية",
                 "gas": "غاز",
+                "heat": "التدفئة",
                 "water": "ماء",
                 "home": "المنزل"
               }
@@ -9955,12 +10410,23 @@
               "description": "تقدم هذه البطاقة نظرة عامة سريعة على كيان. تتيح لك تبديل الكيان أو إظهار مربع حوار المزيد من المعلومات أو تشغيل إجراءات مخصصة.",
               "color": "اللون",
               "color_helper": "الحالة غير النشطة (مثل إيقاف التشغيل أو الإغلاق) لن تكون ملونة.",
-              "icon_tap_action": "سلوك النقر على الأيقونة",
-              "icon_hold_action": "سلوك الضغط المطول على الأيقونة",
-              "icon_double_tap_action": "سلوك النقر المزدوج على الأيقونة",
+              "tap_action": "عند النقر على البطاقة",
+              "hold_action": "عند الضغط المطوّل على البطاقة",
+              "double_tap_action": "عند النقر المزدوج على البطاقة",
+              "icon_tap_action": "عند النقر على الأيقونة",
+              "icon_hold_action": "عند الضغط المطوّل على الأيقونة",
+              "icon_double_tap_action": "عند النقر المزدوج على الأيقونة",
+              "tap_action_description": "عند النقر أو الضغط على البطاقة في أي مكان باستثناء عنصر وظيفي. يشمل ذلك الأيقونة ما لم تكن للأيقونة سلوك نقر خاص بها.",
+              "hold_action_description": "عند الضغط المطوّل على البطاقة في أي مكان باستثناء عنصر وظيفي، أو عند الضغط والإمساك باستخدام الفأرة. يشمل ذلك الأيقونة، شريطة ألا تقوم الأيقونة بأي شيء عند النقر أو الضغط المطوّل أو النقر المزدوج.",
+              "double_tap_action_description": "عند النقر أو الضغط على البطاقة مرتين بسرعة في أي مكان باستثناء عنصر وظيفي. يشمل ذلك الأيقونة، شريطة ألا تقوم الأيقونة بأي شيء عند النقر أو الضغط المطوّل أو النقر المزدوج. عندئذٍ تستجيب النقرات الفردية بعد فترة قصيرة، لأن البطاقة تنتظر النقرة الثانية.",
+              "icon_tap_action_description": "عند النقر أو الضغط على الأيقونة. بشكل افتراضي، يؤدي هذا إلى تبديل الكيانات التي يمكن تشغيلها وإيقافها، مثل الأضواء والمفاتيح، وإلى الضغط على الأزرار وتفعيل المشاهد. بالنسبة للكيانات الأخرى، يؤدي النقر على الأيقونة إلى نفس ما يفعله النقر على البطاقة.",
+              "icon_hold_action_description": "عند الضغط المطوّل على الأيقونة، أو عند الضغط والإمساك باستخدام الفأرة.",
+              "icon_double_tap_action_description": "عند النقر أو الضغط على الأيقونة مرتين بسرعة. عندئذٍ تستجيب النقرات الفردية على الأيقونة بعد فترة قصيرة، لأن الأيقونة تنتظر النقرة الثانية.",
               "show_entity_picture": "إظهار صورة الكيان",
               "hide_state": "إخفاء الحالة",
               "state_content": "محتوى الحالة",
+              "primary": "المعلومات الأساسية",
+              "secondary": "المعلومات الثانوية",
               "features_position": "موضع الميزات",
               "features_position_helper_vertical": "تُعرض دائمًا في الأسفل إذا كان تخطيط المحتوى عموديًا",
               "content_layout": "تخطيط المحتوى",
@@ -9973,6 +10439,28 @@
               "content_layout_options": {
                 "horizontal": "أفقي",
                 "vertical": "عمودي"
+              },
+              "sections": {
+                "icon_color": {
+                  "name": "الأيقونة واللون"
+                },
+                "structure": {
+                  "name": "البنية"
+                },
+                "more": {
+                  "name": "المزيد"
+                }
+              },
+              "data_description": {
+                "show_entity_picture": "يستبدل الأيقونة عندما يكون للكيان صورة"
+              },
+              "selector": {
+                "content_layout": {
+                  "options_description": {
+                    "horizontal": "يعرض الأيقونة بجانب الاسم",
+                    "vertical": "يعرض الأيقونة فوق الاسم"
+                  }
+                }
               }
             },
             "vertical-stack": {
@@ -10008,6 +10496,43 @@
                 "medium": "متوسط",
                 "large": "كبير"
               }
+            },
+            "water-devices-detail-graph": {
+              "name": "رسم بياني تفصيلي لاستهلاك الماء للجهاز",
+              "description": "تعرض هذه البطاقة استهلاك الماء لكل جهاز على مر الزمن."
+            },
+            "water-devices-graph": {
+              "name": "رسم بياني لماء الجهاز",
+              "description": "تعرض هذه البطاقة استهلاك الماء لكل جهاز، ويتم ترتيبها حسب الاستهلاك."
+            },
+            "gas-devices-graph": {
+              "name": "رسم بياني لغاز الجهاز",
+              "description": "تعرض هذه البطاقة استهلاك الغاز لكل جهاز، ويتم ترتيبها حسب الاستهلاك."
+            },
+            "gas-devices-detail-graph": {
+              "name": "رسم بياني تفصيلي لغاز الجهاز",
+              "description": "تعرض هذه البطاقة استهلاك الغاز لكل جهاز على مر الزمن."
+            },
+            "heat-devices-graph": {
+              "name": "رسم بياني للحرارة الخاصة بالجهاز",
+              "description": "تعرض هذه البطاقة استهلاك الحرارة لكل جهاز، ويتم ترتيبها حسب الاستهلاك."
+            },
+            "heat-devices-detail-graph": {
+              "name": "رسم بياني تفصيلي للحرارة الخاصة بالجهاز",
+              "description": "تعرض هذه البطاقة استهلاك الحرارة لكل جهاز على مر الزمن."
+            },
+            "heat-sankey": {
+              "name": "رسم سانكي للحرارة",
+              "description": "تعرض هذه البطاقة توزيع استهلاك الحرارة في منزلك عبر رسم سانكي."
+            },
+            "timer-list": {
+              "name": "قائمة المؤقتات",
+              "description": "تتيح هذه البطاقة بدء المؤقتات في قائمة المؤقتات وتوقيفها مؤقتًا وإلغاؤها.",
+              "hide_create": "إخفاء زر إضافة المؤقت"
+            },
+            "energy-heat-graph": {
+              "name": "رسم بياني لاستهلاك الحرارة",
+              "description": "تعرض هذه البطاقة كمية الحرارة المستهلكة لكل مصدر."
             }
           },
           "elements": {
@@ -10022,12 +10547,20 @@
               "name": "كيان",
               "description": "شارة الكيان تمنحك نظرة عامة سريعة على كيان ما.",
               "show_entity_picture": "إظهار صورة الكيان",
-              "state_content": "محتوى الحالة",
+              "label": "التسمية",
+              "content": "المحتوى",
               "displayed_elements": "العناصر المعروضة",
+              "tap_action_description": "عند النقر أو الضغط على الشارة.",
+              "hold_action_description": "عند الضغط المطوّل على الشارة، أو عند الضغط والإمساك باستخدام الفأرة.",
+              "double_tap_action_description": "عند النقر أو الضغط على الشارة مرتين بسرعة. عندئذٍ تستجيب النقرات الفردية بعد فترة قصيرة، لأن الشارة تنتظر النقرة الثانية.",
               "displayed_elements_options": {
                 "icon": "أيقونة",
                 "name": "الاسم",
                 "state": "الحالة"
+              },
+              "data_description": {
+                "label": "نص صغير يظهر فوق المحتوى. لا يظهر عندما يكون المحتوى فارغًا.",
+                "show_icon": "عند تعطيله، تعرض الشارة نصها فقط"
               }
             },
             "generic": {
@@ -10335,6 +10868,12 @@
               "trend-graph": {
                 "label": "رسم بياني للاتجاه",
                 "detail": "إظهار مزيد من التفاصيل"
+              },
+              "time-set": {
+                "label": "ضبط الوقت"
+              },
+              "timer-progress": {
+                "label": "تقدم المؤقت"
               }
             }
           },
@@ -10480,6 +11019,7 @@
             "copied_to_clipboard": "تم نسخ الشارة إلى الحافظة",
             "cut_to_clipboard": "تم قص الشارة إلى الحافظة",
             "paste_error": "خطأ أثناء لصق الشارة",
+            "preview_error": "تعذر تحديث الشارة",
             "replaced": "تم استبدال الشارة"
           },
           "move_section": {
@@ -10707,7 +11247,17 @@
           "primary_color": "اللون الأساسي",
           "accent_color": "لون التمييز",
           "reset": "إعادة ضبط الألوان",
-          "use_default": "استخدم الثيم الافتراضي"
+          "use_default": "استخدم الثيم الافتراضي",
+          "mode_set_by_theme": {
+            "light": "\"{theme}\" لا يحتوي إلا على وضع فاتح.",
+            "dark": "\"{theme}\" لا يحتوي إلا على وضع داكن.",
+            "none": "\"{theme}\" له ألوان ثابتة ولا يتبدّل بين الوضع الفاتح والداكن."
+          },
+          "colors_set_by_theme": {
+            "both": "كلا اللونين محددان بواسطة \"{theme}\".",
+            "primary": "اللون الأساسي محدد بواسطة \"{theme}\".",
+            "accent": "لون التأكيد محدد بواسطة \"{theme}\"."
+          }
         },
         "mfa": {
           "header": "وحدات المصادقة متعددة العوامل",
@@ -10872,8 +11422,12 @@
             "system": "استخدم إعدادات المحلي للنظام",
             "DMY": "يوم-شهر-سنة",
             "MDY": "شهر-يوم-سنة",
-            "YMD": "سنة-شهر-يوم"
-          }
+            "YMD": "سنة-شهر-يوم",
+            "custom": "مخصص"
+          },
+          "custom_label": "تنسيق تاريخ مخصص",
+          "custom_preview": "معاينة: {date}",
+          "custom_invalid": "استخدم YYYY أو YY، وMM أو M، وDD أو D مرة واحدة لكل منها. افصلها بـ - أو / أو . أو مسافة."
         },
         "first_weekday": {
           "header": "أول يوم في الأسبوع",
@@ -10933,6 +11487,8 @@
           "location_name_default": "الرئيسية",
           "address_label": "ابحث عن العنوان",
           "search_results": "نتائج البحث",
+          "selected_location": "{location} المحدد",
+          "location_detected": "تم اكتشاف موقعك عبر عنوان IP",
           "button_detect": "اكتشاف",
           "finish": "التالي"
         },
@@ -10979,7 +11535,7 @@
               "action": "استعادة النسخة الاحتياطية",
               "encryption": {
                 "label": "التشفير",
-                "description_cloud": "Home Assistant Cloud هو السحابة التي تركز على الخصوصية. نحن لا نخزن مفتاح التشفير الخاص بك. أدخل مفتاح التشفير الذي حفظته أو استخدم مجموعة الطوارئ التي قمت بتنزيلها."
+                "description_cloud": "رابط Home Assistant يركز على الخصوصية. نحن لا نخزّن مفتاح التشفير الخاص بك. أدخل مفتاح التشفير الذي حفظته أو استخدم مجموعة الطوارئ التي نزّلتها."
               }
             }
           },
@@ -10991,14 +11547,14 @@
             "text": "هل أنت متأكد من أنك تريد إلغاء عملية الاستعادة والعودة إلى عملية الإعداد الأولي؟"
           },
           "ha-cloud": {
-            "description": "استعادة من نسختك الاحتياطية في Home Assistant Cloud.",
+            "description": "استعد من نسخة احتياطية لرابط Home Assistant.",
             "no_cloud_backup": "لا توجد نسخة احتياطية متاحة",
-            "no_cloud_backup_description": "حساب Home Assistant Cloud هذا لا يحتوي على نسخة احتياطية مخزنة. يمكنك معرفة المزيد عن طريقة عمل النسخ الاحتياطية السحابية عبر موقع Nabu Casa الإلكتروني.",
-            "sign_out_progress": "جارٍ تسجيل الخروج من Home Assistant cloud...",
-            "sign_out_success": "تم تسجيل الخروج من Home Assistant cloud",
-            "sign_out_error": "تعذر تسجيل الخروج من Home Assistant cloud",
+            "no_cloud_backup_description": "هذا الحساب في رابط Home Assistant لا يحتوي على نسخة احتياطية مخزنة. يمكنك معرفة المزيد حول كيفية عمل نسخ رابط Home Assistant الاحتياطية على موقع Nabu Casa.",
+            "sign_out_progress": "جارٍ تسجيل الخروج من رابط Home Assistant...",
+            "sign_out_success": "تم تسجيل الخروج من رابط Home Assistant",
+            "sign_out_error": "تعذر تسجيل الخروج من رابط Home Assistant",
             "learn_more": "معرفة المزيد",
-            "sign_in_description": "سجّل الدخول إلى حساب Nabu Casa الخاص بك واستعد نسختك الاحتياطية في Home Assistant Cloud."
+            "sign_in_description": "سجّل الدخول إلى حساب Nabu Casa الخاص بك واستعد نسخة رابط Home Assistant الاحتياطية."
           },
           "options": {
             "title": "كيف تستعيد؟",
@@ -11035,7 +11591,8 @@
           "electricity": "الكهرباء",
           "gas": "الغاز",
           "water": "الماء",
-          "now": "الآن"
+          "now": "الآن",
+          "heat": "حرارة"
         },
         "charts": {
           "stat_house_energy_meter": "إجمالي استهلاك الطاقة",
@@ -11058,12 +11615,14 @@
           "power_sankey_title": "تدفق الطاقة الحالي",
           "water_flow_sankey_title": "تدفق الماء الحالي",
           "gas_flow_sankey_title": "تدفق الغاز الحالي",
+          "heat_sankey_title": "تدفق الحرارة",
           "power_sources_graph_title": "ملف الطاقة",
           "energy_grid_balance_title": "ميزان طاقة الشبكة",
           "energy_grid_neutrality_gauge_title": "مقياس الحياد الشبكي",
           "energy_solar_consumed_gauge_title": "مقياس الطاقة الشمسية المستهلكة",
           "energy_self_sufficiency_gauge_title": "مقياس الاكتفاء الذاتي",
-          "energy_carbon_consumed_gauge_title": "مقياس الكربون المستهلك"
+          "energy_carbon_consumed_gauge_title": "مقياس الكربون المستهلك",
+          "energy_heat_graph_title": "استهلاك الحرارة"
         }
       },
       "history": {
@@ -11083,12 +11642,11 @@
         "error_no_data": "يجب عليك اختيار بعض مصادر البيانات أولاً."
       },
       "marketplace": {
-        "title": "السوق",
-        "not_loaded": "السوق غير متاح. لا يتم تحميله في وضع الاسترداد أو إذا فشل بدء التشغيل؛ تحقق من سجلات Home Assistant لمزيد من المعلومات.",
-        "load_failed": "تعذر على السوق تحميل بياناته: {error}",
+        "not_loaded": "{marketplace} غير متاح. لا يتم تحميله في وضع الاسترداد أو عند تعذر بدء التشغيل؛ تحقق من سجلات Home Assistant لمزيد من المعلومات.",
+        "load_failed": "تعذر تحميل بيانات {marketplace}: {error}",
         "warning": {
-          "title": "قبل أن تقوم بالتثبيت من السوق",
-          "intro": "عناصر السوق من إنشاء مساهمي المجتمع، ولا يقوم مشروع Home Assistant بمراجعتها. تعامل معها مثل الإضافات الخاصة بأي برنامج آخر.",
+          "title": "قبل أن تثبّت من {marketplace}",
+          "intro": "عناصر {marketplace} من إنشاء مساهمي المجتمع، ولا يراجعها مشروع Home Assistant. تعامل معها كما تتعامل مع الإضافات في أي برنامج آخر.",
           "risks_title": "أي شيء تثبته يمكن أن",
           "mindful_title": "لذا كن منتبهًا",
           "understand": "أنا أفهم المخاطر وأوافق",
@@ -11109,11 +11667,13 @@
         "filters": {
           "status": "الحالة",
           "type": "نوع",
-          "source": "المصدر"
+          "source": "المصدر",
+          "integration_category": "الفئة",
+          "connectivity": "الاتصال"
         },
         "dialog_custom_repositories": {
           "title": "إضافة من رابط GitHub",
-          "intro": "أضف شيئًا ليس في السوق بعد، مباشرةً من صفحته على GitHub. وكما هو الحال مع كل ما في السوق، فإنه من إنتاج المجتمع ولم يخضع للاختبار أو المراجعة من قبل مشروع Home Assistant.",
+          "intro": "أضف شيئًا ليس في {marketplace} بعد، مباشرةً من صفحته على GitHub. وكما هو الحال مع كل شيء في {marketplace}، فإن هذا الشيء من إنشاء المجتمع، ولم يخضع للاختبار أو المراجعة من قبل مشروع Home Assistant.",
           "link": "رابط GitHub",
           "link_helper": "عنوان صفحته على GitHub، مثل https://github.com/owner/name",
           "type": "نوع",
@@ -11167,8 +11727,8 @@
         },
         "dashboard": {
           "search": "بحث في {number} {number,plural,zero{مستودعات} one{مستودع} two{مستودعات} few{مستودعات} many{مستودعات} other{مستودعات}}",
-          "empty_header": "لا يوجد شيء في السوق بعد",
-          "empty_text": "يحصل السوق على قائمته من كتالوج المجتمع، الذي لم يتسن الوصول إليه بعد. ستظهر القائمة هنا بمجرد تحميلها.",
+          "empty_header": "لا يوجد شيء في {marketplace} بعد",
+          "empty_text": "{marketplace} يحصل على قائمته من كتالوج المجتمع، الذي لم يتسنّ الوصول إليه بعد. ستظهر القائمة هنا بمجرد تحميلها.",
           "no_data": "لا توجد مستودعات تطابق البحث والمرشحات",
           "repository_not_found": "لم يتم العثور على المستودع"
         },
@@ -11177,10 +11737,10 @@
           "github": "مستودع GitHub",
           "no_repositories": "لم تضف أي مستودعات من رابط بعد.",
           "remove_title": "هل تريد إزالة {name} من القائمة؟",
-          "remove_text": "لن يظهر بعد الآن في السوق. يمكنك إضافته مجددًا لاحقًا.",
+          "remove_text": "لن يظهر بعد الآن في {marketplace}. يمكنك إضافته مرة أخرى لاحقًا.",
           "remove_installed": "أزل التثبيت أولًا",
           "remove_selected_title": "هل تريد إزالة المستودعات المحددة؟",
-          "remove_selected_text": "{count,plural,zero{المستودعات المحددة {count} لم تعد تظهر في السوق. يمكنك إضافتها مجددًا لاحقًا.} one{المستودع المحدد لم يعد يظهر في السوق. يمكنك إضافته مجددًا لاحقًا.} two{المستودعات المحددة {count} لم تعد تظهر في السوق. يمكنك إضافتها مجددًا لاحقًا.} few{المستودعات المحددة {count} لم تعد تظهر في السوق. يمكنك إضافتها مجددًا لاحقًا.} many{المستودعات المحددة {count} لم تعد تظهر في السوق. يمكنك إضافتها مجددًا لاحقًا.} other{المستودعات المحددة {count} لم تعد تظهر في السوق. يمكنك إضافتها مجددًا لاحقًا.}}",
+          "remove_selected_text": "{count,plural,zero{المستودعات المحددة في {count} لن تظهر بعد الآن في {marketplace}. يمكنك إضافتها مرة أخرى لاحقًا.} one{المستودع المحدد لن يظهر بعد الآن في {marketplace}. يمكنك إضافته مرة أخرى لاحقًا.} two{المستودعات المحددة في {count} لن تظهر بعد الآن في {marketplace}. يمكنك إضافتها مرة أخرى لاحقًا.} few{المستودعات المحددة في {count} لن تظهر بعد الآن في {marketplace}. يمكنك إضافتها مرة أخرى لاحقًا.} many{المستودعات المحددة في {count} لن تظهر بعد الآن في {marketplace}. يمكنك إضافتها مرة أخرى لاحقًا.} other{المستودعات المحددة في {count} لن تظهر بعد الآن في {marketplace}. يمكنك إضافتها مرة أخرى لاحقًا.}}",
           "remove_failed_title": "فشل الإزالة",
           "remove_failed": "تعذر إزالة بعض المستودعات."
         },
@@ -11188,7 +11748,7 @@
           "connect": "الاتصال بـ GitHub",
           "add_repository_needs_github": "وصّل GitHub لإضافة المستودع المخصص {repository}، ثم افتح الرابط مرة أخرى.",
           "rate_limited_title": "تم بلوغ حد GitHub",
-          "rate_limited": "تحدد GitHub عدد المرات التي يمكن للسوق أن يصل إليها دون اتصال بـ GitHub. جرّب مرة أخرى لاحقًا، أو وصّل GitHub للحصول على حد أعلى."
+          "rate_limited": "تحدّد GitHub عدد المرات التي يمكن فيها لـ {marketplace} الوصول إليها دون اتصال بـ GitHub. جرّب مرة أخرى لاحقًا، أو اتصل بـ GitHub للحصول على حد أعلى."
         },
         "column": {
           "name": "اسم المستودع",
@@ -11200,6 +11760,8 @@
           "status": "الحالة",
           "type": "نوع",
           "source": "المصدر",
+          "integration_categories": "الفئات",
+          "connectivity": "الاتصال",
           "last_updated": "النشاط",
           "actions": "إجراءات"
         },
@@ -11284,9 +11846,9 @@
           },
           "uninstall": {
             "title": "هل تريد إلغاء تثبيت {name}؟",
-            "message": "سيؤدي هذا إلى إزالة الملفات التي ثبتها السوق له.",
+            "message": "سيؤدي هذا إلى إزالة الملفات التي ثبّتها {marketplace} من أجله.",
             "selected_title": "هل تريد إلغاء تثبيت المستودعات المحددة؟",
-            "selected": "{count,plural,zero{سيتم إلغاء تثبيت المستودعات المحددة {count}. سيؤدي ذلك إلى إزالة الملفات التي ثبّتها Marketplace لها.} one{سيتم إلغاء تثبيت المستودع المحدد. سيؤدي ذلك إلى إزالة الملفات التي ثبّتها Marketplace له.} two{سيتم إلغاء تثبيت المستودعات المحددة {count}. سيؤدي ذلك إلى إزالة الملفات التي ثبّتها Marketplace لها.} few{سيتم إلغاء تثبيت المستودعات المحددة {count}. سيؤدي ذلك إلى إزالة الملفات التي ثبّتها Marketplace لها.} many{سيتم إلغاء تثبيت المستودعات المحددة {count}. سيؤدي ذلك إلى إزالة الملفات التي ثبّتها Marketplace لها.} other{سيتم إلغاء تثبيت المستودعات المحددة {count}. سيؤدي ذلك إلى إزالة الملفات التي ثبّتها Marketplace لها.}}",
+            "selected": "{count,plural,zero{سيتم إلغاء تثبيت المستودعات المحددة في {count}. سيؤدي هذا إلى إزالة الملفات التي ثبّتها {marketplace} من أجلها.} one{سيتم إلغاء تثبيت المستودع المحدد. سيؤدي هذا إلى إزالة الملفات التي ثبّتها {marketplace} من أجله.} two{سيتم إلغاء تثبيت المستودعات المحددة في {count}. سيؤدي هذا إلى إزالة الملفات التي ثبّتها {marketplace} من أجلها.} few{سيتم إلغاء تثبيت المستودعات المحددة في {count}. سيؤدي هذا إلى إزالة الملفات التي ثبّتها {marketplace} من أجلها.} many{سيتم إلغاء تثبيت المستودعات المحددة في {count}. سيؤدي هذا إلى إزالة الملفات التي ثبّتها {marketplace} من أجلها.} other{سيتم إلغاء تثبيت المستودعات المحددة في {count}. سيؤدي هذا إلى إزالة الملفات التي ثبّتها {marketplace} من أجلها.}}",
             "selected_in_use": "{count,plural,zero{المستودعات المحددة {count}} one{المستودع المحدد} two{المستودعات المحددة {count}} few{المستودعات المحددة {count}} many{المستودعات المحددة {count}} other{المستودعات المحددة {count}}} سيتم إلغاء تثبيتها. {in_use,plural,zero{إعدادات # منها} one{إعداد واحد منها} two{إعدادات # منها} few{إعدادات # منها} many{إعدادات # منها} other{إعدادات # منها}} ستُحذف مع أجهزتها وكياناتها. لا يمكن التراجع عن هذا.",
             "check_failed_title": "تعذر التحقق من المستودعات",
             "check_failed": "تعذر التحقق من إعدادات بعض المستودعات المحددة.",
@@ -11294,17 +11856,17 @@
             "failed": "تعذر إلغاء تثبيت بعض المستودعات."
           },
           "disabled": {
-            "title": "السوق معطّل",
+            "title": "{marketplace} معطّل",
             "reason": {
-              "invalid_token": "اتصال GitHub لم يعد يعمل. أعد تهيئة تكامل السوق للاتصال بـ GitHub مرة أخرى.",
-              "rate_limit": "تم بلوغ حد معدل واجهة برمجة تطبيقات GitHub. سيعمل السوق مرة أخرى بمجرد إعادة تعيين الحد.",
-              "removed": "تم إزالة تكامل السوق.",
-              "unknown": "السوق غير متاح؛ راجع سجلات Home Assistant لمزيد من المعلومات."
+              "invalid_token": "اتصال GitHub لم يعد يعمل. أعد تهيئة تكامل {marketplace} لتوصيل GitHub مرة أخرى.",
+              "rate_limit": "تم بلوغ حد معدل طلبات واجهة برمجة تطبيقات GitHub. سيعمل {marketplace} مرة أخرى بمجرد إعادة تعيين الحد.",
+              "removed": "تم إزالة تكامل {marketplace}.",
+              "unknown": "{marketplace} غير متاح؛ راجع سجلات Home Assistant لمزيد من المعلومات."
             }
           },
           "in_use": {
             "title": "{name} قيد الاستخدام",
-            "message": "{name} لا يزال مُعدًّا، وهذا الإعداد يعمل على الملفات التي ثبتها السوق. بدونها، سيفشل في التحميل وسيترك أجهزته وكياناته وراءه. احذفه أولًا، أو دع السوق يحذفه ويلغي تثبيت {name} نيابة عنك.",
+            "message": "{name} لا يزال مُعدًّا، وهذا الإعداد يعمل على الملفات التي قام {marketplace} بتثبيتها. بدونها، سيفشل التحميل وسيترك الأجهزة والكيانات الخاصة به. احذفه أولًا، أو دع {marketplace} يحذفه ويزيل {name} نيابةً عنك.",
             "ignored": "تم تجاهله",
             "view_integration": "عرض التكامل",
             "delete_and_uninstall": "حذف وإلغاء التثبيت",
@@ -11323,11 +11885,11 @@
           }
         },
         "entry": {
-          "disabled": "السوق معطل. فعّله في صفحة التكامل لاستخدامه.",
+          "disabled": "{marketplace} معطّل. فعّله في صفحة التكامل لاستخدامه.",
           "open_integration": "فتح صفحة التكامل",
-          "failed": "تعذر تحميل السوق، تحقق من سجلات Home Assistant لمزيد من المعلومات.",
-          "failed_reason": "تعذر تحميل السوق: {reason}",
-          "retrying": "لم يتمكن السوق من البدء بعد، جاري المحاولة مرة أخرى بعد قليل"
+          "failed": "تعذر تحميل {marketplace}؛ تحقق من سجلات Home Assistant لمزيد من المعلومات.",
+          "failed_reason": "تعذر تحميل {marketplace}: {reason}",
+          "retrying": "لم يتمكن {marketplace} من البدء بعد، جارٍ المحاولة مرة أخرى بعد قليل"
         },
         "my": {
           "not_supported": "هذا إعادة التوجيه غير مدعوم. تحقق من {link} للاطلاع على إعادة التوجيهات المدعومة والإصدار الذي تم إدخالها فيه.",
@@ -11335,7 +11897,7 @@
           "error": "حدث خطأ غير معروف",
           "repository_not_found": "لم يتم العثور على المستودع {repository}",
           "add_repository_title": "إضافة مستودع مخصص",
-          "add_repository_description": "هل تريد إضافة المستودع المخصص {repository} إلى السوق؟"
+          "add_repository_description": "هل تريد إضافة المستودع المخصص {repository} إلى {marketplace}؟"
         },
         "repository_menu": {
           "dismiss_new": "تجاهل الجديد",
@@ -11410,15 +11972,17 @@
       "security": {
         "editor": {
           "title": "تحرير صفحة الأمان والسلامة",
-          "description": "اضبط تفضيلات عرض الأمان والسلامة الخاصة بك.",
           "favorite_entities_description": "ثبّت الكيانات في أعلى الصفحة.",
           "active_alert_entities": "كيانات التنبيه النشطة",
           "active_alert_entities_description": "اعرض أي كيانات تتطلب اهتمامًا.",
           "add_alert_entity": "إضافة كيان",
+          "active_alert_entities_home": "بينما يكون كيان هنا نشطًا، يظهر على هذه الصفحة وعلى لوحة المعلومات الرئيسية.",
           "severity": {
             "label": "درجة الخطورة",
             "alert": "تنبيه",
-            "warning": "تحذيري"
+            "warning": "تحذيري",
+            "alert_description": "يظهر باللون الأحمر، ويحصل على بطاقة خاصة به في ملخصات لوحة المعلومات الرئيسية.",
+            "warning_description": "يظهر باللون الكهرماني، ويُحتسب ضمن التحذيرات في ملخص الأمان الرئيسي."
           },
           "load_failed": "تعذر تحميل تكوين صفحة الأمان والسلامة",
           "save_failed": "تعذر حفظ تكوين صفحة الأمان والسلامة"
@@ -11431,7 +11995,8 @@
         "information": "مزيد من المعلومات",
         "delete_confirm_title": "إزالة {name}؟",
         "delete_confirm_text": "هل أنت متأكد من أنك تريد إزالة هذه القائمة وجميع عناصرها؟",
-        "restart_confirm": "أعد تشغيل Home Assistant لإكمال إزالة قائمة المهام هذه"
+        "restart_confirm": "أعد تشغيل Home Assistant لإكمال إزالة قائمة المهام هذه",
+        "no_list_can_add_items": "لا يمكن لأي من قوائم المهام الخاصة بك إضافة عناصر."
       },
       "page-authorize": {
         "initializing": "جاري التهيئة",
@@ -11590,6 +12155,15 @@
       "media-browser": {
         "error": {
           "player_not_exist": "مشغل الوسائط {name} غير موجود"
+        },
+        "collection": {
+          "create": "إنشاء مجموعة",
+          "delete": "حذف المجموعة",
+          "delete_confirm_title": "حذف المجموعة؟",
+          "delete_confirm_text": "{name} سيتم حذفه بشكل دائم. ستبقى ملفات الوسائط الخاصة به في مواقعها الأصلية.",
+          "delete_failed": "تعذر حذف المجموعة",
+          "edit": "تعديل المجموعة",
+          "open_failed": "تعذر فتح إعدادات المجموعة"
         }
       },
       "map": {
@@ -11611,6 +12185,27 @@
         "no_targets": "عرض جميع الأنشطة. أضف أهدافًا لتضييق النطاق.",
         "no_results": "لا يوجد نشاط للتحديد الحالي. جرّب تغيير الأهداف أو عوامل التصفية أو النطاق الزمني.",
         "error_no_data": "لا يوجد نشاط للهدف المحدد ضمن النطاق الزمني المحدد."
+      },
+      "climate": {
+        "editor": {
+          "title": "حرّر الكيانات الظاهرة",
+          "load_failed": "تعذّر تحميل تكوين صفحة التحكم المناخي",
+          "save_failed": "تعذّر حفظ تكوين صفحة التحكم المناخي"
+        }
+      },
+      "light": {
+        "editor": {
+          "title": "حرّر الكيانات الظاهرة",
+          "load_failed": "تعذر تحميل إعدادات صفحة الأضواء",
+          "save_failed": "تعذر حفظ إعدادات صفحة الأضواء"
+        }
+      },
+      "maintenance": {
+        "editor": {
+          "title": "تحرير الكيانات المرئية",
+          "load_failed": "تعذر تحميل إعدادات صفحة الصيانة",
+          "save_failed": "تعذر حفظ إعدادات صفحة الصيانة"
+        }
       }
     },
     "dialogs": {
@@ -11693,6 +12288,34 @@
       "more_info_control": {
         "settings": "إعدادات",
         "edit": "حرّر الكيان",
+        "unavailable": {
+          "not_found_title": "الكيان غير موجود",
+          "not_found": "Home Assistant لا يعرف هذا الكيان. ربما تم حذفه، أو ربما تغيّر معرّف الكيان الخاص به.",
+          "not_provided_title": "الكيان غير متاح",
+          "not_provided": "تكامل {integration} لا يقدّم هذا الكيان الآن. إذا كنت قد فعّلته للتو، فسيظهر بعد إعادة تحميل التكامل.",
+          "disabled_title": "الكيان معطّل",
+          "enable_entity": "فعّل الكيان",
+          "open_device": "افتح الجهاز",
+          "open_integration": "افتح التكامل",
+          "disabled_by": {
+            "user": "Home Assistant لا يتتبع هذا الكيان ولا يتحكم فيه أثناء تعطيله. فعّله لاستخدامه مرة أخرى.",
+            "integration": "تكامل {integration} يعطّل هذا الكيان افتراضيًا. فعّله لاستخدامه.",
+            "config_entry": "إدخال تكامل {integration} الخاص بهذا الكيان معطّل. فعّل الإدخال لاستخدام هذا الكيان مرة أخرى.",
+            "device": "جهاز هذا الكيان معطّل. فعّل الجهاز لاستخدام هذا الكيان مرة أخرى."
+          },
+          "integration_state": {
+            "setup_retry": "تكامل {integration} لا يستطيع الاتصال الآن ويواصل المحاولة.",
+            "setup_error": "تعذّر إعداد تكامل {integration}.",
+            "setup_in_progress": "تكامل {integration} ما زال يبدأ.",
+            "not_loaded": "تكامل {integration} غير محمّل.",
+            "no_longer_provided": "تكامل {integration} لا يقدّم هذا الكيان. إذا كنت قد فعّلته للتو، فسيظهر بعد إعادة تحميل التكامل. إذا لم تعد تستخدمه، يمكنك حذفه من الإعدادات."
+          },
+          "details": {
+            "reason": "السبب",
+            "unavailable_since": "غير متاح منذ",
+            "last_known_state": "آخر حالة معروفة"
+          }
+        },
         "details": "تفاصيل",
         "entity": "الكيان",
         "state": "الحالة",
@@ -11700,6 +12323,7 @@
         "floor": "الطابق",
         "entity_id": "المعرّف",
         "copy_value": "انسخ {label}: {value}",
+        "copy_label": "انسخ {label}",
         "labels": "التسميات",
         "toggle_yaml_mode": "بدّل وضع YAML",
         "back_to_info": "ارجع إلى المعلومات",
@@ -11752,6 +12376,7 @@
             "restore_backup": "Home Assistant يقوم باستعادة نسخة احتياطية، لذا يتم تعليق التحديثات حتى ينتهي. يمكنك التحديث بمجرد انتهائه. {backups_link}",
             "backups_link": "عرض النسخ الاحتياطية"
           },
+          "open_marketplace": "افتح في {marketplace}",
           "create_backup": {
             "automatic": "نسخة احتياطية تلقائية قبل التحديث",
             "automatic_description_last": "آخر نسخة احتياطية تلقائية {relative_time}.",
@@ -11883,9 +12508,6 @@
         },
         "remote": {
           "activity": "النشاط الحالي"
-        },
-        "restored": {
-          "no_longer_provided": "لم يعد هذا الكيان مقدمًا بواسطة تكامل {integration}. إذا لم يعد الكيان مستخدمًا، فاحذفه في الإعدادات."
         },
         "person": {
           "create_zone": "إنشاء منطقة من الموقع الحالي"
@@ -12095,7 +12717,7 @@
       },
       "recreate_entity_ids": {
         "confirm_rename_title": "هل أنت متأكد من أنك تريد إعادة إنشاء معرفات الكيانات الخاصة بك؟",
-        "confirm_rename_warning": "هذا لن يغيّر أي تكوين (مثل الأتمتة والنصوص البرمجية والمشاهد ولوحات المعلومات) يستخدم هذه الكيانات حاليًا! سيتعين عليك تعديلها يدويًا بنفسك لاستخدام معرفات الكيانات الجديدة!",
+        "confirm_rename_warning": "هذا لن يحدّث أي تكوين (مثل الأتمتة والنصوص البرمجية والمشاهد ولوحات المعلومات) يستخدم هذه الكيانات حاليًا! سيتعين عليك تحريرها يدويًا بنفسك لاستخدام معرّفات الكيانات الجديدة!",
         "will_rename": "{count} {count,plural,zero{معرفات الكيانات} one{معرف الكيان} two{معرفات الكيانات} few{معرفات الكيانات} many{معرفات الكيانات} other{معرفات الكيانات}} سيتم إعادة تسميتها",
         "new": "جديد",
         "old": "قديم",
@@ -12178,7 +12800,7 @@
           "confirm_title": "هل تريد إعادة تشغيل Home Assistant في الوضع الآمن؟",
           "confirm_description": "ستعيد هذه العملية تشغيل Home Assistant دون تحميل أي تكاملات مخصصة أو وحدات الواجهة الأمامية المجتمعية.",
           "confirm_action": "إعادة التشغيل",
-          "confirm_action_backup": "انتظر ثم أعد التشغيل",
+          "confirm_action_backup": "انتظر وأعد التشغيل",
           "failed": "تعذر إعادة تشغيل Home Assistant"
         }
       },
@@ -12549,6 +13171,26 @@
         "release_items": "يشمل ذلك إصدارات بيتا لـ:",
         "view_documentation": "عرض الوثائق",
         "join": "انضم"
+      },
+      "camera_stream_info": {
+        "title": "اتصال البث",
+        "intro": "Home Assistant يبدأ بالاتصال الأكثر موثوقية ثم ينتقل إلى اتصال أسرع بمجرد أن يكون جاهزًا.",
+        "still_images_only": "هذه الكاميرا لا تحتوي على بث فيديو، لذا تعرض سلسلة من الصور الثابتة.",
+        "fallback_in_use": "لم يتسنّ بدء البثوث المرئية لهذه الكاميرا، لذا تُعرض الصور الثابتة بدلًا منها.",
+        "unavailable": "الكاميرا غير متاحة، لذا لا يمكن بدء البث. ستتصل مجددًا بمجرد عودة الكاميرا.",
+        "in_use": "قيد الاستخدام",
+        "connecting": "جارٍ الاتصال",
+        "not_supported_count": "غير مدعوم من قبل هذه الكاميرا ({count})",
+        "enhanced_by_cloud": "معزّز بواسطة Home Assistant Link",
+        "disconnected": {
+          "home_assistant": "تم فقدان الاتصال بـ Home Assistant، لذا توقف البث. سيعود البث بمجرد أن يصبح Home Assistant قابلًا للوصول إليه.",
+          "stream_failed": "تعذّر اتصال WebRTC، وهذه الكاميرا لا تحتوي على بث آخر يمكن الرجوع إليه. يعرض المشغّل ما حدث من خطأ."
+        },
+        "description": {
+          "web_rtc": "فيديو فوري بأقل تأخير، عادةً أقل من ثانية واحدة. يسلك الفيديو المسار الأكثر مباشرة من الكاميرا إلى جهازك، وقد يتطلب إعدادًا إضافيًا للشبكة عندما تكون بعيدًا عن المنزل. مطلوب للتحدث مع الكاميرا.",
+          "hls": "يُرسل الفيديو على شكل أجزاء قصيرة عبر Home Assistant. يعمل على تقريبًا كل الشبكات والأجهزة، لكنه متأخر ببضع ثوانٍ. يُستخدم أثناء اتصال WebRTC، أو عندما لا يكون WebRTC متاحًا.",
+          "mjpeg": "سلسلة من الصور الثابتة، تُستخدم عندما لا تحتوي الكاميرا على بث فيديو أو عندما تفشل الاتصالات الأخرى. لا يحتوي على صوت."
+        }
       }
     },
     "weekdays": {
@@ -12579,7 +13221,6 @@
       "started_with_issues": "بدأ Home Assistant. {count,plural,zero{# تكاملات تحتاج} one{# تكامل يحتاج} two{# تكاملات تحتاج} few{# تكاملات تحتاج} many{# تكاملات تحتاج} other{# تكاملات تحتاج}} إلى اهتمام.",
       "details": "التفاصيل",
       "triggered": "تم تشغيل {name}",
-      "dismiss": "تجاهل",
       "no_matching_link_found": "لم يتم العثور على رابط My مطابق لـ {path}",
       "new_version_available": "تتوفر نسخة جديدة من الواجهة الأمامية. ستتحدث هذه الصفحة بعد {seconds,plural,zero{# ثانية} one{# ثانية} two{# ثانية} few{# ثانية} many{# ثانية} other{# ثانية}}.",
       "new_version_available_reload": "تتوفر نسخة جديدة من الواجهة الأمامية. ستُطبق بمجرد الانتهاء مما تعمل عليه.",
@@ -12658,6 +13299,7 @@
         "configuration_error": "خطأ في التكوين",
         "configuration_warning": "تحذير في التكوين",
         "configuration_error_reason": "التكوين غير صالح. راجع السجلات لمزيد من المعلومات.",
+        "entity_required": "حدّد كيانًا",
         "no_type_provided": "لم يتم توفير النوع.",
         "editor_not_supported": "المحرر المرئي غير مدعوم لهذا التكوين",
         "key_missing": "المفتاح المطلوب '‘{key}’' غير موجود.",
@@ -12669,7 +13311,7 @@
       },
       "supervisor": {
         "title": "تعذر تحميل لوحة Supervisor!",
-        "wait": "إذا كنت قد بدأت للتو، فتأكد من منح Supervisor وقتًا كافيًا للبدء.",
+        "wait": "إذا كنت قد أعدت تشغيل المضيف للتو، فتأكد من أنك منحت المشرف وقتًا كافيًا للبدء.",
         "ask": "اطلب المساعدة.",
         "reboot": "جرّب إعادة تشغيل المضيف.",
         "observer": "تحقق من المراقب.",
@@ -12677,6 +13319,7 @@
       }
     },
     "sidebar": {
+      "title": "الشريط الجانبي",
       "external_app_configuration": "إعدادات التطبيق",
       "sidebar_toggle": "تبديل الشريط الجانبي",
       "edit_sidebar": "تحرير الشريط الجانبي",

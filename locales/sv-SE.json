@@ -17,7 +17,6 @@
     "climate": "Klimat",
     "home": "Översikt",
     "maintenance": "Underhåll",
-    "marketplace": "Marknadsplats",
     "notfound": "Sidan hittades inte"
   },
   "state": {
@@ -281,7 +280,8 @@
         "media_players": "Mediespelare",
         "select_all": "Markera alla",
         "idle": "Inaktiv",
-        "track_position": "Spårläge"
+        "track_position": "Spårläge",
+        "volume": "Volym"
       },
       "persistent_notification": {
         "dismiss": "Stäng"
@@ -389,6 +389,11 @@
       "tile": {
         "icon_activate": "Aktivera {name}",
         "icon_press": "Tryck på {name}"
+      },
+      "time": {
+        "hour": "Timme",
+        "minute": "Minut",
+        "period": "AM eller PM"
       }
     },
     "card_features": {
@@ -451,6 +456,8 @@
       "and": "och",
       "continue": "Fortsätt",
       "previous": "Föregående",
+      "move_up": "Flytta upp",
+      "move_down": "Flytta ner",
       "loading": "Läser in",
       "refresh": "Uppdatera",
       "cancel": "Avbryt",
@@ -467,6 +474,8 @@
       "update": "Uppdatera",
       "hide": "Dölj",
       "close": "Stäng",
+      "expand": "Utöka",
+      "collapse": "Drasamman",
       "dismiss_alert": "Avsluta varning",
       "clear": "Rensa",
       "leave": "Lämna",
@@ -496,6 +505,7 @@
       "overflow_menu": "Överflödesmeny",
       "overflow_menu_for": "Åtgärder för {name}",
       "help": "Hjälp",
+      "more_info": "Mer info",
       "successfully_saved": "Sparat framgångsrikt",
       "successfully_deleted": "Raderat framgångsrikt",
       "successfully_replaced": "Bytet lyckades",
@@ -515,7 +525,8 @@
       "markdown": "Markdown",
       "none": "Inga",
       "first": "Första sidan",
-      "last": "Sista sidan"
+      "last": "Sista sidan",
+      "subpage_tabs": "Sidor"
     },
     "components": {
       "safe_area_tool": {
@@ -542,6 +553,7 @@
       "selectors": {
         "serial_port": {
           "enter_manually": "Ange manuellt",
+          "choose_from_list": "Välj från lista",
           "device_in_area": "{device}, {area}",
           "used_by": "Används av {integrations}",
           "type": {
@@ -558,6 +570,7 @@
           "pick_media_player": "Välj mediespelare",
           "browse_not_supported": "Mediespelaren stöder inte bläddring i medier.",
           "pick_media": "Välj media",
+          "reorder": "Ordna om {name}",
           "browse_media": "Bläddra i medier",
           "manual": "Ange medie-ID manuellt",
           "media_content_id": "Medieinnehålls-ID",
@@ -719,6 +732,12 @@
               }
             }
           }
+        },
+        "location": {
+          "search_disclosure": "Sökningar skickas direkt till {openstreetmap}, som kan ta emot din IP-adress. Se dess {osm_privacy_policy}.",
+          "osm_privacy_policy": "integritetspolicy",
+          "search_error": "Kunde inte söka efter denna plats. Försök igen.",
+          "search_results_label": "Sökresultat"
         }
       },
       "logbook": {
@@ -754,7 +773,8 @@
           "spoke": "Talade",
           "responded": "Svarade",
           "ran": "Körd",
-          "command_sent": "Kommando skickat"
+          "command_sent": "Kommando skickat",
+          "command_received": "Kommando mottaget"
         },
         "cause_filter": {
           "caption": "Utlöst av",
@@ -800,12 +820,7 @@
             "area_missing": "Ingen område tilldelad",
             "floor_missing": "Ingen våning tilldelad",
             "device_missing": "Ingen relaterad enhet"
-          },
-          "mode_composed": "Sammansatt",
-          "mode_custom": "Anpassad",
-          "search": "Sök namn",
-          "custom_name": "Anpassat namn",
-          "no_more_parts": "Inget mer att lägga till"
+          }
         },
         "entity-attribute-picker": {
           "attribute": "Attribut",
@@ -823,6 +838,38 @@
           "toggle": "Växla {name}",
           "turn_on": "Slå på {name}",
           "turn_off": "Stäng av {name}"
+        },
+        "entity-content-picker": {
+          "groups": {
+            "name": "Namn",
+            "state": "Tillstånd",
+            "attribute": "Attribut",
+            "other": "Annat"
+          },
+          "text": "Text",
+          "text_secondary": "Skriv din egen",
+          "text_placeholder": "Din text",
+          "add_text": "Lägg till text",
+          "search": "Sök",
+          "nothing_left": "Inget kvar att lägga till",
+          "restore": "Återställ standard",
+          "parts": {
+            "name": {
+              "entity": "Enhetens namn",
+              "device": "Enhetens namn",
+              "parent_device": "Föräldraenhetens namn",
+              "area": "Områdets namn",
+              "floor": "Våningens namn"
+            },
+            "entity_id": "Enhets-ID",
+            "state": {
+              "state": "Tillstånd",
+              "last_changed": "Senast ändrat",
+              "last_updated": "Senast uppdaterat",
+              "remaining_time": "Återstående tid",
+              "install_status": "Installationsstatus"
+            }
+          }
         }
       },
       "target-picker": {
@@ -883,15 +930,21 @@
       },
       "filter-entity-types": {
         "caption": "Typ",
-        "no_device_class": "Ingen typ",
-        "expand": "Expandera",
-        "collapse": "Fäll ihop"
+        "no_device_class": "Ingen typ"
       },
       "subpage-data-table": {
         "filters": "Filtrer",
         "show_results": "Visa {number} resultat",
         "clear_filter": "Rensa filter",
         "close_filter": "Stäng filter",
+        "no_label": "Ingen etikett",
+        "no_device": "Ingen enhet",
+        "no_category": "Ingen kategori",
+        "no_device_class": "Ingen enhetsklass",
+        "no_voice_assistant": "Ingen röstassistent",
+        "no_blueprint": "Ingen blåprints",
+        "match_pattern": "Matcha {pattern}",
+        "pattern_helper": "Välj från listan eller matcha vilken text som helst. * matchar allt.",
         "exit_selection_mode": "Avsluta urvalsläge",
         "enter_selection_mode": "Gå in i urvalsläge",
         "sort_by": "Sortera efter {sortColumn}",
@@ -1239,8 +1292,6 @@
         "hidden": "{number} dold",
         "clear": "Rensa",
         "ungrouped": "Ogrupperat",
-        "collapse": "Dölj",
-        "expand": "Expandera",
         "load_error": "Misslyckades med att ladda data",
         "settings": {
           "header": "Anpassa",
@@ -1248,7 +1299,9 @@
           "show": "Visa kolumnen {title}",
           "done": "Klar",
           "restore": "Återställ standarder"
-        }
+        },
+        "select_row": "Välj {name}",
+        "select_row_generic": "Välj rad"
       },
       "web-rtc-player": {
         "not_supported": "WebRTC stöds inte i denna webbläsare.",
@@ -1284,6 +1337,7 @@
         "play-media": "Spela upp media",
         "pick-media": "Välj media",
         "filter_media_type": "Filtrera efter medietyp",
+        "this_device": "Denna enhet",
         "file_management": {
           "title": "Mediehantering",
           "manage": "Hantera",
@@ -1303,7 +1357,6 @@
         "not_shown": "{count} {count, plural,\n  one {objekt}\n  other {objekt}\n} är inte kompatibelt med den valda spelaren {count, plural,\n  one {är}\n  other {är}\n} dold",
         "choose_player": "Välj spelare",
         "media-player-browser": "Media",
-        "web-browser": "Webbläsare",
         "media_player": "Mediespelare",
         "audio_not_supported": "Din webbläsare stöder inte ljudelementet.",
         "video_not_supported": "Din webbläsare stöder inte videoelementet.",
@@ -1359,8 +1412,10 @@
           "edit": "Redigera objekt",
           "save": "Spara objekt",
           "due": "Förfallodatum",
+          "completed": "Slutförd",
           "completed_time": "Slutfört {datetime}",
           "not_all_required_fields": "Inte alla obligatoriska fält är ifyllda",
+          "list_rejected": "{requested} finns inte eller kan inte lägga till objekt, så {selected} valdes istället.",
           "confirm_delete": {
             "delete": "Ta bort objekt",
             "prompt": "Vill du ta bort det här objektet?"
@@ -1380,6 +1435,7 @@
           "save": "Spara händelse",
           "all_day": "Hela dagen",
           "start": "Starta",
+          "calendar_rejected": "{requested} finns inte eller kan inte skapa händelser, så {selected} valdes istället.",
           "repeat": {
             "freq": {
               "none": "Ingen upprepning",
@@ -1468,7 +1524,8 @@
             "last": "senast",
             "time": "tid",
             "times": "gånger"
-          }
+          },
+          "untitled": "Otitelad händelse"
         }
       },
       "attributes": {
@@ -1519,6 +1576,7 @@
         "syntax_error": "YAML-syntaxfel",
         "error": "Fel vid parsning av YAML: {reason}",
         "error_location": "rad: {line}, kolumn: {column}",
+        "error_not_mapping": "YAML måste vara en mappning av nycklar och värden",
         "enter_fullscreen": "Gå in i helskärmsläge",
         "exit_fullscreen": "Avsluta helskärmsläge",
         "find_and_replace": "Sök och ersätt",
@@ -1674,6 +1732,46 @@
       "number-buttons": {
         "increment": "Öka",
         "decrement": "Minska"
+      },
+      "timer-list": {
+        "name": "Namn",
+        "start": "Starta",
+        "add_timer": "Lägg till timer",
+        "pause": "Pausa",
+        "resume": "Återuppta",
+        "cancel": "Avbryt",
+        "add_minute": "Lägg till 1 minut",
+        "add_minute_short": "+1:00",
+        "remove": "Ta bort",
+        "paused_name": "{name} (pausad)",
+        "finished_name": "{name} (slutförd)",
+        "no_timers": "Inga aktiva timers"
+      },
+      "markdown": {
+        "footnotes": "Fotnoter",
+        "footnote_back_reference": "Tillbaka till referensen {reference}",
+        "diagram_error": "Kunde inte rita denna diagram"
+      },
+      "clock-time-format-picker": {
+        "auto": "Använd användarinställningar"
+      },
+      "camera-player": {
+        "play": "Spela",
+        "mute": "Muta",
+        "unmute": "Avmuta",
+        "picture_in_picture": "Bild-i-bild",
+        "exit_picture_in_picture": "Avsluta bild-i-bild",
+        "fullscreen": "Helskärm",
+        "exit_fullscreen": "Avsluta helskärmsläge",
+        "reset_zoom": "Återställ zoom",
+        "zoom_hint": "Använd {modifier} + rulla för att zooma",
+        "connecting": "Ansluter",
+        "live": "Live",
+        "disconnected": "Frånkopplad",
+        "show_details": "Visa anslutningsdetaljer"
+      },
+      "list-item-option": {
+        "partly_selected": "Delvis vald"
       }
     },
     "dialogs": {
@@ -1835,6 +1933,34 @@
       "more_info_control": {
         "settings": "Inställningar",
         "edit": "Redigera entitet",
+        "unavailable": {
+          "not_found_title": "Enhet hittades inte",
+          "not_found": "Home Assistant känner inte till denna enhet. Den kan ha raderats, eller så kan dess enhets-ID ha ändrats.",
+          "not_provided_title": "Enheten är inte tillgänglig",
+          "not_provided": "Integrationen {integration} tillhandahåller inte denna enhet just nu. Om du precis aktiverade den visas enheten när integrationen har laddats om.",
+          "disabled_title": "Enheten är inaktiverad",
+          "enable_entity": "Aktivera enhet",
+          "open_device": "Öppna enhet",
+          "open_integration": "Öppna integration",
+          "disabled_by": {
+            "user": "Home Assistant spårar eller styr inte denna enhet medan den är inaktiverad. Aktivera den för att använda den igen.",
+            "integration": "Integrationen {integration} inaktiverar denna enhet som standard. Aktivera den för att använda den.",
+            "config_entry": "Integrationsposten {integration} för denna enhet är inaktiverad. Aktivera posten för att använda denna enhet igen.",
+            "device": "Enheten för denna enhet är inaktiverad. Aktivera enheten för att använda denna enhet igen."
+          },
+          "integration_state": {
+            "setup_retry": "Integrationen {integration} kan inte ansluta just nu och försöker hela tiden igen.",
+            "setup_error": "Integrationen {integration} kunde inte konfigureras.",
+            "setup_in_progress": "Integrationen {integration} håller fortfarande på att starta.",
+            "not_loaded": "Integrationen {integration} är inte laddad.",
+            "no_longer_provided": "Integrationen {integration} tillhandahåller inte denna enhet. Om du precis aktiverade den visas enheten när integrationen har laddats om. Om du inte längre använder den kan du ta bort den i inställningarna."
+          },
+          "details": {
+            "reason": "Anledning",
+            "unavailable_since": "Otillgänglig sedan",
+            "last_known_state": "Senast kända tillstånd"
+          }
+        },
         "details": "Detaljer",
         "entity": "Entitet",
         "state": "Status",
@@ -1842,6 +1968,7 @@
         "floor": "Våning",
         "entity_id": "ID",
         "copy_value": "Kopiera {label}: {value}",
+        "copy_label": "Kopiera {label}",
         "labels": "Etiketter",
         "toggle_yaml_mode": "Växla YAML-läge",
         "back_to_info": "Tillbaka till info",
@@ -1904,6 +2031,7 @@
             "restore_backup": "Home Assistant återställer en säkerhetskopiering, så uppdateringar pausas tills den är klar. Du kan uppdatera när det är klart. {backups_link}",
             "backups_link": "Visa säkerhetskopior"
           },
+          "open_marketplace": "Öppna i {marketplace}",
           "create_backup": {
             "automatic": "Automatisk säkerhetskopiering före uppdatering",
             "automatic_description_last": "Senaste automatiska säkerhetskopieringen {relative_time}.",
@@ -1920,9 +2048,6 @@
         },
         "remote": {
           "activity": "Aktuell aktivitet"
-        },
-        "restored": {
-          "no_longer_provided": "Den här entiteten tillhandahålls inte längre av integrationen {integration}. Om entiteten inte längre används kan du ta bort den i inställningarna."
         },
         "vacuum": {
           "status": "Status för underlaget",
@@ -2237,7 +2362,7 @@
       },
       "recreate_entity_ids": {
         "confirm_rename_title": "Är du säker på att du vill skapa om dina entitets-ID:n?",
-        "confirm_rename_warning": "Detta kommer inte att ändra någon konfiguration (som automatiseringar, skript, scener eller instrumentpaneler) som för närvarande använder dessa entiteter! Du måste själv redigera dem manuellt för att använda de nya entitets-ID:na!",
+        "confirm_rename_warning": "Detta uppdaterar inte någon konfiguration (som automatiseringar, skript, scener eller instrumentpaneler) som för närvarande använder dessa enheter! Du måste själv redigera dem manuellt för att använda de nya enhets-ID:na!",
         "will_rename": "{count} {count, plural,\n  one {entitets-ID}\n  other {entitets-ID:n}\n} kommer att byta namn",
         "new": "Ny",
         "old": "Gammalt",
@@ -2612,6 +2737,26 @@
         "release_items": "Detta inkluderar betaversioner för:",
         "view_documentation": "Visa dokumentation",
         "join": "Gå med"
+      },
+      "camera_stream_info": {
+        "title": "Strömningsanslutning",
+        "intro": "Home Assistant startar med den anslutning som fungerar mest tillförlitligt och växlar till en snabbare anslutning så snart den är redo.",
+        "still_images_only": "Denna kamera har ingen videoström, så den visar en serie stillbilder.",
+        "fallback_in_use": "Videoströmmarna för denna kamera kunde inte startas, så istället visas stillbilder.",
+        "unavailable": "Kameran är otillgänglig, så ingen ström kan startas. Den ansluter igen så snart kameran är tillbaka.",
+        "in_use": "I bruk",
+        "connecting": "Ansluter",
+        "not_supported_count": "Stöds inte av denna kamera ({count})",
+        "enhanced_by_cloud": "Förbättrad av Home Assistant Länk",
+        "disconnected": {
+          "home_assistant": "Anslutningen till Home Assistant gick förlorad, så strömmen stoppades. Den startar igen så snart Home Assistant går att nå.",
+          "stream_failed": "WebRTC kunde inte ansluta, och denna kamera har ingen annan ström att falla tillbaka på. Spelaren visar vad som gick fel."
+        },
+        "description": {
+          "web_rtc": "Realtidsvideo med lägst fördröjning, vanligtvis under en sekund. Videon tar den mest direkta vägen från kameran till din enhet, vilket kan kräva extra nätverkskonfiguration när du är borta från hemmet. Krävs för att prata med kameran.",
+          "hls": "Videon skickas i korta delar via Home Assistant. Den fungerar på nästan alla nätverk och enheter, men ligger några sekunder efter. Används medan WebRTC ansluter eller när WebRTC inte är tillgängligt.",
+          "mjpeg": "En serie stillbilder, används när kameran inte har någon videoström eller när de andra anslutningarna misslyckades. Det finns inget ljud."
+        }
       }
     },
     "weekdays": {
@@ -2642,7 +2787,6 @@
       "started_with_issues": "Home Assistant har startat. {count, plural,\n  one {# integration behöver}\n  other {# integrationer behöver}\n} uppmärksamhet.",
       "details": "Detaljer",
       "triggered": "Utlöste {name}",
-      "dismiss": "Stäng",
       "no_matching_link_found": "Ingen matchande My-länk hittades för {path}",
       "new_version_available": "En ny version av frontenden finns tillgänglig. Den här sidan uppdateras om {seconds, plural, one {# sekund} other {# sekunder}}.",
       "new_version_available_reload": "En ny version av gränssnittet är tillgänglig. Den tillämpas när du har slutfört det du håller på med.",
@@ -2714,15 +2858,17 @@
       "security": {
         "editor": {
           "title": "Redigera säkerhets- och skyddssidan",
-          "description": "Konfigurera dina visningspreferenser för säkerhet och skydd.",
           "favorite_entities_description": "Fäst entiteter högst upp på sidan.",
           "active_alert_entities": "Aktiva varningsentiteter",
           "active_alert_entities_description": "Visa alla entiteter som kräver uppmärksamhet.",
           "add_alert_entity": "Lägg till entitet",
+          "active_alert_entities_home": "När en enhet här är aktiv visas den på denna sida och på instrumentpanelen Hem.",
           "severity": {
             "label": "Allvarlighetsgrad",
             "alert": "Varning",
-            "warning": "Varning"
+            "warning": "Varning",
+            "alert_description": "Visas i rött och får sin egen kort i sammanfattningarna på instrumentpanelen Hem.",
+            "warning_description": "Visas i bärnstensfärg och räknas med i varningarna i säkerhetssammanfattningen på Hem."
           },
           "load_failed": "Kunde inte ladda konfigurationen för säkerhets- och skyddssidan",
           "save_failed": "Kunde inte spara konfigurationen för säkerhets- och skyddssidan"
@@ -2745,6 +2891,11 @@
         },
         "header": "Konfigurera Home Assistant",
         "dashboard": {
+          "restart_required": "Starta om Home Assistant för att tillämpa ändringarna",
+          "reboot_required": "Starta om din system för att tillämpa ändringarna",
+          "restart_sources": "Begärt av: {integrations}",
+          "restart": "Starta om",
+          "reboot": "Starta om",
           "tags": {
             "main": "Taggar",
             "secondary": "Konfigurera NFC-taggar och QR-koder"
@@ -2781,7 +2932,6 @@
             "secondary": "Kör extra applikationer bredvid Home Assistant"
           },
           "marketplace": {
-            "main": "Marknadsplats",
             "secondary": "Installera community-integrationer, instrumentpanelsinnehåll, teman och mallar"
           },
           "dashboards": {
@@ -2834,7 +2984,7 @@
           },
           "thread": {
             "main": "Thread",
-            "secondary": "Meshnätverk som ofta används för Matter-enheter"
+            "secondary": "Mesh-nätverk för Matter, ESPHome och andra IoT-enheter"
           },
           "bluetooth": {
             "main": "Bluetooth",
@@ -2915,7 +3065,6 @@
           "leave_beta": "Lämna beta-kanalen",
           "skipped": "Hoppades över",
           "update_in_progress": "Uppdatering pågår",
-          "no_area": "Ingen område",
           "update_integrations_not_loaded": {
             "description": "Integrationerna som tillhandahåller uppdateringar är inte laddade. Försök igen senare."
           }
@@ -3002,6 +3151,8 @@
           "state": {
             "update_available": "Uppdatering tillgänglig",
             "updating": "Uppdaterar …",
+            "installing": "Installeras...",
+            "uninstalling": "Avinstalleras...",
             "installed": "Installerad",
             "not_installed": "Inte installerad",
             "not_available": "Inte tillgängligt"
@@ -3255,7 +3406,9 @@
           },
           "installed": {
             "search": "Sök i {number} {number, plural,\n  one {app}\n  other {apps}\n}",
-            "no_apps": "Du har ännu inte installerat några appar. Klicka här för att bläddra bland tillgängliga appar.",
+            "empty_header": "Installera din första app",
+            "empty_text": "Appar kör extra programvara tillsammans med Home Assistant, till exempel en filredigerare, en MQTT-broker eller en mediaserver. Hitta de appar som passar ditt hem i appbutiken.",
+            "no_results": "Inga appar matchar din sökning",
             "add_app": "Installera app",
             "app_stopped": "Appen är stoppad",
             "app_update_available": "Uppdatering tillgänglig",
@@ -3344,6 +3497,8 @@
             "temperature_entity_description": "Sensor som representerar områdets temperatur.",
             "humidity_entity": "Fuktighetssensor",
             "humidity_entity_description": "Sensor som representerar områdets fuktighet.",
+            "occupancy_entity": "Befolkningssensor",
+            "occupancy_entity_description": "PIR- eller mmWave-sensor som visar om området används.",
             "related_entities_section": "Relaterade sensorer"
           },
           "delete": {
@@ -3357,12 +3512,17 @@
             "integrations_page": "Integrationssida",
             "no_areas": "Det verkar som att du ännu inte har några områden!",
             "other_areas": "Andra områden",
-            "create_area": "Skapa område",
-            "create_floor": "Skapa våning",
             "area_reorder_failed": "Misslyckades med att omordna områden",
             "area_move_failed": "Misslyckades med att flytta område",
             "floor_reorder_failed": "Misslyckades med att omordna våningar",
             "reorder": "Omorda",
+            "add_dialog": {
+              "title": "Lägg till i ditt hem",
+              "floor": "Våning",
+              "floor_description": "En grupp områden, till exempel bottenvåningen.",
+              "area": "Område",
+              "area_description": "Ett rum eller utrymme, till exempel köket."
+            },
             "floor": {
               "edit_floor": "Redigera våning",
               "delete_floor": "Ta bort våning",
@@ -3430,7 +3590,7 @@
               "more_locations": "Utforska fler platser",
               "manage_network_storage": "Hantera lagring",
               "ha_cloud_backup": "{home_assistant_cloud} säkerhetskopiering",
-              "ha_cloud_description": "Lagrar en krypterad säkerhetskopiering utanför platsen. Detta är idealiskt om din lokala säkerhetskopiering blir otillgänglig. Molnet lagrar en säkerhetskopiering med maximal storlek på 5 GB, och äldre säkerhetskopior tas automatiskt bort."
+              "ha_cloud_description": "Lagrar en krypterad säkerhetskopiering utanför platsen. Detta är idealiskt om din lokala säkerhetskopiering blir otillgänglig. Home Assistant-länken lagrar en säkerhetskopiering med maximal storlek på 5 GB, och äldre säkerhetskopior raderas automatiskt."
             },
             "encryption_key": {
               "title": "Krypteringsnyckel",
@@ -3494,8 +3654,8 @@
                   "custom": "Anpassad"
                 },
                 "ha_cloud_alert": {
-                  "title": "Home Assistant Cloud kan inte synkronisera",
-                  "description": "Lägg till Home Assistant-inställningsdata för att synkronisera denna säkerhetskopia till Home Assistant Cloud."
+                  "title": "Home Assistant-länken kan inte synkronisera",
+                  "description": "Lägg till Home Assistant-inställningsdata för att synkronisera denna säkerhetskopiering till Home Assistant-länken."
                 }
               },
               "data": {
@@ -3696,7 +3856,7 @@
             },
             "custom_retention": "Anpassad behållningstid",
             "custom_retention_label": "Behåll endast",
-            "retention_description": "Baserat på det maximala antalet säkerhetskopior eller hur många dagar de ska behållas.",
+            "retention_description": "Baserat på det maximala antalet säkerhetskopior eller hur många dagar de ska behållas. Gäller endast automatiska säkerhetskopior, på de platser där de lagras.",
             "retention_presets": {
               "global": "Använd globala inställningar",
               "copies_3": "3 säkerhetskopior",
@@ -3876,12 +4036,13 @@
             "save_error": "Fel vid sparande av konfigurationen: {error}",
             "retention_for_this_system": "Bevarandetid för detta system",
             "retention_for_location": "Bevarandetid för {location}",
+            "retention_inactive": "Automatiska säkerhetskopior lagras inte på denna plats, så dess bevarandeinställningar är pausade. Säkerhetskopior som redan finns på denna plats behålls tills du tar bort dem. Bevarandet gäller igen när du återaktiverar platsen för automatiska säkerhetskopior.",
             "not_found": "Hittades inte",
             "not_found_description": "Plats som matchar '‘{backupId}’' hittades inte",
             "error": "Kunde inte hämta platsdetaljer",
             "configuration": {
               "title": "Konfiguration",
-              "cloud_description": "Home Assistant Cloud-säkerhetskopiering lagrar endast en säkerhetskopi. De äldsta säkerhetskopieringarna raderas."
+              "cloud_description": "Home Assistant-länkens säkerhetskopiering lagrar endast en säkerhetskopiering. De äldsta säkerhetskopiorna raderas."
             },
             "encryption": {
               "title": "Kryptering",
@@ -3889,7 +4050,7 @@
               "location_encrypted": "Säkerhetskopior som skapas till denna plats kommer att vara krypterade",
               "location_unencrypted": "Säkerhetskopior som skapas till denna plats kommer att vara okrypterade",
               "location_encrypted_description": "Din data är privat och säker genom att säkerhetskopiorna krypteras med din krypteringsnyckel.",
-              "location_encrypted_cloud_description": "Home Assistant Cloud är molnet med fokus på integritet. Därför accepterar det endast krypterade säkerhetskopior, och vi lagrar inte din krypteringsnyckel.",
+              "location_encrypted_cloud_description": "Home Assistant-länken fokuserar på integritet. Därför accepterar den endast krypterade säkerhetskopior och vi lagrar inte din krypteringsnyckel.",
               "location_encrypted_cloud_learn_more": "Läs mer",
               "location_unencrypted_description": "Se till att dina säkerhetskopior förblir privata och säkra.",
               "encryption_turn_on": "Aktivera",
@@ -3906,15 +4067,17 @@
           },
           "agents": {
             "cloud_agent_description": "Obs: Den lagrar endast den senaste säkerhetskopieringen, oavsett dina bevaranderegler, med en maximal storlek på 5 GB.",
-            "cloud_agent_no_subcription": "Du har för närvarande inget aktivt Home Assistant-molnabonnemang.",
+            "cloud_agent_no_subcription": "Du har för närvarande inget aktivt prenumeration på Home Assistant-länken.",
             "network_mount_agent_description": "Ytterligare lagringsutrymme",
             "unavailable_agents": "Otillgängliga platser",
             "no_agents": "Inga platser konfigurerade",
             "encryption_turned_off": "Kryptering avstängd",
             "local_agent": "Den här systemet",
+            "location_settings": "Platsinställningar",
             "retention_all": "Behåll alla säkerhetskopior",
             "retention_backups": "Behåll {count} {count, plural,\n one {säkerhetskopia}\n other {säkerhetskopior}\n}",
-            "retention_days": "Behåll {count} {count, plural,\n one {dag}\n other {dagar}\n}"
+            "retention_days": "Behåll {count} {count, plural,\n one {dag}\n other {dagar}\n}",
+            "retention_inactive": "Bevarande pausat"
           },
           "backups": {
             "header": "Mina säkerhetskopior",
@@ -4038,17 +4201,22 @@
               "description2": "Om entiteten tillhör en enhet sker ingen faktisk kommunikation med den enheten.",
               "entity": "Entitet",
               "state": "Status",
+              "current_state": "Aktuellt tillstånd",
+              "set_failed": "Tillståndet kunde inte sättas",
+              "discard_title": "Kassera ändringarna?",
+              "discard_text": "Det tillstånd du höll på att sätta har ännu inte satts.",
+              "search": "Sök efter enheter, tillstånd och attribut",
+              "no_matches": "Inga enheter matchar",
+              "attribute": "Attribut",
+              "attribute_filter_hint": "Ett attributnamn eller ett värde, eller name:value. * matchar allt.",
+              "raw_state": "Råtillstånd",
+              "copy_entity_id": "Kopiera enhets-ID",
+              "visual": "Visuellt",
+              "yaml": "YAML",
+              "history": "Historik",
               "attributes": "Attribut",
               "state_attributes": "Tillståndsattribut (YAML, valfritt)",
-              "set_state": "Ställ in tillstånd",
-              "current_entities": "Aktuella entitetstillstånd",
-              "filter_entities": "Filtrera entiteter",
-              "filter_states": "Filtrera tillstånd",
-              "filter_attributes": "Filtrera attribut",
-              "no_entities": "Inga entiteter",
-              "more_info": "Mer information",
-              "alert_entity_field": "Entitet är ett obligatoriskt fält",
-              "copy_id": "Kopiera ID till urklipp"
+              "set_state": "Ställ in tillstånd"
             },
             "templates": {
               "title": "Mall",
@@ -4059,6 +4227,7 @@
               "editor": "Mallredigerare",
               "result": "Resultat",
               "result_placeholder": "Ditt mallresultat visas här.",
+              "copy_result": "Kopiera resultat",
               "layout_stacked": "Dra för att ändra storlek, klicka för staplad vy",
               "layout_side_by_side": "Dra för att ändra storlek, klicka för sida-vid-sida-vy",
               "reset": "Återställ till demonstrationsmall",
@@ -4170,7 +4339,9 @@
                   "valid": "Konfigurationen kommer inte att förhindra att Home Assistant startar!",
                   "invalid": "Ogiltig konfiguration!",
                   "warnings": "Varningar i konfigurationen",
-                  "errors": "Fel i konfigurationen"
+                  "errors": "Fel i konfigurationen",
+                  "copy_warnings": "Kopiera varningar",
+                  "copy_errors": "Kopiera fel"
                 }
               }
             },
@@ -4395,7 +4566,9 @@
               "power_to": "Effekt exporterad till nätet",
               "energy_sensors_needed": "För att spåra den energi du importerar och exporterar behöver du energisensorer.",
               "imported_energy_name": "{name} importerad energi",
-              "exported_energy_name": "{name} exporterad energi"
+              "exported_energy_name": "{name} exporterad energi",
+              "imported_power_name": "{name} importerad effekt",
+              "exported_power_name": "{name} exporterad effekt"
             },
             "flow_dialog": {
               "from": {
@@ -4412,7 +4585,8 @@
           "tabs": {
             "electricity": "Elektricitet",
             "gas": "Gas",
-            "water": "Vatten"
+            "water": "Vatten",
+            "heat": "Värme"
           },
           "solar": {
             "title": "Solpaneler",
@@ -4456,6 +4630,8 @@
               "capacity_sensor": "Batterikapacitetssensor",
               "capacity_sensor_helper": "Sensor som rapporterar användbar batterikapacitet i Wh, kWh eller MWh. Använd totalkapaciteten, inte återstående energi eller livstidsladdad energi. Används för att väga den kombinerade laddningstillståndet.",
               "capacity_helper": "Användbar batterikapacitet i kWh. Används för att väga det kombinerade laddningstillståndet när du har flera batterier med olika storlekar.",
+              "discharged_power_name": "{name} urladdningseffekt",
+              "charged_power_name": "{name} laddningseffekt",
               "directions": {
                 "from_grid": {
                   "title": "Laddning från nätet",
@@ -4644,6 +4820,7 @@
               "create_title": "{count, plural,\n one {Skapa energisensor?}\n other {Skapa energisensorer?}\n}",
               "use_title": "{count, plural,\n one {Använd befintlig energisensor?}\n other {Använd befintliga energisensorer?}\n}",
               "create_item": "Home Assistant kan skapa {name}, som beräknar energin från {rate}.",
+              "create_items": "Home Assistant kan skapa {first} och {second}, som beräknar energin från {rate}.",
               "use_item": "{total} beräknar redan energin från {rate}.",
               "sensor_name": "{name} energi"
             },
@@ -4663,6 +4840,91 @@
               "create_item": "Home Assistant kan skapa {name}, som beräknar vattenvolymen från {rate}.",
               "use_item": "{total} beräknar redan vattenvolymen från {rate}.",
               "sensor_name": "{name} vatten"
+            }
+          },
+          "suggestions": {
+            "title": "{count, plural,\n  one {# mätare är inte}\n  other {# mätare är inte}\n} med i din energidashboard ännu",
+            "sub": "Välj var varje mätare ska placeras och lägg till den, eller avvisa den.",
+            "slot": "Lägg till som",
+            "add": "Lägg till",
+            "dismiss": "Avvisa",
+            "dismiss_failed": "Kunde inte avvisa denna mätare",
+            "dismiss_all": "Avvisa alla",
+            "dismiss_all_failed": "Kunde inte avvisa dessa mätare",
+            "show_more": "Visa {count} fler",
+            "show_dismissed": "Visa avvisade mätare ({count})",
+            "hide_dismissed": "Dölj avvisade mätare",
+            "dismissed": "Avvisad",
+            "dismissed_title": "Avvisade mätare",
+            "dismissed_sub": "Återställ en mätare så att den föreslås igen, eller lägg till den direkt.",
+            "restore": "Återställ",
+            "restore_failed": "Kunde inte återställa den här mätaren",
+            "load_failed": "Kunde inte kontrollera mätare som ännu inte finns i din energidashboard.",
+            "slots": {
+              "grid_import": "Nätförbrukning",
+              "grid_export": "Matning till nätet",
+              "solar": "Solproduktion",
+              "battery_charge": "Batteriladdning",
+              "battery_discharge": "Batteriurladdning",
+              "gas": "Gasförbrukning",
+              "water": "Vattenförbrukning",
+              "device": "Enskild enhet"
+            }
+          },
+          "device_consumption_heat": {
+            "title": "Enskilda värmerenheter",
+            "sub": "Genom att följa värmeförbrukningen för enskilda enheter kan Home Assistant dela upp din värmeförbrukning per enhet.",
+            "dialog": {
+              "header": "Lägg till en värmerenhet",
+              "device_consumption_energy": "Värmeförbrukning för enheten",
+              "device_consumption_power": "Värmeeffekt för enheten",
+              "selected_stat_intro": "Välj sensorn som mäter enhetens värmeförbrukning i någon av {unit}.",
+              "included_in_device_helper": "Om den här enheten redan räknas med i en annan enhet (till exempel en radiatorenhet som mäts av en värmemätare) förhindrar val av den överordnade enheten dubbel värmespårning."
+            }
+          },
+          "fixed_costs": {
+            "title": "Fasta kostnader",
+            "sub": "Följ kostnader som inte beror på hur mycket du använder, till exempel en grundavgift. Varje fast kostnad läggs till i början av sin period.",
+            "add_fixed_cost": "Lägg till fast kostnad",
+            "delete_fixed_cost": "Ta bort fast kostnad",
+            "delete_confirm_title": "Ta bort fast kostnad?",
+            "delete_confirm_text": "{name} kommer att raderas permanent.",
+            "amount_per_period": {
+              "day": "{amount} per dag",
+              "month": "{amount} per månad",
+              "year": "{amount} per år"
+            },
+            "dialog": {
+              "header": "Konfigurera fast kostnad",
+              "amount_type": "Belopp",
+              "amount_number": "Använd ett fast belopp",
+              "amount_entity": "Använd en entitet med aktuellt belopp",
+              "amount_number_label": "Fast belopp",
+              "amount_number_helper": "Använd ett negativt belopp för återbetalning eller kredit.",
+              "amount_entity_label": "Entitet med aktuellt belopp",
+              "amount_entity_helper": "Tillståndet för den här entiteten är beloppet för varje period. Dess enhet måste vara `{currency}` eller `{currency}/{period}`.",
+              "period": "Period",
+              "period_day": "Varje dag",
+              "period_month": "Varje månad",
+              "period_year": "Varje år",
+              "period_helper": "Beloppet läggs till i början av varje period, till exempel vid midnatt för en daglig kostnad eller den första dagen i månaden för en månadsvis kostnad."
+            }
+          },
+          "heat": {
+            "title": "Värmeförbrukning",
+            "sub": "Låt Home Assistant övervaka värmen som levereras till ditt hem, till exempel via ett fjärrvärmenät.",
+            "learn_more": "Mer information om hur du kommer igång",
+            "delete_heat_source": "Ta bort värmekälla",
+            "add_heat_source": "Lägg till värmekälla",
+            "dialog": {
+              "header": "Konfigurera värmeförbrukning",
+              "paragraph": "Följ värmen som levereras till ditt hem med en sensor som mäter termisk energi.",
+              "entity_para": "Välj en sensor som mäter värmeförbrukningen i någon av {unit}.",
+              "cost_para": "Välj hur Home Assistant ska hålla reda på kostnaderna för den förbrukade värmen.",
+              "cost_entity_helper": "Alla entiteter med enheten {currency}/(giltig energienhet) (till exempel {currency}/kWh eller {currency}/GJ) kan användas och konverteras automatiskt.",
+              "heat_usage": "Värmeförbrukning",
+              "heat_power": "Värmeeffekt",
+              "power_para": "Välj en sensor som mäter den termiska effekten som levereras till ditt hem. Detta är valfritt."
             }
           }
         },
@@ -4926,10 +5188,10 @@
           "description": "Konfigurera vilka webbadresser Home Assistant ska dela med andra enheter när de behöver hämta data från Home Assistant (till exempel för att spela upp text-till-tal eller annan värdmediainnehåll).",
           "internal_url_label": "Lokalt nätverk",
           "external_url_label": "Internet",
-          "external_use_ha_cloud": "Använd Home Assistant Cloud",
-          "manage_ha_cloud": "Hantera Home Assistant Cloud",
-          "external_get_ha_cloud": "Om du letar efter ett snabbt och säkert sätt att ansluta till Home Assistant oavsett var du befinner dig, börja en provperiod för Home Assistant Cloud idag. Varje köp stödjer utvecklingen av Home Assistant.",
-          "ha_cloud_remote_not_enabled": "Din Home Assistant Cloud-fjärranslutning är för närvarande inte aktiverad.",
+          "external_use_ha_cloud": "Använd Home Assistant Link",
+          "manage_ha_cloud": "Hantera Home Assistant Link",
+          "external_get_ha_cloud": "Om du letar efter ett snabbt och säkert sätt att ansluta till Home Assistant oavsett var du är, börja en provperiod för Home Assistant Link idag. Varje köp stödjer utvecklingen av Home Assistant.",
+          "ha_cloud_remote_not_enabled": "Din fjärranslutning via Home Assistant Link är för närvarande inte aktiverad.",
           "internal_url_automatic": "Automatiskt",
           "internal_url_https_error_title": "Ogiltig URL för lokalt nätverk",
           "internal_url_https_error_description": "Du har konfigurerat ett HTTPS-certifikat i Home Assistant. Det innebär att din interna URL måste anges till ett domännamn som täcks av certifikatet.",
@@ -5027,7 +5289,7 @@
             "options_title": "Alternativ",
             "options_description": "Hantera nätverksrutter och ta bort enheter",
             "network_info_title": "Nätverksinformation",
-            "network_info_description": "Visa detaljer om drivrutin, server och hem-ID",
+            "network_info_description": "Visa drivrutins-, server-, hem-ID- och RF-regiondetaljer",
             "visualization_description": "Visualisera nätverkstopologin och enhetsanslutningarna",
             "statistics_description": "Visa statistik för adapter och nätverkskommunikation",
             "logs_description": "Visa och ladda ner Z-Wave-loggar",
@@ -5038,6 +5300,7 @@
             "driver_version": "Drivrutinsversion",
             "server_version": "Serverversion",
             "home_id": "Hem-ID",
+            "rf_region": "RF-region",
             "server_url": "Server-URL",
             "devices": "{count} {count, plural,\n  one {enhet}\n  other {enheter}\n}",
             "device_count": "{count} {count, plural,\n  one {enhet}\n  other {enheter}\n}",
@@ -5121,6 +5384,7 @@
             "node_ready": "Redo",
             "device_config": "Konfigurera",
             "reinterview_device": "Återintervju",
+            "refresh_values": "Uppdatera värden",
             "rebuild_routes": "Återbygga rutter",
             "update_firmware": "Uppdatera",
             "highest_security": "Högsta säkerhet",
@@ -5618,6 +5882,34 @@
           "picker": {
             "title": "Välj Z-Wave-nätverk",
             "no_entries": "Inga Z-Wave-nätverk konfigurerade. Konfigurera Z-Wave-integrationen först."
+          },
+          "rf_regions": {
+            "europe": "Europa",
+            "usa": "USA",
+            "australia_new_zealand": "Australien/Nya Zeeland",
+            "hong_kong": "Hongkong",
+            "india": "Indien",
+            "israel": "Israel",
+            "russia": "Ryssland",
+            "china": "Kina",
+            "usa_long_range": "USA (lång räckvidd)",
+            "europe_long_range": "Europa (lång räckvidd)",
+            "japan": "Japan",
+            "korea": "Korea",
+            "unknown": "Okänd",
+            "default_eu": "Standard (Europa)"
+          },
+          "refresh_node_values": {
+            "title": "Uppdatera enhetsvärden",
+            "introduction": "Be {device} rapportera sina aktuella värden. Använd detta om värdena i Home Assistant är föråldrade. Detta går snabbare än en återintervju, som också återupptäcker vad enheten stöder.",
+            "values_to_refresh": "Värden att uppdatera",
+            "all_values": "Alla värden",
+            "battery_device_warning": "Batteridrivna enheter svarar endast när de är vakna. Se enhetens manual för instruktioner om hur du väcker enheten.",
+            "start_refresh": "Uppdatera värden",
+            "capabilities_failed": "Kommandoklasserna för denna enhet kunde inte laddas, så du kan endast uppdatera alla värden: {error}",
+            "sending": "Ber {device} uppdatera sina värden.",
+            "refresh_failed": "Värdena för {device} kunde inte uppdateras.",
+            "refresh_requested": "{device} har blivit ombedd att rapportera sina aktuella värden. De kommer att uppdateras i Home Assistant när enheten rapporterar dem."
           }
         },
         "logs": {
@@ -5746,7 +6038,7 @@
                 "debug": "Felsökning",
                 "set_as_preferred": "Ställ in som föredragen",
                 "add_streaming_wake_word": "Lägg till strömmande väckningsord",
-                "no_cloud_message": "Du bör ha ett aktivt molnabonnemang för att kunna använda molnbaserade taltjänster.",
+                "no_cloud_message": "Du bör ha ett aktivt prenumeration på Home Assistant Link för att använda dess taltjänster.",
                 "no_cloud_action": "Prenumerera",
                 "form": {
                   "conversation_engine": "Konversationsagent",
@@ -5889,6 +6181,7 @@
             }
           },
           "satellite_wizard": {
+            "title": "Konfigurering av röstsatellit",
             "skip": "Hoppa över",
             "not_available": "Din röstassistent är inte tillgänglig.",
             "update": {
@@ -5926,8 +6219,8 @@
               },
               "options": {
                 "cloud": {
-                  "label": "Home Assistant Cloud",
-                  "description": "Flyttar talbearbetningen till en snabb, privat molntjänst. Erbjuder högsta noggrannhet och bredast språkstöd. Home Assistant Cloud är en prenumerationstjänst som inkluderar talbearbetning."
+                  "label": "Home Assistant Link",
+                  "description": "Flyttar talbearbetningen till snabba, privata servrar. Ger högsta noggrannhet och bredast språkstöd. Home Assistant Link är en prenumerationsbaserad tjänst som inkluderar talbearbetning."
                 },
                 "focused_local": {
                   "label": "Fokuserad lokal bearbetning",
@@ -5968,7 +6261,7 @@
               "no_selection": "Välj ett område"
             },
             "cloud": {
-              "title": "Home Assistant Clouds kraft"
+              "title": "Home Assistant Links kraft"
             },
             "local": {
               "title": "Installera appar",
@@ -6050,15 +6343,21 @@
             },
             "triggers": {
               "no_triggers": "Inga utlösare",
-              "unknown_trigger": "Okänd utlösare"
+              "unknown_trigger": "Okänd utlösare",
+              "required": "Välj en utlösare.",
+              "not_supported": "Den här enheten har inga utlösare. Välj en annan enhet."
             },
             "conditions": {
               "no_conditions": "Inga villkor",
-              "unknown_condition": "Okänt villkor"
+              "unknown_condition": "Okänt villkor",
+              "required": "Välj ett villkor.",
+              "not_supported": "Den här enheten har inga villkor. Välj en annan enhet."
             },
             "actions": {
               "no_actions": "Inga åtgärder",
-              "unknown_action": "Okänd åtgärd"
+              "unknown_action": "Okänd åtgärd",
+              "required": "Välj en åtgärd.",
+              "not_supported": "Den här enheten har inga åtgärder. Välj en annan enhet."
             }
           },
           "entities": {
@@ -6344,7 +6643,12 @@
               "no_category": "Ingen kategori",
               "add_label": "Lägg till etikett",
               "enable": "Aktivera",
-              "disable": "Inaktivera"
+              "disable": "Inaktivera",
+              "delete_selected": {
+                "confirm_title": "Ta bort valda automationer?",
+                "confirm_text": "{count, plural,\n  one {Den valda automationen kommer att raderas permanent.}\n  other {De {count} valda automationerna kommer att raderas permanent.}\n}",
+                "failed": "{count, plural,\n  one {1 automation kunde inte raderas.}\n  other {{count} automationer kunde inte raderas.}\n} Endast automationer som lagras i automations.yaml kan raderas."
+              }
             },
             "empty_header": "Börja automatisera",
             "empty_text_1": "Automatiseringar får Home Assistant att automatiskt reagera på saker som händer i och runt ditt hem.",
@@ -6377,6 +6681,7 @@
             "run": "Kör åtgärder",
             "show_trace": "Spårningar",
             "show_info": "Mer information",
+            "about_item": "Om {name}",
             "default_name": "Ny automatisering",
             "missing_name": "Kan inte spara automatiseringen utan namn",
             "traces_not_available": "Automatiseringar behöver ett ID för att historiken ska kunna spåras. Lägg till ett ID i din automatisering så att den blir tillgänglig i spårningarna.",
@@ -6400,6 +6705,7 @@
             "edit_yaml": "Redigera i YAML",
             "edit_ui": "Redigera i visuell redigerare",
             "sidebar_label": "Objektredigerare",
+            "sidebar_subtitle": "{name} · {type}",
             "copy_to_clipboard": "Kopiera till urklipp",
             "unknown_entity": "okänt objekt",
             "edit_unknown_device": "Redigerare är inte tillgänglig för okänd enhet",
@@ -7048,6 +7354,9 @@
                 },
                 "wait_for_trigger": {
                   "label": "Vänta på en utlösare",
+                  "on_complete": "När slutfört",
+                  "on_timeout": "Vid timeout",
+                  "branches_need_timeout": "Dessa åtgärder kräver en timeout med \"Fortsätt vid timeout\" aktiverat. Ställ in en timeout och aktivera den, eller ta bort dessa åtgärder.",
                   "description": {
                     "picker": "Väntar på en utlösare för att utföra en sekvens av åtgärder.",
                     "wait_for_a_trigger": "Vänta på en utlösare",
@@ -7133,8 +7442,6 @@
               }
             },
             "alias": "Namn",
-            "move_up": "Flytta upp",
-            "move_down": "Flytta ned",
             "home": "Hem",
             "unassigned": "Ej tilldelad",
             "blocks": "Blockerar",
@@ -7228,6 +7535,34 @@
             "paste_confirm": {
               "title": "Inklistrad automatisering",
               "text": "Hur vill du klistra in din automatisering?"
+            },
+            "errors": {
+              "label": "Problem",
+              "problems_found": "{count, plural,\n  one {# problem hittat}\n  other {# problem hittade}\n}",
+              "save_failed": "Sparingen misslyckades: {problems}",
+              "target_required": "Välj åtminstone ett mål.",
+              "target_invalid": "Vissa mål är ogiltiga. Ta bort eller ersätt dem.",
+              "device_required": "Välj en enhet.",
+              "field_message": "{field}: {message}",
+              "validation": {
+                "allowed_at_most_one_of": "Använd endast ett av dessa alternativ: {keys}.",
+                "allowed_one_of": "Använd exakt ett av dessa alternativ: {keys}.",
+                "expected_boolean": "Välj på eller av.",
+                "expected_duration": "Ange en varaktighet.",
+                "expected_duration_detailed": "Ange en varaktighet, till exempel 0:05:00.",
+                "not_a_valid_option": "Detta alternativ stöds inte här.",
+                "not_a_valid_value": "Detta värde är ogiltigt.",
+                "range_max": "Ange ett värde på {max} eller lägre.",
+                "range_max_exclusive": "Ange ett värde som är lägre än {max}.",
+                "range_min": "Ange ett värde på {min} eller högre.",
+                "range_min_exclusive": "Ange ett värde som är högre än {min}.",
+                "required": "Detta fält är obligatoriskt.",
+                "required_field": "{field} är obligatoriskt.",
+                "required_any_of": "Fyll i åtminstone ett av dessa alternativ: {keys}.",
+                "required_one_of": "Fyll i exakt ett av dessa alternativ: {keys}.",
+                "value_not_empty": "Detta fält kan inte vara tomt.",
+                "value_one_of": "Välj ett av dessa värden: {values}."
+              }
             }
           }
         },
@@ -7293,6 +7628,9 @@
             "community_forums": "Visa blåprintar på communityforumen",
             "url": "Blåprintsadress",
             "raw_blueprint": "Blåprintinnehåll",
+            "raw_blueprint_description": "Kontrollera koden innan du importerar den.",
+            "view_raw_blueprint": "Visa",
+            "view_raw_blueprint_label": "Visa blueprint-innehåll",
             "importing": "Läser in blåprint…",
             "import_btn": "Förhandsgranska",
             "saving": "Importerar blåprint…",
@@ -7329,7 +7667,14 @@
             "empty_text": "Ett skript är en sekvens av åtgärder som kan köras från en instrumentpanel, en automatisering eller utlösas med röst. Till exempel ett skript med namnet ''Vakningsrutin'' som gradvis tänder ljuset i sovrummet och öppnar persiennerna efter en fördröjning.",
             "search": "Sök efter {number} {number, plural,\n  one {skript}\n  other {skript}\n}",
             "migrate_script": "Migrera skript?",
-            "migrate_script_description": "Du kan migrera detta skript så att det kan redigeras från gränssnittet. När det har migrerats och du har sparat det måste du manuellt ta bort ditt gamla skript från konfigurationen. Vill du migrera detta skript?"
+            "migrate_script_description": "Du kan migrera detta skript så att det kan redigeras från gränssnittet. När det har migrerats och du har sparat det måste du manuellt ta bort ditt gamla skript från konfigurationen. Vill du migrera detta skript?",
+            "bulk_actions": {
+              "delete_selected": {
+                "confirm_title": "Ta bort valda skript?",
+                "confirm_text": "{count, plural,\n  one {Det valda skriptet kommer att raderas permanent.}\n  other {De {count} valda skripten kommer att raderas permanent.}\n}",
+                "failed": "{count, plural,\n  one {1 skript kunde inte raderas.}\n  other {{count} skript kunde inte raderas.}\n} Endast skript som lagras i scripts.yaml kan raderas."
+              }
+            }
           },
           "editor": {
             "alias": "Namn",
@@ -7466,9 +7811,9 @@
         "cloud": {
           "description_login": "Inloggad och ansluten",
           "description_not_login": "Inte inloggad",
-          "description_features": "Styr hemmet när du är borta och integrera med Alexa och Google Home",
+          "description_features": "Få åtkomst till din systeminstallation utanför hemmet. Styr ditt hem med Google Home och Alexa.",
           "login": {
-            "title": "Molninloggning",
+            "title": "Home Assistant Link-inloggning",
             "hero_title": "Verktyg för ditt hem, stöd för Open Home",
             "hero_lead": "Det enkla, säkra och privata sättet att få mer ut av Home Assistant – och det enklaste sättet att finansiera dess utveckling.",
             "trial_note": "Prova gratis i en månad. Ingen betalningsinformation behövs i förväg.",
@@ -7513,7 +7858,7 @@
           },
           "register": {
             "headline": "Starta gratis provperiod",
-            "information": "Skapa ett konto för att påbörja din gratis enmånadersprovperiod med Home Assistant Cloud. Ingen betalningsinformation behövs.",
+            "information": "Skapa ett konto för att påbörja din gratis provperiod på en månad med Home Assistant Link. Ingen betalningsinformation behövs.",
             "terms_notice": "Genom att skapa ett konto godkänner du våra {terms} och {privacy_policy}.",
             "link_terms_conditions": "Användarvillkor",
             "link_privacy_policy": "Integritetspolicy",
@@ -7537,7 +7882,7 @@
           "account": {
             "thank_you_title": "Tack!",
             "getting_renewal_date": "Hämtar förnyelsedatum…",
-            "funding_note": "Varje Cloud-prenumeration finansierar Open Home Foundation och betalar heltidsutvecklare för att arbeta med och hålla Home Assistant-projektet oberoende. Inga private equity-fonder, inga annonser, ingen datainsamling.",
+            "funding_note": "Varje Home Assistant Link-prenumeration finansierar Open Home Foundation och betalar heltidsutvecklare för att arbeta med och hålla Home Assistant-projektet oberoende. Inget privatkapital, inga annonser, ingen datainsamling.",
             "email": "E-post",
             "show_email": "Visa e-postadress",
             "hide_email": "Dölj e-postadress",
@@ -7550,19 +7895,19 @@
             "download_support_package": "Ladda ned supportpaket",
             "support_package_generating_preview": "Genererar förhandsvisning",
             "support_package_privacy_warning": "Den här filen kan innehålla personuppgifter om ditt hem. Undvik att dela dem med okontrollerade eller otillförlitliga parter.",
-            "reset_cloud_data": "Återställ molndata",
-            "reset_data_confirm_title": "Återställ molndata?",
-            "reset_data_confirm_text": "Detta återställer alla dina molninställningar. Det inkluderar din fjärranslutning, Google Home och Amazon Alexa-integrationer. Denna åtgärd kan inte ångras.",
+            "reset_cloud_data": "Återställ Home Assistant Link-data",
+            "reset_data_confirm_title": "Återställa Home Assistant Link-data?",
+            "reset_data_confirm_text": "Detta återställer alla dina Home Assistant Link-inställningar. Det inkluderar din fjärranslutning samt integrationerna för Google Home och Amazon Alexa. Denna åtgärd kan inte ångras.",
             "reset": "Återställ",
-            "reset_data_failed": "Kunde inte återställa molndata",
+            "reset_data_failed": "Kunde inte återställa Home Assistant Link-data",
             "thank_you_note": "Tack vare människor som dig kan vi skapa en fantastisk hemautomationsupplevelse för alla.",
             "nabu_casa_account": "Nabu Casa-konto",
-            "connection_status": "Status för molnanslutning",
+            "connection_status": "Home Assistant Link-anslutningsstatus",
             "manage_account": "Hantera konto",
             "sign_out": "Logga ut",
             "sign_out_confirm": "Är du säker på att du vill logga ut?",
             "integrations": "Integrationer",
-            "integrations_introduction": "Integrationer för Home Assistant Cloud gör att du kan ansluta till tjänster i molnet utan att behöva exponera din Home Assistant-instans offentligt på internet.",
+            "integrations_introduction": "Integrationer för Home Assistant Link gör det möjligt att ansluta till online-tjänster utan att behöva exponera din Home Assistant-instans offentligt på internet.",
             "integrations_introduction2": "Kontrollera webbplatsen för ",
             "integrations_link_all_features": " alla tillgängliga funktioner",
             "tip_moved_voice_assistants": "Letar du efter inställningarna för Google Home och Amazon Alexa? De har flyttats till den nya sidan för röstassistenter.",
@@ -7571,7 +7916,6 @@
             "fetching_subscription": "Hämtar prenumeration…",
             "remote": {
               "title": "Fjärråtkomst",
-              "card_title": "Fjärranslutning",
               "connected": "Ansluten",
               "not_connected": "Inte ansluten",
               "reconnecting": "Inte ansluten. Försöker ansluta igen.",
@@ -7579,7 +7923,7 @@
               "cerificate_loading": "Ditt certifikat laddas.",
               "cerificate_loaded": "Ditt certifikat har laddats; väntar på verifiering.",
               "cerificate_error": "Det uppstod ett fel vid genereringen av certifikatet; kontrollera dina loggar.",
-              "info": "Home Assistant Cloud ger säker fjärråtkomst till din instans när du är borta från hemmet. För mer information om fjärråtkomst och dessa inställningar, besök vår säkerhetsdokumentation.",
+              "info": "Home Assistant Link ger säker fjärråtkomst till din instans när du är borta från hemmet. För mer information om fjärråtkomst och dessa inställningar, besök vår säkerhetsdokumentation.",
               "info_instance_will_be_available": "Din instans kommer att vara tillgänglig på din Nabu Casa-URL.",
               "link_learn_how_it_works": "Läs hur det fungerar",
               "security_options": "Säkerhetsalternativ",
@@ -7594,18 +7938,18 @@
             "not_connected": "Inte ansluten",
             "overview": {
               "trial_title": "Gratis provperiod",
-              "trial_text": "Lägg till en betalningsmetod innan din provperiod tar slut för att behålla dina molnfunktioner.",
+              "trial_text": "Lägg till en betalningsmetod innan din provperiod slutar för att behålla dina Home Assistant Link-funktioner.",
               "add_payment": "Lägg till betalningsmetod",
               "expired_title": "Prenumerationen har löpt ut",
               "expired_text": "Förnya din prenumeration för att återställa fjäråtkomst, säkerhetskopior och röstfunktioner.",
               "renew": "Förnya prenumeration",
               "canceled_title": "Prenumerationen har avslutats",
-              "canceled_text": "Din prenumeration är avslutad. Du behåller dina molnfunktioner fram till {date}.",
+              "canceled_text": "Din prenumeration är avslutad. Du behåller dina Home Assistant Link-funktioner till {date}.",
               "resubscribe": "Prenumerera igen",
-              "features_title": "Molnfunktioner",
+              "features_title": "Home Assistant Link-funktioner",
               "features_intro": "Det bästa av Home Assistant, samtidigt som dess utveckling finansieras. Kom åt ditt hem säkert från vilken plats som helst, lägg till röstassistenter, håll en säkerhetskopia på annan plats och mer. Byggt av teamet bakom Home Assistant.",
               "feature_remote": "Fjäråtkomst",
-              "feature_backups": "Molnbackup",
+              "feature_backups": "Säkerhetskopior utanför platsen",
               "feature_voice": "Röst",
               "feature_voice_sub": "Text-till-tal och tal-till-text",
               "feature_companion": "Kompanjonapp",
@@ -7623,39 +7967,39 @@
               "inactive": "Inaktiv",
               "preparing": "Förbereds",
               "error": "Fel",
-              "no_cloud_backup": "Ingen molnbackup",
+              "no_cloud_backup": "Ingen säkerhetskopia utanför platsen",
               "backup_failed": "Säkerhetskopiering misslyckades",
               "last_backup": "Senaste säkerhetskopieringen {relative}"
             },
             "onboarding": {
-              "ready_title": "Home Assistant Cloud är redo",
+              "ready_title": "Home Assistant Link är redo",
               "ready_text": "Din prenumeration ger tillgång till funktioner som gör Home Assistant mer kraftfullt, privat och uppkopplat. Konfigurera dem nu eller kom tillbaka när som helst.",
               "start_setup": "Starta konfiguration",
               "review_later": "Granska senare",
               "chip_remote": "Fjäråtkomst",
-              "chip_backups": "Molnbackup",
+              "chip_backups": "Säkerhetskopior utanför platsen",
               "chip_voice": "Röstassistenter",
               "chip_streaming": "Smidigare strömning",
-              "dialog_title": "Få ut det mesta av Home Assistant Cloud",
-              "dialog_intro": "Home Assistant Cloud kan göra flera saker. Konfigurera dem när du vill, i din egen takt, och kom tillbaka hit när som helst.",
+              "dialog_title": "Få ut det mesta av Home Assistant Link",
+              "dialog_intro": "Home Assistant Link kan göra flera saker. Konfigurera dem när du vill, i din egen takt, och kom tillbaka hit när som helst.",
               "done": "Klar",
               "turn_on": "Aktivera",
               "turn_off": "Stäng av",
               "remote_title": "Fjärråtkomst",
               "remote_helper": "Kom åt ditt hem från vilken plats som helst",
               "remote_body": "Kom säkert åt din Home Assistant från vilken enhet som helst, utan portvidarebefordran eller VPN.",
-              "backup_title": "Molnbackuper",
+              "backup_title": "Säkerhetskopior utanför platsen",
               "backup_helper": "Extern kopia av dina backuper",
-              "backup_none_body": "Du har ännu inte konfigurerat några backuper. Skapa först en backup och kom sedan tillbaka för att lagra en krypterad kopia i molnet.",
+              "backup_none_body": "Du har inte konfigurerat några säkerhetskopior ännu. Skapa först en säkerhetskopia och kom sedan tillbaka för att lagra en krypterad kopia med Home Assistant Link.",
               "backup_set_up": "Konfigurera backuper",
               "backup_body": "Behåll en krypterad extern kopia av din senaste backup, redo att återställas vid första uppstarten.",
               "voice_title": "Röstassistenter",
               "voice_helper": "Alexa, Google och Home Assistant-röst",
-              "voice_body": "Prata med ditt hem på ditt sätt. Home Assistant Cloud möjliggör snabb, privat röststyrning för Assist direkt ur lådan, och du kan lägga till Amazon Alexa eller Google Home.",
+              "voice_body": "Prata med ditt hem på ditt sätt. Home Assistant Link driver snabb, privat röststyrning för Assist direkt ur lådan, och du kan lägga till Amazon Alexa eller Google Home.",
               "streaming_title": "Smidigare strömning",
               "streaming_helper": "Snabbare och mer pålitliga kameraströmmar",
               "streaming_body": "Gör kameraströmmar och Music Assistant-uppspelning snabbare och mer pålitliga via en säker anslutning.",
-              "ha_cloud_title": "Home Assistant Cloud",
+              "ha_cloud_title": "Home Assistant Link",
               "ha_cloud_sub": "Snabb, naturlig text-till-tal och tal-till-text för Assist",
               "included": "Ingår",
               "learn_more": "Läs mer",
@@ -7672,12 +8016,12 @@
               "google_bullet2": "Skicka dina kameror till en Nest Hub-skärm"
             },
             "backup": {
-              "title": "Molnbackup",
-              "card_title": "Om molnbackup",
-              "cloud_info": "Du har möjlighet att lagra en krypterad Home Assistant-backup på Home Assistant Cloud. Detta ingår i ditt prenumeration utan extra kostnad.",
-              "cloud_info_one_backup": "En krypterad backup lagras i molnet. När en ny backup skapas raderas den äldre versionen automatiskt.",
+              "title": "Säkerhetskopia utanför platsen",
+              "card_title": "Om säkerhetskopior utanför platsen",
+              "cloud_info": "Du har möjlighet att lagra en krypterad Home Assistant-säkerhetskopia på Home Assistant Link. Detta ingår i din prenumeration utan extra kostnad.",
+              "cloud_info_one_backup": "En krypterad säkerhetskopia lagras utanför platsen. När en ny säkerhetskopia skapas raderas den äldre versionen automatiskt.",
               "cloud_info_size_limit": "Den maximala backupstorleken är 5 GB. Om backupen överskrider denna gräns får du ett meddelande.",
-              "cloud_info_encrypted": "Backuper som lagras i molnet är alltid krypterade. Krypteringsnyckeln ingår i nödkiten.",
+              "cloud_info_encrypted": "Säkerhetskopior som lagras utanför platsen är alltid krypterade. Krypteringsnyckeln ingår i nödkittet.",
               "cloud_info_no_access": "Nabu Casa har ingen åtkomst till dina data eller krypteringsnyckeln.",
               "link_learn_more": "Läs mer",
               "configure": "Konfigurera",
@@ -7689,8 +8033,8 @@
               "backup_not_encrypted": "Inte krypterad",
               "next_backup": "Nästa backup {relative_time}",
               "no_next_backup": "Ingen automatisk backup schemalagd",
-              "setup_card_title": "Konfigurera molnbackup",
-              "setup_info": "Du har ännu inte konfigurerat automatiska backuper till molnet. Konfigurera automatiska backuper för att hålla din Home Assistant säker."
+              "setup_card_title": "Konfigurera säkerhetskopior utanför platsen",
+              "setup_info": "Du har inte konfigurerat automatiska säkerhetskopior utanför platsen ännu. Konfigurera automatiska säkerhetskopior för att hålla din Home Assistant säker."
             },
             "assist": {
               "card_title": "Assist",
@@ -7733,7 +8077,7 @@
               "manage": "Hantera",
               "disable_hook_error_msg": "Misslyckades med att inaktivera webhook:",
               "companion_title": "Webhooks för kompanjonappen",
-              "companion_info": "Home Assistant-appen skapar automatiskt en av dessa för varje enhet du ansluter. Med ditt molnabonnemang blir de cloudhooks, så att din telefon kan skicka plats- och sensordata hem från vilken plats som helst.",
+              "companion_info": "Home Assistant-appen skapar automatiskt en sådan här webhook för varje enhet du ansluter. Med din Home Assistant Link-prenumeration blir de cloudhooks, så att din telefon kan skicka plats- och sensordatauppdateringar hemifrån var som helst.",
               "about_title": "Vad du kan göra med webhooks",
               "about_info": "Låt en extern tjänst skicka data till Home Assistant för att utlösa en automatisering. Varje webhook får sin egen hemliga URL, utan öppna portar.",
               "example_camera": "En Netatmo-kamera upptäcker rörelse och Home Assistant reagerar omedelbart. Integrationen konfigurerar sin egen webhook automatiskt.",
@@ -7746,7 +8090,7 @@
             "companion": {
               "title": "Komplementapp",
               "connected_title": "Håll kontakten när du är borta från hemmet",
-              "connected_intro": "Med Home Assistant Cloud fortsätter Home Assistant-appen att kommunicera med ditt hem även när du är borta, så att de data som dina automatiseringar förlitar sig på förblir aktuella var du än befinner dig.",
+              "connected_intro": "Med Home Assistant Link fortsätter Home Assistant-appen att kommunicera med ditt hem även när du är borta, så att de data som dina automatiseringar förlitar sig på hålls aktuella var du än befinner dig.",
               "bullet_sensors": "Aktuella sensorer och plats, även när du är borta från hemmet.",
               "bullet_presence": "Närvaroautomatiseringar som \"Jag har precis lämnat hemmet\" fortsätter att köras medan du är borta.",
               "bullet_alerts": "Varningar som är beroende av din telefon, till exempel \"låg batterinivå\", fortsätter att skickas i tid.",
@@ -7754,7 +8098,7 @@
               "bullet_push": "Push-meddelanden är separata. De levereras av Apple och Google och når din telefon även utan denna anslutning.",
               "learn_more": "Läs mer",
               "webhook_title": "Automatisk webhook",
-              "webhook_info_one": "När du konfigurerar Home Assistant-appen registreras en webhook automatiskt. Med ditt molnprenumeration blir det en cloudhook – en unik hemlig URL som hostas på Home Assistant Cloud.",
+              "webhook_info_one": "När du konfigurerar Home Assistant-appen registrerar den automatiskt en webhook. Med din Home Assistant Link-prenumeration blir detta en cloudhook, en unik hemlig URL som hostas på Home Assistant Link.",
               "webhook_info_two": "Din telefon använder den för att skicka plats- och sensordata tillbaka hemifrån var som helst, utan att öppna portar eller exponera din instans. Du ser den listad under Webhooks; du behöver inte hantera den själv."
             },
             "stt": {
@@ -7770,7 +8114,7 @@
             },
             "alexa": {
               "title": "Alexa",
-              "info": "Med Alexa-integrationen för Home Assistant Cloud kan du styra alla dina Home Assistant-enheter via vilken Alexa-aktiverad enhet som helst.",
+              "info": "Med Alexa-integrationen för Home Assistant Link kan du styra alla dina Home Assistant-enheter via vilken Alexa-aktiverad enhet som helst.",
               "enable_ha_skill": "Aktivera Home Assistant-färdigheten för Alexa",
               "config_documentation": "Konfigurationsdokumentation",
               "enable_state_reporting": "Aktivera statusrapportering",
@@ -7784,7 +8128,7 @@
             },
             "google": {
               "title": "Google Home",
-              "info": "Med Google Home-integrationen för Home Assistant Cloud kan du styra alla dina Home Assistant-enheter via vilken enhet som helst med Google Home-stöd.",
+              "info": "Med Google Home-integrationen för Home Assistant Link kan du styra alla dina Home Assistant-enheter via vilken Google Home-aktiverad enhet som helst.",
               "http_use_ssl_warning_title": "Lokal kommunikation inte tillgänglig",
               "http_use_ssl_warning_text": "Google-enheter kommer inte att kunna kommunicera lokalt med Home Assistant eftersom du har konfigurerat ett SSL-certifikat för din HTTP-integration.",
               "config_documentation": "Konfigurationsdokumentation",
@@ -7799,7 +8143,7 @@
               "manual_config": "Redigering av vilka entiteter som exponeras via gränssnittet är inaktiverad eftersom du har konfigurerat entitetsfilter i configuration.yaml.",
               "enter_pin_error": "Kan inte lagra PIN-koden:",
               "not_configured_title": "Fortsätt konfigurera Google Home",
-              "not_configured_text": "För att börja använda Google Home lägger du till tjänsten 'Home Assistant Cloud by Nabu Casa' i Google Home-appen på din smartphone.",
+              "not_configured_text": "För att börja använda Google Home lägger du till tjänsten 'Home Assistant Link by Nabu Casa' i Google Home-appen på din smartphone.",
               "expose_new_entities": "Exponera nya entiteter",
               "expose_new_entities_info": "Ska nya entiteter exponeras för Google Home automatiskt? Exponerar stödda enheter som inte klassificeras som säkerhetsenheter."
             }
@@ -7815,10 +8159,10 @@
           "dialog_already_connected": {
             "heading": "Konto kopplat till annan Home Assistant",
             "info_backups": {
-              "title": "Home Assistant-molnsäkerhetskopior",
-              "description": "Din molnsäkerhetskopia kan skrivas över om du fortsätter. Vi rekommenderar starkt att du laddar ner din nuvarande säkerhetskopia från din Nabu Casa-kontosida innan du fortsätter."
+              "title": "Home Assistant Link-säkerhetskopior",
+              "description": "Din Home Assistant Link-säkerhetskopia kan skrivas över om du fortsätter. Vi rekommenderar starkt att du laddar ner din nuvarande säkerhetskopia från din Nabu Casa-kontosida innan du fortsätter."
             },
-            "description": "Vi har märkt att en annan instans för närvarande är kopplad till ditt Home Assistant-molnkonto. Ditt Home Assistant-molnkonto kan endast vara inloggat på en Home Assistant-instans åt gången. Om du loggar in här kommer den andra instansen att kopplas bort tillsammans med dess molntjänster, och du måste vara fysiskt närvarande för att koppla tillbaka den. Nabu Casa-supporten kan inte fjärrkoppla tillbaka en bortkopplad Home Assistant-instans.",
+            "description": "Vi har märkt att en annan instans för närvarande är ansluten till ditt Home Assistant Link-konto. Ditt Home Assistant Link-konto kan endast vara inloggat på en Home Assistant-instans åt gången. Om du loggar in här kopplas den andra instansen bort tillsammans med dess Home Assistant Link-tjänster, och du måste vara fysiskt närvarande för att ansluta den igen. Nabu Casa-supporten kan inte ansluta en bortkopplad Home Assistant-instans på distans.",
             "other_home_assistant": "Annan Home Assistant",
             "instance_name": "Instansnamn",
             "instance_version": "Instansversion",
@@ -7982,9 +8326,15 @@
         "integrations": {
           "caption": "Integrationer",
           "description": "Hantera integrationer med tjänster eller enheter",
+          "search_section": {
+            "brand": "Varumärken",
+            "category": "Kategorier",
+            "integration": "Integrationer",
+            "helper": "Hjälpmedel"
+          },
           "integration": "integration",
           "discovered": "Upptäckt",
-          "discovered_devices": "{count, plural,\n one {# upptäckt enhet}\n other {# upptäckta enheter}\n}",
+          "discovered_devices": "{count} {count, plural,\n one {enhet}\n other {enheter}\n}",
           "manage_discovered": "Hantera upptäckta enheter",
           "manage_discovered_description": "Ignorera eller konfigurera tidigare upptäckta enheter",
           "disabled": "Inaktiverad",
@@ -7992,7 +8342,7 @@
           "new_flow": "Konfigurera ytterligare en instans av {integration}",
           "attention": "Åtgärd krävs",
           "configured": "Konfigurerad",
-          "new": "Välj varumärke",
+          "add_device_or_integration": "Lägg till enhet eller integration",
           "confirm_new": "Vill du konfigurera {integration}?",
           "add_integration": "Lägg till integration",
           "no_integrations": "Det verkar som att du ännu inte har konfigurerat några integrationer. Tryck på knappen nedan för att lägga till din första integration!",
@@ -8011,7 +8361,15 @@
           "rename_input_label": "Postnamn",
           "search": "Sök integrationer",
           "filters_disabled_hidden": "Filtren, {number} inaktiverade {number, plural,\n one {integration}\n other {integrationer}\n} dolda",
-          "search_brand": "Sök efter ett varumärkesnamn",
+          "all_integrations": "Alla integrationer",
+          "add_a_device": "Lägg till en enhet",
+          "browse": "Bläddra",
+          "all_brands": "Alla varumärken",
+          "featured": "Utvalda",
+          "search_all": "Sök i alla varumärken och integrationer",
+          "search_show_more": "Visa {count} fler",
+          "subcategories": "Underkategorier",
+          "search_no_results": "Inga resultat för “{term}”",
           "search_helper": "Sök efter en hjälpreda",
           "add_zwave_js_device": "Lägg till Z-Wave-enhet",
           "add_zha_device": "Lägg till Zigbee-enhet",
@@ -8021,6 +8379,7 @@
           "confirm_add_discovered": "Vill du lägga till dessa upptäckta enheter?",
           "config_entry": {
             "devices": "{count} {count, plural,\n  one {enhet}\n  other {enheter}\n}",
+            "delete_confirm_dependents": "{integrations} {count, plural,\n  one {beroende av {name} och kan sluta fungera.}\n  other {beroende av {name} och kan sluta fungera.}\n}",
             "health": {
               "menu": "Hälsa",
               "title": "Hälsa för {title}",
@@ -8031,9 +8390,9 @@
               "entities": "{available} av {total} entiteter tillgängliga",
               "entities_link": "Visa entiteter",
               "and_more": "och {count} fler",
-              "repairs": "{count, plural,\n  =0 {Inga öppna reparationer för {integration}}\n  one {1 öppen reparation för {integration}}\n  other {# öppna reparationer för {integration}}\n}",
+              "repairs": "{count, plural,\n  =0 {Inga öppna reparationer för {integration}}\n  one {# öppen reparation för {integration}}\n  other {# öppna reparationer för {integration}}\n}",
               "repairs_link": "Visa reparationer",
-              "logs": "{errors, plural,\n  one {1 fel}\n  other {# fel}\n} och {warnings, plural,\n  one {1 varning}\n  other {# varningar}\n} från {integration} i den senaste loggen",
+              "logs": "{errors, plural,\n  one {# fel}\n  other {# fel}\n} och {warnings, plural,\n  one {# varning}\n  other {# varningar}\n} från {integration} i den senaste loggen",
               "logs_link": "Visa loggar",
               "setup_time": "{integration} tog {seconds} s att starta",
               "setup_time_fast": "{integration} tog mindre än 0,1 s att starta",
@@ -8041,7 +8400,8 @@
                 "ok": "Allt verkar okej.",
                 "warning": "Vissa saker behöver ses över.",
                 "error": "Denna integration har ett problem."
-              }
+              },
+              "system_health": "Rapporterat av {integration}"
             },
             "entities": "{count} {count, plural,\n  one {entitet}\n  other {entiteter}\n}",
             "services": "{count} {count, plural,\n  one {tjänst}\n  other {tjänster}\n}",
@@ -8097,6 +8457,7 @@
             "custom_overwrites_core": "Anpassad integration som ersätter en kärnkomponent",
             "depends_on_cloud": "Kräver internetanslutning",
             "yaml_only": "Den här integrationen kan inte konfigureras från gränssnittet",
+            "yaml_label": "YAML",
             "no_config_flow": "Den här integrationen konfigurerades inte från gränssnittet",
             "disabled_polling": "Automatisk avfrågning för uppdaterade data inaktiverad",
             "debug_logging_enabled": "Felsökningsloggning aktiverad",
@@ -8140,7 +8501,7 @@
             },
             "marketplace_uninstall": {
               "title": "Avinstallera också {name}?",
-              "text": "{name} kom från Marknadsplatsen. Dess filer finns kvar på systemet, och Marknadsplatsen fortsätter att kontrollera efter uppdateringar tills du avinstallerar den.",
+              "text": "{name} kom från {marketplace}. Dess filer finns kvar på din system, och {marketplace} fortsätter att kontrollera efter uppdateringar tills du avinstallerar det.",
               "confirm": "Avinstallera",
               "dismiss": "Behåll",
               "failed": "Avinstallation misslyckades. Kontrollera Home Assistant-loggarna för detaljer."
@@ -8202,6 +8563,7 @@
             "helper_area": "Denna hjälpreda ingår inte i en enhet, så du kan lägga till den i ett område.",
             "error": "Fel",
             "could_not_load": "Konfigurationsflödet kunde inte laddas",
+            "manifest_error": "Kunde inte läsa in {integration}",
             "not_loaded": "Integrationen kunde inte laddas; försök starta om Home Assistant.",
             "supported_brand_flow": "Stöd för {supported_brand}-enheter tillhandahålls av {flow_domain_name}. Vill du fortsätta?",
             "missing_zwave_zigbee_title": "{integration} är inte konfigurerat",
@@ -8224,13 +8586,29 @@
           },
           "ignore": {
             "ignore": "Ignorera",
+            "ignore_all": "Ignorera alla",
+            "ignore_all_title": "Ignorera alla upptäckter?",
+            "ignore_all_text": "Är du säker på att du inte vill konfigurera dessa {number} integrationer? Du kan ångra detta genom att välja 'Visa ignorerade integrationer' i filtermenyn.",
+            "ignore_all_failed_title": "Misslyckades med att ignorera integrationerna",
+            "ignore_all_failed_text": "Misslyckades med att ignorera en eller flera integrationer.",
             "confirm_ignore_title": "Ignorera upptäckten av {name}?",
-            "confirm_ignore": "Är du säker på att du inte vill konfigurera denna integration? Du kan ångra detta genom att välja 'Visa ignorerade integrationer' i översiktsmenyn längst upp till höger.",
+            "confirm_ignore": "Är du säker på att du inte vill konfigurera denna integration? Du kan ångra detta genom att välja 'Visa ignorerade integrationer' i filtermenyn.",
             "show_ignored": "Visa ignorerade integrationer",
             "ignored": "Ignorerad",
             "confirm_delete_ignore_title": "Sluta ignorera {name}?",
             "confirm_delete_ignore": "Detta gör att integrationen återigen visas bland dina upptäckta integrationer när den upptäcks. Det kan kräva omstart eller ta lite tid.",
             "stop_ignore": "Sluta ignorera"
+          },
+          "browse_by": {
+            "label": "Bläddra efter: {value}",
+            "brand": "Varumärke",
+            "category": "Kategori"
+          },
+          "connection": {
+            "label": "Anslutning: {value}",
+            "all": "Alla",
+            "local": "Lokal",
+            "cloud": "Moln"
           }
         },
         "users": {
@@ -8354,6 +8732,7 @@
           "status_online": "Online",
           "status_offline": "Offline",
           "my_network_title": "Mitt nätverk",
+          "show_map": "Visa karta",
           "devices": "{count, plural,\n  one {# enhet}\n  other {# enheter}\n}",
           "device_count": "{count, plural,\n  one {# enhet}\n  other {# enheter}\n}",
           "entity_count": "{count, plural,\n  one {# entitet}\n  other {# entiteter}\n}",
@@ -8369,7 +8748,79 @@
           "stop_listening": "Stoppa lyssning",
           "message_received": "Meddelande {id} mottaget på {topic} kl. {time}:",
           "qos": "QoS",
-          "retain": "Behåll"
+          "retain": "Behåll",
+          "visualization": {
+            "header": "MQTT-karta",
+            "toggle_tree_layout": "Trädvy",
+            "show_more_info": "Visa mer information",
+            "go_to_device": "Gå till enhet",
+            "show_config": "Visa konfiguration",
+            "not_loaded": "MQTT är inte inläst.",
+            "not_supported": "Den här versionen av Home Assistant stöder ännu inte MQTT-kartan.",
+            "broker": "Broker",
+            "connected": "Ansluten",
+            "disconnected": "Avkopplad",
+            "source": "Källa",
+            "source_yaml": "YAML",
+            "source_discovery": "Annat upptäckt",
+            "source_subentries": "Lagt till i gränssnittet",
+            "device": "Enhet",
+            "child_device": "Underordnad enhet",
+            "no_linked_device": "Ingen länkad enhet",
+            "entity": "Entitet",
+            "artifact_device_trigger": "Enhetsutlösare",
+            "artifact_tag": "Tagg",
+            "subscribe_topic": "Prenumerationsämne",
+            "publish_topic": "Publiceringsämne",
+            "unavailable": "Otillgänglig",
+            "version": "Version",
+            "topic_count": "{count, plural,\n  one {# ämne}\n  other {# ämnen}\n}",
+            "select_topic": "Välj för att visa livemeddelanden",
+            "state": "Tillstånd",
+            "node_id": "Nod-ID",
+            "last_received": "Senast mottaget",
+            "last_sent": "Senast skickat",
+            "config_view": {
+              "discovery_topic": "Upptäckningstema",
+              "device_discovery_topic": "Enhetsupptäckningstema",
+              "origin": "Ursprung",
+              "support": "Stöd",
+              "show_as_yaml": "Visa som YAML",
+              "copy_config": "Kopiera konfiguration",
+              "device_config": "Enhetskonfiguration",
+              "device_discovery_payload": "Enhetsupptäckningsnyttolast",
+              "discovery_payload": "Upptäckningsnyttolast",
+              "entity_config": "Entitetskonfiguration",
+              "copy_discovery_topic": "Kopiera upptäckningstema",
+              "no_config": "Det finns ingen känd konfiguration för denna post.",
+              "no_unique_id": "Konfigurationen kan inte visas eftersom denna entitet saknar unique_id i YAML.",
+              "yaml_device": "Denna enhet är konfigurerad i YAML-konfigurationen för sina entiteter.",
+              "subentry_device": "Denna enhet lades till i gränssnittet.",
+              "reconfigure_subentry": "Konfigurera om enhet",
+              "load_failed": "Konfigurationen kunde inte laddas."
+            },
+            "topic_view": {
+              "listening": "Lyssnar på QoS {qos}",
+              "qos": "QoS {qos}",
+              "not_listening": "Lyssnar inte",
+              "live": "Live",
+              "messages": "{count, plural,\n  one {# meddelande}\n  other {# meddelanden}\n}",
+              "no_messages": "Inga meddelanden mottagna ännu. Nya meddelanden visas här i realtid.",
+              "no_messages_sent": "Inga meddelanden skickade ännu. Nya meddelanden visas här i realtid.",
+              "retained": "Bevarat",
+              "payload": "Nyttolast",
+              "pretty_print": "Formatera JSON",
+              "copy_payload": "Kopiera nyttolast",
+              "changes": "Ändringar från föregående meddelande",
+              "no_previous": "Det finns inget föregående meddelande att jämföra med.",
+              "unchanged": "Nyttolasten ändrades inte.",
+              "change_added": "Lagt till",
+              "change_removed": "Borttaget",
+              "change_changed": "Ändrat",
+              "change_previous": "Tidigare",
+              "change_current": "Aktuellt"
+            }
+          }
         },
         "infrared": {
           "title": "Infrarött",
@@ -8634,6 +9085,9 @@
             "options_description": "Konfigurera enhetens beteende och nätverkets timeoutar",
             "network_info_title": "Nätverksinformation",
             "network_info_description": "Visa kanal- och koordinatordetaljer",
+            "network_health_title": "Nätverkshälsa",
+            "network_health_description": "Kontrollera signalstyrkan och tillgängligheten för dina enheter",
+            "network_health_attention": "{count, plural,\n  one {# enhet behöver}\n  other {# enheter behöver}\n} uppmärksamhet",
             "backup_restore_title": "Säkerhetskopiera och återställ",
             "backup_restore_description_short": "Ladda ned eller migrera säkerhetskopian för ditt Zigbee-nätverk",
             "backup_restore_description": "Säkerhetskopiera eller återställ din Zigbee-adapter. Säkerhetskopian innehåller endast nätverksinformationen.",
@@ -8815,6 +9269,37 @@
             "channel_has_been_changed": "Nätverkskanalen har ändrats",
             "devices_will_rejoin": "Enheterna kommer att återansluta till nätverket med tiden. Det kan ta några minuter.",
             "channel_auto": "Smart"
+          },
+          "network_health": {
+            "title": "Nätverkshälsa",
+            "loading_error": "Kunde inte ladda enhetslistan",
+            "network_title": "Ditt Zigbee-nätverk",
+            "snapshot": "Ögonblicksbild av ditt Zigbee-nätverk. Signalstyrkan varierar ofta, så ett enskilt svagt värde är inget problem.",
+            "signal_strong": "{count} stark",
+            "signal_fair": "{count} måttlig",
+            "signal_weak": "{count} svag",
+            "signal_offline": "{count} offline",
+            "updated": "Uppdaterad {relative_time}",
+            "lqi_value": "LQI {lqi}",
+            "attention_title": "{count, plural,\n  one {# enhet behöver uppmärksamhet}\n  other {# enheter behöver uppmärksamhet}\n}",
+            "worth_a_look": "Värt att titta på",
+            "no_devices": "Inga enheter",
+            "via_router": "via {router}",
+            "last_seen": "senast sett {time}",
+            "joined": "ansluten {time}",
+            "power_mains": "nätström",
+            "power_battery": "batteri",
+            "offline": "Offline",
+            "setup_unfinished": "Konfigureringen ej slutförd",
+            "weak_signal": "Svag signal",
+            "weak_signal_count": "{count, plural,\n  one {# enhet med svag signal}\n  other {# enheter med svag signal}\n}",
+            "weak_signal_advice": "Vanligtvis ofarligt. En enhet med nätström i mellanläget hjälper.",
+            "weak_signal_tip": "Vanligtvis ofarligt. En enhet med nätström mellan en svag enhet och dess router stabiliserar länken.",
+            "low_battery": "Låg batterinivå",
+            "low_battery_count": "{count, plural,\n  one {# enhet med låg batterinivå}\n  other {# enheter med låg batterinivå}\n}",
+            "low_battery_advice": "Byt ut batteriet innan enheten blir offline.",
+            "low_battery_tip": "Batterinivåerna kan sjunka plötsligt. Ett svagt signaleringsläge tömmar dem snabbare.",
+            "show_map": "Visa karta"
           }
         },
         "matter": {
@@ -8844,7 +9329,7 @@
             "set_wifi_credentials_description": "Ställ in Wi-Fi-bevittningarna för Matter-enheter",
             "set_wifi_credentials_action": "Ställ in",
             "set_thread_credentials": "Ställ in Thread-bevittningar",
-            "set_thread_credentials_description": "Ställ in Thread-driftdatasetet för Matter-enheter",
+            "set_thread_credentials_description": "Ställ in det aktiva operativa datamängden för Matter-enheter",
             "set_thread_credentials_action": "Ställ in",
             "prompts": {
               "network_name": {
@@ -8868,8 +9353,8 @@
                 "confirm": "Acceptera enhet"
               },
               "set_thread": {
-                "title": "Ställ in Thread-drift",
-                "input_label": "Datasett",
+                "title": "Ställ in Thread-uppgifter",
+                "input_label": "Aktiv operativ datamängd (TLV)",
                 "confirm": "Ställ in Thread"
               }
             }
@@ -9246,6 +9731,7 @@
             "open": "Öppen",
             "wep": "WEP",
             "wpa": "WPA-PSK",
+            "wpa3": "WPA3-SAE",
             "wifi": "Wi-Fi",
             "wifi_password": "Wi-Fi-lösenord",
             "warning": "Om du ändrar Wi-Fi, IP- eller gateway-adresser kan du förlora anslutningen!",
@@ -9315,6 +9801,7 @@
               "ssl_certificate": "SSL-certifikatets sökväg",
               "ssl_key": "SSL-nyckelns sökväg",
               "ssl_peer_certificate": "SSL-peercertifikatets sökväg",
+              "ssl_peer_certificate_remote": "Kräv klientcertifikat för fjärråtkomst",
               "ssl_profile": "SSL-profil",
               "cors_allowed_origins": "Tillåtna CORS-ursprung",
               "use_x_forwarded_for": "Lita på X-Forwarded-For",
@@ -9329,7 +9816,8 @@
               "server_host": "IP-adresser eller värdnamn att binda till. Lämna tomt för att lyssna på alla gränssnitt.",
               "ssl_certificate": "Absolut sökväg till ditt TLS-certifikat (till exempel /ssl/fullchain.pem).",
               "ssl_key": "Absolut sökväg till din TLS-privatnyckel (till exempel /ssl/privkey.pem).",
-              "ssl_peer_certificate": "Absolut sökväg till ett klientcertifikat som Home Assistant ska kräva för säkra anslutningar.",
+              "ssl_peer_certificate": "Absolut sökväg till certifikatmyndigheten som signerar dina klientcertifikat. Home Assistant kräver dem vid lokala anslutningar när SSL är konfigurerat.",
+              "ssl_peer_certificate_remote": "Kräv klientcertifikat vid fjärråtkomst via Home Assistant-länken. Kräver ett SSL-peercertifikat.",
               "ssl_profile": "Mozillas TLS-profil för serversidan, namngiven efter den riktlinjeversion den följer.",
               "cors_allowed_origins": "Ursprung som får göra korsursprungsförfrågningar. Inkludera schema, till exempel https://example.com.",
               "use_x_forwarded_for": "Lita på X-Forwarded-For-huvudet bakom en reverse proxy. Kräver listan över betrodda proxyservrar nedan.",
@@ -9367,10 +9855,10 @@
           },
           "database": {
             "title": "Databas",
-            "description": "Analysera databasen för att se vilka tabeller, entiteter och statistik som använder mest utrymme.",
+            "description": "Se vilka tabeller, entiteter och statistik som använder mest utrymme i databasen.",
             "analyzing": "Analyserar databasen; det kan ta en stund för en stor databas...",
-            "analyze": "Analysera",
-            "analyze_again": "Analysera igen",
+            "calculate": "Beräkna",
+            "recalculate": "Beräkna om",
             "as_of": "per {time}",
             "tables": "Tabeller",
             "other_tables": "Andra tabeller",
@@ -9646,7 +10134,11 @@
             "devices": "Enheter",
             "other_devices": "Andra enheter",
             "active_alerts": "Aktiva varningar",
-            "activity": "Aktivitet"
+            "activity": "Aktivitet",
+            "edit_favorites": "Redigera favoriter",
+            "edit_alerts": "Redigera aktiva varningar",
+            "add_favorites": "Lägg till favoriter",
+            "add_alert_entities": "Lägg till entiteter"
           },
           "original-states": {
             "empty_state_title": "Välkommen hem",
@@ -9757,11 +10249,14 @@
               "named_battery_charged": "{name} laddat",
               "named_battery_discharged": "{name} urladdat",
               "named_grid_imported": "{name} importerat",
-              "named_grid_exported": "{name} exporterat"
+              "named_grid_exported": "{name} exporterat",
+              "heat_total": "Total värme"
             },
             "energy_devices_graph": {
               "energy_usage": "Energi",
               "previous_energy_usage": "Tidigare energi",
+              "consumption": "Förbrukning",
+              "previous_consumption": "Tidigare förbrukning",
               "total_energy_usage": "Totalt",
               "change_chart_type": "Ändra diagramtyp",
               "untracked_consumption": "Ospårad förbrukning",
@@ -9778,6 +10273,7 @@
             "energy_usage_graph": {
               "total_consumed": "Totalt {num} kWh",
               "total_usage": "{num} kWh",
+              "total_cost": "Nettokostnad för elnätet {cost}",
               "combined_from_grid": "Nät",
               "consumed_solar": "Sol",
               "consumed_battery": "Batteri",
@@ -9789,7 +10285,8 @@
               "total_produced": "Totalt producerat {num} kWh"
             },
             "energy_gas_graph": {
-              "total_consumed": "Totalt {num} {unit}"
+              "total_consumed": "Totalt {num} {unit}",
+              "total_cost": "Total kostnad {cost}"
             },
             "solar_consumed_gauge": {
               "card_indicates_solar_energy_used": "Det här kortet visar hur mycket av den solenergi du producerade som användes i ditt hem istället för att exporteras till nätet.",
@@ -9825,7 +10322,8 @@
               "solar": "Sol",
               "low_carbon": "Lågkolhaltig",
               "battery": "Batteri",
-              "go_to_energy_dashboard": "Gå till energidashbordet"
+              "go_to_energy_dashboard": "Gå till energidashbordet",
+              "heat": "Värme"
             },
             "carbon_consumed_gauge": {
               "card_indicates_energy_used": "Det här kortet visar hur stor del av den elektricitet som förbrukas i ditt hem som genererats med icke-fossila bränslen som sol, vind och kärnkraft. Ju högre, desto bättre!",
@@ -9900,7 +10398,7 @@
           "exit_edit_mode": "Klar",
           "close": "Stäng",
           "add": "Lägg till i Home Assistant",
-          "add_device": "Lägg till enhet",
+          "add_device_or_integration": "Lägg till enhet eller integration",
           "create_automation": "Skapa automatisering",
           "create_area": "Skapa område",
           "create_area_success": "Område skapat",
@@ -10084,6 +10582,8 @@
             "pick_card": "Lägg till på instrumentpanelen",
             "pick_card_title": "Vilket kort vill du lägga till i {name}?",
             "toggle_editor": "Växla redigerare",
+            "enlarge": "Förstora",
+            "shrink": "Minska",
             "unsaved_changes": "Du har osparade ändringar",
             "confirm_cancel": "Är du säker på att du vill avbryta?",
             "show_visual_editor": "Visa visuell redigerare",
@@ -10099,6 +10599,7 @@
             "cut_to_clipboard": "Kortet klippt till urklipp",
             "paste": "Klistra in",
             "paste_error": "Fel vid inklistering av kort",
+            "preview_error": "Kan inte uppdatera kortet",
             "replaced": "Kortet ersatt",
             "duplicate": "Dubblett",
             "move": "Flytta till vy",
@@ -10112,6 +10613,9 @@
             "tab_config": "Konfiguration",
             "tab_visibility": "Synlighet",
             "tab_layout": "Layout",
+            "tab_essentials": "Grundläggande",
+            "tab_appearance": "Utseende",
+            "tab_extras": "Extra",
             "paste_condition": "Klistra in villkor",
             "layout": {
               "recommended_size": "Använd rekommenderad storlek",
@@ -10174,6 +10678,7 @@
             "save": "Ta kontroll"
           },
           "action-editor": {
+            "about": "Om {name}",
             "navigation_path": "Navigationssökväg",
             "url_path": "URL-sökväg",
             "start_listening": "Börja lyssna",
@@ -10187,6 +10692,10 @@
               "assist": "Assistera",
               "url": "URL",
               "none": "Inga aviseringar"
+            },
+            "descriptions": {
+              "hold_action": "När du trycker och håller kvar, eller klickar och håller kvar med musen.",
+              "double_tap_action": "När du trycker eller klickar två gånger snabbt. Enstaka tryck reagerar sedan lite senare, eftersom systemet väntar på ett andra tryck."
             }
           },
           "condition-editor": {
@@ -10335,7 +10844,7 @@
               "median": "median",
               "description": "Detta kort visar automatiskt entiteter i ett specifikt område.",
               "display_type": "Visningstyp",
-              "image_tap_action": "Bildtryckhandling",
+              "image_tap_action": "Vid bildtryck",
               "display_type_options": {
                 "compact": "Kompakt",
                 "icon": "Områdesikon",
@@ -10449,6 +10958,7 @@
               "max_devices": "Maximalt antal enheter per förälder",
               "max_devices_description": "Enheter som överskrider denna gräns grupperas i en nod \"Övrigt\", med de minsta först. Gränsen gäller per överordnad enhet, inte per våning eller område. Standard är 20.",
               "show_values": "Visa värden",
+              "show_untracked": "Visa okontrollerad förbrukning",
               "layout": "Grafriktning",
               "layout_directions": {
                 "auto": "Automatiskt",
@@ -10535,12 +11045,12 @@
               "collection_key": "Nyckel för energikortsamling",
               "collection_key_description": "Valfri nyckel för att koppla en samling energikort till valfri matchande datumväljare. Energikort på den här instrumentpanelen utan nyckel kommer automatiskt att länkas samman.",
               "combine_sources": "Kombinera källor",
-              "double_tap_action": "Dubbeltappbeteende",
+              "double_tap_action": "Vid dubbeltryck",
               "entities": "Entiteter",
               "entity": "Entitet",
               "expand_legend": "Utökad legend",
               "fit_mode": "Anpassningsläge",
-              "hold_action": "Tryckhållningsbeteende",
+              "hold_action": "Vid tryckhållning",
               "hours_to_show": "Timmar att visa",
               "days_to_show": "Dagar att visa",
               "icon": "Ikon",
@@ -10559,7 +11069,7 @@
               "show_name": "Visa namn",
               "show_state": "Visa status",
               "show_last_changed": "Visa senaste ändring",
-              "tap_action": "Tryckbeteende",
+              "tap_action": "Vid tryck",
               "time_format": "Tidsformat",
               "interactions": "Interaktioner",
               "title": "Titel",
@@ -10604,10 +11114,8 @@
               },
               "badges": "Badges",
               "entity_config": {
-                "name_helper": "Synligt om valt i statusinnehåll",
                 "visibility": "Synlighet",
-                "visibility_explanation": "Entiteten visas när ALLA nedanstående villkor är uppfyllda. Om inga villkor anges visas entiteten alltid.",
-                "state_content": "Statusinnehåll"
+                "visibility_explanation": "Entiteten visas när ALLA nedanstående villkor är uppfyllda. Om inga villkor anges visas entiteten alltid."
               },
               "button_config": {
                 "text": "Text",
@@ -10788,9 +11296,6 @@
                 "digital": "Digital",
                 "analog": "Analog"
               },
-              "time_formats": {
-                "auto": "Använd användarinställningar"
-              },
               "time_zones": {
                 "auto": "Använd användarinställningar"
               }
@@ -10818,7 +11323,7 @@
               "display_order": "Visningsordning",
               "due_date_period": "Förfallodatum",
               "due_date_period_helper": "Filtrerar objekt till de som har ett förfallodatum inom den valda perioden.",
-              "item_tap_action": "Åtgärd vid tryck på objekt",
+              "item_tap_action": "Vid objekttryck",
               "sort_modes": {
                 "none": "Förvald",
                 "manual": "Manuell",
@@ -10858,9 +11363,6 @@
             "entity-filter": {
               "name": "Entitetsfilter",
               "description": "Det här kortet låter dig definiera en lista över entiteter som du vill spåra endast när de är i ett visst tillstånd."
-            },
-            "entity-row": {
-              "secondary_info": "Sekundär information"
             },
             "gauge": {
               "name": "Mätare",
@@ -10947,6 +11449,7 @@
                 "solar": "Sol",
                 "battery": "Batteri",
                 "gas": "Gas",
+                "heat": "Värme",
                 "water": "Vatten",
                 "home": "Hem"
               }
@@ -11065,12 +11568,23 @@
               "description": "Det här kortet ger en snabb översikt över en entitet. Det gör det möjligt att växla entiteten, visa dialogrutan Mer information eller utlösa anpassade åtgärder.",
               "color": "Färg",
               "color_helper": "Inaktivt tillstånd (till exempel av eller stängt) får ingen färg.",
-              "icon_tap_action": "Åtgärd vid tryck på ikon",
-              "icon_hold_action": "Åtgärd vid hållning av ikon",
-              "icon_double_tap_action": "Åtgärd vid dubbeltryck på ikon",
+              "tap_action": "Vid korttryck",
+              "hold_action": "Vid korthållning",
+              "double_tap_action": "Vid kordubbeltryck",
+              "icon_tap_action": "Vid ikontryck",
+              "icon_hold_action": "Vid ikonhållning",
+              "icon_double_tap_action": "Vid ikondubbeltryck",
+              "tap_action_description": "När du trycker eller klickar på kortet var som helst utom på en funktion. Detta gäller även ikonen, såvida inte ikonen har ett eget tryckbeteende.",
+              "hold_action_description": "När du trycker och håller kortet var som helst utom på en funktion, eller klickar och håller med musen. Detta gäller även ikonen, så länge ikonen inte gör något vid tryck, hållning eller dubbeltryck.",
+              "double_tap_action_description": "När du trycker eller klickar två gånger snabbt på kortet var som helst utom på en funktion. Detta gäller även ikonen, så länge ikonen inte gör något vid tryck, hållning eller dubbeltryck. Enstaka tryck reagerar då lite senare, eftersom kortet väntar på ett andra tryck.",
+              "icon_tap_action_description": "När du trycker eller klickar på ikonen. Som standard växlar detta entiteter som kan slås på och av, till exempel lampor och strömbrytare, trycker på knappar och aktiverar scener. För andra entiteter gör ett tryck på ikonen samma sak som ett tryck på kortet.",
+              "icon_hold_action_description": "När du trycker och håller ikonen, eller klickar och håller med musen.",
+              "icon_double_tap_action_description": "När du trycker eller klickar två gånger snabbt på ikonen. Enstaka tryck på ikonen reagerar då lite senare, eftersom ikonen väntar på ett andra tryck.",
               "show_entity_picture": "Visa entitetsbild",
               "hide_state": "Dölj tillstånd",
               "state_content": "Tillståndsinnehåll",
+              "primary": "Primär information",
+              "secondary": "Sekundär information",
               "features_position": "Placering av funktioner",
               "features_position_helper_vertical": "Visas alltid längst ner om innehållslayouten är vertikal",
               "content_layout": "Innehållslayout",
@@ -11083,6 +11597,28 @@
               "content_layout_options": {
                 "horizontal": "Horisontellt",
                 "vertical": "Vertikalt"
+              },
+              "sections": {
+                "icon_color": {
+                  "name": "Ikon och färg"
+                },
+                "structure": {
+                  "name": "Struktur"
+                },
+                "more": {
+                  "name": "Mer"
+                }
+              },
+              "data_description": {
+                "show_entity_picture": "Ersätter ikonen när entiteten har en bild"
+              },
+              "selector": {
+                "content_layout": {
+                  "options_description": {
+                    "horizontal": "Visar ikonen bredvid namnet",
+                    "vertical": "Visar ikonen ovanför namnet"
+                  }
+                }
               }
             },
             "vertical-stack": {
@@ -11118,6 +11654,43 @@
                 "medium": "Mellan",
                 "large": "Stor"
               }
+            },
+            "water-devices-detail-graph": {
+              "name": "Detaljgraf över enhetens vattenanvändning",
+              "description": "Den här kortet visar vattenförbrukningen per enhet över tid."
+            },
+            "water-devices-graph": {
+              "name": "Enhetsvattengraf",
+              "description": "Det här kortet visar vattenförbrukningen per enhet; den är sorterad efter förbrukning."
+            },
+            "gas-devices-graph": {
+              "name": "Enhetsgasgraf",
+              "description": "Det här kortet visar gasförbrukningen per enhet; den är sorterad efter förbrukning."
+            },
+            "gas-devices-detail-graph": {
+              "name": "Enhetsgasdetaljgraf",
+              "description": "Det här kortet visar gasförbrukningen per enhet över tid."
+            },
+            "heat-devices-graph": {
+              "name": "Enhetsvärmgraf",
+              "description": "Det här kortet visar värmförbrukningen per enhet; den är sorterad efter förbrukning."
+            },
+            "heat-devices-detail-graph": {
+              "name": "Enhetsvärmdetaljgraf",
+              "description": "Det här kortet visar värmförbrukningen per enhet över tid."
+            },
+            "heat-sankey": {
+              "name": "Värm-Sankey-graf",
+              "description": "Det här kortet visar fördelningen av värmeförbrukningen i ditt hem med en Sankey-graf."
+            },
+            "timer-list": {
+              "name": "Timerrlista",
+              "description": "Det här kortet låter dig starta, pausa och avbryta timrarna i en timerrlista.",
+              "hide_create": "Dölj knappen Lägg till timer"
+            },
+            "energy-heat-graph": {
+              "name": "Värmförbrukningsgraf",
+              "description": "Det här kortet visar mängden värmeförbrukning per källa."
             }
           },
           "elements": {
@@ -11132,12 +11705,20 @@
               "name": "Enhet",
               "description": "Enhetstecknet ger dig en snabb översikt över en enhet.",
               "show_entity_picture": "Visa enhetsbild",
-              "state_content": "Tillståndsinnehåll",
+              "label": "Etikett",
+              "content": "Innehåll",
               "displayed_elements": "Visade element",
+              "tap_action_description": "När du trycker eller klickar på badgen.",
+              "hold_action_description": "När du trycker och håller badgen, eller klickar och håller med musen.",
+              "double_tap_action_description": "När du trycker eller klickar två gånger snabbt på badgen. Enstaka tryck reagerar då lite senare, eftersom badgen väntar på ett andra tryck.",
               "displayed_elements_options": {
                 "icon": "Ikon",
                 "name": "Namn",
                 "state": "Status"
+              },
+              "data_description": {
+                "label": "Liten text som visas ovanför innehållet. Den visas inte när innehållet är tomt.",
+                "show_icon": "När det är avaktiverat visar badgen bara sin text"
               }
             },
             "generic": {
@@ -11445,6 +12026,12 @@
               "trend-graph": {
                 "label": "Trendgraf",
                 "detail": "Visa mer detalj"
+              },
+              "time-set": {
+                "label": "Ställ in tid"
+              },
+              "timer-progress": {
+                "label": "Timmarbete"
               }
             }
           },
@@ -11590,6 +12177,7 @@
             "copied_to_clipboard": "Badget kopierat till urklipp",
             "cut_to_clipboard": "Badget klippt till urklipp",
             "paste_error": "Fel vid inklistering av badge",
+            "preview_error": "Kan inte uppdatera badgen",
             "replaced": "Badget ersatt"
           },
           "move_section": {
@@ -11864,7 +12452,17 @@
           "primary_color": "Primärfärg",
           "accent_color": "Accentfärg",
           "reset": "Återställ färger",
-          "use_default": "Använd standardtema"
+          "use_default": "Använd standardtema",
+          "mode_set_by_theme": {
+            "light": "\"{theme}\" har endast ljusläge.",
+            "dark": "\"{theme}\" har endast mörkläge.",
+            "none": "\"{theme}\" har fasta färger och växlar inte mellan ljus- och mörkläge."
+          },
+          "colors_set_by_theme": {
+            "both": "Båda färgerna anges av \"{theme}\".",
+            "primary": "Huvudfärgen anges av \"{theme}\".",
+            "accent": "Accentfärgen anges av \"{theme}\"."
+          }
         },
         "dashboard": {
           "header": "Översikt",
@@ -11982,8 +12580,12 @@
             "system": "Använd systemets lokala inställningar",
             "DMY": "Dag-månad-år",
             "MDY": "Månad-dag-år",
-            "YMD": "År-månad-dag"
-          }
+            "YMD": "År-månad-dag",
+            "custom": "Anpassad"
+          },
+          "custom_label": "Anpassat datumformat",
+          "custom_preview": "Förhandsvisning: {date}",
+          "custom_invalid": "Använd YYYY eller YY, MM eller M, och DD eller D en gång vardera. Separera dem med -, /, . eller ett mellanslag."
         },
         "first_weekday": {
           "header": "Veckans första dag",
@@ -12005,7 +12607,8 @@
         "information": "Mer info",
         "delete_confirm_title": "Ta bort {name}?",
         "delete_confirm_text": "Är du säker på att du vill ta bort den här listan och alla dess objekt?",
-        "restart_confirm": "Starta om Home Assistant för att slutföra borttagningen av den här att-göra-listan"
+        "restart_confirm": "Starta om Home Assistant för att slutföra borttagningen av den här att-göra-listan",
+        "no_list_can_add_items": "Inga av dina att-göra-listor kan lägga till objekt."
       },
       "page-authorize": {
         "initializing": "Initierar",
@@ -12195,6 +12798,8 @@
           "location_name_default": "Hem",
           "address_label": "Sök adress",
           "search_results": "Sökresultat",
+          "selected_location": "Vald {location}",
+          "location_detected": "Upptäckte din plats via IP-adress",
           "button_detect": "Upptäck",
           "finish": "Nästa"
         },
@@ -12241,7 +12846,7 @@
               "action": "Återställ säkerhetskopiering",
               "encryption": {
                 "label": "Kryptering",
-                "description_cloud": "Home Assistant Cloud är molnet med fokus på integritet. Vi lagrar inte din krypteringsnyckel. Ange krypteringsnyckeln du sparat eller använd nödkittet du har laddat ner."
+                "description_cloud": "Home Assistant Link fokuserar på integritet. Vi lagrar inte din krypteringsnyckel. Ange den krypteringsnyckel du sparade eller använd nödkittet du har laddat ner."
               }
             }
           },
@@ -12253,14 +12858,14 @@
             "text": "Är du säker på att du vill avbryta återställningsprocessen och återgå till onboardingen?"
           },
           "ha-cloud": {
-            "description": "Återställ från din Home Assistant Cloud-säkerhetskopiering.",
+            "description": "Återställ från din Home Assistant Link-säkerhetskopiering.",
             "no_cloud_backup": "Ingen säkerhetskopiering tillgänglig",
-            "no_cloud_backup_description": "Detta Home Assistant Cloud-konto har ingen lagrad säkerhetskopiering. Du kan läsa mer om hur Cloud-säkerhetskopieringar fungerar på Nabu Casa-webbplatsen.",
-            "sign_out_progress": "Home Assistant loggar ut från molnet...",
-            "sign_out_success": "Home Assistant har loggat ut från molnet",
-            "sign_out_error": "Misslyckades med att logga ut från Home Assistant molnet",
+            "no_cloud_backup_description": "Det här Home Assistant Link-kontot har ingen lagrad säkerhetskopiering. Du kan läsa mer om hur Home Assistant Link-säkerhetskopieringar fungerar på Nabu Casa-webbplatsen.",
+            "sign_out_progress": "Loggar ut från Home Assistant Link...",
+            "sign_out_success": "Loggad ut från Home Assistant Link",
+            "sign_out_error": "Misslyckades med att logga ut från Home Assistant Link",
             "learn_more": "Läs mer",
-            "sign_in_description": "Logga in på ditt Nabu Casa-konto och återställ din Home Assistant molnbackup."
+            "sign_in_description": "Logga in på ditt Nabu Casa-konto och återställ din Home Assistant Link-säkerhetskopiering."
           },
           "options": {
             "title": "Hur ska du återställa?",
@@ -12289,7 +12894,8 @@
           "electricity": "Elektricitet",
           "gas": "Gas",
           "water": "Vatten",
-          "now": "Nu"
+          "now": "Nu",
+          "heat": "Värme"
         },
         "setup": {
           "next": "Nästa",
@@ -12320,12 +12926,14 @@
           "power_sankey_title": "Aktuellt effektförlöde",
           "water_flow_sankey_title": "Aktuellt vattenflöde",
           "gas_flow_sankey_title": "Aktuellt gasflöde",
+          "heat_sankey_title": "Värmeflöde",
           "power_sources_graph_title": "Effektprofil",
           "energy_grid_balance_title": "Nätets energibalans",
           "energy_grid_neutrality_gauge_title": "Mätare för nätneutralitet",
           "energy_solar_consumed_gauge_title": "Mätare för solenergi som förbrukats",
           "energy_self_sufficiency_gauge_title": "Mätare för självförsörjning",
-          "energy_carbon_consumed_gauge_title": "Mätare för konsumerad koldioxid"
+          "energy_carbon_consumed_gauge_title": "Mätare för konsumerad koldioxid",
+          "energy_heat_graph_title": "Värmeförbrukning"
         }
       },
       "history": {
@@ -12345,12 +12953,11 @@
         "error_no_data": "Du måste först välja några datakällor."
       },
       "marketplace": {
-        "title": "Marknadsplats",
-        "not_loaded": "Marknadsplatsen är inte tillgänglig. Den laddas inte i återställningsläge eller om den misslyckades att starta; kontrollera Home Assistant-loggarna för mer information.",
-        "load_failed": "Marknadsplatsen kunde inte ladda sina data: {error}",
+        "not_loaded": "{marketplace} är inte tillgängligt. Det laddas inte i återställningsläge eller när det misslyckades att starta; kontrollera Home Assistant-loggarna för mer information.",
+        "load_failed": "{marketplace} kunde inte ladda sina data: {error}",
         "warning": {
-          "title": "Innan du installerar från marknadsplatsen",
-          "intro": "Marknadsplatsobjekt skapas av bidragsgivare i gemenskapen och granskas inte av Home Assistant-projektet. Behanda dem som tillägg för annan programvara.",
+          "title": "Innan du installerar från {marketplace}",
+          "intro": "{marketplace}-objekt skapas av bidragsgivare i gemenskapen och granskas inte av Home Assistant-projektet. Behandla dem som tillägg för annan programvara.",
           "risks_title": "Allt du installerar kan",
           "mindful_title": "Var därför uppmärksam",
           "understand": "Jag förstår riskerna och godkänner",
@@ -12386,8 +12993,8 @@
         },
         "dashboard": {
           "search": "Sök i {number} {number, plural,\n  one {repository}\n  other {repositories}\n}",
-          "empty_header": "Inget i Marknadsplatsen ännu",
-          "empty_text": "Marknadsplatsen hämtar sin lista från gemenskapskatalogen, som ännu inte kunnat nås. Listan visas här när den har laddats.",
+          "empty_header": "Inget i {marketplace} ännu",
+          "empty_text": "{marketplace} hämtar sin lista från gemenskapskatalogen, som ännu inte kunnat nås. Listan visas här när den har laddats.",
           "no_data": "Inga repository som matchar sökningen och filtren",
           "repository_not_found": "Repository hittades inte"
         },
@@ -12396,10 +13003,10 @@
           "github": "GitHub-repository",
           "no_repositories": "Du har ännu inte lagt till några repository från en länk.",
           "remove_title": "Vill du ta bort {name} från listan?",
-          "remove_text": "Det visas inte längre i Marknadsplatsen. Du kan lägga till det igen senare.",
+          "remove_text": "Det visas inte längre i {marketplace}. Du kan lägga till det igen senare.",
           "remove_installed": "Avinstallera det först",
           "remove_selected_title": "Ta bort valda arkiv?",
-          "remove_selected_text": "{count, plural,\n  one {Det valda arkivet visas inte längre i marknadsplatsen. Du kan lägga till det igen senare.}\n  other {De {count} valda arkiven visas inte längre i marknadsplatsen. Du kan lägga till dem igen senare.}\n}",
+          "remove_selected_text": "{count, plural,\n  one {Det valda repositoryt visas inte längre i {marketplace}. Du kan lägga till det igen senare.}\n  other {De {count} valda repositoryn visas inte längre i {marketplace}. Du kan lägga till dem igen senare.}\n}",
           "remove_failed_title": "Borttagning misslyckades",
           "remove_failed": "Vissa arkiv kunde inte tas bort."
         },
@@ -12407,7 +13014,7 @@
           "connect": "Anslut GitHub",
           "add_repository_needs_github": "Anslut till GitHub för att lägga till det anpassade repositoryt {repository}; öppna sedan länken igen.",
           "rate_limited_title": "GitHub-gränsen nådd",
-          "rate_limited": "GitHub begränsar hur ofta Marknadsplatsen kan nå det utan en GitHub-anslutning. Försök igen senare eller anslut till GitHub för en högre gräns."
+          "rate_limited": "GitHub begränsar hur ofta {marketplace} kan nå det utan en GitHub-anslutning. Försök igen senare eller anslut till GitHub för en högre gräns."
         },
         "column": {
           "name": "Repositorynamn",
@@ -12419,17 +13026,21 @@
           "status": "Status för underlaget",
           "type": "Typ",
           "source": "Källa",
+          "integration_categories": "Kategorier",
+          "connectivity": "Anslutning",
           "last_updated": "Aktivitet",
           "actions": "Åtgärder"
         },
         "filters": {
           "status": "Status för underlaget",
           "type": "Typ",
-          "source": "Källa"
+          "source": "Källa",
+          "integration_category": "Kategori",
+          "connectivity": "Anslutning"
         },
         "dialog_custom_repositories": {
           "title": "Lägg till från en GitHub-länk",
-          "intro": "Lägg till något som ännu inte finns i Marknadsplatsen, direkt från dess sida på GitHub. Liksom allt i Marknadsplatsen är det skapat av gemenskapen och inte testat eller granskat av Home Assistant-projektet.",
+          "intro": "Lägg till något som ännu inte finns i {marketplace}, direkt från dess sida på GitHub. Liksom allt i {marketplace} skapas det av gemenskapen och testas eller granskas inte av Home Assistant-projektet.",
           "link": "GitHub-länk",
           "link_helper": "Adressen till dess sida på GitHub, till exempel https://github.com/owner/name",
           "type": "Typ",
@@ -12520,9 +13131,9 @@
           },
           "uninstall": {
             "title": "Avinstallera {name}?",
-            "message": "Detta tar bort filerna som Marketplace installerade för det.",
+            "message": "Detta tar bort filerna som {marketplace} installerade för det.",
             "selected_title": "Avinstallera valda arkiv?",
-            "selected": "{count, plural,\n  one {Det valda repositoryt kommer att avinstalleras. Detta tar bort filerna som Marketplace installerade för det.}\n  other {De {count} valda repositoryn kommer att avinstalleras. Detta tar bort filerna som Marketplace installerade för dem.}\n}",
+            "selected": "{count, plural,\n  one {Det valda repositoryt kommer att avinstalleras. Detta tar bort filerna som {marketplace} installerade för det.}\n  other {De {count} valda repositoryn kommer att avinstalleras. Detta tar bort filerna som {marketplace} installerade för dem.}\n}",
             "selected_in_use": "{count, plural, one {Det valda repositoryt} other {De {count} valda repositoryn}} kommer att avinstalleras. {in_use, plural, one {Konfigurationen för ett av dem} other {Konfigurationerna för # av dem}} kommer att raderas tillsammans med deras enheter och entiteter. Detta går inte att ångra.",
             "check_failed_title": "Kunde inte kontrollera repositoryn",
             "check_failed": "Konfigurationerna för vissa av de valda repositoryn kunde inte verifieras.",
@@ -12530,17 +13141,17 @@
             "failed": "Vissa repositoryn kunde inte avinstalleras."
           },
           "disabled": {
-            "title": "Marketplace är inaktiverad",
+            "title": "{marketplace} är inaktiverat",
             "reason": {
-              "invalid_token": "GitHub-anslutningen fungerar inte längre. Konfigurera om Marketplace-integrationen för att ansluta till GitHub igen.",
-              "rate_limit": "Gränsen för antalet anrop till GitHub API har nåtts. Marketplace fungerar igen när gränsen återställs.",
-              "removed": "Marketplace-integrationen har tagits bort.",
-              "unknown": "Marketplace är inte tillgänglig. Kontrollera Home Assistant-loggarna för mer information."
+              "invalid_token": "GitHub-anslutningen fungerar inte längre. Konfigurera om {marketplace}-integrationen för att ansluta till GitHub igen.",
+              "rate_limit": "GitHub API:s hastighetsbegränsning har nåtts. {marketplace} fungerar igen när begränsningen återställs.",
+              "removed": "Integrationen {marketplace} har tagits bort.",
+              "unknown": "{marketplace} är inte tillgängligt. Kontrollera Home Assistant-loggarna för mer information."
             }
           },
           "in_use": {
             "title": "{name} används",
-            "message": "{name} är fortfarande konfigurerat, och den konfigurationen körs på filerna som Marketplace installerade. Utan dem skulle det misslyckas med att laddas och lämna kvar sina enheter och entiteter. Ta bort det först, eller låt Marketplace ta bort det och avinstallera {name} åt dig.",
+            "message": "{name} är fortfarande konfigurerat, och den konfigurationen körs på filerna som {marketplace} installerade. Utan dem skulle det misslyckas med att laddas och lämna kvar sina enheter och entiteter. Ta bort det först, eller låt {marketplace} ta bort det och avinstallera {name} åt dig.",
             "ignored": "Ignorerad",
             "view_integration": "Visa integration",
             "delete_and_uninstall": "Ta bort och avinstallera",
@@ -12559,11 +13170,11 @@
           }
         },
         "entry": {
-          "disabled": "Marknadsplatsen är inaktiverad. Aktivera den på integrationssidan för att använda den.",
+          "disabled": "{marketplace} är inaktiverat. Aktivera det på integrationssidan för att använda det.",
           "open_integration": "Öppna integrationssida",
-          "failed": "Marknadsplatsen kunde inte laddas. Kontrollera Home Assistant-loggarna för mer information.",
-          "failed_reason": "Marknadsplatsen kunde inte laddas: {reason}",
-          "retrying": "Marknadsplatsen kan ännu inte starta; försöker igen om ett ögonblick"
+          "failed": "{marketplace} kunde inte laddas; kontrollera Home Assistant-loggarna för mer information.",
+          "failed_reason": "{marketplace} kunde inte laddas: {reason}",
+          "retrying": "{marketplace} kunde ännu inte starta; försöker igen om ett ögonblick"
         },
         "my": {
           "not_supported": "Denna omdirigering stöds inte. Kontrollera {link} för de stödda omdirigeringarna och den version där de introducerades.",
@@ -12571,7 +13182,7 @@
           "error": "Ett okänt fel uppstod",
           "repository_not_found": "Repositoryt {repository} hittades inte",
           "add_repository_title": "Lägg till anpassat repository",
-          "add_repository_description": "Vill du lägga till det anpassade repositoryt {repository} i Marknadsplatsen?"
+          "add_repository_description": "Lägga till det anpassade repositoryt {repository} i {marketplace}?"
         },
         "dialog_install": {
           "loading": "Läser in repository",
@@ -12627,6 +13238,15 @@
       "media-browser": {
         "error": {
           "player_not_exist": "Mediespelaren {name} existerar inte"
+        },
+        "collection": {
+          "create": "Skapa samling",
+          "delete": "Ta bort samling",
+          "delete_confirm_title": "Ta bort samling?",
+          "delete_confirm_text": "{name} kommer att raderas permanent. Dess mediefiler kommer att finnas kvar på sina ursprungliga platser.",
+          "delete_failed": "Misslyckades med att ta bort samlingen",
+          "edit": "Redigera samling",
+          "open_failed": "Misslyckades med att öppna samlingsinställningarna"
         }
       },
       "map": {
@@ -12648,6 +13268,27 @@
         "no_targets": "Visar all aktivitet. Lägg till mål för att avgränsa.",
         "no_results": "Ingen aktivitet för det aktuella urvalet. Prova att ändra målen, filtren eller tidsintervallet.",
         "error_no_data": "Ingen aktivitet för det valda målet inom det valda tidsintervallet."
+      },
+      "climate": {
+        "editor": {
+          "title": "Redigera synliga enheter",
+          "load_failed": "Misslyckades med att ladda konfigurationen för klimatsidan",
+          "save_failed": "Misslyckades med att spara konfigurationen för klimatsidan"
+        }
+      },
+      "light": {
+        "editor": {
+          "title": "Redigera synliga enheter",
+          "load_failed": "Misslyckades med att läsa in konfigurationen för ljussidan",
+          "save_failed": "Misslyckades med att spara konfigurationen för ljussidan"
+        }
+      },
+      "maintenance": {
+        "editor": {
+          "title": "Redigera synliga enheter",
+          "load_failed": "Misslyckades med att läsa in konfigurationen för underhållssidan",
+          "save_failed": "Misslyckades med att spara konfigurationen för underhållssidan"
+        }
       }
     },
     "errors": {
@@ -12658,6 +13299,7 @@
         "configuration_error": "Konfigurationsfel",
         "configuration_warning": "Konfigurationsvarning",
         "configuration_error_reason": "Konfigurationen är ogiltig. Kontrollera loggarna för mer information.",
+        "entity_required": "Ange en enhet",
         "no_type_provided": "Ingen typ angiven.",
         "editor_not_supported": "Visuell redigerare stöds inte för den här konfigurationen",
         "key_missing": "Obligatorisk nyckel '‘{key}’' saknas.",
@@ -12669,7 +13311,7 @@
       },
       "supervisor": {
         "title": "Kunde inte läsa in Supervisor-panelen!",
-        "wait": "Om du precis har startat måste du se till att Supervisor har fått tillräckligt med tid att starta.",
+        "wait": "Om du precis startade om värden måste du se till att du har gett Supervisor tillräckligt med tid att starta.",
         "ask": "Be om hjälp.",
         "reboot": "Prova att starta om värden.",
         "observer": "Kontrollera observatorn.",
@@ -12677,6 +13319,7 @@
       }
     },
     "sidebar": {
+      "title": "Sidofält",
       "external_app_configuration": "Appinställningar",
       "sidebar_toggle": "Växla sidofält",
       "edit_sidebar": "Redigera sidofält",
