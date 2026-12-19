@@ -7,7 +7,11 @@
       "loading": "Загрузка",
       "refresh": "Обновить",
       "cancel": "Отменить",
+      "upload_file_too_large": "Загруженный файл {name} слишком большой",
+      "upload_image_too_large": "Загруженное изображение {name} слишком большое",
+      "unknown_error": "Неизвестная ошибка",
       "delete": "Удалить",
+      "delete_all": "Удалить всё",
       "download": "Скачать",
       "duplicate": "Дубликат",
       "remove": "Удалить",
@@ -16,17 +20,23 @@
       "update": "Обновить",
       "hide": "Скрыть",
       "close": "Закрыть",
+      "dismiss_alert": "Закрыть уведомление",
       "clear": "Очистить",
+      "leave": "Уйти",
+      "stay": "Остаться",
       "next": "Далее",
       "back": "Назад",
       "undo": "Отменить",
       "redo": "Повторить",
+      "move": "Переместить",
       "save": "Сохранить",
       "apply": "Применить",
       "add": "Добавить",
       "auto": "Автоматически",
       "create": "Создать",
       "edit": "Изменить",
+      "edit_item": "Изменить {name}",
+      "submit": "Отправить",
       "rename": "Переименовать",
       "reset": "Сбросить",
       "ok": "ОК",
@@ -35,28 +45,41 @@
       "not_now": "Не сейчас",
       "skip": "Пропустить",
       "menu": "Меню",
+      "overflow_menu": "Меню дополнительных действий",
       "help": "Справка",
+      "successfully_saved": "Успешно сохранено",
+      "successfully_deleted": "Успешно удалено",
+      "deleting_failed": "Не удалось удалить",
       "error_required": "Обязательно",
       "copied": "Скопировано",
       "copied_clipboard": "Скопировано в буфер обмена",
       "name": "Имя",
       "optional": "необязательно",
       "default": "По умолчанию",
+      "dont_save": "Не сохранять",
       "copy": "Скопировать",
       "show": "Показать",
       "replace": "Заменить",
+      "append": "Добавить",
+      "supports_markdown": "Поддерживает {markdown_help_link}",
+      "markdown": "Markdown",
       "none": "Нет",
       "first": "Первая",
       "last": "Последняя"
     },
     "components": {
       "safe_area_tool": {
+        "title": "Безопасная область",
         "top": "Вид сверху",
         "presets": {
           "none": "Нет",
           "portrait": "Вертикальная",
           "landscape": "Горизонтальная"
-        }
+        },
+        "bottom": "Низ",
+        "left": "Лево",
+        "right": "Право",
+        "highlight": "Выделить"
       },
       "input": {
         "clear": "Очистить",
@@ -65,35 +88,81 @@
       },
       "selectors": {
         "serial_port": {
+          "enter_manually": "Ввести вручную",
+          "device_in_area": "{device}, {area}",
+          "used_by": "Используется: {integrations}",
           "type": {
-            "unnamed": "Прочее"
+            "recommended": "Рекомендуется для {integration}",
+            "serial_proxy": "Серийные прокси",
+            "integration": "Предоставляется интеграцией",
+            "usb": "USB",
+            "embedded": "Встроенный",
+            "unnamed": "Прочее",
+            "not_recommended": "Не рекомендуется"
           }
         },
         "duration": {
-          "duration": "Продолжительность"
+          "duration": "Продолжительность",
+          "offset": {
+            "none": "Без смещения",
+            "before": "До",
+            "after": "После"
+          },
+          "summary": {
+            "offset_negative": "{duration} до",
+            "offset_positive": "{duration} после",
+            "signed_negative": "-{duration}",
+            "signed_positive": "+{duration}"
+          }
         },
         "period": {
           "periods": {
-            "none": "Нет"
+            "none": "Нет",
+            "tomorrow": "Завтра",
+            "next_week": "На следующей неделе",
+            "next_month": "В следующем месяце",
+            "next_7d": "Следующие 7 дней",
+            "next_30d": "Следующие 30 дней"
           }
         },
         "selector": {
+          "options": "Параметры селектора",
           "type": "Тип",
+          "multiple": "Несколько",
           "mode": "Режим",
           "types": {
             "action": "Действие",
             "area": "Регион",
+            "attribute": "Атрибут",
+            "boolean": "Логическое значение",
+            "color_temp": "Цветовая температура",
+            "condition": "Условие",
             "date": "Дата",
+            "datetime": "Дата и время",
+            "device": "Устройство",
             "duration": "Продолжительность",
+            "entity": "Сущность",
+            "icon": "Значок",
             "location": "Местоположение",
+            "media": "Медиа",
             "number": "Число",
+            "object": "Объект",
+            "color_rgb": "Цвет RGB",
             "select": "Выбрать",
             "state": "Состояние",
             "target": "Целевой показатель",
             "template": "Шаблон",
             "text": "Текст",
             "theme": "Тема",
-            "time": "Время"
+            "time": "Время",
+            "manual": "Ручной ввод"
+          },
+          "duration_mode": {
+            "options": {
+              "positive": "Только положительные",
+              "signed": "Положительные или отрицательные",
+              "offset": "До или после"
+            }
           }
         },
         "text": {
@@ -103,259 +172,695 @@
         "numeric_threshold": {
           "unit": "Модульный",
           "number": "Число",
+          "entity": "Сущность",
           "from": "От",
-          "to": "До"
+          "to": "До",
+          "row_label": {
+            "above": "выше {value}",
+            "below": "ниже {value}",
+            "between": "между {from} и {to}",
+            "outside": "вне {from} и {to}"
+          },
+          "crossed": {
+            "type": "Срабатывает, когда значение",
+            "above": "Выше",
+            "below": "Ниже",
+            "between": "В диапазоне",
+            "outside": "Вне диапазона"
+          },
+          "changed": {
+            "type": "Срабатывает при изменении значения",
+            "any": "Любое изменение",
+            "above": "Выше",
+            "below": "Ниже",
+            "between": "В диапазоне",
+            "outside": "Вне диапазона"
+          },
+          "is": {
+            "type": "Проверять, является ли значение",
+            "above": "Выше",
+            "below": "Ниже",
+            "between": "В диапазоне",
+            "outside": "Вне диапазона"
+          }
         },
         "automation_behavior": {
           "trigger": {
             "options": {
               "first": {
-                "label": "Первая"
+                "label": "Первая",
+                "row_label": "первый из",
+                "description": "Срабатывает при первом изменении любой цели"
               },
               "all": {
-                "label": "Все"
+                "label": "Все",
+                "row_label": "все из",
+                "description": "Срабатывает один раз, когда все цели изменятся"
+              },
+              "each": {
+                "label": "Каждый",
+                "row_label": "каждый из",
+                "description": "Срабатывает один раз для каждой изменяющейся цели"
               }
             }
           },
           "condition": {
             "options": {
               "any": {
-                "label": "Любая"
+                "label": "Любая",
+                "row_label": "любой из",
+                "description": "Истинно, если любая цель соответствует желаемому состоянию"
               },
               "all": {
-                "label": "Все"
+                "label": "Все",
+                "row_label": "все из",
+                "description": "Истинно, если все цели соответствуют желаемому состоянию"
               }
             }
           }
+        },
+        "media": {
+          "pick_media_player": "Выбрать медиаплеер",
+          "browse_not_supported": "Медиаплеер не поддерживает просмотр медиа.",
+          "pick_media": "Выбрать медиа",
+          "browse_media": "Просмотреть медиа",
+          "manual": "Ввести ID медиа вручную",
+          "media_content_id": "ID содержимого медиа",
+          "media_content_type": "Тип содержимого медиа",
+          "media_content_id_detail": "ID воспроизводимого контента. Зависит от платформы.",
+          "media_content_type_detail": "Тип воспроизводимого контента, например изображение, музыка, телешоу, видео, эпизод, канал или плейлист."
+        },
+        "file": {
+          "upload_failed": "Не удалось загрузить",
+          "unknown_file": "Неизвестный файл"
+        },
+        "image": {
+          "image": "изображение",
+          "select_image_with_label": "Выбрать {label}",
+          "upload": "Загрузить изображение",
+          "url": "Локальный путь или веб-URL"
+        },
+        "background": {
+          "yaml_info": "Изображение фона задаётся через редактор YAML."
+        },
+        "template": {
+          "yaml_warning": "Похоже, вы вводите YAML в это поле шаблона (обнаружено '‘{string}’'); вероятно, это неверно. Это поле предназначено только для шаблонов (например, '{{ states(sensor.test) > 0 }}’).",
+          "learn_more": "Узнать больше о шаблонировании"
         }
       },
       "logbook": {
+        "entries_not_found": "Активность не найдена.",
+        "automation_triggered": "Срабатывание",
         "script_ran": "Выполнено",
+        "view_trace": "Просмотреть трассировку",
+        "numeric_state_of": "числовое состояние",
+        "state_of": "состояние",
+        "event": "событие",
+        "time": "время",
+        "time_pattern": "шаблон времени",
+        "homeassistant_stopping": "Home Assistant останавливается",
+        "homeassistant_starting": "Home Assistant запускается",
         "cause": {
-          "scheduled": "Запланировано"
+          "by": "От {name}",
+          "by_automation": "Через автоматизацию: {name}",
+          "by_script": "По скрипту: {name}",
+          "by_state_change": "По изменению состояния: {name}",
+          "scheduled": "Запланировано",
+          "via": "Через {name}"
         },
+        "retrieval_error": "Не удалось загрузить активность",
         "messages": {
+          "detected_event_no_type": "Событие обнаружено",
+          "pressed": "Нажато",
+          "activated": "Активировано",
           "scanned": "Просканировано",
           "updated": "Обновлено",
-          "ran": "Выполнено"
+          "sent": "Отправлено",
+          "detected": "Обнаружено",
+          "transcribed": "Расшифровано",
+          "spoke": "Сказано",
+          "responded": "Отвечено",
+          "ran": "Выполнено",
+          "command_sent": "Команда отправлена"
         }
       },
       "related-items": {
+        "no_related_found": "Связанные элементы не найдены.",
         "integration": "Интеграция",
+        "device": "Устройство",
         "area": "Регион",
-        "automation": "Автоматизации"
+        "entity": "Сущности",
+        "group": "Группы",
+        "scene": "Сцены",
+        "script": "Скрипты",
+        "automation": "Автоматизации",
+        "blueprint": "Блюпринт"
       },
       "entity": {
         "entity-picker": {
+          "choose_entity": "Выберите сущность",
+          "entity": "Сущность",
+          "add": "Добавить сущность",
           "edit": "Изменить",
-          "clear": "Очистить"
+          "clear": "Очистить",
+          "no_entities": "У вас нет сущностей",
+          "no_match": "Нет сущностей по запросу {term}",
+          "show_entities": "Показать сущности",
+          "new_entity": "Создаёт новую сущность",
+          "placeholder": "Выберите сущность",
+          "create_helper": "Создать новый {domain, select, \n undefined {} \n other {{domain} }\n }помощник",
+          "unknown": "Выбрана неизвестная сущность"
         },
         "entity-name-picker": {
           "types": {
-            "area": "Регион"
+            "floor": "Этаж",
+            "area": "Регион",
+            "device": "Устройство",
+            "entity": "Сущность",
+            "area_missing": "Область не назначена",
+            "floor_missing": "Этаж не назначен",
+            "device_missing": "Связанное устройство отсутствует"
           },
+          "mode_composed": "Составное",
           "mode_custom": "Пользовательский",
-          "add": "Добавить"
+          "add": "Добавить",
+          "search": "Поиск по имени",
+          "custom_name": "Пользовательское имя",
+          "no_more_parts": "Больше добавлять нечего"
         },
         "entity-state-picker": {
-          "state": "Состояние"
+          "state": "Состояние",
+          "add_custom_state": "Добавить пользовательское состояние"
         },
         "entity-state-content-picker": {
-          "add": "Добавить"
+          "add": "Добавить",
+          "custom_attribute": "Пользовательский атрибут"
+        },
+        "entity-attribute-picker": {
+          "attribute": "Атрибут",
+          "show_attributes": "Показать атрибуты"
         }
       },
       "target-picker": {
+        "add_target": "Добавить цель",
         "remove": "Удалить",
+        "remove_floor_id": "Удалить этаж",
+        "remove_area_id": "Удалить область",
+        "remove_device_id": "Удалить устройство",
+        "remove_entity_id": "Удалить сущность",
+        "remove_label_id": "Удалить метку",
+        "floor_not_found": "Этаж не найден",
+        "area_not_found": "Область не найдена",
+        "device_not_found": "Устройство не найдено",
+        "entity_not_found": "Сущность не найдена",
+        "label_not_found": "Метка не найдена",
+        "device_replaced_headline": "Устройство заменено",
+        "device_replaced": "Заменено на {count} {count,plural,one{устройство} few{устройства} many{устройств} other{устройств}}",
+        "device_replaced_by_one": "Заменено на {device}",
         "replace_update": "Обновить",
+        "devices_count": "{count} {count,plural,one{устройство} few{устройства} many{устройств} other{устройств}}",
+        "entities_count": "{count} {count,plural,one{сущность} few{сущности} many{сущностей} other{сущностей}}",
+        "entities_count_filtered": "{count}/{total} {total,plural,one{сущность} few{сущности} many{сущностей} other{сущностей}}",
+        "target_details": "Сведения о цели",
+        "no_targets": "Цели отсутствуют",
+        "no_target_found": "Цель не найдена для {term}",
         "type": {
           "area": "Регион",
-          "label": "Метка"
+          "areas": "Области",
+          "device": "Устройство",
+          "devices": "Устройства",
+          "entity": "Сущность",
+          "entities": "Сущности",
+          "label": "Метка",
+          "labels": "Метки",
+          "floor": "Этаж"
         }
       },
       "time-format-picker": {
         "formats": {
+          "relative": "Относительное",
           "total": "Итого",
+          "datetime": "Дата и время",
           "time": "Время",
           "date": "Дата"
+        },
+        "style": "Стиль формата времени",
+        "styles": {
+          "short": "Краткое",
+          "long": "Полное"
         }
       },
       "filter-entity-types": {
         "caption": "Тип",
-        "expand": "Развернуть"
+        "no_device_class": "Тип не указан",
+        "expand": "Развернуть",
+        "collapse": "Свернуть"
       },
       "subpage-data-table": {
+        "filters": "Фильтры",
+        "show_results": "Показать {number} результатов",
         "clear_filter": "Очистить фильтр",
+        "close_filter": "Закрыть фильтры",
+        "exit_selection_mode": "Выйти из режима выбора",
+        "enter_selection_mode": "Войти в режим выбора",
+        "sort_by": "Сортировать по {sortColumn}",
+        "group_by": "Группировать по {groupColumn}",
+        "dont_group_by": "Не группировать",
+        "collapse_all_groups": "Свернуть все группы",
+        "expand_all_groups": "Развернуть все группы",
         "select": "Выбрать",
-        "select_all": "Выделить все"
+        "selected": "Выбрано {selected}",
+        "select_all": "Выделить все",
+        "select_none": "Ничего не выбирать",
+        "settings": "Настроить таблицу"
       },
       "timezone-picker": {
-        "time_zone": "Часовой пояс"
+        "time_zone": "Часовой пояс",
+        "no_match": "Часовые пояса для {term} не найдены",
+        "no_timezones": "Часовые пояса недоступны"
       },
       "pipeline-picker": {
-        "pipeline": "Помощник"
+        "pipeline": "Помощник",
+        "preferred": "Предпочтительный ассистент ({preferred})",
+        "last_used": "Последний использованный ассистент"
       },
       "theme-picker": {
-        "theme": "Тема"
+        "theme": "Тема",
+        "no_theme": "Тема отсутствует"
       },
       "language-picker": {
-        "language": "Язык"
+        "language": "Язык",
+        "no_match": "Языки для {term} не найдены",
+        "no_languages": "Языки недоступны"
       },
       "tts-picker": {
+        "tts": "Синтез речи",
         "none": "Нет"
       },
       "tts-voice-picker": {
+        "voice": "Голос",
         "none": "Нет"
       },
       "user-picker": {
-        "user": "Пользователь"
+        "no_match": "Пользователи для {term} не найдены",
+        "user": "Пользователь",
+        "add_user": "Добавить пользователя",
+        "unknown": "Выбран неизвестный пользователь"
       },
       "label-picker": {
-        "label": "Метка"
+        "label": "Метка",
+        "labels": "Метки",
+        "add_new_suggestion": "Добавить новую метку '‘{name}’'",
+        "add_new": "Добавить новую метку…",
+        "add": "Добавить метку",
+        "no_labels": "Метки недоступны",
+        "no_match": "Метки для {term} не найдены",
+        "failed_create_label": "Не удалось создать метку."
       },
       "floor-picker": {
-        "clear": "Очистить"
+        "clear": "Очистить",
+        "show_floors": "Показать этажи",
+        "floor": "Этаж",
+        "add_new_suggestion": "Добавить новый этаж '‘{name}’'",
+        "add_new": "Добавить новый этаж…",
+        "no_floors": "Этажи недоступны",
+        "no_match": "Этажи для {term} не найдены",
+        "failed_create_floor": "Не удалось создать этаж.",
+        "unknown": "Выбран неизвестный этаж"
       },
       "mount-picker": {
-        "mount": "Местоположение"
+        "mount": "Местоположение",
+        "use_datadisk": "Использовать диск данных для резервного копирования",
+        "error": {
+          "no_supervisor": "Хранение не поддерживается в вашей установке.",
+          "fetch_mounts": "Ошибка загрузки расположений."
+        }
       },
       "stt-picker": {
+        "stt": "Распознавание речи",
         "none": "Нет"
       },
       "related-filter-menu": {
-        "filter": "Фильтр"
+        "filter": "Фильтр",
+        "filter_by_entity": "Фильтр по сущности",
+        "filter_by_device": "Фильтр по устройству",
+        "filter_by_area": "Фильтр по зоне",
+        "filtered_by_entity": "сущность: {entity_name}",
+        "filtered_by_device": "устройство: {device_name}",
+        "filtered_by_area": "зона: {area_name}"
       },
       "file-upload": {
-        "uploading": "Загрузка..."
+        "uploading": "Загрузка...",
+        "uploading_name": "Загрузка {name}",
+        "label": "Добавить файл",
+        "secondary": "Или перетащите файл сюда",
+        "unsupported_format": "Неподдерживаемый формат; выберите изображение JPEG, PNG или GIF."
       },
       "relative_time": {
         "never": "Никогда"
       },
       "history_charts": {
+        "history_disabled": "Интеграция истории отключена",
+        "loading_history": "Загрузка истории состояний…",
+        "no_history_found": "История состояний не найдена.",
+        "error": "Не удалось загрузить историю",
         "duration": "Продолжительность",
+        "source_history": "Источник: история",
+        "source_stats": "Источник: долгосрочная статистика",
         "zoom_reset": "Сбросить масштаб",
         "expand_legend": "Ещё",
+        "collapse_legend": "Меньше",
+        "toggle_visibility": "Переключить видимость",
+        "chart": "График",
         "time": "Время",
         "value": "Значение",
         "category": "Категория"
       },
       "map": {
-        "location": "Местоположение"
+        "error": "Не удалось загрузить карту",
+        "editing_unavailable": "Перетаскивание меток и изменение размера зон недоступны на этой карте.",
+        "location": "Местоположение",
+        "radius": "Радиус в метрах",
+        "radius_of": "Радиус {name} в метрах"
       },
       "service-picker": {
-        "action": "Действие"
+        "action": "Действие",
+        "no_match": "Совпадающие действия не найдены",
+        "unknown": "Выбрано неизвестное действие"
       },
       "siren": {
+        "more_controls": "Дополнительные настройки",
+        "tone": "Тон",
         "duration": "Продолжительность",
         "volume": "Громкость"
       },
       "media-browser": {
         "tts": {
           "message": "Сообщение",
+          "example_message": "Здравствуйте, {name}, вы можете воспроизвести любой текст на любом поддерживаемом медиаплеере!",
           "language": "Язык",
-          "action_pick": "Выбрать"
+          "gender": "Пол",
+          "gender_male": "Мужской",
+          "gender_female": "Женский",
+          "action_play": "Произнести",
+          "action_pick": "Выбрать",
+          "set_as_default": "Установить как параметры по умолчанию",
+          "faild_to_store_defaults": "Не удалось сохранить значения по умолчанию: {error}",
+          "selected_voice_id": "Выбранный идентификатор голоса",
+          "copy_voice_id": "Скопировать идентификатор голоса"
         },
+        "pick": "Выбрать",
         "play": "Воспроизвести",
+        "play-media": "Воспроизвести медиа",
+        "pick-media": "Выбрать медиа",
+        "filter_media_type": "Фильтр по типу медиа",
+        "no_items": "Нет элементов",
+        "not_shown": "{count} {count,plural,one{элемент} few{элемента} many{элементов} other{элементов}} несовместим с текущим выбранным плеером {count,plural,one{является} few{являются} many{являются} other{являются}} скрыт",
+        "choose_player": "Выбрать плеер",
+        "media-player-browser": "Медиа",
+        "web-browser": "Веб-браузер",
+        "media_player": "Медиаплеер",
+        "audio_not_supported": "Ваш браузер не поддерживает аудиоэлемент.",
+        "video_not_supported": "Ваш браузер не поддерживает видеоэлемент.",
+        "media_not_supported": "Медиаплеер вашего браузера не поддерживает этот тип медиа",
+        "media_browsing_error": "Ошибка просмотра медиа",
+        "learn_adding_local_media": "Узнайте больше о добавлении медиа в {documentation}.",
+        "local_media_files": "Поместите свои видео-, аудио- и изображения в каталог медиа, чтобы можно было просматривать и воспроизводить их в браузере или на поддерживаемых медиаплеерах.",
+        "documentation": "документация",
+        "no_local_media_found": "Локальное медиа не найдено",
+        "no_media_folder": "Похоже, вы еще не создали каталог медиа.",
+        "setup_local_help": "Ознакомьтесь с {documentation}, чтобы узнать, как настроить локальное медиа.",
+        "media_player_unavailable": "Выбранный медиаплеер недоступен.",
         "auto": "Автоматически",
+        "grid": "Сетка",
         "list": "Список",
         "file_management": {
+          "title": "Управление медиа",
           "manage": "Управлять",
-          "deselect_all": "Снять выделение со всех"
+          "no_items": "Медиаэлементы не найдены",
+          "folders_not_supported": "Папками нельзя управлять через интерфейс.",
+          "highlight_button": "Нажмите здесь, чтобы загрузить первое медиа",
+          "upload_failed": "Загрузка не удалась: {reason}",
+          "add_media": "Добавить медиа",
+          "uploading": "Загрузка {count} {count,plural,one{файл} few{файла} many{файлов} other{файлов}}",
+          "confirm_delete": "Вы хотите удалить {count} {count,plural,one{файл} few{файла} many{файлов} other{файлов}}?",
+          "delete": "Удалить {count}",
+          "deleting": "Удаление {count}",
+          "deselect_all": "Снять выделение со всех",
+          "tip_storage_panel": "хранилище"
         },
         "class": {
+          "album": "Альбом",
           "app": "Приложение",
+          "artist": "Исполнитель",
+          "channel": "Канал",
+          "composer": "Композитор",
+          "contributing_artist": "Приглашённый исполнитель",
           "directory": "Библиотека",
+          "episode": "Эпизод",
+          "game": "Игра",
+          "genre": "Жанр",
+          "image": "Изображение",
+          "movie": "Фильм",
+          "music": "Музыка",
+          "playlist": "Плейлист",
+          "podcast": "Подкаст",
+          "season": "Сезон",
+          "track": "Трек",
+          "tv_show": "ТВ-шоу",
+          "url": "URL",
           "video": "Видео"
+        },
+        "search": {
+          "search_placeholder": "Поиск {name}",
+          "no_results": "Результаты не найдены"
         }
       },
       "todo": {
         "item": {
+          "summary": "Название задачи",
           "description": "Описание",
-          "add": "Добавить пункт"
+          "add": "Добавить пункт",
+          "delete": "Удалить элемент",
+          "edit": "Редактировать элемент",
+          "save": "Сохранить элемент",
+          "due": "Срок выполнения",
+          "completed_time": "Завершено {datetime}",
+          "not_all_required_fields": "Не все обязательные поля заполнены",
+          "confirm_delete": {
+            "delete": "Удалить элемент",
+            "prompt": "Вы хотите удалить этот элемент?"
+          }
         }
       },
       "qr-scanner": {
+        "select_camera": "Выбрать камеру",
+        "not_supported": "Ваш браузер не поддерживает сканирование QR-кодов.",
+        "manual_input": "Вы можете отсканировать QR-код с помощью другого сканера QR-кодов и вставить код в поле ввода ниже",
+        "enter_qr_code": "Введите значение QR-кода",
         "retry": "Повторить",
+        "wrong_code": "Неверный отсканированный штрихкод! {format}: {rawValue}, нужен QR-код.",
+        "no_camera_found": "Камера не найдена",
         "app": {
+          "title": "Отсканировать QR-код",
+          "description": "Найдите код на своем устройстве",
           "alternativeOptionLabel": "Дополнительные параметры"
         }
       },
       "state-content-picker": {
         "state": "Состояние",
         "name": "Имя",
-        "last_updated": "Последнее обновление"
+        "last_changed": "Последнее изменение",
+        "last_updated": "Последнее обновление",
+        "remaining_time": "Оставшееся время",
+        "install_status": "Статус установки",
+        "device_name": "Имя устройства",
+        "parent_device_name": "Имя родительского устройства",
+        "area_name": "Имя зоны",
+        "floor_name": "Имя этажа"
       },
       "suggest_with_ai": {
         "label": "Предложить",
-        "suggesting_2": "Предложение…"
+        "suggesting_1": "Анализируется…",
+        "suggesting_2": "Предложение…",
+        "suggesting_3": "Очаровывается…",
+        "done": "Готово!",
+        "error": "Ошибка!"
       },
       "config-entry-picker": {
         "config_entry": "Интеграция"
       },
       "conversation-agent-picker": {
-        "none": "Нет"
+        "conversation_agent": "Агент диалога",
+        "none": "Нет",
+        "settings": "Настройки агента"
       },
       "country-picker": {
-        "country": "Страна"
+        "country": "Страна",
+        "no_match": "Страны для {term} не найдены",
+        "no_countries": "Страны недоступны"
       },
       "device-picker": {
         "clear": "Очистить",
+        "toggle": "Переключить",
+        "show_devices": "Показать устройства",
+        "no_devices": "Устройства недоступны",
+        "no_match": "Устройства для {term} не найдены",
+        "device": "Устройство",
+        "parent_device": "Родительское устройство",
+        "unnamed_device": "Устройство без названия",
+        "no_area": "Зона отсутствует",
+        "placeholder": "Выберите устройство",
+        "unknown": "Выбрано неизвестное устройство",
+        "device_replaced": "Устройство заменено",
+        "device_replaced_by_one": "Это устройство больше не существует. Оно было заменено на {device}.",
+        "device_replaced_by_one_integration": "Это устройство больше не существует. Оно было заменено на {device} из {integration}.",
+        "device_replaced_by_multiple": "Это устройство больше не существует. Оно было заменено на {count} устройств; выберите здесь то, которое использовать.",
         "replace_update": "Обновить",
+        "replace_choose": "Выбрать",
         "replaced_dialog": {
+          "title": "Замена устройства",
+          "description": "Это устройство было заменено несколькими устройствами. Выберите, какое из них использовать.",
           "recommended": "Рекомендуется"
         }
       },
       "category-picker": {
         "clear": "Очистить",
+        "show_categories": "Показать категории",
         "categories": "Категории",
         "category": "Категория",
+        "add_category": "Добавить категорию",
+        "add_new_suggestion": "Добавить новую категорию '‘{name}’'",
+        "add_new": "Добавить новую категорию…",
+        "no_categories": "Категории недоступны",
+        "no_match": "Категории для {term} не найдены",
+        "unknown": "Выбрана неизвестная категория",
         "add_dialog": {
+          "title": "Добавить новую категорию",
+          "text": "Введите название новой категории.",
           "name": "Имя",
-          "add": "Добавить"
+          "add": "Добавить",
+          "failed_create_category": "Не удалось создать категорию."
         }
       },
       "area-picker": {
         "clear": "Очистить",
-        "area": "Регион"
+        "show_areas": "Показать зоны",
+        "area": "Регион",
+        "add_new_suggestion": "Добавить новую зону '‘{name}’'",
+        "add_new": "Добавить новую зону…",
+        "no_areas": "Зоны недоступны",
+        "no_match": "Зоны для {term} не найдены",
+        "failed_create_area": "Не удалось создать зону.",
+        "unknown": "Выбрана неизвестная зона"
       },
       "app-picker": {
-        "app": "Приложение"
+        "app": "Приложение",
+        "error": {
+          "no_supervisor": "Приложения не поддерживаются в вашей установке.",
+          "fetch_apps": "Ошибка загрузки приложений."
+        }
       },
       "color-picker": {
+        "default": "по умолчанию",
+        "state": "Цвет состояния",
+        "none": "Без цвета",
+        "custom_color": "Пользовательский цвет",
+        "no_colors_found": "Совпадающие цвета не найдены",
         "colors": {
           "primary": "Основной",
+          "accent": "Акцентный",
+          "primary-text": "Основной текст",
+          "secondary-text": "Вторичный текст",
           "disabled": "Отключено",
           "inactive": "Неактивен",
-          "teal": "Бирюзовый"
+          "red": "Красный",
+          "pink": "Розовый",
+          "purple": "Фиолетовый",
+          "deep-purple": "Тёмно-фиолетовый",
+          "indigo": "Индиго",
+          "blue": "Синий",
+          "light-blue": "Светло-синий",
+          "cyan": "Голубой",
+          "teal": "Бирюзовый",
+          "green": "Зелёный",
+          "light-green": "Светло-зелёный",
+          "lime": "Лаймовый",
+          "yellow": "Жёлтый",
+          "amber": "Янтарный",
+          "orange": "Оранжевый",
+          "deep-orange": "Тёмно-оранжевый",
+          "brown": "Коричневый",
+          "light-grey": "Светло-серый",
+          "grey": "Серый",
+          "dark-grey": "Тёмно-серый",
+          "blue-grey": "Сине-серый",
+          "black": "Чёрный",
+          "white": "Белый"
         }
       },
       "date-range-picker": {
         "start_date": "Дата начала",
         "end_date": "Дата окончания",
         "select": "Выбрать",
+        "select_date_range": "Выберите период",
+        "time_from": "Время от",
+        "time_to": "Время до",
         "ranges": {
           "today": "Сегодня",
           "yesterday": "Вчера",
+          "now-1h": "Последний час",
+          "now-12h": "Последние 12 часов",
+          "now-24h": "Последние 24 часа",
           "this_week": "На этой неделе",
+          "this_quarter": "Этот квартал",
+          "this_month": "Этот месяц",
           "now-7d": "Последние 7 дней",
-          "now-30d": "Последние 30 дней"
+          "now-30d": "Последние 30 дней",
+          "now-365d": "Последние 365 дней",
+          "this_year": "Этот год",
+          "now-12m": "Последние 12 месяцев"
         }
       },
       "data-table": {
         "search": "Поиск",
+        "no-data": "Нет данных",
+        "no_match_filter": "Нет строк, соответствующих текущим фильтрам",
+        "filtering_by": "Фильтрация по",
+        "hidden": "{number} скрыто",
         "clear": "Очистить",
+        "ungrouped": "Без группировки",
+        "collapse": "Свернуть",
         "expand": "Развернуть",
         "settings": {
-          "done": "Завершено"
-        }
+          "header": "Настроить",
+          "hide": "Скрыть столбец {title}",
+          "show": "Показать столбец {title}",
+          "done": "Завершено",
+          "restore": "Восстановить значения по умолчанию"
+        },
+        "load_error": "Не удалось загрузить данные"
       },
       "calendar": {
         "label": "Календарь",
+        "my_calendars": "Мои календари",
+        "create_calendar": "Создать календарь",
         "today": "Сегодня",
+        "event_retrieval_error": "Не удалось получить события для календарей",
         "event": {
+          "add": "Добавить событие",
+          "delete": "Удалить событие",
+          "edit": "Редактировать событие",
+          "save": "Сохранить событие",
+          "all_day": "Весь день",
           "start": "Запустить",
+          "invalid_duration": "Продолжительность события недействительна. Проверьте даты начала и окончания.",
+          "not_all_required_fields": "Не все обязательные поля заполнены",
+          "end_auto_adjusted": "Окончание события скорректировано, чтобы избежать отрицательной продолжительности",
           "repeat": {
             "label": "Повторение",
             "freq": {
+              "none": "Без повторов",
               "label": "Повторение",
               "yearly": "Ежегодно",
               "monthly": "Ежемесячно",
@@ -365,7 +870,35 @@
             "end": {
               "label": "Завершить",
               "never": "Никогда",
+              "after": "После",
               "on": "Включено"
+            },
+            "interval": {
+              "label": "Интервал повтора",
+              "monthly": "месяцев",
+              "weekly": "недель",
+              "daily": "дней"
+            },
+            "monthly": {
+              "label": "Повторять ежемесячно"
+            },
+            "weekly": {
+              "weekday": {
+                "su": "Вс",
+                "mo": "Пн",
+                "tu": "Вт",
+                "we": "Ср",
+                "th": "Чт",
+                "fr": "Пт",
+                "sa": "Сб"
+              }
+            },
+            "end_on": {
+              "label": "Завершить на"
+            },
+            "end_after": {
+              "label": "Завершить после",
+              "ocurrences": "повторений"
             }
           },
           "end": "Завершить",
@@ -373,250 +906,1160 @@
           "description": "Описание",
           "location": "Местоположение",
           "rrule": {
+            "every": "каждые",
+            "years": "года",
             "year": "год",
+            "months": "месяца",
             "month": "месяц",
+            "weeks": "недели",
             "week": "неделю",
+            "weekdays": "дни недели",
+            "weekday": "день недели",
+            "days": "дней",
             "day": "день",
+            "until": "до",
+            "for": "на",
+            "in": "через",
             "on": "в",
+            "on the": "в",
             "and": "и",
             "or": "или",
-            "at": "в"
+            "at": "в",
+            "last": "последний",
+            "time": "время",
+            "times": "раз"
+          },
+          "tentative": "Предварительно",
+          "recurrence_range": {
+            "this_event": "Только это событие",
+            "this_and_future": "Это событие и все будущие события"
+          },
+          "confirm_delete": {
+            "delete": "Удалить событие",
+            "prompt": "Вы хотите удалить это событие?",
+            "recurring_prompt": "Какие события вы хотите удалить?"
+          },
+          "confirm_update": {
+            "update": "Обновить событие",
+            "recurring_prompt": "Какие события вы хотите обновить?"
           }
         }
       },
       "attributes": {
+        "expansion_header": "Атрибуты",
         "names": {
-          "attribution": "Привязка"
+          "assumed_state": "Предполагаемое состояние",
+          "attribution": "Привязка",
+          "device_class": "Класс устройства",
+          "entity_picture": "Изображение сущности",
+          "friendly_name": "Понятное имя",
+          "icon": "Значок",
+          "supported_features": "Поддерживаемые функции",
+          "unit_of_measurement": "Единица измерения"
         }
+      },
+      "form": {
+        "validation_failed": "Проверка формы не пройдена."
+      },
+      "currency-picker": {
+        "currency": "Валюта",
+        "no_match": "Валюты для {term} не найдены",
+        "no_currencies": "Валюты недоступны"
+      },
+      "blueprint-picker": {
+        "select_blueprint": "Выберите блюпринт"
+      },
+      "device-class-picker": {
+        "device_class": "Класс устройства",
+        "add": "Добавить класс устройства",
+        "no_device_classes": "Классы устройств недоступны",
+        "no_match": "Классы устройств для {term} не найдены"
+      },
+      "area-filter": {
+        "title": "Зоны",
+        "no_areas": "Зоны отсутствуют",
+        "area_count": "{count} {count,plural,one{зона} few{зоны} many{зон} other{зон}}",
+        "all_areas": "Все зоны",
+        "show": "Показать {area}",
+        "hide": "Скрыть {area}"
+      },
+      "statistic-picker": {
+        "statistic": "Статистика",
+        "placeholder": "Выберите статистику",
+        "no_statistics": "Статистика недоступна",
+        "no_match": "Статистика для {term} не найдена",
+        "no_state": "Сущность без состояния",
+        "missing_entity": "Почему моя сущность не указана?",
+        "learn_more": "Узнать больше о статистике",
+        "unknown": "Выбрана неизвестная статистика"
+      },
+      "picture-upload": {
+        "label": "Добавить изображение",
+        "clear_picture": "Очистить изображение",
+        "current_image_alt": "Текущее изображение",
+        "supported_formats": "Поддерживаются изображения JPEG, PNG или GIF.",
+        "unsupported_format": "Неподдерживаемый формат; выберите изображение JPEG, PNG или GIF.",
+        "secondary": "Перетащите файл сюда или {select_media}",
+        "select_media": "выбрать из медиа"
+      },
+      "grid-size-picker": {
+        "reset_default": "Сбросить на размер по умолчанию",
+        "columns": "Количество столбцов",
+        "rows": "Количество строк"
+      },
+      "statistics_charts": {
+        "loading_statistics": "Загрузка статистики…",
+        "no_statistics_found": "Статистика не найдена.",
+        "statistic_types": {
+          "min": "мин",
+          "max": "макс",
+          "mean": "среднее",
+          "state": "состояние",
+          "sum": "сумма",
+          "change": "изменение"
+        }
+      },
+      "service-control": {
+        "required": "Это поле обязательно",
+        "target": "Цели",
+        "action_data": "Данные действия",
+        "integration_doc": "Документация интеграции",
+        "script_variables": "Переменные скрипта"
+      },
+      "web-rtc-player": {
+        "not_supported": "WebRTC не поддерживается в этом браузере.",
+        "start_failed": "Не удалось запустить поток WebRTC: {message}",
+        "connect_failed": "Не удалось подключить поток WebRTC: {message}"
+      },
+      "secure_connection_required": {
+        "microphone": "Ваш браузер блокирует микрофон, поскольку ваше соединение с Home Assistant не защищено с помощью HTTPS.",
+        "camera": "Ваш браузер блокирует камеру, поскольку ваше соединение с Home Assistant не защищено с помощью HTTPS.",
+        "push_notifications": "Ваш браузер блокирует push-уведомления, поскольку ваше соединение с Home Assistant не защищено с помощью HTTPS.",
+        "learn_more": "Используйте приложение Home Assistant или {documentation_link}, чтобы узнать, как настроить защищенное соединение.",
+        "documentation_link": "прочитать документацию"
+      },
+      "climate-control": {
+        "temperature_up": "Повысить температуру",
+        "temperature_down": "Понизить температуру"
+      },
+      "yaml-editor": {
+        "syntax_error": "Ошибка синтаксиса YAML",
+        "error": "Ошибка разбора YAML: {reason}",
+        "error_location": "строка: {line}, столбец: {column}",
+        "enter_fullscreen": "Перейти в полноэкранный режим",
+        "exit_fullscreen": "Выйти из полноэкранного режима",
+        "find_and_replace": "Найти и заменить",
+        "test_on": "Включить тестирование",
+        "test_off": "Выключить тестирование"
+      },
+      "state-class-picker": {
+        "state_class": "Класс состояния",
+        "add": "Добавить класс состояния",
+        "no_state_classes": "Классы состояния недоступны",
+        "no_match": "Классы состояния для {term} не найдены"
+      },
+      "unit-of-measurement-picker": {
+        "unit_of_measurement": "Единица измерения",
+        "no_units": "Единицы измерения недоступны",
+        "no_match": "Единицы измерения для {term} не найдены",
+        "custom_unit": "Использовать пользовательскую единицу измерения"
+      },
+      "multi-textfield": {
+        "add_item": "Добавить {item}"
+      },
+      "items-display-editor": {
+        "show": "Показать {label}",
+        "hide": "Скрыть {label}"
+      },
+      "form-optional-actions": {
+        "add": "Добавить взаимодействие"
+      },
+      "combo-box": {
+        "no_match": "Совпадающие элементы не найдены",
+        "no_items": "Элементы недоступны",
+        "unknown_item": "Неизвестный элемент",
+        "search_or_custom": "Поиск | Добавить пользовательский элемент",
+        "add_custom_item": "Добавить пользовательский элемент"
+      },
+      "navigation-picker": {
+        "add_custom_path": "Добавить пользовательский путь",
+        "related": "Связанное",
+        "views": "Представления",
+        "area_settings": "{area} — Настройки",
+        "other_routes": "Другие маршруты"
       }
     },
     "dialogs": {
       "vacuum_segment_mapping": {
-        "area_label": "Регион"
+        "title": "Сопоставить сегменты пылесоса с зонами",
+        "no_segments": "Сегменты недоступны",
+        "area_label": "Регион",
+        "description": "Настройте соответствие каждого сегмента пылесоса зонам",
+        "orphaned_header": "Сегменты, больше не присутствующие на пылесосе",
+        "orphaned_description": "Эти зоны были сопоставлены с сегментами, которые пылесос больше не сообщает. Удалите их, чтобы актуализировать сопоставление.",
+        "orphaned_remove": "Удалить сопоставление для {name}"
       },
       "http_pending_config": {
+        "title": "Подтвердить новую конфигурацию HTTP-сервера",
+        "description": "Home Assistant перезапущен с новыми настройками HTTP-сервера. Подтвердите, чтобы сохранить их, или отмените, чтобы отменить изменение.",
+        "auto_revert": "Настройки будут автоматически отменены через {time}.",
+        "reverted": "Home Assistant отменил настройки HTTP-сервера.",
+        "changes_label": "Изменённые настройки:",
         "not_set": "Не задано",
         "confirm": "Подтвердить",
-        "close": "Закрыть"
+        "revert": "Отменить",
+        "close": "Закрыть",
+        "confirm_error": "Не удалось подтвердить новую конфигурацию: {error}",
+        "revert_error": "Не удалось отменить конфигурацию: {error}"
       },
       "quick-bar": {
+        "ask_assist": "Спросить у Assist: {query}",
         "commands_title": "Команды",
         "navigate_title": "Навигация",
         "commands": {
           "types": {
             "reload": "Перезагрузить",
-            "navigation": "Навигация"
+            "navigation": "Навигация",
+            "app_settings": "Настройки приложения",
+            "home_assistant_control": "Прерывает все запущенные автоматизации и скрипты"
+          },
+          "home_assistant_control": {
+            "perform_action": "{action} Home Assistant"
+          },
+          "navigation": {
+            "energy": "Конфигурация энергии",
+            "hardware": "Оборудование",
+            "apps": "Приложения",
+            "app_store": "Магазин приложений",
+            "app_info": "Информация о {app}"
           }
-        }
+        },
+        "filter_placeholder": "Поиск сущностей",
+        "filter_placeholder_devices": "Поиск устройств",
+        "title": "Поиск Home Assistant",
+        "nothing_found": "Ничего не найдено!"
       },
       "voice_command": {
+        "title": "Assist",
+        "did_not_hear": "Home Assistant ничего не услышал",
+        "did_not_understand": "Не совсем понял",
+        "found": "Вот что я для вас нашёл:",
+        "error": "Ой, произошла ошибка",
+        "conversation_no_control": "Этот ассистент не может управлять вашим домом.",
+        "how_can_i_help": "Чем могу помочь?",
+        "input_label": "Введите запрос",
+        "send_text": "Отправить текст",
+        "start_listening": "Начать прослушивание",
+        "manage_assistants": "Управление ассистентами",
+        "microphone_permission_denied": "Home Assistant не имеет разрешения на использование микрофона. Разрешите доступ к микрофону в настройках браузера и попробуйте ещё раз.",
+        "microphone_not_found": "Микрофон не найден. Подключите микрофон и попробуйте ещё раз.",
+        "microphone_in_use": "Не удалось запустить микрофон. Возможно, он используется другим приложением.",
+        "microphone_unknown": "Не удалось запустить микрофон.",
+        "error_playing_audio": "Не удалось воспроизвести ответ",
+        "error_starting_pipeline": "Не удалось запустить Assist",
+        "unknown_error_load_assist": "Не удалось загрузить конвейер Assist",
+        "not_found_error_load_assist": "Не удаётся найти конвейер Assist",
         "show_details": "Показать детали"
       },
       "date-picker": {
+        "title": "Выберите дату",
         "today": "Сегодня",
         "clear": "Очистить"
       },
       "more_info_control": {
         "settings": "Настройки",
+        "edit": "Редактировать сущность",
         "details": "Детали",
+        "entity": "Сущность",
         "state": "Состояние",
         "context": "Контекст",
+        "floor": "Этаж",
+        "entity_id": "ID",
+        "copy_value": "Скопировать {label}: {value}",
+        "labels": "Метки",
+        "toggle_yaml_mode": "Переключить режим YAML",
+        "back_to_info": "Назад к информации",
         "info": "Информация",
+        "related": "Связанное",
+        "attributes": "Атрибуты",
         "history": "История",
+        "aggregate": "Агрегировано за 5 минут",
         "logbook": "Активность",
+        "last_changed": "Последнее изменение",
         "last_updated": "Последнее обновление",
         "show_more": "Показать больше",
         "exit_edit_mode": "Выход из режима редактирования",
         "edit_domain": {
-          "automation": "Изменить автоматизацию"
+          "automation": "Изменить автоматизацию",
+          "script": "Редактировать скрипт",
+          "scene": "Редактировать сцену",
+          "person": "Редактировать человека"
         },
         "add_to": {
-          "automations_heading": "Автоматизации"
+          "title": "Добавить {target} в…",
+          "item": "Добавить в…",
+          "automations_heading": "Автоматизации",
+          "scripts_heading": "Скрипты",
+          "app_actions": "Действия приложения",
+          "no_actions": "Действия недоступны",
+          "action_failed": "Не удалось выполнить действие {error}",
+          "action_options": {
+            "automation_trigger": "Создать как новый триггер",
+            "automation_condition": "Создать как новое условие",
+            "automation_action": "Создать как новое действие",
+            "script_action": "Создать как новое действие",
+            "scene": "Создать как новую сцену"
+          }
         },
         "sun": {
-          "rising": "Растёт"
+          "azimuth": "Азимут",
+          "elevation": "Высота",
+          "rising": "Растёт",
+          "setting": "Настройка"
         },
         "update": {
+          "release_announcement": "Прочитать объявление о выпуске",
           "skip": "Пропустить",
+          "clear_skipped": "Очистить пропущенные",
           "install": "Установка",
-          "update": "Обновить"
+          "update": "Обновить",
+          "auto_update_enabled_title": "Нельзя пропустить версию",
+          "auto_update_enabled_text": "Автоматические обновления для этого элемента включены; поэтому пропустить обновление нельзя. Можно установить это обновление сейчас или подождать, пока Home Assistant сделает это автоматически.",
+          "install_failed": "Не удалось начать обновление: {error}",
+          "backup_in_progress": {
+            "create_backup": "Home Assistant создаёт резервную копию, поэтому обновления приостановлены до завершения. После завершения можно выполнить обновление. {backups_link}",
+            "receive_backup": "Home Assistant загружает резервную копию, поэтому обновления приостановлены до завершения. После завершения можно выполнить обновление. {backups_link}",
+            "restore_backup": "Home Assistant восстанавливает резервную копию, поэтому обновления приостановлены до завершения. После завершения можно выполнить обновление. {backups_link}",
+            "backups_link": "Просмотреть резервные копии"
+          },
+          "create_backup": {
+            "automatic": "Автоматическое резервное копирование перед обновлением",
+            "automatic_description_last": "Последнее автоматическое резервное копирование — {relative_time}.",
+            "automatic_description_none": "Автоматическая резервная копия пока не создана.",
+            "manual": "Создать ручную резервную копию перед обновлением",
+            "manual_description": "Включает настройки и историю Home Assistant.",
+            "app": "Сохранить резервную копию последней версии",
+            "app_description": "Чтобы легко восстановиться до версии {version}",
+            "generic": "Создать резервную копию"
+          }
         },
         "vacuum": {
           "status": "Статус",
+          "commands": "Команды пылесоса:",
+          "fan_speed": "Скорость вентилятора",
           "start": "Запустить",
           "pause": "Приостановить",
           "stop": "Остановить",
+          "clean_spot": "Очистить участок",
+          "locate": "Найти",
           "return_home": "Вернуться на главную",
-          "configure": "Настроить"
+          "start_pause": "Пуск/пауза",
+          "clean_areas": "Очистить зоны",
+          "cleaning": "Очистка",
+          "by_area": "По зонам",
+          "start_cleaning_areas": "Начать очистку",
+          "no_areas_header": "Зоны не нанесены на карту",
+          "no_areas_text": "Сопоставьте сегменты вашего пылесоса с зонами в вашем доме, чтобы начать очистку по зонам.",
+          "no_areas_text_non_admin": "Попросите администратора сопоставить сегменты вашего пылесоса с зонами.",
+          "configure_area_mapping": "Настроить сопоставление зон",
+          "configure": "Настроить",
+          "clean_areas_order_hint": "Ваш пылесос может не поддерживать порядок очистки зон.",
+          "other_areas": "Другие зоны"
         },
         "cover": {
+          "edit_mode": "Редактировать избранное",
+          "reset_favorites": "Сбросить избранное",
+          "reset_favorites_text": "Вы хотите сбросить всё избранное для этой шторы до значений по умолчанию?",
+          "copy_favorites": "Скопировать избранное в...",
+          "copy_favorites_helper": "Выберите одну или несколько штор, которые получат скопированное избранное из этой шторы. Шторы должны поддерживать одинаковые элементы управления положением.",
           "favorite_position": {
-            "delete_confirm_action": "Удалить"
+            "set": "Установить положение: {value}",
+            "edit": "Установить положение: {value}",
+            "delete": "Удалить избранное положение {number}",
+            "delete_confirm_title": "Удалить избранное положение?",
+            "delete_confirm_text": "Это избранное положение будет безвозвратно удалено.",
+            "delete_confirm_action": "Удалить",
+            "add": "Добавить новое избранное положение",
+            "edit_title": "Редактировать избранное положение",
+            "add_title": "Добавить избранное положение"
           },
           "favorite_tilt_position": {
-            "delete_confirm_action": "Удалить"
+            "set": "Установить положение наклона: {value}",
+            "edit": "Установить положение наклона: {value}",
+            "delete": "Удалить избранное положение наклона {number}",
+            "delete_confirm_title": "Удалить избранное положение наклона?",
+            "delete_confirm_text": "Это избранное положение наклона будет безвозвратно удалено.",
+            "delete_confirm_action": "Удалить",
+            "add": "Добавить новое избранное положение наклона",
+            "edit_title": "Редактировать избранное положение наклона",
+            "add_title": "Добавить избранное положение наклона"
+          },
+          "switch_mode": {
+            "button": "Переключиться в режим кнопок",
+            "position": "Переключиться в режим положения"
           }
         },
         "light": {
+          "edit_mode": "Редактировать избранные цвета",
+          "reset_favorites": "Сбросить избранные цвета",
+          "reset_favorites_text": "Сбросить все любимые цвета этого светильника на значения по умолчанию?",
+          "copy_favorites": "Скопировать любимые цвета в...",
+          "copy_favorites_helper": "Выберите один или несколько светильников, которые получат скопированные любимые цвета от этого светильника (должны поддерживать те же режимы цвета).",
+          "toggle": "Переключить",
+          "color": "Цвет",
           "color_temp": "Температура",
+          "set_white": "Установить белый цвет",
+          "select_effect": "Выбрать эффект",
           "color_picker": {
+            "title": "Изменить цвет",
             "mode": {
+              "color": "Цвет",
               "color_temp": "Температура"
             }
           },
           "favorite_color": {
-            "delete_confirm_action": "Удалить"
+            "set": "Установить любимый цвет {number}",
+            "edit": "Изменить любимый цвет {number}",
+            "delete": "Удалить любимый цвет {number}",
+            "delete_confirm_title": "Удалить любимый цвет?",
+            "delete_confirm_text": "Этот любимый цвет будет безвозвратно удалён.",
+            "delete_confirm_action": "Удалить",
+            "add": "Добавить новый любимый цвет",
+            "edit_title": "Изменить любимый цвет",
+            "add_title": "Добавить любимый цвет"
           }
         },
         "climate": {
-          "temperature": "Температура"
+          "temperature": "Температура",
+          "humidity": "Влажность"
         },
         "lawn_mower": {
           "activity": "Активность",
+          "commands": "Команды газонокосилки:",
+          "start_mowing": "Начать кошение",
           "pause": "Приостановить",
-          "stop": "Остановить"
+          "stop": "Остановить",
+          "dock": "Вернуться на базу"
+        },
+        "script": {
+          "last_action": "Последнее действие",
+          "last_triggered": "Последнее срабатывание"
+        },
+        "updater": {
+          "title": "Инструкции по обновлению"
+        },
+        "remote": {
+          "activity": "Текущая активность"
+        },
+        "restored": {
+          "no_longer_provided": "Эта сущность больше не предоставляется интеграцией {integration}. Если сущность больше не используется, удалите её в настройках."
+        },
+        "person": {
+          "create_zone": "Создать зону по текущему местоположению"
+        },
+        "zone": {
+          "graph_unit": "Люди в зоне"
+        },
+        "fan": {
+          "set_forward_direction": "Установить направление вперёд",
+          "set_reverse_direction": "Установить направление назад",
+          "turn_on_oscillating": "Включить качание",
+          "turn_off_oscillating": "Выключить качание"
+        },
+        "valve": {
+          "reset_favorites_text": "Сбросить все любимые настройки этого клапана на значения по умолчанию?",
+          "copy_favorites_helper": "Выберите один или несколько клапанов, которые получат скопированные любимые настройки от этого клапана."
+        },
+        "camera": {
+          "download_snapshot": "Скачать снимок",
+          "failed_to_download": "Не удалось скачать снимок. Проверьте журналы для получения дополнительной информации."
+        },
+        "timer": {
+          "edit_mode": "Изменить пресеты",
+          "reset_favorites": "Удалить все пресеты",
+          "reset_favorites_text": "Удалить все пресеты для этого таймера?",
+          "copy_favorites": "Скопировать пресеты в...",
+          "copy_favorites_helper": "Выберите один или несколько таймеров, которые получат скопированные пресеты от этого таймера.",
+          "preset": {
+            "set": "Запустить таймер на {value}",
+            "edit": "Изменить пресет {value}",
+            "delete": "Удалить пресет {number}",
+            "delete_confirm_title": "Удалить пресет?",
+            "delete_confirm_text": "Этот пресет будет безвозвратно удалён.",
+            "add": "Добавить новый пресет",
+            "edit_title": "Изменить пресет",
+            "add_title": "Добавить пресет",
+            "duration_error": "Продолжительность должна быть не менее одной секунды."
+          }
         }
       },
       "entity_registry": {
         "settings": "Настройки",
+        "control": "Управление",
+        "related": "Связанные",
+        "no_unique_id": "У этой сущности ('‘{entity_id}’') нет уникального идентификатора, поэтому её настройки нельзя управлять через интерфейс. Подробнее см. в {faq_link}.",
+        "faq": "документация",
         "editor": {
           "name": "Имя",
+          "use_device_name": "Использовать имя устройства",
+          "change_device_name_link": "изменить имя устройства",
+          "restore_name": "Восстановить имя по умолчанию",
+          "icon": "Значок",
+          "icon_error": "Значки должны иметь формат 'prefix:iconname', например 'mdi:home'",
+          "default_code": "Код по умолчанию",
+          "default_code_error": "Код не соответствует формату кода",
+          "calendar_color": "Цвет календаря",
+          "associated_zone": "Связанная зона",
+          "entity_id": "ID сущности",
+          "copy_entity_id": "Скопировать ID сущности",
+          "restore_entity_id": "Восстановить ID сущности",
+          "unit_of_measurement": "Единица измерения",
+          "precipitation_unit": "Единица осадков",
+          "precision": "Точность отображения",
+          "precision_default": "По умолчанию ({value})",
+          "pressure_unit": "Единица атмосферного давления",
+          "temperature_unit": "Единица температуры",
+          "visibility_unit": "Единица видимости",
+          "wind_speed_unit": "Единица скорости ветра",
+          "device_class": "Отображать как",
+          "switch_as_x": "Отображать переключатель как",
+          "unavailable": "Этот объект недоступен.",
+          "entity_status": "Статус объекта",
+          "change_area": "Изменить область",
           "enabled_label": "Включено",
           "disabled_label": "Отключено",
+          "enabled_cause": "Невозможно изменить статус. Отключено {cause}.",
+          "visible_label": "Видимо",
+          "hidden_cause": "Скрыто {cause}.",
+          "device_disabled": "Устройство этого объекта отключено.",
+          "entity_disabled": "Этот объект отключён.",
           "enable_entity": "Включить",
+          "open_device_settings": "Открыть настройки устройства",
+          "switch_as_x_confirm": "Этот переключатель будет скрыт, а новый {domain} будет добавлен. Существующие конфигурации, использующие переключатель, продолжат работать.",
+          "switch_as_x_remove_confirm": "Этот {domain} будет удалён, а исходный переключатель снова станет видимым. Существующие конфигурации, использующие {domain}, больше не будут работать!",
+          "switch_as_x_change_confirm": "Этот {domain_1} будет удалён и заменён новым {domain_2}. Существующие конфигурации, использующие {domain_1}, больше не будут работать!",
+          "enabled_description": "Отключённые объекты не будут добавлены в Home Assistant.",
+          "enabled_delay_confirm": "Включённые объекты будут добавлены в Home Assistant через {delay} секунд",
+          "enabled_restart_confirm": "Перезапустите Home Assistant, чтобы завершить включение объектов",
+          "hidden_explanation": "Скрытые объекты не будут включаться в автоматически заполняемые панели управления или при ссылке на их область, устройство или метку. Их история по-прежнему отслеживается, и с ними всё ещё можно взаимодействовать с помощью действий.",
           "delete": "Удалить",
           "device_classes": {
             "binary_sensor": {
+              "door": "Дверь",
+              "garage_door": "Гаражная дверь",
+              "window": "Окно",
+              "opening": "Открытие",
+              "battery": "Батарея",
+              "battery_charging": "Зарядка батареи",
+              "carbon_monoxide": "Угарный газ",
+              "cold": "Холод",
+              "connectivity": "Соединение",
+              "gas": "Газ",
+              "glass_break": "Разбитие стекла",
+              "heat": "Тепло",
               "light": "Светлая",
+              "lock": "Замок",
+              "moisture": "Влажность",
+              "motion": "Движение",
+              "moving": "Движется",
+              "occupancy": "Занятость",
+              "plug": "Вилка",
+              "power": "Питание",
+              "presence": "Присутствие",
               "problem": "Проблема",
               "running": "Выполняется",
+              "safety": "Безопасность",
               "smoke": "Базовая проверка",
               "sound": "Звук",
-              "update": "Обновить"
+              "tamper": "Вскрытие",
+              "update": "Обновить",
+              "vibration": "Вибрация"
             },
             "cover": {
-              "gate": "Шлюз"
+              "door": "Дверь",
+              "garage": "Гаражная дверь",
+              "gate": "Шлюз",
+              "window": "Окно",
+              "shade": "Штора",
+              "awning": "Маркиза",
+              "blind": "Жалюзи",
+              "curtain": "Занавеска",
+              "damper": "Демпфер",
+              "shutter": "Ставня"
+            },
+            "switch": {
+              "outlet": "Розетка"
             }
           },
-          "update": "Обновить"
+          "confirm_delete_title": "Удалить объект",
+          "confirm_delete": "Удаление «{entity_name}» — необратимое действие. Вы уверены, что хотите продолжить?",
+          "confirm_delete_related": "Этот объект является частью {items}. Если вы его удалите, вам нужно будет вручную обновить их.",
+          "update": "Обновить",
+          "note": "Примечание: Возможно, это пока не работает со всеми интеграциями.",
+          "use_device_area": "Использовать область устройства",
+          "use_device_area_confirm_title": "Использовать область устройства?",
+          "use_device_area_confirm_text": "Этот объект находится в {area}. Поскольку у него нет собственного имени, вместо него будет использоваться область его устройства.",
+          "use_device_area_required": "Сущность без собственного имени всегда использует область своего устройства. Вы можете {link} в настройках устройства.",
+          "change_device_settings": "Вы можете {link} в настройках устройства",
+          "change_device_area_link": "изменить область устройства",
+          "configure_state": "Параметры {integration}",
+          "configure_state_secondary": "Специальные настройки для {integration}",
+          "no_aliases": "Настройте псевдонимы и раскройте параметры для голосовых помощников",
+          "invert": {
+            "label": "Инвертировать состояние",
+            "descriptions": {
+              "cover": "Отображать как открыто, когда переключатель выключен",
+              "lock": "Показывать как запертое, когда переключатель выключен"
+            }
+          },
+          "confirm_delete_count": {
+            "automation": "{count} {count,plural,one{автоматизация} few{автоматизации} many{автоматизации} other{автоматизации}}",
+            "script": "{count} {count,plural,one{сценарий} few{сценарии} many{сценарии} other{сценарии}}",
+            "group": "{count} {count,plural,one{группа} few{группы} many{группы} other{группы}}",
+            "scene": "{count} {count,plural,one{сцена} few{сцены} many{сцены} other{сцены}}"
+          },
+          "stream": {
+            "preload_stream": "Предварительно загрузить поток камеры",
+            "preload_stream_description": "Это поддерживает открытый поток камеры в фоне, чтобы изображение появлялось быстрее. Внимание! Это сильно нагружает устройство.",
+            "stream_orientation": "Ориентация потока камеры",
+            "stream_orientation_description": "Преобразование ориентации, которое будет применяться к потоку камеры.\nВнимание: обработка ориентации потока выполняется на устройстве Home Assistant и может влиять на производительность системы. Если возможно, настройте этот параметр непосредственно на вашей камере.",
+            "stream_orientation_1": "Без преобразования ориентации",
+            "stream_orientation_2": "Зеркальное отображение",
+            "stream_orientation_3": "Поворот на 180°",
+            "stream_orientation_4": "Переворот",
+            "stream_orientation_5": "Поворот влево и переворот",
+            "stream_orientation_6": "Поворот влево",
+            "stream_orientation_7": "Поворот вправо и переворот",
+            "stream_orientation_8": "Поворот вправо"
+          }
         }
       },
       "recreate_entity_ids": {
-        "new": "Новое"
+        "confirm_rename_title": "Вы уверены, что хотите создать заново ваши идентификаторы сущностей?",
+        "confirm_rename_warning": "Это не изменит никакую конфигурацию (например, автоматизации, скрипты, сцены, панели управления), которая в данный момент использует эти сущности! Вам придётся вручную отредактировать их, чтобы использовать новые идентификаторы сущностей!",
+        "will_rename": "{count} {count,plural,one{идентификатор сущности} few{идентификатора сущности} many{идентификаторов сущностей} other{идентификаторов сущностей}} будет переименован",
+        "new": "Новое",
+        "old": "Старый",
+        "cant_rename": "{count} {count,plural,one{идентификатор сущности} few{идентификатора сущности} many{идентификаторов сущностей} other{идентификаторов сущностей}} невозможно создать заново, так как они недоступны",
+        "wont_change": "{count} {count,plural,one{идентификатор сущности} few{идентификатора сущности} many{идентификаторов сущностей} other{идентификаторов сущностей}} не изменится",
+        "update_entity_error": "Не удалось обновить идентификатор сущности {entityId}",
+        "confirm_no_renamable_entity_ids": "Нет идентификаторов сущностей, которые можно переименовать"
       },
       "label-detail": {
+        "new_label": "Новая метка",
         "name": "Имя",
+        "icon": "Значок",
+        "color": "Цвет",
         "description": "Описание"
       },
       "logbook_detail": {
+        "title": "Сведения об активности",
         "state": "Состояние",
         "event": "Событие",
         "time": "Время",
-        "what_happened": "Что произошло"
+        "what_happened": "Что произошло",
+        "no_known_cause": "Для этой активности не зафиксирована причина.",
+        "action_used": "Использованное действие: {name}"
       },
       "restart": {
+        "heading": "Перезапустить Home Assistant",
         "more_options": "Дополнительные параметры",
+        "backup_in_progress": "В данный момент создаётся резервная копия. Действие автоматически продолжится после завершения процесса резервного копирования.",
+        "upload_in_progress": "В данный момент идёт загрузка резервной копии. Действие автоматически продолжится после завершения процесса загрузки.",
+        "restore_in_progress": "В данный момент идёт восстановление резервной копии. Действие автоматически продолжится после завершения процесса восстановления.",
+        "wait_for_backup": "Подождать завершения создания резервной копии",
+        "error_backup_state": "При получении текущего состояния резервной копии произошла ошибка. Ошибка: {error}",
+        "wait_for_upload": "Подождать завершения загрузки резервной копии",
+        "wait_for_restore": "Подождать завершения восстановления резервной копии",
+        "interrupt_automations": "В данный момент выполняются следующие автоматизации и скрипты; их работа будет прервана:",
+        "no_interrupt_automations": "В данный момент не выполняются ни автоматизации, ни скрипты.",
         "stop": {
+          "confirm_title": "Остановить Home Assistant?",
+          "confirm_description": "Home Assistant будет остановлен.",
           "confirm_action": "Остановить"
+        },
+        "reload": {
+          "title": "Быстрая перезагрузка",
+          "description": "Загружает новые конфигурации YAML без перезапуска.",
+          "reloading": "Перезагрузка конфигурации",
+          "failed": "Не удалось перезагрузить конфигурацию"
+        },
+        "restart": {
+          "title": "Перезапустить Home Assistant",
+          "description": "Прерывает все запущенные автоматизации и скрипты.",
+          "confirm_title": "Перезапустить Home Assistant?",
+          "confirm_description": "Все интеграции будут перезагружены.",
+          "confirm_action": "Перезапустить",
+          "confirm_action_backup": "Подождать и перезапустить",
+          "failed": "Не удалось перезапустить Home Assistant"
+        },
+        "reboot": {
+          "title": "Перезагрузить систему",
+          "description": "Перезагружает систему, на которой работают Home Assistant и все приложения.",
+          "confirm_title": "Перезагрузить систему?",
+          "confirm_description": "Это перезагрузит всю систему, включая Home Assistant и все приложения.",
+          "confirm_action": "Перезагрузить",
+          "action_toast": "Перезагрузка системы",
+          "confirm_action_backup": "Подождать и перезагрузить",
+          "failed": "Не удалось перезагрузить систему"
+        },
+        "shutdown": {
+          "title": "Выключить систему",
+          "description": "Выключает систему, на которой работают Home Assistant и все приложения.",
+          "confirm_title": "Выключить систему?",
+          "confirm_description": "Это выключит всю систему, включая Home Assistant и все приложения.",
+          "confirm_action": "Выключить",
+          "confirm_action_backup": "Подождать и выключить",
+          "action_toast": "Выключение системы",
+          "failed": "Не удалось выключить систему"
+        },
+        "restart-safe-mode": {
+          "title": "Перезапустить Home Assistant в безопасном режиме",
+          "description": "Перезапускает Home Assistant без загрузки пользовательских интеграций и модулей интерфейса сообщества.",
+          "confirm_title": "Перезапустить Home Assistant в безопасном режиме?",
+          "confirm_description": "Это перезапустит Home Assistant без загрузки пользовательских интеграций и модулей интерфейса сообщества.",
+          "confirm_action": "Перезапустить",
+          "confirm_action_backup": "Подождать и перезапустить",
+          "failed": "Не удалось перезапустить Home Assistant"
         }
       },
       "aliases": {
+        "heading": "{name} псевдонимы",
         "label": "Псевдоним",
+        "remove": "Удалить псевдоним",
         "save": "Сохранить",
-        "update": "Обновить"
+        "add": "Добавить псевдоним",
+        "no_aliases": "Псевдонимы ещё не добавлены",
+        "update": "Обновить",
+        "unknown_error": "Неизвестная ошибка"
       },
       "helper_settings": {
+        "platform_not_loaded": "Интеграция {platform} не загружена. Добавьте её в конфигурацию, указав 'default_config:' или '‘{platform}:''.",
+        "yaml_not_editable": "Настройки этого объекта нельзя редактировать через интерфейс. Только объекты, настроенные через интерфейс, можно настраивать через интерфейс.",
+        "required_error_msg": "Это поле обязательно",
         "generic": {
-          "name": "Имя"
+          "name": "Имя",
+          "icon": "Значок"
         },
         "input_boolean": {
+          "initial": "Каждый раз при запуске Home Assistant",
+          "initial_helper": "Изменение этого параметра сейчас не влияет на переключатель.",
+          "restore": "Восстановить предыдущее состояние",
           "turn_on": "Включить",
           "turn_off": "Отключить"
         },
         "input_datetime": {
           "date": "Дата",
-          "time": "Время"
+          "time": "Время",
+          "datetime": "Дата и время",
+          "mode": "Что вы хотите ввести?"
         },
         "input_text": {
           "min": "Минимальная длина",
+          "max": "Максимальная длина",
+          "mode": "Режим отображения",
           "text": "Текст",
-          "password": "Пароль"
+          "password": "Пароль",
+          "pattern_label": "Шаблон регулярного выражения",
+          "pattern_helper": "Используется для проверки на стороне клиента"
         },
         "input_select": {
           "options": "Параметры",
+          "no_options": "Варианты ещё не заданы.",
           "add": "Добавить"
         },
         "timer": {
-          "duration": "Продолжительность"
+          "duration": "Продолжительность",
+          "restore": "Восстанавливать состояние и время при запуске Home Assistant"
         },
         "schedule": {
+          "delete": "Удалить элемент?",
+          "confirm_delete": "Вы хотите удалить этот элемент?",
+          "edit_schedule_block": "Редактировать блок расписания",
           "start": "Запустить",
-          "end": "Завершить"
+          "end": "Завершить",
+          "data": "Дополнительные данные"
+        },
+        "input_number": {
+          "min": "Минимальное значение",
+          "max": "Максимальное значение",
+          "mode": "Режим отображения",
+          "box": "Поле ввода",
+          "slider": "Ползунок",
+          "step": "Шаг",
+          "unit_of_measurement": "Единица измерения"
+        },
+        "counter": {
+          "minimum": "Минимальное значение",
+          "maximum": "Максимальное значение",
+          "initial": "Начальное значение",
+          "restore": "Восстанавливать последнее известное значение при запуске Home Assistant",
+          "step": "Шаг"
         }
       },
       "options_flow": {
         "form": {
           "header": "Параметры"
+        },
+        "loading": {
+          "loading_flow": "Подождите, пока инициализируются параметры {integration}"
+        },
+        "success": {
+          "description": "Параметры успешно сохранены."
         }
       },
       "config_entry_system_options": {
+        "title": "Системные параметры для {integration}",
+        "enable_new_entities_label": "Включить недавно добавленные сущности",
+        "enable_new_entities_description": "Если недавно обнаруженные сущности для {integration} должны автоматически включаться.",
+        "enable_polling_label": "Включить опрос на предмет изменений",
+        "enable_polling_description": "Если Home Assistant должен автоматически опрашивать сущности {integration} на предмет изменения состояния.",
+        "restart_home_assistant": "Чтобы изменения вступили в силу, необходимо перезапустить Home Assistant.",
         "update": "Обновить"
       },
       "zha_reconfigure_device": {
+        "heading": "Переконфигурация устройства",
+        "configuring_alt": "Конфигурирование",
+        "introduction": "Переконфигурируйте устройство в вашей сети Zigbee. Используйте эту функцию, если устройство работает неправильно.",
+        "battery_device_warning": "Перед началом процесса переконфигурации необходимо разбудить устройства на батарейках. Инструкции по пробуждению устройства см. в руководстве к устройству.",
+        "run_in_background": "Можно закрыть это диалоговое окно — переконфигурация продолжится в фоновом режиме.",
+        "start_reconfiguration": "Начать переконфигурацию",
+        "in_progress": "Устройство переконфигурируется. Это может занять некоторое время.",
+        "configuration_failed": "Переконфигурация устройства не удалась. Дополнительная информация может быть доступна в журналах.",
+        "configuration_complete": "Переконфигурация устройства завершена.",
         "button_show": "Показать детали",
-        "button_hide": "Скрыть детали"
+        "button_hide": "Скрыть детали",
+        "cluster_header": "Кластер",
+        "bind_header": "Привязка",
+        "reporting_header": "Отчётность",
+        "attribute": "Атрибут",
+        "min_max_change": "мин/макс/изменение"
       },
       "zha_device_info": {
+        "manuf": "от {manufacturer}",
+        "no_area": "Нет зоны",
+        "device_signature": "Сигнатура устройства Zigbee",
+        "device_children": "Дочерние устройства Zigbee",
+        "quirk": "Квирк",
         "last_seen": "Последнее обнаружение",
+        "power_source": "Источник питания",
         "unknown": "Неизвестно",
         "buttons": {
-          "remove": "Удалить"
+          "add": "Добавить устройства через это устройство",
+          "remove": "Удалить",
+          "manage": "Управлять устройством Zigbee",
+          "reconfigure": "Переконфигурировать",
+          "view_network": "Просмотреть сеть"
+        },
+        "services": {
+          "reconfigure": "Переконфигурировать устройство ZHA (восстановить устройство). Используйте это, если у вас возникли проблемы с устройством. Если рассматриваемое устройство работает от батареи, убедитесь, что оно разбужено и принимает команды при использовании этого действия.",
+          "updateDeviceName": "Задать пользовательское имя для этого устройства в реестре устройств.",
+          "remove": "Удалить устройство из сети Zigbee.",
+          "zigbee_information": "Просмотреть информацию Zigbee для устройства."
+        },
+        "confirmations": {
+          "remove_title": "Удалить устройство",
+          "remove_text": "Это устройство будет навсегда удалено из сети Zigbee."
+        },
+        "zha_device_card": {
+          "device_name_placeholder": "Изменить имя устройства"
         }
       },
       "enter_code": {
+        "title": "Введите код",
         "input_label": "Код"
       },
       "tts-try": {
+        "header": "Попробовать синтез речи",
         "message": "Сообщение",
+        "message_example": "Здравствуйте. Чем могу помочь?",
+        "message_placeholder": "Введите предложение для озвучивания.",
         "play": "Воспроизвести"
       },
       "update_backup": {
+        "title": "Создать резервную копию?",
+        "text": "Перед установкой будет создана резервная копия.",
         "create": "Создать"
       },
       "shortcuts": {
+        "title": "Сочетания клавиш",
+        "enable_shortcuts_hint": "Чтобы сочетания клавиш работали, убедитесь, что они включены в вашем {user_profile}.",
+        "enable_shortcuts_hint_user_profile": "профиль пользователя",
         "searching": {
-          "title": "Поиск"
+          "title": "Поиск",
+          "on_any_page": "На любой странице",
+          "on_pages_with_tables": "На страницах с таблицами",
+          "search": "Быстрый поиск",
+          "search_command": "команды поиска",
+          "search_entities": "поиск сущностей",
+          "search_devices": "поиск устройств",
+          "search_in_table": "для поиска в таблицах"
         },
         "other": {
-          "title": "Прочее"
+          "title": "Прочее",
+          "my_link": "получить ссылку на My Home Assistant",
+          "show_shortcuts": "показать сочетания клавиш"
+        },
+        "keys": {
+          "del": "Del"
+        },
+        "shortcuts": {
+          "double_click": "Двойной щелчок",
+          "click": "Щелчок",
+          "scroll_wheel": "Прокрутка",
+          "drag": "Перетаскивание"
+        },
+        "assist": {
+          "title": "Помощник",
+          "open_assist": "открыть диалог Помощника"
+        },
+        "automation_script": {
+          "title": "Автоматизации / Сценарии",
+          "copy": "скопировать выбранный элемент в буфер обмена",
+          "cut": "вырезать выбранный элемент и поместить его в буфер обмена",
+          "delete": "удалить выбранный элемент",
+          "paste": "вставить YAML автоматизации/сценария из буфера обмена в редактор",
+          "save": "сохранить автоматизацию/сценарий",
+          "undo": "отменить последнее изменение",
+          "redo": "повторить последнее отменённое изменение"
+        },
+        "charts": {
+          "title": "Графики",
+          "drag_to_zoom": "увеличить часть графика перетаскиванием",
+          "scroll_to_zoom": "увеличить или уменьшить масштаб прокруткой",
+          "double_click": "увеличить часть графика двойным щелчком",
+          "click_legend_solo": "на элементе легенды графика — показать только этот ряд"
         }
+      },
+      "codemirror": {
+        "open_documentation": "Открыть документацию"
+      },
+      "safe_mode": {
+        "title": "Безопасный режим",
+        "text": "Home Assistant работает в безопасном режиме; пользовательские интеграции и модули фронтенда сообщества недоступны. Перезапустите Home Assistant, чтобы выйти из безопасного режима."
+      },
+      "matter-add-device": {
+        "add_device": "Добавить устройство",
+        "add_device_failed": "Не удалось добавить устройство",
+        "commissioning": {
+          "header": "Добавить устройство Matter",
+          "note": "Идёт добавление устройства; это может занять минуту или две."
+        },
+        "main": {
+          "header": "Добавить устройство Matter",
+          "question": "Устройство уже добавлено в другой контроллер Matter?",
+          "answer_new": "Нет. Оно новое.",
+          "answer_new_description": "Моё устройство совершенно новое или было сброшено до заводских настроек.",
+          "answer_existing": "Да. Оно уже используется.",
+          "answer_existing_description": "Моё устройство подключено к другому контроллеру."
+        },
+        "new": {
+          "note": "Чтобы добавлять устройства Matter, нужно использовать приложение Home Assistant Companion на мобильном телефоне.",
+          "download_app": "Если у вас нет приложения, установите его из Google Play Store или App Store. Если вы уже используете приложение для iOS, убедитесь, что на вашем iPhone или iPad работает iOS 16 или более новая версия."
+        },
+        "existing": {
+          "question": "К какому контроллеру оно подключено?",
+          "answer_google_home": "Google Home",
+          "answer_apple_home": "Apple Home",
+          "answer_generic": "Другие контроллеры"
+        },
+        "google_home": {
+          "header": "Поделиться из Google Home",
+          "step_1": "Найдите своё устройство в приложении Google Home. Нажмите значок шестерёнки, чтобы открыть настройки устройства, затем выберите «Сведения об устройстве».",
+          "step_2": "Нажмите {linked_matter_apps_services}.",
+          "step_3": "Нажмите {link_apps_services} и выберите {home_assistant} из списка.",
+          "linked_matter_apps_services": "Связанные приложения и сервисы Matter",
+          "link_apps_services": "Связать приложения и сервисы",
+          "no_home_assistant": "Я не могу найти Home Assistant в списке",
+          "redirect": "Вы перенаправляетесь в приложение Home Assistant. Следуйте инструкциям."
+        },
+        "google_home_fallback": {
+          "header": "Скопировать код сопряжения",
+          "step_3": "Нажмите {link_apps_services} и выберите {use_pairing_code} из списка",
+          "use_pairing_code": "Использовать код сопряжения",
+          "pairing_code": "Код сопряжения",
+          "code_instructions": "Вставьте код, только что полученный от другого контроллера."
+        },
+        "apple_home": {
+          "header": "Скопировать код настройки",
+          "step_1": "Найдите своё устройство в Apple Home и откройте {accessory_settings}.",
+          "step_2": "Прокрутите до самого низа и нажмите {turn_on_pairing_mode}.",
+          "step_3": "Теперь вы видите код настройки.",
+          "accessory_settings": "Настройки аксессуара",
+          "turn_on_pairing_mode": "Включить режим сопряжения",
+          "setup_code": "Код настройки",
+          "code_instructions": "Вставьте код, только что полученный от другого контроллера."
+        },
+        "generic": {
+          "header": "Введите код настройки",
+          "code_instructions": "Найдите режим общего доступа в приложении вашего контроллера и активируйте его. Вы получите код настройки — введите его ниже.",
+          "setup_code": "Код настройки"
+        },
+        "device_added": {
+          "header": "Устройство добавлено",
+          "finish": "Готово",
+          "skip": "Пропустить и завершить"
+        }
+      },
+      "generic": {
+        "default_confirmation_title": "Вы уверены?"
+      },
+      "image_cropper": {
+        "crop": "Обрезать",
+        "crop_image": "Изображение для обрезки",
+        "use_original": "Использовать оригинал"
+      },
+      "voice-settings": {
+        "expose_header": "Раскрыть",
+        "aliases_header": "Псевдонимы",
+        "aliases_description": "Псевдонимы — это имена, которые голосовые помощники используют для этой сущности.",
+        "aliases_description_assist": "Assist использует все псевдонимы одинаково.",
+        "aliases_description_alexa": "Amazon Alexa использует только первый псевдоним.",
+        "aliases_description_google": "Google Assistant использует первый псевдоним как основное имя, а остальные — как альтернативы.",
+        "aliases_no_unique_id": "Псевдонимы не поддерживаются для сущностей без уникального идентификатора. Подробнее см. в {faq_link}.",
+        "entity_name_alias_description": "Имя по умолчанию. Если включено, используется как первый псевдоним.",
+        "ask_pin": "Запросить PIN-код",
+        "manual_config": "Управляется в configuration.yaml",
+        "unsupported": "Не поддерживается",
+        "view_entity": "Подробнее о сущности"
+      },
+      "repair_flow": {
+        "form": {
+          "header": "Исправить проблему"
+        },
+        "loading": {
+          "loading_flow": "Подождите, пока инициализируется процесс исправления для {integration}"
+        },
+        "success": {
+          "description": "Проблема устранена!"
+        }
+      },
+      "mqtt_device_debug_info": {
+        "title": "Отладочная информация {device}",
+        "deserialize": "Попытаться разобрать сообщения MQTT как JSON",
+        "entities": "Сущности",
+        "no_entity_debug_info": "Отладочная информация сущности отсутствует",
+        "no_trigger_debug_info": "Отладочная информация триггера отсутствует",
+        "payload_display": "Отображение полезной нагрузки",
+        "recent_messages": "{n}: последние полученные {n,plural,one{сообщение}few{сообщения}many{сообщения}other{сообщения}}",
+        "recent_tx_messages": "{n}: последние переданные {n,plural,one{сообщение}few{сообщения}many{сообщения}other{сообщения}}",
+        "show_as_yaml": "Показать в формате YAML",
+        "triggers": "Триггеры"
+      },
+      "unsupported": {
+        "title": "Вы используете неподдерживаемую установку",
+        "description": "Ниже приведён список проблем, обнаруженных в вашей установке; откройте ссылки, чтобы узнать, как можно устранить эти проблемы.",
+        "reasons": {
+          "apparmor": "AppArmor не включён на хосте",
+          "content_trust": "Проверка доверия содержимого отключена",
+          "dbus": "DBUS",
+          "docker_configuration": "Конфигурация Docker",
+          "docker_version": "Версия Docker",
+          "job_conditions": "Игнорируемые условия заданий",
+          "lxc": "LXC",
+          "network_manager": "Менеджер сети",
+          "os": "Операционная система",
+          "os_agent": "Агент ОС",
+          "privileged": "Supervisor не имеет привилегий",
+          "software": "Обнаружено неподдерживаемое программное обеспечение",
+          "source_mods": "Модификации исходного кода",
+          "systemd": "Systemd",
+          "systemd_resolved": "Systemd-Resolved"
+        }
+      },
+      "unhealthy": {
+        "title": "Ваша установка не в норме",
+        "description": "Запуск установки в неисправном состоянии приведёт к проблемам. Ниже приведён список проблем, обнаруженных в вашей установке; откройте ссылки, чтобы узнать, как их устранить.",
+        "reasons": {
+          "docker": "Среда Docker работает неправильно",
+          "oserror_bad_message": "Ошибка операционной системы: некорректное сообщение",
+          "duplicate_os_installation": "Дублирующая установка ОС Home Assistant",
+          "privileged": "Supervisor не имеет привилегий",
+          "supervisor": "Не удалось обновить Supervisor",
+          "setup": "Не удалось настроить Supervisor",
+          "untrusted": "Обнаружено ненадёжное содержимое"
+        }
+      },
+      "join_beta_channel": {
+        "title": "Присоединиться к бета-каналу",
+        "backup": "Перед активацией этой функции убедитесь, что у вас есть резервные копии данных.",
+        "warning": "Бета-выпуски предназначены для тестировщиков и ранних пользователей; они могут содержать нестабильные изменения кода",
+        "release_items": "Сюда входят бета-выпуски для:",
+        "view_documentation": "Посмотреть документацию",
+        "join": "Присоединиться"
       }
     },
     "panel": {
       "config": {
         "generic": {
           "headers": {
+            "entity_id": "Идентификатор сущности",
+            "domain": "Домен",
             "area": "Регион",
+            "floor": "Этаж",
             "category": "Категория",
             "assistants": "Помощники",
+            "editable": "Можно редактировать",
             "modified_at": "Изменено",
             "created_at": "Дата создания",
             "actions": "Действия"
           }
         },
+        "header": "Настроить Home Assistant",
         "category": {
           "caption": "Категории",
           "editor": {
-            "name": "Имя"
+            "edit": "Изменить категорию",
+            "delete": "Удалить категорию",
+            "add": "Добавить категорию",
+            "create": "Создать категорию",
+            "name": "Имя",
+            "icon": "Значок",
+            "unknown_error": "При сохранении категории произошла неизвестная ошибка",
+            "confirm_delete": "Удалить категорию?",
+            "confirm_delete_text": "Это удалит категорию и снимет назначение со всего, что сейчас ей назначено."
           },
           "filter": {
             "show_all": "Показать все"
+          },
+          "assign": {
+            "edit": "Изменить категорию",
+            "assign": "Назначить категорию",
+            "unknown_error": "При назначении категории произошла неизвестная ошибка"
           }
         },
         "backup": {
+          "caption": "Резервные копии",
+          "create": {
+            "title": "Создать резервную копию",
+            "description": "Создайте резервную копию текущего каталога конфигурации; это займёт некоторое время.",
+            "confirm": "создать"
+          },
+          "remove": {
+            "title": "Удалить резервную копию",
+            "description": "Вы уверены, что хотите удалить резервную копию с именем {name}?"
+          },
+          "emergency_kit_file": {
+            "title": "Home Assistant Аварийный комплект резервного копирования",
+            "description": "Этот аварийный комплект содержит ключ шифрования вашей резервной копии. Этот ключ нужен для восстановления ваших резервных копий Home Assistant.",
+            "date": "Дата:",
+            "instance": "Экземпляр:",
+            "url": "URL:",
+            "encryption_key": "Ключ шифрования:",
+            "more_info": "Дополнительную информацию можно найти по адресу {link}"
+          },
+          "description": "Последняя резервная копия {relative_time}",
+          "description_no_backup": "Управляйте резервными копиями и восстанавливайте Home Assistant до предыдущего состояния",
+          "create_backup": "Создать резервную копию",
+          "creating_backup": "Резервная копия создаётся сейчас",
+          "download_backup": "Скачать резервную копию",
+          "remove_backup": "Удалить резервную копию",
+          "name": "Имя резервной копии",
           "path": "Путь",
           "size": "Размер",
+          "no_backups": "Резервные копии пока отсутствуют.",
           "backup_type": "Тип",
+          "locations": "Местоположения",
           "details": {
             "summary": {
               "size": "Размер",
@@ -629,37 +2072,174 @@
           "created": "Дата создания",
           "type": {
             "manual": "Вручную",
-            "automatic": "Автоматически"
+            "automatic": "Автоматически",
+            "app_update": "Обновление приложения"
           },
           "dialogs": {
             "change_encryption_key": {
               "actions": {
+                "change": "Изменить ключ шифрования",
                 "done": "Завершено"
+              },
+              "current": {
+                "title": "Сохранить текущий ключ шифрования",
+                "description": "Резервные копии, созданные до выпуска этого нового ключа шифрования, продолжат использовать старый ключ. Обязательно сохраните старый ключ вместе с новым, чтобы иметь доступ ко всем резервным копиям."
+              },
+              "new": {
+                "title": "Новый ключ шифрования",
+                "description": "Все будущие резервные копии будут использовать новый ключ шифрования. Шифрование обеспечивает конфиденциальность и безопасность ваших резервных копий."
+              },
+              "done": {
+                "title": "Ключ шифрования изменён"
               }
             },
             "download": {
+              "decryption_unsupported_title": "Расшифровка не поддерживается",
+              "decryption_unsupported": "Расшифровка для этой резервной копии не поддерживается. Скачанная резервная копия останется зашифрованной и её нельзя будет открыть. Чтобы восстановить её, потребуется ключ шифрования.",
+              "error_check_title": "Ошибка проверки резервной копии",
+              "error_check_description": "При проверке резервной копии произошла ошибка. Попробуйте ещё раз. Сообщение об ошибке: {error}",
+              "title": "Скачать резервную копию",
+              "description": "Эта резервная копия зашифрована другим ключом шифрования, отличным от текущего. Введите ключ шифрования для этой резервной копии.",
+              "download_backup_encrypted": "Вы всё ещё можете {download_it_encrypted}. Чтобы восстановить её, потребуется ключ шифрования.",
+              "download_it_encrypted": "скачать резервную копию в зашифрованном виде",
+              "encryption_key": "Ключ шифрования",
+              "incorrect_encryption_key": "Неверный ключ шифрования",
+              "decryption_not_supported": "Расшифровка не поддерживается",
               "download": "Скачать"
             },
             "generate": {
               "sync": {
+                "title": "Синхронизация",
+                "name": "Имя резервной копии",
+                "locations": "Местоположения",
+                "locations_description": "Какие местоположения нужно автоматически включать в резервную копию.",
                 "locations_options": {
+                  "all": "Все ({count})",
                   "custom": "Пользовательский"
+                },
+                "ha_cloud_alert": {
+                  "title": "Home Assistant Cloud не может синхронизироваться",
+                  "description": "Добавьте данные настроек Home Assistant, чтобы синхронизировать эту резервную копию с Home Assistant Cloud."
                 }
+              },
+              "data": {
+                "title": "Данные резервной копии"
+              },
+              "actions": {
+                "create": "Создать резервную копию"
               }
             },
             "restore": {
+              "title": "Восстановить резервную копию",
+              "restore_failed": "Не удалось восстановить резервную копию",
               "actions": {
                 "restore": "Восстановить"
+              },
+              "confirm": {
+                "description": "Резервная копия будет восстановлена, и все текущие данные будут перезаписаны. В зависимости от размера резервной копии это может занять некоторое время."
+              },
+              "encryption": {
+                "different_key": "Резервная копия зашифрована. Укажите ключ шифрования, чтобы расшифровать резервную копию.",
+                "incorrect_key": "Указанный ключ шифрования неверен. Попробуйте ещё раз.",
+                "description": "Резервная копия зашифрована другим ключом шифрования, отличным от ключа, сохранённого в этой системе. Введите ключ шифрования для этой резервной копии.",
+                "warning": "После восстановления этой резервной копии все новые резервные копии будут шифроваться с использованием того же ключа, который применялся для восстановления этой резервной копии.",
+                "input_label": "Ключ шифрования"
+              },
+              "progress": {
+                "restarting": "Перезапуск Home Assistant",
+                "restoring": "Восстановление резервной копии"
               }
             },
             "onboarding": {
               "setup": {
+                "title": "Настройте автоматическое резервное копирование",
                 "recommended_heading": "Рекомендуется",
-                "custom_heading": "Пользовательский"
+                "recommended_description": "Создавайте резервные копии всего ежедневно, сохраняя резервные копии за три дня.",
+                "custom_heading": "Пользовательский",
+                "custom_description": "Выберите, когда, где и что резервировать."
+              },
+              "save_and_create": "Сохранить и создать резервную копию",
+              "key": {
+                "title": "Ключ шифрования",
+                "description": "Все ваши резервные копии зашифрованы, чтобы обеспечить конфиденциальность и безопасность ваших данных. Рекомендуем сохранить этот ключ в надёжном месте. Ведь восстановить свои данные можно только с помощью этого ключа шифрования."
+              },
+              "schedule": {
+                "title": "Автоматические резервные копии",
+                "description": "Позвольте Home Assistant позаботиться о ваших резервных копиях: создать запланированную резервную копию, которая также будет удалять более старые резервные копии."
+              },
+              "data": {
+                "title": "Данные для резервного копирования",
+                "description": "Выберите, какие данные включить в резервные копии. Позже вы всегда сможете это изменить."
+              },
+              "locations": {
+                "title": "Места хранения",
+                "description": "Home Assistant будет загружать данные в эти места хранения при создании автоматической резервной копии. Все места хранения можно использовать для ручного резервного копирования."
               }
+            },
+            "local_backup_location": {
+              "title": "Изменить местоположение хранения локальных резервных копий по умолчанию",
+              "description": "Измените местоположение по умолчанию, где хранятся локальные резервные копии в экземпляре Home Assistant.",
+              "note": "Это местоположение будет использоваться, когда вы создадите резервную копию, например, с помощью действий Supervisor в автоматизации.",
+              "options": {
+                "default_backup_mount": {
+                  "name": "Местоположение по умолчанию"
+                }
+              }
+            },
+            "delete_selected": {
+              "title": "Удалить выбранные резервные копии",
+              "text": "Эти резервные копии будут навсегда удалены.",
+              "failed": "Не удалось удалить выбранные резервные копии"
+            },
+            "delete": {
+              "title": "Удалить резервную копию",
+              "text": "Эта резервная копия будет навсегда удалена.",
+              "failed": "Не удалось удалить резервную копию"
+            },
+            "upload": {
+              "title": "Загрузить резервную копию",
+              "action": "Загрузить резервную копию",
+              "input_label": "Выберите файл резервной копии",
+              "supports_tar": "Поддерживаются файлы .tar",
+              "unsupported": {
+                "title": "Неподдерживаемый формат файла",
+                "text": "Выберите файл резервной копии Home Assistant (.tar)"
+              }
+            },
+            "new": {
+              "title": "Создать резервную копию сейчас",
+              "options": "Параметры резервного копирования",
+              "automatic": {
+                "title": "Автоматическое резервное копирование",
+                "description": "Создайте резервную копию с данными и местоположениями, которые вы настроили."
+              },
+              "manual": {
+                "title": "Ручное резервное копирование",
+                "description": "Выберите данные и местоположения для ручного резервного копирования."
+              }
+            },
+            "set_encryption_key": {
+              "key": {
+                "title": "Установить ключ шифрования",
+                "description": "Все ваши резервные копии зашифрованы, чтобы обеспечить конфиденциальность и безопасность ваших данных. Рекомендуем сохранить этот ключ в надёжном месте. Ведь восстановить свои данные можно только с помощью ключа шифрования резервной копии."
+              },
+              "done": {
+                "title": "Ключ шифрования установлен"
+              },
+              "actions": {
+                "set": "Установить ключ шифрования"
+              }
+            },
+            "show_encryption_key": {
+              "title": "Ключ шифрования",
+              "description": "Обязательно сохраните ключ шифрования в надёжном месте, чтобы у вас всегда был доступ к резервным копиям."
             }
           },
           "overview": {
+            "header": "Резервное копирование",
+            "agent_error": "Ошибка в расположении {name}",
+            "create_backup_failed": "Не удалось создать резервную копию",
+            "new_backup": "Создать резервную копию сейчас",
             "settings": {
               "schedule_daily": "Ежедневно в {time}",
               "schedule_weekdays": "Каждый рабочий день в {time}",
@@ -668,38 +2248,156 @@
             },
             "progress": {
               "agent_status": {
-                "uploading": "Загрузка..."
+                "uploading": "Загрузка...",
+                "uploaded": "Загружено"
+              },
+              "heading": {
+                "create_backup": "Создание резервной копии",
+                "restore_backup": "Восстановление резервной копии",
+                "receive_backup": "Получение резервной копии"
+              },
+              "description": {
+                "create_backup": {
+                  "app_repositories": "Создание резервной копии репозиториев приложений",
+                  "apps": "Создание резервной копии приложений",
+                  "await_app_restarts": "Ожидание перезапуска приложений",
+                  "docker_config": "Создание резервной копии конфигурации Docker",
+                  "finishing_file": "Завершение файла резервной копии",
+                  "folders": "Создание резервной копии папок",
+                  "home_assistant": "Создание резервной копии Home Assistant",
+                  "upload_to_agents": "Загрузка в места хранения",
+                  "cleaning_up": "Очистка"
+                },
+                "restore_backup": {
+                  "app_repositories": "Восстановление репозиториев приложений",
+                  "apps": "Восстановление приложений",
+                  "await_app_restarts": "Ожидание перезапуска приложений",
+                  "await_home_assistant_restart": "Ожидание перезапуска Home Assistant",
+                  "check_home_assistant": "Проверка Home Assistant",
+                  "docker_config": "Восстановление конфигурации Docker",
+                  "download_from_agent": "Загрузка из места хранения",
+                  "folders": "Восстановление папок",
+                  "home_assistant": "Восстановление Home Assistant",
+                  "remove_delta_apps": "Удаление дельта-приложений"
+                },
+                "receive_backup": {
+                  "receive_file": "Получение файла",
+                  "upload_to_agents": "Загрузка в места хранения"
+                }
+              },
+              "segments": {
+                "home_assistant": "Home Assistant",
+                "apps": "Приложения",
+                "media": "Медиа",
+                "upload": "Загрузка резервной копии",
+                "cleaning_up": "Очистка"
               }
+            },
+            "menu": {
+              "upload_backup": "Загрузить резервную копию"
+            },
+            "onboarding": {
+              "title": "Настройте резервное копирование",
+              "description": "Резервные копии необходимы для надёжного умного дома. Они помогают защитить труд, вложенный в настройку вашего умного дома, а в случае непредвиденных обстоятельств вы сможете быстро восстановить работу.",
+              "setup": "Настроить резервное копирование"
+            },
+            "summary": {
+              "no_automatic_backup": "Автоматические резервные копии не запланированы",
+              "next_automatic_backup": "Следующая автоматическая резервная копия {day} в {time}",
+              "today": "сегодня",
+              "tomorrow": "завтра",
+              "loading": "Загрузка резервных копий",
+              "last_backup_failed_heading": "Последняя автоматическая резервная копия не удалась",
+              "last_backup_failed_description": "Последняя автоматическая резервная копия, инициированная {relative_time}, не была успешной.",
+              "last_backup_failed_locations_description": "Последняя автоматическая резервная копия, созданная {relative_time}, не была сохранена во всех местах хранения."
             }
           },
           "data": {
+            "ha_settings": "Home Assistant настройки",
+            "ha_settings_description": "Минимально необходимый набор данных для восстановления системы.",
+            "ha_settings_included_description": "Минимально необходимый набор данных для восстановления системы. Всегда включается в данные автоматической резервной копии.",
             "history": "История",
+            "history_description": "Исторические данные ваших датчиков, включая энергетическую панель.",
+            "media": "Медиа",
+            "media_description": "Например, записи с камер.",
+            "share_folder": "Папка общего доступа",
+            "share_folder_desc": "Папка, которую приложения часто используют для пользовательских или более старых конфигураций.",
+            "local_apps": "Папка локальных приложений",
+            "local_apps_description": "Папка, содержащая данные ваших локальных приложений.",
+            "apps": "Приложения",
+            "apps_description": "Выберите приложения, которые нужно включить.",
             "apps_all": "Все",
             "apps_none": "Нет",
-            "apps_custom": "Пользовательский"
+            "apps_custom": "Пользовательский",
+            "estimated_size": "Оценочный размер резервной копии",
+            "estimated_size_disclaimer": "Это приблизительная оценка, основанная на использовании хранилища и сжатии. Фактический размер резервной копии будет отличаться.",
+            "estimated_size_disclaimer_apps_custom": "Эта оценка включает все приложения, а не размеры отдельных приложений.",
+            "estimated_size_loading": "Загрузка оценки размера..."
           },
           "data_picker": {
-            "settings": "Настройки"
+            "settings": "Настройки",
+            "settings_and_history": "Настройки и история",
+            "media": "Медиа",
+            "share_folder": "Папка общего доступа",
+            "local_apps": "Папка локальных приложений",
+            "apps": "Приложения",
+            "ssl": "SSL-сертификаты"
           },
           "schedule": {
             "schedule": "Расписание",
+            "backup_every": "Резервное копирование каждые",
+            "custom_schedule": "Пользовательское расписание",
             "time": "Время",
+            "custom_time": "Пользовательское время",
+            "custom_time_label": "Резервное копирование в",
+            "custom_time_description": "Оптимальное время — после того, как Home Assistant завершит очистку базы данных. Это происходит в {time}.",
+            "schedule_description": "Как часто вы хотите создавать резервную копию.",
+            "schedule_time_description": "Время начала создания резервной копии. По умолчанию Home Assistant выбирает оптимальное время между {time_range_start} и {time_range_end}.",
+            "tip": "Вы можете создать собственную пользовательскую автоматизацию резервного копирования с помощью действия {backup_create}",
             "schedule_options": {
               "never": "Никогда",
-              "daily": "Ежедневно"
+              "daily": "Ежедневно",
+              "custom_days": "Пользовательские дни"
             },
             "time_options": {
+              "default": "Оптимально для системы",
               "custom": "Пользовательский"
             },
             "retention": "Сроки хранения",
+            "custom_retention": "Пользовательское хранение",
+            "custom_retention_label": "Хранить только",
+            "retention_description": "На основе максимального числа резервных копий или количества дней их хранения.",
             "retention_presets": {
+              "global": "Использовать глобальные настройки",
+              "copies_3": "3 резервные копии",
+              "forever": "Вечно",
               "custom": "Пользовательский"
+            },
+            "retention_units": {
+              "copies": "резервных копий",
+              "days": "дней"
+            },
+            "update_preference": {
+              "label": "Предпочтение резервного копирования при обновлении",
+              "supporting_text": "Это можно изменить каждый раз.",
+              "skip_backups": "Пропустить резервное копирование",
+              "backup_before_update": "Создать резервную копию перед обновлением"
             }
           },
           "encryption_key": {
+            "download_emergency_kit": "Скачать аварийный комплект",
+            "download_emergency_kit_description": "Рекомендуем сохранить этот ключ шифрования в безопасном месте.",
             "download_emergency_kit_action": "Скачать",
+            "download_old_emergency_kit": "Скачать старый аварийный комплект",
+            "show_encryption_key": "Показать мой ключ шифрования",
+            "show_encryption_key_description": "Пожалуйста, держите свой ключ шифрования в секрете.",
             "show_encryption_key_action": "Показать",
-            "change_encryption_key_action": "Изменить"
+            "change_encryption_key": "Изменить ключ шифрования",
+            "change_encryption_key_description": "Все будущие резервные копии будут использовать этот ключ шифрования.",
+            "change_encryption_key_action": "Изменить",
+            "set_encryption_key": "Установить ключ шифрования",
+            "set_encryption_key_description": "Установите ключ шифрования для ваших резервных копий.",
+            "set_encryption_key_action": "Установить"
           },
           "location": {
             "header": "Местоположение",
@@ -710,6 +2408,21 @@
               "encryption_turn_on": "Включить",
               "encryption_turn_off": "Отключить"
             }
+          },
+          "picker": {
+            "search": "Поиск резервных копий"
+          },
+          "agents": {
+            "cloud_agent_description": "Примечание: хранится только самая последняя резервная копия независимо от ваших настроек хранения; максимальный размер — 5 ГБ.",
+            "cloud_agent_no_subcription": "В настоящее время у вас нет активной подписки на Home Assistant Cloud.",
+            "network_mount_agent_description": "Дополнительное хранилище",
+            "unavailable_agents": "Недоступные места хранения",
+            "no_agents": "Места хранения не настроены",
+            "encryption_turned_off": "Шифрование отключено",
+            "local_agent": "Эта система",
+            "retention_all": "Сохранять все резервные копии",
+            "retention_backups": "Хранить {count} {count,plural,one{резервную копию} few{резервные копии} many{резервные копии} other{резервные копии}}",
+            "retention_days": "Хранить {count} {count,plural,one{день} few{дня} many{дней} other{дней}}"
           }
         },
         "devices": {
@@ -790,6 +2503,7 @@
             "triggers": {
               "header": "Когда",
               "add": "Добавить триггер",
+              "id": "Trigger ID",
               "optional": "Необязательно",
               "rename": "Переименовать",
               "copy": "Скопировать",
@@ -989,70 +2703,264 @@
         },
         "dashboard": {
           "tags": {
-            "main": "Теги"
+            "main": "Теги",
+            "secondary": "Настройте NFC-метки и QR-коды"
           },
           "people": {
-            "main": "Люди"
+            "main": "Люди",
+            "secondary": "Управляйте тем, кто может получить доступ к вашему дому"
           },
           "system": {
-            "main": "Системная"
+            "main": "Системная",
+            "secondary": "Создавайте резервные копии, проверяйте журналы или перезагружайте систему"
           },
           "tools": {
-            "main": "Инструменты"
+            "main": "Инструменты",
+            "secondary": "Просматривайте и отлаживайте свою систему"
           },
           "about": {
-            "main": "О нас"
+            "main": "О нас",
+            "secondary": "Информация о версии, благодарности и многое другое"
           },
           "cloud": {
             "secondary": "Загрузка..."
+          },
+          "devices": {
+            "main": "Устройства и службы",
+            "secondary": "Интеграции, устройства, сущности и вспомогательные элементы"
+          },
+          "automations": {
+            "main": "Автоматизации и сцены",
+            "secondary": "Автоматизации, сцены, скрипты и чертежи"
+          },
+          "backup": {
+            "main": "Резервное копирование",
+            "secondary": "Создавайте резервные копии конфигурации Home Assistant"
+          },
+          "apps": {
+            "main": "Приложения",
+            "secondary": "Запускайте дополнительные приложения рядом с Home Assistant"
+          },
+          "marketplace": {
+            "main": "Магазин",
+            "secondary": "Устанавливайте интеграции, карточки панелей, темы и шаблоны, распространяемые сообществом"
+          },
+          "dashboards": {
+            "main": "Панели",
+            "secondary": "Организуйте взаимодействие с вашим домом"
+          },
+          "connectivity": {
+            "main": "Подключение",
+            "secondary": "Протоколы связи и радиомодули для ваших устройств"
+          },
+          "voice_assistants": {
+            "main": "Голосовые ассистенты",
+            "secondary": "Управляйте своими голосовыми ассистентами"
+          },
+          "energy": {
+            "main": "Энергия",
+            "secondary": "Отслеживайте производство и потребление энергии"
+          },
+          "areas": {
+            "main": "Области, метки и зоны",
+            "secondary": "Управляйте местоположениями внутри и вокруг вашего дома"
+          },
+          "companion": {
+            "main": "Приложение-компаньон",
+            "secondary": "Датчики, виджеты, уведомления и многое другое"
+          },
+          "infrared": {
+            "main": "ИК-управление",
+            "secondary": "Управляйте любыми устройствами с пультом."
+          },
+          "zwave_js": {
+            "main": "Z-Wave",
+            "secondary": "Сетевой протокол сети mesh в субгигагерцовом диапазоне"
+          },
+          "zha": {
+            "main": "Zigbee",
+            "secondary": "Энергосберегающая сеть mesh"
+          },
+          "matter": {
+            "main": "Matter",
+            "secondary": "Стандарт умного дома для разных производителей"
+          },
+          "mqtt": {
+            "main": "MQTT",
+            "secondary": "Легковесный сетевой протокол, предназначенный для устройств IoT"
+          },
+          "thread": {
+            "main": "Thread",
+            "secondary": "Сеть mesh, часто используемая для устройств Matter"
+          },
+          "bluetooth": {
+            "main": "Bluetooth",
+            "secondary": "Локальное подключение устройств"
+          },
+          "radio_frequency": {
+            "main": "Радиочастота",
+            "secondary": "Управляйте устройствами с радиоуправлением."
+          },
+          "serial": {
+            "main": "Последовательная связь",
+            "secondary": "Последовательные порты, а также интеграции и приложения, использующие их"
+          },
+          "modbus": {
+            "main": "Modbus",
+            "secondary": "Промышленные устройства, использующие общую последовательную линию или сетевое соединение"
+          },
+          "knx": {
+            "main": "KNX",
+            "secondary": "Стандарт автоматизации зданий"
+          },
+          "insteon": {
+            "main": "Insteon",
+            "secondary": "Двухсетевая автоматизация дома"
+          },
+          "lorawan": {
+            "main": "LoRaWAN",
+            "secondary": "Беспроводные устройства и соединения большой дальности"
           }
         },
         "common": {
-          "copy_link": "Скопировать ссылку"
+          "learn_more": "Подробнее",
+          "show_url": "Показать полный URL",
+          "hide_url": "Скрыть URL",
+          "copy_link": "Скопировать ссылку",
+          "quick_links": {
+            "devices": "{count} {count,plural,one{устройство} few{устройства} many{устройств} other{устройства}}",
+            "entities": "{count} {count,plural,one{сущность} few{сущности} many{сущностей} other{сущности}}",
+            "helpers": "{count} {count,plural,one{вспомогательный элемент} few{вспомогательные элементы} many{вспомогательных элементов} other{вспомогательные элементы}}",
+            "automations": "{count} {count,plural,one{автоматизация} few{автоматизации} many{автоматизаций} other{автоматизации}}",
+            "scenes": "{count} {count,plural,one{сцена} few{сцены} many{сцен} other{сцены}}",
+            "scripts": "{count} {count,plural,one{скрипт} few{скрипты} many{скриптов} other{скрипты}}"
+          },
+          "editor": {
+            "confirm_unsaved": "У вас есть несохраненные изменения. Вы уверены, что хотите выйти?"
+          },
+          "multiselect": {
+            "failed": "Не удалось обновить {number} элементов."
+          },
+          "graph": {
+            "toggle_physics": "Переключить физику",
+            "toggle_labels": "Переключить метки"
+          }
         },
         "repairs": {
           "caption": "Исправления",
+          "description": "Найти и исправить проблемы экземпляра Home Assistant",
+          "title": "{count} {count,plural,one{исправление} few{исправления} many{исправления} other{исправления}}",
+          "no_repairs": "В настоящее время нет ожидающих исправлений",
+          "more_repairs": "Показать все исправления",
+          "show_ignored": "Показать проигнорированные исправления",
           "critical": "Критический",
           "error": "Ошибка",
           "warning": "Предупреждение",
+          "system_information": "Сведения о системе",
+          "integration_startup_time": "Время запуска интеграций",
           "copy": "Скопировать",
+          "reported_by": "Сообщено: {integration}",
+          "created_at_by": "{date} от {integration}",
           "dialog": {
             "title": "Ремонт",
-            "fix": "Ремонт"
+            "fix": "Ремонт",
+            "learn": "Подробнее",
+            "ignore": "Игнорировать",
+            "unignore": "Отменить игнорирование",
+            "breaks_in_version": "Это перестанет работать в версии {version}. Примите меры до обновления.",
+            "ignored_in_version_short": "Проигнорировано в версии {version}",
+            "ignored_in_version": "Эта проблема была проигнорирована в версии {version}."
           }
         },
         "floors": {
           "editor": {
+            "create_floor": "Создать этаж",
+            "update_floor": "Обновить этаж",
             "delete": "Удалить",
             "name": "Имя",
-            "level": "Уровень"
+            "icon": "Значок",
+            "level": "Уровень",
+            "level_helper": "Используется для определения значка этажа по умолчанию. Не влияет на порядок этажей.",
+            "name_required": "Имя обязательно",
+            "floor_id": "ID этажа",
+            "unknown_error": "Неизвестная ошибка",
+            "aliases_section": "Псевдонимы",
+            "no_aliases": "Псевдонимы не настроены",
+            "configured_aliases": "{count} настроено {count,plural,one{псевдоним} few{псевдонимы} many{псевдонимы} other{псевдонимы}}",
+            "aliases_description": "Псевдонимы — это альтернативные названия, используемые голосовыми помощниками для ссылки на этот этаж.",
+            "areas_section": "Зоны",
+            "areas_description": "Укажите зоны, расположенные на этом этаже.",
+            "add_area": "Добавить зону"
           }
         },
         "ai_task": {
-          "evaluate_header": "Решения"
+          "header": "Предложения ИИ",
+          "description": "Home Assistant может использовать генеративный ИИ для помощи в выполнении задач. Ищите кнопку со значком {button} по всему Home Assistant, чтобы получать предложения. Выберите сущность задачи ИИ, чтобы использовать эту функцию.",
+          "gen_data_header": "Задачи генерации данных",
+          "gen_data_description": "Предлагать имена автоматизаций.",
+          "gen_image_header": "Задачи генерации изображений",
+          "gen_image_description": "Генерировать изображения.",
+          "gen_data_settings": "Настройки генерации данных",
+          "gen_image_settings": "Настройки генерации изображений",
+          "evaluate_header": "Решения",
+          "evaluate_description": "Оценивать вопросы.",
+          "evaluate_settings": "Настройки принятия решений",
+          "allow_automatic_evaluation": "Использовать решения в функциях Home Assistant",
+          "allow_automatic_evaluation_description": "Разрешить Home Assistant автоматически использовать выбранную модель принятия решений для улучшения встроенных функций."
         },
         "mcp": {
-          "configure": "Настроить"
+          "header": "Протокол контекста модели",
+          "description": "Добавьте один из приведённых ниже URL-адресов в своего агента ИИ. См. {documentation_link} для инструкций, специфичных для агента.",
+          "description_disabled": "См. {documentation_link}, чтобы узнать, как подключить агента ИИ к Home Assistant.",
+          "documentation": "документация",
+          "disable_confirm_title": "Отключить сервер протокола контекста модели?",
+          "disable_confirm_text": "Агенты ИИ, подключённые к серверу, потеряют доступ к Home Assistant.",
+          "your_api_header": "Ваш API MCP",
+          "apis_header": "Отдельные API MCP",
+          "copy_url": "Копировать URL",
+          "configure": "Настроить",
+          "error_load": "Не удалось загрузить конфигурацию протокола контекста модели",
+          "error_delete_entry": "Не удалось отключить сервер протокола контекста модели",
+          "error_enable": "Не удалось включить сервер протокола контекста модели"
         },
         "apps": {
+          "caption": "Приложения",
+          "description": "Установка и управление приложениями",
+          "error_loading": "Ошибка загрузки приложений",
           "state": {
+            "update_available": "Доступно обновление",
             "updating": "Обновление...",
             "installed": "Установлено",
             "not_installed": "Не установлено",
             "not_available": "Недоступно"
           },
           "store": {
-            "repositories": "Репозитории"
+            "title": "Магазин приложений",
+            "check_updates": "Проверить обновления",
+            "repositories": "Репозитории",
+            "registries": "Учётные данные реестра",
+            "no_results_found": "Результатов не найдено в {repository}"
           },
           "repositories": {
+            "maintainer": "Сопровождающий",
+            "url": "URL",
+            "confirm_remove": "Вы уверены, что хотите удалить {name}?",
             "add_title": "Добавить репозиторий",
             "add": "Добавить",
-            "remove": "Удалить"
+            "remove": "Удалить",
+            "used": "Используется установленными приложениями",
+            "no_repositories": "У вас не настроено ни одного репозитория приложений"
           },
           "registries": {
+            "add_title": "Добавить реестр",
             "add": "Добавить",
             "username": "Имя пользователя",
             "remove": "Удалить",
+            "confirm_remove": "Вы уверены, что хотите удалить {name}?",
+            "no_registries": "У вас не настроено ни одного реестра",
+            "failed_to_add": "Не удалось добавить реестр",
+            "failed_to_remove": "Не удалось удалить реестр",
+            "registry": "Реестр",
             "password": "Пароль"
           },
           "panel": {
@@ -1062,11 +2970,53 @@
             "log": "Журнал"
           },
           "dashboard": {
+            "cpu_usage": "Использование CPU",
+            "ram_usage": "Использование RAM",
+            "controls": "Управление",
+            "app_running": "Приложение работает",
+            "app_stopped": "Приложение остановлено",
+            "current_version": "Текущая версия: {version}",
             "changelog": "Журнал изменений",
+            "hostname": "Имя хоста",
+            "visit_app_page": "Перейдите на страницу {name}, чтобы узнать больше.",
+            "action_error": {
+              "install": "Не удалось установить приложение",
+              "start": "Не удалось запустить приложение",
+              "stop": "Не удалось остановить приложение",
+              "restart": "Не удалось перезапустить приложение",
+              "rebuild": "Не удалось пересобрать приложение",
+              "uninstall": "Не удалось удалить приложение",
+              "get_changelog": "Не удалось получить журнал изменений",
+              "start_invalid_config": "Недопустимая конфигурация",
+              "go_to_config": "Перейти к конфигурации",
+              "validate_config": "Не удалось проверить конфигурацию приложения",
+              "view_supervisor_logs": "Просмотреть журналы Supervisor"
+            },
             "start": "Запустить",
             "stop": "Остановить",
+            "restart_dialog": {
+              "title": "Перезапустить {name}?",
+              "text": "Чтобы изменения вступили в силу, приложение нужно перезапустить.",
+              "restart": "Перезапустить"
+            },
+            "restart": "Перезапустить",
+            "rebuild": "Пересобрать",
+            "uninstall_dialog": {
+              "title": "Удалить приложение",
+              "text": "{name} и всё содержимое его папки частных данных будут навсегда удалены, включая любые базы данных, учетные данные и другое внутреннее состояние, которое оно там хранило.",
+              "remove_config": "Также удалить папку конфигурации приложения (если используется)",
+              "uninstall": "Удалить"
+            },
+            "uninstall": "Удалить",
             "install": "Установка",
+            "open_web_ui": "Открыть веб-интерфейс",
+            "failed_to_save": "Не удалось сохранить: {error}",
+            "failed_to_reset": "Не удалось сбросить: {error}",
+            "failed_to_restart": "Не удалось перезапустить {name}",
+            "uninstalling": "Удаление...",
             "protection_mode": {
+              "title": "Режим защиты отключён!",
+              "content": "Режим защиты для этого приложения отключён! Это даёт приложению полный доступ ко всей системе, что повышает риск для вашей системы, если приложение скомпрометировано. Отключайте режим защиты только если понимаете, что делаете.",
               "enable": "Включить"
             },
             "capability": {
@@ -1078,41 +3028,257 @@
                 "unknown": "Неизвестно"
               },
               "label": {
-                "host": "Хост"
+                "rating": "Рейтинг",
+                "host": "Хост",
+                "hardware": "Доступ к оборудованию",
+                "core": "Home Assistant",
+                "docker": "Docker",
+                "host_pid": "PID хоста",
+                "apparmor": "AppArmor",
+                "auth": "Auth API",
+                "ingress": "Ingress",
+                "signed": "Подписано"
               },
               "role": {
+                "manager": "manager",
+                "default": "default",
+                "homeassistant": "homeassistant",
+                "backup": "backup",
                 "admin": "администратор"
+              },
+              "stages": {
+                "experimental": "Экспериментальное",
+                "deprecated": "Устаревшее"
+              },
+              "stage": {
+                "title": "Стадия приложения",
+                "description": "У этого приложения есть конкретная классификация стадии."
+              },
+              "rating": {
+                "title": "Рейтинг безопасности",
+                "description": "Показывает рейтинг безопасности приложения по шкале от 1 до {max}. Чем выше, тем лучше."
+              },
+              "host_network": {
+                "title": "Сеть хоста",
+                "description": "Это приложение использует стек сети хоста."
+              },
+              "full_access": {
+                "title": "Полный доступ к оборудованию",
+                "description": "Это приложение имеет полный доступ к оборудованию."
+              },
+              "homeassistant_api": {
+                "title": "Home Assistant API",
+                "description": "Это приложение имеет доступ к API Home Assistant."
+              },
+              "hassio_api": {
+                "title": "API Supervisor",
+                "description": "Это приложение имеет доступ к API Supervisor."
+              },
+              "docker_api": {
+                "title": "Docker API",
+                "description": "Это приложение имеет доступ к Docker API."
+              },
+              "host_pid": {
+                "title": "Пространство имён PID хоста",
+                "description": "Это приложение имеет доступ к пространству имён PID хоста."
+              },
+              "apparmor": {
+                "title": "AppArmor",
+                "description": "Показывает состояние AppArmor для приложения."
+              },
+              "auth_api": {
+                "title": "Auth API",
+                "description": "Это приложение имеет доступ к Auth API."
+              },
+              "ingress": {
+                "title": "Ingress",
+                "description": "Это приложение поддерживает Ingress для безопасного доступа."
+              },
+              "signed": {
+                "title": "Подписано",
+                "description": "Это приложение имеет криптографическую подпись."
+              }
+            },
+            "system_managed": {
+              "title": "Управляется системой",
+              "description": "Это приложение управляется системой. Настройки конфигурируются автоматически, и изменения могут быть перезаписаны.",
+              "take_control": "Взять под контроль",
+              "badge": "Управляется системой"
+            },
+            "option": {
+              "boot": {
+                "title": "Запуск при загрузке",
+                "description": "Автоматически запускать это приложение при старте Home Assistant."
+              },
+              "watchdog": {
+                "title": "Сторожевой таймер",
+                "description": "Автоматически перезапускать это приложение при его сбое."
+              },
+              "auto_update": {
+                "title": "Автообновление",
+                "description": "Автоматически обновлять это приложение при появлении новой версии."
+              },
+              "ingress_panel": {
+                "title": "Показывать на боковой панели",
+                "description": "Показать ярлык этого приложения в боковой панели."
+              },
+              "protected": {
+                "title": "Режим защиты",
+                "description": "Не давать приложению полный доступ к системе."
+              }
+            },
+            "update_available": {
+              "update_name": "Обновить {name}",
+              "no_update": "{name} актуально.",
+              "description": "Доступно обновление {name} {newest_version}. Сейчас используется {version}.",
+              "updating": "Обновляем {name} до версии {version}...",
+              "create_backup": {
+                "app": "Создать резервную копию перед обновлением",
+                "app_description": "Создает резервную копию {version} перед обновлением.",
+                "generic": "Создать резервную копию"
               }
             }
           },
           "configuration": {
+            "no_configuration": "У этого приложения нет параметров конфигурации.",
+            "reset_defaults": "Сбросить по умолчанию",
             "options": {
-              "header": "Параметры"
+              "header": "Параметры",
+              "edit_in_ui": "Изменить в интерфейсе",
+              "edit_in_yaml": "Изменить в YAML",
+              "invalid_yaml": "Недопустимый YAML",
+              "show_unused_optional": "Показать неиспользуемые дополнительные параметры конфигурации"
             },
             "network": {
-              "header": "Сеть"
+              "header": "Сеть",
+              "introduction": "Настройте сетевые порты, которые использует это приложение.",
+              "show_disabled": "Показать отключённые порты",
+              "reset_defaults": "Сбросить по умолчанию"
             },
             "audio": {
-              "default": "По умолчанию"
+              "header": "Аудио",
+              "input": "Вход аудио",
+              "output": "Выход аудио",
+              "default": "По умолчанию",
+              "failed_to_load_hardware": "Не удалось получить данные об аудиооборудовании",
+              "failed_to_save": "Не удалось установить аудиоустройство"
+            },
+            "confirm": {
+              "reset_options": {
+                "title": "Сбросить параметры?",
+                "text": "Вы уверены, что хотите сбросить все параметры к значениям по умолчанию?"
+              }
             }
+          },
+          "info": {
+            "what_is_an_app": "Что такое приложение?",
+            "what_is_an_app_description": "Приложения работают параллельно с Home Assistant и предоставляют дополнительные функции, такие как мониторинг сети, редакторы кода, управление базами данных и многое другое.",
+            "why_not_available": "Почему вы видите эту страницу вместо магазина приложений",
+            "installation_hint": "Для приложений требуется операционная система Home Assistant. Подробнее о способах установки — в документации.",
+            "learn_more": "Узнать больше",
+            "dismiss": "Больше не показывать"
+          },
+          "installed": {
+            "search": "Поиск {number} {number,plural,one{приложение} few{приложения} many{приложений} other{приложений}}",
+            "no_apps": "У вас пока нет установленных приложений. Нажмите здесь, чтобы просмотреть доступные приложения.",
+            "add_app": "Установить приложение",
+            "app_stopped": "Приложение остановлено",
+            "app_update_available": "Доступно обновление",
+            "app_running": "Приложение работает"
+          },
+          "my": {
+            "add_repository_title": "Добавить репозиторий приложений?",
+            "add_repository_description": "Этому приложению требуется репозиторий, который сейчас неизвестен. Вы хотите добавить репозиторий {repository}?",
+            "add_repository_store_description": "Вы хотите добавить репозиторий приложений {repository}?",
+            "error_repository_not_found": "Репозиторий для этого приложения не найден"
+          },
+          "documentation": {
+            "get_documentation": "Не удалось получить документацию: {error}"
           }
         },
         "labels": {
+          "caption": "Метки",
+          "description": "Группируйте устройства и сущности",
           "headers": {
             "name": "Имя",
-            "description": "Описание"
-          }
+            "description": "Описание",
+            "icon": "Значок",
+            "color": "Цвет"
+          },
+          "add_label": "Создать метку",
+          "manage_labels": "Управлять метками",
+          "no_labels": "У вас нет меток",
+          "introduction": "Метки помогают организовывать зоны, устройства и сущности. Их можно использовать для фильтрации в интерфейсе или в качестве цели в автоматизациях.",
+          "introduction2": "Перейдите в зону, на устройство или к сущности, к которым нужно добавить метку, и нажмите кнопку редактирования, чтобы назначить им метки.",
+          "confirm_remove_title": "Удалить метку?",
+          "confirm_remove": "Вы уверены, что хотите удалить метку {label}? Она будет удалена из всех зон, устройств и сущностей."
         },
         "areas": {
+          "caption": "Зоны",
+          "description": "Группируйте устройства и сущности в зонах",
+          "edit_settings": "Настройки зоны",
+          "add_picture": "Добавить изображение",
+          "assigned_to_area": "Назначено этой зоне",
+          "targeting_area": "Направлено на эту зону",
           "data_table": {
-            "area": "Регион"
+            "area": "Регион",
+            "devices": "Устройства",
+            "entities": "Сущности"
           },
           "editor": {
+            "create_area": "Создать зону",
+            "update_area": "Обновить зону",
             "delete": "Удалить",
-            "name": "Имя"
+            "name": "Имя",
+            "icon": "Значок",
+            "floor": "Этаж",
+            "add_labels": "Добавить метки",
+            "name_required": "Имя обязательно",
+            "area_id": "ID зоны",
+            "unknown_error": "Неизвестная ошибка",
+            "linked_entities_caption": "Сущности",
+            "no_linked_entities": "Нет сущностей, напрямую связанных с этой зоной.",
+            "aliases_section": "Псевдонимы",
+            "no_aliases": "Псевдонимы не настроены",
+            "configured_aliases": "{count} настроено {count,plural,one{псевдоним} few{псевдонима} many{псевдонимов} other{псевдонимов}}",
+            "aliases_description": "Псевдонимы — это альтернативные имена, используемые голосовыми помощниками для обращения к этой зоне.",
+            "temperature_entity": "Датчик температуры",
+            "temperature_entity_description": "Датчик, отражающий температуру в зоне.",
+            "humidity_entity": "Датчик влажности",
+            "humidity_entity_description": "Датчик, отражающий влажность в зоне.",
+            "related_entities_section": "Связанные датчики"
           },
           "delete": {
-            "confirmation_title": "Удалить {name}?"
+            "confirmation_title": "Удалить {name}?",
+            "confirmation_text": "Эта зона будет навсегда удалена, и все устройства, принадлежащие этой зоне, станут не назначенными."
+          },
+          "picker": {
+            "header": "Зоны",
+            "introduction": "Зоны используются для организации размещения устройств. Эта информация будет использоваться во всём Home Assistant, чтобы помочь вам организовать интерфейс, разрешения и интеграции с другими системами.",
+            "introduction2": "Чтобы разместить устройства в зоне, воспользуйтесь ссылкой ниже, перейдите на страницу интеграций и затем щёлкните настроенную интеграцию, чтобы открыть карточки устройств.",
+            "integrations_page": "Страница интеграций",
+            "no_areas": "Похоже, у вас пока нет зон!",
+            "other_areas": "Другие зоны",
+            "create_area": "Создать зону",
+            "create_floor": "Создать этаж",
+            "area_reorder_failed": "Не удалось изменить порядок зон",
+            "area_move_failed": "Не удалось переместить зону",
+            "floor_reorder_failed": "Не удалось изменить порядок этажей",
+            "reorder": "Изменить порядок",
+            "floor": {
+              "edit_floor": "Изменить этаж",
+              "delete_floor": "Удалить этаж",
+              "confirm_delete": "Удалить этаж?",
+              "confirm_delete_text": "При удалении этажа все зоны будут сняты с него."
+            }
+          },
+          "dialog": {
+            "reorder_areas_title": "Изменить порядок зон",
+            "reorder_floors_areas_title": "Изменить порядок этажей и зон",
+            "other_areas": "Другие зоны",
+            "reorder_failed": "Не удалось сохранить порядок",
+            "empty_floor": "На этом этаже нет зон",
+            "empty_unassigned": "Все ваши зоны назначены этажам"
           }
         },
         "tag": {
@@ -1257,7 +3423,8 @@
           "documentation": "Документация",
           "configure": "Настроить",
           "system_hardware": {
-            "name": "Имя"
+            "name": "Имя",
+            "id": "ID"
           }
         },
         "info": {
@@ -1416,6 +3583,7 @@
             },
             "detail": {
               "title": "Заголовок",
+              "url": "URL",
               "delete": "Удалить",
               "update": "Обновить",
               "create": "Создать"
@@ -1425,11 +3593,13 @@
             "caption": "Ресурсы",
             "picker": {
               "headers": {
+                "url": "URL",
                 "type": "Тип",
                 "delete": "Удалить"
               }
             },
             "detail": {
+              "url": "URL",
               "delete": "Удалить",
               "update": "Обновить",
               "create": "Создать"
@@ -1892,7 +4062,31 @@
         },
         "updates": {
           "caption": "Обновления",
-          "skipped": "Пропущено"
+          "no_update_entities": {
+            "title": "Не удалось проверить наличие обновлений",
+            "description": "У вас нет интеграций, которые предоставляют обновления."
+          },
+          "description": "Управляйте обновлениями Home Assistant, приложений и устройств",
+          "group_system": "Home Assistant",
+          "group_apps": "Приложения",
+          "update_all": "Обновить всё",
+          "no_updates": "Обновления недоступны",
+          "check_updates": "Проверить наличие обновлений",
+          "no_new_updates": "Новые обновления не найдены",
+          "updates_refreshed": "Состояние {count} {count,plural,one{обновление} few{обновления} many{обновления} other{обновления}} обновлено",
+          "checking_updates": "Проверка наличия обновлений...",
+          "title": "{count} {count,plural,one{обновление} few{обновления} many{обновления} other{обновления}}",
+          "title_not_installable": "{count} не подлежит установке {count,plural,one{обновление} few{обновления} many{обновления} other{обновления}}",
+          "title_skipped": "{count} пропущено {count,plural,one{обновление} few{обновления} many{обновления} other{обновления}}",
+          "unable_to_fetch": "Не удалось загрузить обновления",
+          "more_updates": "Показать все обновления",
+          "show": "показать",
+          "show_skipped": "Показать пропущенные обновления",
+          "join_beta": "Подключиться к бета-каналу",
+          "leave_beta": "Отключиться от бета-канала",
+          "skipped": "Пропущено",
+          "update_in_progress": "Обновление в процессе",
+          "no_area": "Зона отсутствует"
         },
         "url": {
           "external_url_label": "Интернет",
@@ -1914,6 +4108,7 @@
             "password": "Пароль",
             "change_password": "Изменить пароль",
             "update_user": "Обновить",
+            "id": "ID",
             "owner": "Владелец",
             "group": "Группа",
             "active": "Активна",
@@ -2011,6 +4206,14 @@
         }
       },
       "app": {
+        "error_app_not_installed": "Приложение не установлено. Сначала установите его.",
+        "error_app_no_ingress": "Это приложение не поддерживает ingress.",
+        "error_app_not_running": "Приложение не запущено. Хотите запустить его сейчас?",
+        "start_app": "Запустить приложение",
+        "app_starting": "Приложение запускается, это может занять некоторое время...",
+        "error_starting_app": "Ошибка запуска приложения",
+        "error_creating_session": "Не удалось создать сеанс ingress",
+        "error_app_not_ready": "Похоже, приложение еще не готово — возможно, оно все еще запускается. Хотите попробовать еще раз?",
         "retry": "Повторить"
       },
       "profile": {
@@ -2132,17 +4335,62 @@
       },
       "home": {
         "editor": {
+          "title": "Изменить страницу обзора",
+          "description": "Настройте предпочтения отображения страницы обзора.",
+          "personalize": "Персонализировать",
+          "personalize_description": "Настройте верхнюю часть страницы обзора.",
+          "suggested_entities": "Предлагаемые сущности",
+          "suggested_entities_description": "Показывать сущности, которые вы часто используете, рядом с избранными.",
+          "suggested_entities_disabled_description": "Ваши избранные элементы уже заполняют раздел. Удалите один избранный элемент, чтобы освободить место для предложений.",
+          "save_failed": "Не удалось сохранить конфигурацию страницы обзора",
+          "areas_hint": "Вы можете переставлять этажи и зоны в таком порядке, который лучше всего отражает ваш дом, на {areas_page}.",
+          "areas_page": "страница зон",
+          "welcome_message": "Приветственное сообщение",
+          "welcome_message_helper": "Показывать персонализированное приветствие в верхней части страницы обзора.",
+          "summaries": "Сводки",
+          "summaries_description": "Настройте сводки страницы обзора.",
+          "add_custom_shortcut": "Добавить ярлык",
+          "edit_shortcut": "Изменить ярлык",
           "shortcut": {
-            "label": "Метка"
+            "path": "Путь навигации",
+            "label": "Метка",
+            "icon": "Значок",
+            "color": "Цвет"
           }
+        },
+        "new_overview_dialog": {
+          "title": "Добро пожаловать на ваш новый обзор",
+          "description": "Панель обзора была переработана, чтобы обеспечить вам лучший опыт управления умным домом.",
+          "whats_new": "Что нового",
+          "automatic_organization": "Автоматическая организация",
+          "automatic_organization_description": "Теперь ваши устройства автоматически группируются по зонам и этажам.",
+          "favorites": "Избранное",
+          "favorites_description": "Закрепите наиболее часто используемые сущности вверху для быстрого доступа.",
+          "existing_dashboards": "Ваши существующие панели",
+          "existing_dashboards_description": "Ваши ручные панели по-прежнему доступны в боковой панели. Скучаете по старому формату? Вы можете создать новую панель, используя шаблон «Обзор (устаревший)» в {dashboard_settings}, и установить ее по умолчанию.",
+          "dashboard_settings": "настройки панели",
+          "ok_understood": "Хорошо, понял"
+        },
+        "banner": {
+          "welcome_message": "Добро пожаловать на новую панель обзора.",
+          "learn_more": "Узнать больше"
         }
       },
       "security": {
         "editor": {
+          "title": "Изменить страницу безопасности и защиты",
+          "description": "Настройте предпочтения отображения параметров безопасности и защиты.",
+          "favorite_entities_description": "Закрепите сущности вверху страницы.",
+          "active_alert_entities": "Активные сущности оповещений",
+          "active_alert_entities_description": "Отображать любые сущности, требующие внимания.",
+          "add_alert_entity": "Добавить сущность",
           "severity": {
             "label": "Степень серьёзности",
+            "alert": "Оповещение",
             "warning": "Предупреждение"
-          }
+          },
+          "load_failed": "Не удалось загрузить конфигурацию страницы безопасности и защиты",
+          "save_failed": "Не удалось сохранить конфигурацию страницы безопасности и защиты"
         }
       },
       "lovelace": {
@@ -2282,6 +4530,7 @@
             "actions": {
               "default_action": "По умолчанию",
               "navigate": "Навигация",
+              "url": "URL",
               "none": "Ничего"
             }
           },
@@ -2428,6 +4677,7 @@
               "title": "Заголовок",
               "theme": "Тема",
               "unit": "Модульный",
+              "url": "URL",
               "state": "Состояние",
               "search": "Поиск",
               "features": "Возможности",
@@ -2615,6 +4865,11 @@
           "badge_picker": {
             "no_description": "Описание отсутствует.",
             "custom_badge": "Сообщество"
+          },
+          "strategy": {
+            "iframe": {
+              "url": "URL"
+            }
           }
         },
         "components": {
@@ -2755,81 +5010,166 @@
             "title": "Ошибка"
           }
         }
+      },
+      "my": {
+        "not_supported": "Этот перенаправление не поддерживается вашим экземпляром Home Assistant. Проверьте {link}, чтобы узнать о поддерживаемых перенаправлениях и версиях, в которых они были введены.",
+        "component_not_loaded": "Этот перенаправление не поддерживается вашим экземпляром Home Assistant. Для использования этого перенаправления требуется интеграция {integration}.",
+        "no_supervisor": "Этот перенаправление не поддерживается вашей установкой Home Assistant. Требуется метод установки Home Assistant OS. Дополнительную информацию см. в {docs_link}.",
+        "not_app": "Этот перенаправление работает только с мобильного устройства, на котором установлено приложение-компаньон Home Assistant. {link}.",
+        "url_error": "Указанный URL недопустим.",
+        "documentation": "документация",
+        "download_app": "Нажмите здесь, чтобы скачать приложение",
+        "faq_link": "Часто задаваемые вопросы по Home Assistant",
+        "error": "Произошла неизвестная ошибка"
       }
     },
     "init": {
       "loading": "Загрузка...",
+      "migration": "Идет обновление базы данных; Home Assistant не запустится, пока обновление не завершится.\n\nОбновление может занять много времени — пожалуйста, наберитесь терпения.",
+      "project_from": "Проект из",
       "error": {
-        "retry_now": "Повторить сейчас"
+        "title": "Не удается подключиться к Home Assistant.",
+        "retrying": "Повторная попытка через {seconds,plural,one{# секунду} few{# секунды} many{# секунд} other{# секунд}}...",
+        "retry_now": "Повторить сейчас",
+        "nabu_casa": "Возможно, вы видите этот экран, потому что ваша Home Assistant сейчас не подключена. Вы можете попросить её выйти в сеть с вашего {account_link}.",
+        "nabu_casa_account": "Страница учетной записи Nabu Casa"
       }
     },
     "card": {
       "common": {
         "turn_on": "Включить",
-        "turn_off": "Отключить"
+        "turn_off": "Отключить",
+        "toggle": "Переключить",
+        "entity_not_found": "Сущность не найдена"
       },
       "alarm_control_panel": {
         "code": "Код",
         "clear_code": "Очистить",
+        "disarm": "Выключить",
+        "arm": "Включить",
+        "arm_home": "Включить дома",
+        "arm_away": "Включить при отсутствии",
+        "arm_night": "Включить ночной режим",
+        "arm_vacation": "Включить в отпуске",
+        "arm_custom_bypass": "Пользовательский обход",
+        "modes_label": "Режимы",
         "modes": {
+          "armed_away": "При отсутствии",
           "armed_home": "Главная",
           "armed_night": "Ночной",
-          "armed_custom_bypass": "Пользовательский"
+          "armed_vacation": "В отпуске",
+          "armed_custom_bypass": "Пользовательский",
+          "disarmed": "Выключена"
         }
       },
       "button": {
         "press": "Пресс-центр"
       },
       "climate": {
+        "currently": "Сейчас",
+        "on_off": "Вкл / выкл",
+        "target_temperature_entity": "{name} целевая температура",
+        "target_temperature_mode": "{name} целевая температура {mode}",
+        "current_temperature": "{name} текущая температура",
+        "heating": "{name} обогрев",
+        "cooling": "{name} охлаждение",
+        "drying": "{name} осушение",
+        "fan": "{name} только вентилятор",
         "high": "высокий",
         "low": "низкий",
         "mode": "Режим",
-        "target": "Целевой показатель"
+        "preset": "Пресет",
+        "target_label": "{action} до целевого значения",
+        "target": "Целевой показатель",
+        "humidity_target": "Целевая влажность"
       },
       "counter": {
         "actions": {
+          "increment": "Увеличить",
+          "decrement": "Уменьшить",
           "reset": "Сбросить"
         }
       },
       "fan": {
+        "preset_mode": "Режим пресета",
+        "oscillate": "Колебаться",
+        "direction": "Направление",
+        "forward": "Вперед",
+        "reverse": "Назад",
         "speed": {
           "low": "Низкий",
           "medium": "Средний",
-          "high": "Высокий"
+          "high": "Высокий",
+          "numbered": "Скорость {speed}"
         }
       },
       "humidifier": {
+        "humidity": "Целевая влажность",
         "state": "Состояние",
-        "mode": "Режим"
+        "mode": "Режим",
+        "target_humidity_entity": "{name} целевая влажность",
+        "current_humidity_entity": "{name} текущая влажность",
+        "humidifying": "{name} увлажнение",
+        "drying": "{name} осушение",
+        "on_entity": "{name} включено"
       },
       "lawn_mower": {
         "actions": {
-          "pause": "Приостановить"
+          "resume_mowing": "Возобновить кошение",
+          "start_mowing": "Начать кошение",
+          "pause": "Приостановить",
+          "dock": "Вернуться на базу"
         }
       },
       "lock": {
+        "lock": "Заблокировать",
+        "unlock": "Разблокировать",
         "open": "Открыт",
+        "open_door": "Открыть дверь",
+        "open_door_confirm": "Действительно открыть?",
         "open_door_done": "Завершено"
       },
       "repairs": {
         "title": "Исправления",
+        "count_issues": "{count} {count,plural,one{проблема} few{проблемы} many{проблемы} other{проблемы}}",
         "no_issues": "Проблем нет."
       },
       "updates": {
         "title": "Обновления",
+        "count_updates": "{count} {count,plural,one{обновление доступно} few{обновления доступны} many{обновления доступны} other{обновления доступны}}",
         "no_updates": "Актуально"
       },
       "media_player": {
         "source": "Источник",
+        "sound_mode": "Режим звука",
+        "browse_media": "Просмотр медиа",
         "turn_on": "Включить",
         "turn_off": "Отключить",
+        "power": "Питание",
         "media_play": "Воспроизвести",
+        "media_play_pause": "Воспроизведение/пауза",
         "media_pause": "Приостановить",
         "media_stop": "Остановить",
+        "media_next_track": "Следующий трек",
+        "media_previous_track": "Предыдущий трек",
+        "volume_up": "Громче",
+        "volume_down": "Тише",
         "volume_mute": "Отключить звук",
+        "shuffle": "Случайный порядок",
         "repeat": "Повторение",
+        "media_volume_up": "Громче",
+        "media_volume_down": "Тише",
+        "media_volume_mute": "Отключить звук",
+        "media_volume_unmute": "Включить звук",
+        "repeat_set": "Режим повтора",
+        "shuffle_set": "Случайный порядок",
+        "text_to_speak": "Текст для озвучивания",
+        "nothing_playing": "Ничего не воспроизводится",
+        "join": "Присоединиться",
+        "media_players": "Медиаплееры",
         "select_all": "Выделить все",
-        "idle": "В простое"
+        "idle": "В простое",
+        "track_position": "Позиция трека"
       },
       "persistent_notification": {
         "dismiss": "Отклонить"
@@ -2839,8 +5179,13 @@
       },
       "script": {
         "running_single": "Выполняется…",
+        "running_queued": "{queued} в очереди",
+        "running_parallel": "{active} выполняется…",
         "cancel": "Отменить",
-        "idle": "В простое"
+        "cancel_multiple": "Отменить {number}",
+        "cancel_all": "Отменить всё",
+        "idle": "В простое",
+        "run_script": "Запустить сценарий"
       },
       "service": {
         "run": "Запустить"
@@ -2849,29 +5194,146 @@
         "actions": {
           "start": "Запустить",
           "pause": "Приостановить",
-          "cancel": "Отменить"
-        }
+          "cancel": "Отменить",
+          "finish": "Завершить",
+          "restart": "Перезапустить",
+          "set": "Установить"
+        },
+        "presets": "Пресеты"
       },
       "vacuum": {
         "actions": {
+          "resume_cleaning": "Возобновить уборку",
+          "return_to_base": "Вернуться на базу",
+          "start_cleaning": "Начать уборку",
           "turn_on": "Включить",
           "turn_off": "Отключить"
         }
       },
       "water_heater": {
+        "on_off": "Вкл. / выкл.",
+        "target_temperature": "Целевая температура",
+        "away_mode": "Режим отсутствия",
         "mode": "Режим"
       },
       "weather": {
         "attributes": {
+          "dew_point": "Точка росы",
+          "air_pressure": "Атмосферное давление",
+          "humidity": "Влажность",
           "temperature": "Температура",
-          "visibility": "Видимость"
+          "visibility": "Видимость",
+          "wind_speed": "Скорость ветра",
+          "wind_gust_speed": "Скорость порывов ветра",
+          "precipitation": "Осадки"
         },
         "day": "День",
         "night": "Ночной",
+        "forecast": "Прогноз",
+        "forecast_daily": "Прогноз на день",
+        "forecast_hourly": "Почасовой прогноз",
+        "forecast_twice_daily": "Прогноз дважды в день",
         "daily": "Ежедневно",
         "hourly": "Каждый час",
+        "twice_daily": "Дважды в день",
         "high": "Высокий",
-        "low": "Низкий"
+        "low": "Низкий",
+        "cardinal_direction": {
+          "e": "В",
+          "ene": "В-СВ",
+          "ese": "В-ЮВ",
+          "n": "С",
+          "ne": "СВ",
+          "nne": "С-СВ",
+          "nw": "СЗ",
+          "nnw": "С-СЗ",
+          "s": "Ю",
+          "se": "ЮВ",
+          "sse": "ЮЮВ",
+          "ssw": "ЮЮЗ",
+          "sw": "ЮЗ",
+          "w": "З",
+          "wnw": "ЗЗС",
+          "wsw": "ЗЮЗ"
+        }
+      },
+      "area": {
+        "area_not_found": "Зона не найдена."
+      },
+      "automation": {
+        "last_triggered": "Последнее срабатывание",
+        "trigger": "Выполнить действия"
+      },
+      "camera": {
+        "not_available": "Изображение недоступно"
+      },
+      "cover": {
+        "position": "Положение",
+        "tilt_position": "Положение наклона",
+        "open_cover": "Открыть штору",
+        "close_cover": "Закрыть штору",
+        "open_tilt_cover": "Открыть наклон шторы",
+        "close_tilt_cover": "Закрыть наклон шторы",
+        "stop_cover": "Остановить штору"
+      },
+      "date": {
+        "set_date": "Установить дату"
+      },
+      "light": {
+        "brightness": "Яркость",
+        "color_temperature": "Цветовая температура",
+        "hue": "Оттенок",
+        "saturation": "Насыщенность",
+        "white_value": "Яркость белого",
+        "color_brightness": "Яркость цвета",
+        "cold_white_value": "Яркость холодного белого",
+        "warm_white_value": "Яркость теплого белого",
+        "effect": "Эффект"
+      },
+      "logbook": {
+        "device_not_found": "{count,plural,one{Устройство, используемое этой карточкой, больше не существует.} few{# устройств, используемых этой карточкой, больше не существует.} many{# устройств, используемых этой карточкой, больше не существует.} other{# устройств, используемых этой карточкой, больше не существует.}}"
+      },
+      "home-summary": {
+        "all_lights_off": "Все выключено",
+        "count_active_alerts": "{count} {count,plural,one{активное оповещение} few{активные оповещения} many{активные оповещения} other{активные оповещения}}",
+        "count_lights_on": "{count} {count,plural,one{вкл.} few{вкл.} many{вкл.} other{вкл.}}",
+        "count_locks_unlocked": "{count} {count,plural,one{разблокировано} few{разблокировано} many{разблокировано} other{разблокировано}}",
+        "count_alarms_disarmed": "{count} {count,plural,one{отключена} few{отключены} many{отключены} other{отключены}}",
+        "count_warnings": "{count} {count,plural,one{предупреждение} few{предупреждения} many{предупреждения} other{предупреждения}}",
+        "all_secure": "Всё защищено",
+        "no_media_playing": "Медиа не воспроизводится",
+        "count_media_playing": "{count} {count,plural,one{воспроизведение} few{воспроизведение} many{воспроизведение} other{воспроизведение}}",
+        "count_maintenance_low_battery_issues": "{count} {count,plural,one{низкий заряд батареи} few{низкие заряды батареи} many{низкие заряды батареи} other{низкие заряды батареи}}",
+        "count_maintenance_issues_unavailable_battery_entities": "{count} {count,plural,one{недоступное устройство} few{недоступные устройства} many{недоступные устройства} other{недоступные устройства}}",
+        "all_maintenance_good": "Всё в порядке",
+        "count_persons_home": "{count} {count,plural,one{человек} few{люди} many{люди} other{люди}} дома",
+        "nobody_home": "Никого нет дома"
+      },
+      "toggle-group": {
+        "all_off": "Все выключены",
+        "all_on": "Все включены",
+        "some_on": "{on_count} из {total_count} {on_count,plural,one{вкл.} few{вкл.} many{вкл.} other{вкл.}}"
+      },
+      "discovered-devices": {
+        "title": "Обнаруженные устройства",
+        "count_devices": "{count} {count,plural,one{устройство для добавления} few{устройства для добавления} many{устройства для добавления} other{устройства для добавления}}",
+        "no_devices": "Нет устройств для добавления"
+      },
+      "select": {
+        "option": "Вариант"
+      },
+      "update": {
+        "installing": "Установка",
+        "installing_with_progress": "Установка ({progress}%)",
+        "up_to_date": "Актуально"
+      },
+      "text": {
+        "empty_value": "(пустое значение)"
+      },
+      "valve": {
+        "open_valve": "Открыть клапан",
+        "close_valve": "Закрыть клапан",
+        "stop_valve": "Остановить клапан"
       }
     },
     "weekdays": {
@@ -2884,27 +5346,151 @@
       "sunday": "Воскресенье"
     },
     "login-form": {
-      "password": "Пароль"
+      "password": "Пароль",
+      "remember": "Запомнить",
+      "log_in": "Войти"
     },
     "notification_drawer": {
+      "click_to_configure": "Нажмите кнопку, чтобы настроить {entity}",
       "empty": "Уведомлений нет",
       "title": "Уведомления",
-      "close": "Закрыть"
+      "close": "Закрыть",
+      "dismiss_all": "Скрыть все"
     },
     "notification_toast": {
-      "dismiss": "Отклонить"
+      "action_failed": "Не удалось выполнить действие {service}.",
+      "connection_lost": "Соединение потеряно. Переподключение…",
+      "started": "Home Assistant запущен!",
+      "starting": "Home Assistant запускается. Не всё будет доступно, пока запуск не завершится.",
+      "wrapping_up_startup": "Завершается запуск. Не всё будет доступно, пока запуск не завершится.",
+      "integration_starting": "Запускается {integration}. Не всё будет доступно, пока запуск не завершится.",
+      "triggered": "Запущено {name}",
+      "dismiss": "Отклонить",
+      "no_matching_link_found": "Не найдена соответствующая ссылка My для {path}",
+      "new_version_available": "Доступна новая версия интерфейса. Эта страница обновится через {seconds,plural,one{# секунду} few{# секунды} many{# секунд} other{# секунд}}.",
+      "new_version_available_reload": "Доступна новая версия интерфейса. Она будет применена после сохранения или отклонения ваших изменений.",
+      "update_now": "Обновить сейчас",
+      "theme_save_failed": "Не удалось сохранить настройки темы в вашем профиле пользователя.",
+      "theme_preferences_unavailable": "Не удалось загрузить настройки темы из профиля пользователя.",
+      "onboarding_survey": {
+        "message": "Здравствуйте! 👋 Вы уже некоторое время пользуетесь Home Assistant. Нам бы очень хотелось узнать ваше мнение. Всего одна минутка!",
+        "action": "Пройти опрос"
+      }
+    },
+    "backup": {
+      "upload_backup": "Загрузить резервную копию"
+    },
+    "card_features": {
+      "area_controls": {
+        "light": {
+          "on": "Включить свет в зоне",
+          "off": "Выключить свет в зоне"
+        },
+        "fan": {
+          "on": "Включить вентиляторы в зоне",
+          "off": "Выключить вентиляторы в зоне"
+        },
+        "switch": {
+          "on": "Включить переключатели в зоне",
+          "off": "Выключить переключатели в зоне"
+        },
+        "cover-awning": {
+          "on": "Открыть маркизы в зоне",
+          "off": "Закрыть маркизы в зоне"
+        },
+        "cover-blind": {
+          "on": "Открыть жалюзи в зоне",
+          "off": "Закрыть жалюзи в зоне"
+        },
+        "cover-curtain": {
+          "on": "Открыть шторы в зоне",
+          "off": "Закрыть шторы в зоне"
+        },
+        "cover-damper": {
+          "on": "Открыть демпферы в зоне",
+          "off": "Закрыть демпферы в зоне"
+        },
+        "cover-door": {
+          "on": "Открыть двери в зоне",
+          "off": "Закрыть двери в зоне"
+        },
+        "cover-garage": {
+          "on": "Открыть гаражную дверь",
+          "off": "Закрыть гаражную дверь"
+        },
+        "cover-gate": {
+          "on": "Открыть ворота в зоне",
+          "off": "Закрыть ворота в зоне"
+        },
+        "cover-shade": {
+          "on": "Открыть шторы-жалюзи в зоне",
+          "off": "Закрыть шторы-жалюзи в зоне"
+        },
+        "cover-shutter": {
+          "on": "Открыть ставни в зоне",
+          "off": "Закрыть ставни в зоне"
+        },
+        "cover-window": {
+          "on": "Открыть окна в зоне",
+          "off": "Закрыть окна в зоне"
+        }
+      }
+    },
+    "errors": {
+      "config": {
+        "visual_editor_not_supported": "Визуальный редактор не поддерживается",
+        "visual_editor_not_supported_reason_type": "Визуальный редактор недоступен для этого типа элемента.",
+        "edit_in_yaml_supported": "Вы всё ещё можете редактировать конфигурацию с помощью YAML.",
+        "configuration_error": "Ошибка конфигурации",
+        "configuration_warning": "Предупреждение конфигурации",
+        "configuration_error_reason": "Конфигурация недействительна. Дополнительную информацию см. в журналах.",
+        "no_type_provided": "Тип не указан.",
+        "editor_not_supported": "Визуальный редактор не поддерживается для этой конфигурации",
+        "key_missing": "Обязательный ключ '‘{key}’' отсутствует.",
+        "key_not_expected": "Ключ '‘{key}’' не ожидается или не поддерживается визуальным редактором.",
+        "key_wrong_type": "Указанное значение для '‘{key}’' не поддерживается визуальным редактором. Поддерживаются ({type_correct}), но получено ({type_wrong}).",
+        "no_template_editor_support": "Шаблоны не поддерживаются в визуальном редакторе",
+        "media_query_not_supported": "Этот медиазапрос не поддерживается визуальным редактором.",
+        "location_locations_combined": "Имена зон (местоположений) нельзя комбинировать с target или match_mode."
+      },
+      "supervisor": {
+        "title": "Не удалось загрузить панель Supervisor!",
+        "wait": "Если вы только что запустили систему, дайте Supervisor достаточно времени на запуск.",
+        "ask": "Попросить о помощи.",
+        "reboot": "Попробуйте перезагрузить хост.",
+        "observer": "Проверьте наблюдателя.",
+        "system_health": "Проверьте состояние системы."
+      }
+    },
+    "sidebar": {
+      "external_app_configuration": "Настройки приложения",
+      "sidebar_toggle": "Переключить боковую панель",
+      "edit_sidebar": "Изменить боковую панель",
+      "edit_subtitle": "Синхронизировано на всех устройствах",
+      "migrate_to_user_data": "Это изменит боковую панель на всех устройствах, где вы вошли в систему. Чтобы создать отдельную боковую панель для каждого устройства, для этого устройства следует использовать другого пользователя.",
+      "default": "по умолчанию",
+      "reset_to_defaults": "Сбросить до значений по умолчанию",
+      "reset_confirmation": "Вы уверены, что хотите сбросить боковую панель к конфигурации по умолчанию? Будет восстановлен исходный порядок и видимость всех панелей."
     }
   },
   "panel": {
+    "demo": "Демо",
+    "apps": "Приложения",
+    "energy": "Энергия",
     "calendar": "Календарь",
     "config": "Настройки",
     "states": "Обзор",
     "map": "Карта",
     "logbook": "Активность",
     "history": "История",
+    "todo": "Списки дел",
+    "media_browser": "Медиа",
     "profile": "Профиль",
+    "light": "Свет",
     "security": "Безопасность",
+    "climate": "Климат",
     "home": "Обзор",
+    "maintenance": "Обслуживание",
     "notfound": "Страница не найдена"
   },
   "state": {
@@ -2915,23 +5501,41 @@
   },
   "state_badge": {
     "default": {
-      "error": "Ошибка"
+      "unknown": "Неизв",
+      "unavailable": "Недост",
+      "error": "Ошибка",
+      "entity_not_found": "Сущность не найдена"
     },
     "person": {
-      "home": "Главная"
+      "home": "Главная",
+      "not_home": "Отсутствует"
+    },
+    "alarm_control_panel": {
+      "armed": "Включена",
+      "disarmed": "Выключить",
+      "pending": "Ожид",
+      "arming": "Включение",
+      "disarming": "Выключить",
+      "triggered": "Сработала"
     }
   },
   "groups": {
-    "owner": "Владелец"
+    "owner": "Владелец",
+    "system-admin": "Администраторы",
+    "system-users": "Пользователи",
+    "system-read-only": "Пользователи с правами только для чтения"
   },
   "config_entry": {
     "disabled_by": {
       "user": "Пользователь",
-      "integration": "Интеграция"
+      "integration": "Интеграция",
+      "config_entry": "Запись конфигурации",
+      "device": "Устройство"
     },
     "hidden_by": {
       "user": "Пользователь",
-      "integration": "Интеграция"
+      "integration": "Интеграция",
+      "device": "Устройство"
     }
   },
   "landing-page": {
