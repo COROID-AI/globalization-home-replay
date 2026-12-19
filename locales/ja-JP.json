@@ -17,7 +17,6 @@
     "climate": "空調",
     "home": "概要",
     "maintenance": "メンテナンス",
-    "marketplace": "マーケットプレイス",
     "notfound": "ページが見つかりません"
   },
   "state": {
@@ -281,7 +280,8 @@
         "media_players": "メディアプレーヤー",
         "select_all": "すべて選択",
         "idle": "アイドル状態",
-        "track_position": "トラック位置"
+        "track_position": "トラック位置",
+        "volume": "音量"
       },
       "persistent_notification": {
         "dismiss": "閉じる"
@@ -389,6 +389,11 @@
       "tile": {
         "icon_activate": "{name}を有効化",
         "icon_press": "{name}を押す"
+      },
+      "time": {
+        "hour": "時間",
+        "minute": "分",
+        "period": "午前または午後"
       }
     },
     "card_features": {
@@ -451,6 +456,8 @@
       "and": "および",
       "continue": "続行",
       "previous": "前へ",
+      "move_up": "上へ移動",
+      "move_down": "下へ移動",
       "loading": "読み込み中",
       "refresh": "更新",
       "cancel": "キャンセル",
@@ -467,6 +474,8 @@
       "update": "更新",
       "hide": "非表示",
       "close": "閉じる",
+      "expand": "展開",
+      "collapse": "折りたたみ",
       "dismiss_alert": "アラートを閉じる",
       "clear": "クリア",
       "leave": "退出",
@@ -496,6 +505,7 @@
       "overflow_menu": "オーバーフローメニュー",
       "overflow_menu_for": "{name}の操作",
       "help": "ヘルプ",
+      "more_info": "詳細",
       "successfully_saved": "保存しました",
       "successfully_deleted": "削除しました",
       "successfully_replaced": "正常に置き換えました",
@@ -515,7 +525,8 @@
       "markdown": "Markdown",
       "none": "なし",
       "first": "最初",
-      "last": "最後"
+      "last": "最後",
+      "subpage_tabs": "ページ"
     },
     "components": {
       "safe_area_tool": {
@@ -542,6 +553,7 @@
       "selectors": {
         "serial_port": {
           "enter_manually": "手入力",
+          "choose_from_list": "リストから選択",
           "device_in_area": "{device}, {area}",
           "used_by": "{integrations} で使用",
           "type": {
@@ -558,6 +570,7 @@
           "pick_media_player": "メディアプレーヤーを選択",
           "browse_not_supported": "メディアプレーヤーはメディアの参照をサポートしていません。",
           "pick_media": "メディアを選択",
+          "reorder": "{name} の並べ替え",
           "browse_media": "メディアを参照",
           "manual": "メディアIDを手入力",
           "media_content_id": "メディアコンテンツID",
@@ -719,6 +732,12 @@
               }
             }
           }
+        },
+        "location": {
+          "search_disclosure": "検索は直接 {openstreetmap} に送信され、同サービスがあなたの IP アドレスを受け取る場合があります。同サービスの {osm_privacy_policy} を参照してください。",
+          "osm_privacy_policy": "プライバシーポリシー",
+          "search_error": "この場所を検索できません。もう一度お試しください。",
+          "search_results_label": "検索結果"
         }
       },
       "logbook": {
@@ -754,7 +773,8 @@
           "spoke": "発話",
           "responded": "応答",
           "ran": "実行済み",
-          "command_sent": "コマンド送信"
+          "command_sent": "コマンド送信",
+          "command_received": "コマンド受信"
         },
         "cause_filter": {
           "caption": "トリガー元",
@@ -800,12 +820,7 @@
             "area_missing": "エリア未割り当て",
             "floor_missing": "階未割り当て",
             "device_missing": "関連デバイスなし"
-          },
-          "mode_composed": "複合",
-          "mode_custom": "カスタム",
-          "search": "名前を検索",
-          "custom_name": "カスタム名",
-          "no_more_parts": "追加できるものはもうありません"
+          }
         },
         "entity-attribute-picker": {
           "attribute": "属性",
@@ -823,6 +838,38 @@
           "toggle": "{name}を切り替え",
           "turn_on": "{name}をオンにする",
           "turn_off": "{name}をオフにする"
+        },
+        "entity-content-picker": {
+          "groups": {
+            "name": "名前",
+            "state": "状態",
+            "attribute": "属性",
+            "other": "その他"
+          },
+          "text": "テキスト",
+          "text_secondary": "自分で入力",
+          "text_placeholder": "あなたのテキスト",
+          "add_text": "テキストを追加",
+          "search": "検索",
+          "nothing_left": "追加できるものはありません",
+          "restore": "デフォルトに戻す",
+          "parts": {
+            "name": {
+              "entity": "エンティティ名",
+              "device": "デバイス名",
+              "parent_device": "親デバイス名",
+              "area": "エリア名",
+              "floor": "フロア名"
+            },
+            "entity_id": "エンティティ ID",
+            "state": {
+              "state": "状態",
+              "last_changed": "最終変更",
+              "last_updated": "最終更新",
+              "remaining_time": "残り時間",
+              "install_status": "インストール状態"
+            }
+          }
         }
       },
       "target-picker": {
@@ -883,15 +930,21 @@
       },
       "filter-entity-types": {
         "caption": "タイプ",
-        "no_device_class": "タイプなし",
-        "expand": "展開",
-        "collapse": "折りたたむ"
+        "no_device_class": "タイプなし"
       },
       "subpage-data-table": {
         "filters": "フィルター",
         "show_results": "{number} 件の結果を表示",
         "clear_filter": "絞り込みをクリア",
         "close_filter": "フィルターを閉じる",
+        "no_label": "ラベルなし",
+        "no_device": "デバイスなし",
+        "no_category": "カテゴリなし",
+        "no_device_class": "デバイスクラスなし",
+        "no_voice_assistant": "音声アシスタントなし",
+        "no_blueprint": "ブループリントなし",
+        "match_pattern": "{pattern} に一致",
+        "pattern_helper": "リストから選択するか、任意のテキストに一致させてください。* は任意の文字列に一致します。",
         "exit_selection_mode": "選択モードを終了",
         "enter_selection_mode": "選択モードに入る",
         "sort_by": "{sortColumn} で並べ替え",
@@ -1239,8 +1292,6 @@
         "hidden": "{number} 非表示",
         "clear": "クリア",
         "ungrouped": "未グループ化",
-        "collapse": "折りたたむ",
-        "expand": "展開",
         "load_error": "データの読み込みに失敗しました",
         "settings": {
           "header": "カスタマイズ",
@@ -1248,7 +1299,9 @@
           "show": "列 {title} を表示",
           "done": "完了",
           "restore": "デフォルトに戻す"
-        }
+        },
+        "select_row": "{name} を選択",
+        "select_row_generic": "行を選択"
       },
       "web-rtc-player": {
         "not_supported": "このブラウザでは WebRTC はサポートされていません。",
@@ -1284,6 +1337,7 @@
         "play-media": "メディアを再生",
         "pick-media": "メディアを選択",
         "filter_media_type": "メディアタイプでフィルタ",
+        "this_device": "このデバイス",
         "file_management": {
           "title": "メディア管理",
           "manage": "管理",
@@ -1303,7 +1357,6 @@
         "not_shown": "{count} {count,plural,other{項目}} は現在選択されているプレーヤーとは互換性がなく、{count,plural,other{非表示になっています}}",
         "choose_player": "プレーヤーを選択",
         "media-player-browser": "メディア",
-        "web-browser": "ウェブブラウザ",
         "media_player": "メディアプレーヤー",
         "audio_not_supported": "お使いのブラウザは audio 要素をサポートしていません。",
         "video_not_supported": "お使いのブラウザは video 要素をサポートしていません。",
@@ -1359,8 +1412,10 @@
           "edit": "項目を編集",
           "save": "項目を保存",
           "due": "期限",
+          "completed": "完了",
           "completed_time": "完了 {datetime}",
           "not_all_required_fields": "必須項目がすべて入力されていません",
+          "list_rejected": "{requested} が存在しないか項目を追加できないため、代わりに {selected} が選択されました。",
           "confirm_delete": {
             "delete": "項目を削除",
             "prompt": "この項目を削除しますか？"
@@ -1380,6 +1435,7 @@
           "save": "イベントを保存",
           "all_day": "終日",
           "start": "開始",
+          "calendar_rejected": "{requested} が存在しないかイベントを作成できないため、代わりに {selected} が選択されました。",
           "repeat": {
             "freq": {
               "none": "繰り返しなし",
@@ -1468,7 +1524,8 @@
             "last": "最後の",
             "time": "時刻",
             "times": "回"
-          }
+          },
+          "untitled": "タイトルなしのイベント"
         }
       },
       "attributes": {
@@ -1519,6 +1576,7 @@
         "syntax_error": "YAML構文エラー",
         "error": "YAMLの解析エラー: {reason}",
         "error_location": "行: {line}、列: {column}",
+        "error_not_mapping": "YAML はキーと値のマッピングである必要があります",
         "enter_fullscreen": "全画面表示にする",
         "exit_fullscreen": "全画面表示を終了",
         "find_and_replace": "検索と置換",
@@ -1674,6 +1732,46 @@
       "number-buttons": {
         "increment": "増加",
         "decrement": "減少"
+      },
+      "timer-list": {
+        "name": "名前",
+        "start": "開始",
+        "add_timer": "タイマーを追加",
+        "pause": "一時停止",
+        "resume": "再開",
+        "cancel": "キャンセル",
+        "add_minute": "1分追加",
+        "add_minute_short": "+1:00",
+        "remove": "削除",
+        "paused_name": "{name} (一時停止)",
+        "finished_name": "{name} (完了)",
+        "no_timers": "アクティブなタイマーなし"
+      },
+      "markdown": {
+        "footnotes": "脚注",
+        "footnote_back_reference": "参照 {reference} に戻る",
+        "diagram_error": "この図を描画できませんでした"
+      },
+      "clock-time-format-picker": {
+        "auto": "ユーザー設定を使用"
+      },
+      "camera-player": {
+        "play": "再生",
+        "mute": "ミュート",
+        "unmute": "ミュート解除",
+        "picture_in_picture": "ピクチャー・イン・ピクチャー",
+        "exit_picture_in_picture": "ピクチャー・イン・ピクチャーを終了",
+        "fullscreen": "全画面",
+        "exit_fullscreen": "全画面を終了",
+        "reset_zoom": "ズームをリセット",
+        "zoom_hint": "{modifier} + スクロールでズーム",
+        "connecting": "接続中",
+        "live": "ライブ",
+        "disconnected": "切断",
+        "show_details": "接続詳細を表示"
+      },
+      "list-item-option": {
+        "partly_selected": "一部選択"
       }
     },
     "dialogs": {
@@ -1899,6 +1997,34 @@
       "more_info_control": {
         "settings": "設定",
         "edit": "エンティティを編集",
+        "unavailable": {
+          "not_found_title": "エンティティが見つかりません",
+          "not_found": "Home Assistantはこのエンティティを認識しません。削除されたか、エンティティIDが変更された可能性があります。",
+          "not_provided_title": "エンティティは利用できません",
+          "not_provided": "{integration}インテグレーションは現在このエンティティを提供していません。有効にしたばかりの場合は、インテグレーションの再読み込み後に表示されます。",
+          "disabled_title": "エンティティは無効です",
+          "enable_entity": "エンティティを有効にする",
+          "open_device": "デバイスを開く",
+          "open_integration": "インテグレーションを開く",
+          "disabled_by": {
+            "user": "Home Assistantは、このエンティティが無効な間は追跡も制御もしません。再び使用するには有効にしてください。",
+            "integration": "{integration}インテグレーションは、このエンティティをデフォルトで無効にします。使用するには有効にしてください。",
+            "config_entry": "このエンティティの{integration}インテグレーションエントリは無効です。このエンティティを再び使用するには、エントリを有効にしてください。",
+            "device": "このエンティティのデバイスは無効です。このエンティティを再び使用するには、デバイスを有効にしてください。"
+          },
+          "integration_state": {
+            "setup_retry": "{integration}インテグレーションは現在接続できず、再試行を続けています。",
+            "setup_error": "{integration}インテグレーションのセットアップに失敗しました。",
+            "setup_in_progress": "{integration}インテグレーションはまだ起動中です。",
+            "not_loaded": "{integration}インテグレーションは読み込まれていません。",
+            "no_longer_provided": "{integration}インテグレーションはこのエンティティを提供していません。有効にしたばかりの場合は、インテグレーションの再読み込み後に表示されます。もう使用しない場合は、設定で削除できます。"
+          },
+          "details": {
+            "reason": "理由",
+            "unavailable_since": "利用不可になってから",
+            "last_known_state": "最後に確認された状態"
+          }
+        },
         "details": "詳細",
         "entity": "エンティティ",
         "state": "状態",
@@ -1906,6 +2032,7 @@
         "floor": "フロア",
         "entity_id": "ID",
         "copy_value": "{label} をコピー: {value}",
+        "copy_label": "{label}をコピー",
         "labels": "ラベル",
         "toggle_yaml_mode": "YAML モードの切り替え",
         "back_to_info": "情報に戻る",
@@ -1968,6 +2095,7 @@
             "restore_backup": "Home Assistant がバックアップを復元中なので、完了するまで更新は一時停止されます。完了したら更新できます。{backups_link}",
             "backups_link": "バックアップを表示"
           },
+          "open_marketplace": "{marketplace}で開く",
           "create_backup": {
             "automatic": "更新前の自動バックアップ",
             "automatic_description_last": "最後の自動バックアップ: {relative_time}",
@@ -1984,9 +2112,6 @@
         },
         "remote": {
           "activity": "現在のアクティビティ"
-        },
-        "restored": {
-          "no_longer_provided": "このエンティティはもう {integration} インテグレーションから提供されていません。このエンティティがもう使用されていない場合は、設定で削除してください。"
         },
         "vacuum": {
           "status": "ステータス",
@@ -2301,7 +2426,7 @@
       },
       "recreate_entity_ids": {
         "confirm_rename_title": "エンティティIDを再作成してもよろしいですか？",
-        "confirm_rename_warning": "これにより、現在これらのエンティティを使用している設定（自動化、スクリプト、シーン、ダッシュボードなど）は変更されません！新しいエンティティIDを使用するには、自分で手動で編集する必要があります！",
+        "confirm_rename_warning": "これにより、現在これらのエンティティを使用している設定（オートメーション、スクリプト、シーン、ダッシュボードなど）は更新されません！新しいエンティティIDを使用するには、それらを自分で手動で編集する必要があります！",
         "will_rename": "{count} {count,plural,other{エンティティID}} が名前変更されます",
         "new": "新規",
         "old": "旧",
@@ -2612,6 +2737,26 @@
         "release_items": "これには次のベータリリースが含まれます:",
         "view_documentation": "ドキュメントを表示",
         "join": "参加"
+      },
+      "camera_stream_info": {
+        "title": "ストリーム接続",
+        "intro": "Home Assistantは、最も信頼性の高い接続で開始し、準備ができ次第、より高速な接続に切り替えます。",
+        "still_images_only": "このカメラにはビデオストリームがないため、一連の静止画像が表示されます。",
+        "fallback_in_use": "このカメラのビデオストリームを開始できなかったため、代わりに静止画像が表示されています。",
+        "unavailable": "カメラは利用できないため、ストリームを開始できません。カメラが復帰するとすぐに再接続します。",
+        "in_use": "使用中",
+        "connecting": "接続中",
+        "not_supported_count": "このカメラではサポートされていません ({count})",
+        "enhanced_by_cloud": "Home Assistant Linkによって強化",
+        "disconnected": {
+          "home_assistant": "Home Assistantへの接続が失われたため、ストリームは停止しました。Home Assistantに到達可能になると、再び開始します。",
+          "stream_failed": "WebRTCの接続に失敗し、このカメラにはフォールバック用の他のストリームもありません。プレーヤーに何が問題だったかが表示されます。"
+        },
+        "description": {
+          "web_rtc": "遅延が最も小さいリアルタイム映像で、通常は1秒未満です。映像はカメラからご使用のデバイスへ最も直接的な経路で送られます。外出先では追加のネットワーク設定が必要になる場合があります。カメラと通話するために必要です。",
+          "hls": "映像は短い断片としてHome Assistantを介して送信されます。ほぼすべてのネットワークとデバイスで動作しますが、数秒遅れます。WebRTCの接続中、またはWebRTCが利用できないときに使用されます。",
+          "mjpeg": "一連の静止画像で、カメラにビデオストリームがない場合や、他の接続が失敗した場合に使用されます。音声はありません。"
+        }
       }
     },
     "weekdays": {
@@ -2642,7 +2787,6 @@
       "started_with_issues": "Home Assistant が起動しました。{count,plural,other{# 統合に}}注意が必要です。",
       "details": "詳細",
       "triggered": "{name} がトリガーされました",
-      "dismiss": "閉じる",
       "no_matching_link_found": "{path} に対応するMyリンクが見つかりませんでした",
       "new_version_available": "フロントエンドの新しいバージョンが利用可能です。このページは {seconds,plural,other{# 秒}} 後に更新されます。",
       "new_version_available_reload": "フロントエンドの新しいバージョンが利用可能です。作業中の内容を完了すると適用されます。",
@@ -2714,15 +2858,17 @@
       "security": {
         "editor": {
           "title": "セキュリティと安全ページを編集",
-          "description": "セキュリティと安全の表示設定を構成します。",
           "favorite_entities_description": "エンティティをページの上部にピン留めします。",
           "active_alert_entities": "アクティブなアラートエンティティ",
           "active_alert_entities_description": "注意が必要なエンティティを表示します。",
           "add_alert_entity": "エンティティを追加",
+          "active_alert_entities_home": "ここのエンティティがアクティブな間は、このページとホームダッシュボードに表示されます。",
           "severity": {
             "label": "重要度",
             "alert": "アラート",
-            "warning": "警告"
+            "warning": "警告",
+            "alert_description": "赤色で表示され、ホームダッシュボードの概要内で専用のカードになります。",
+            "warning_description": "琥珀色で表示され、ホームセキュリティの概要内の警告件数にカウントされます。"
           },
           "load_failed": "セキュリティと安全ページの設定の読み込みに失敗しました",
           "save_failed": "セキュリティと安全ページの設定の保存に失敗しました"
@@ -2745,6 +2891,11 @@
         },
         "header": "Home Assistant の設定",
         "dashboard": {
+          "restart_required": "変更を適用するには Home Assistant を再起動してください",
+          "reboot_required": "変更を適用するにはシステムを再起動してください",
+          "restart_sources": "要求元: {integrations}",
+          "restart": "再起動",
+          "reboot": "再起動",
           "tags": {
             "main": "タグ",
             "secondary": "NFC タグと QR コードを設定します"
@@ -2785,7 +2936,6 @@
             "secondary": "Home Assistant の横で追加アプリケーションを実行します"
           },
           "marketplace": {
-            "main": "マーケットプレイス",
             "secondary": "コミュニティ統合、ダッシュボードコンテンツ、テーマ、テンプレートをインストール"
           },
           "dashboards": {
@@ -2834,7 +2984,7 @@
           },
           "thread": {
             "main": "Thread",
-            "secondary": "Matter デバイスによく使用されるメッシュネットワーク"
+            "secondary": "Matter、ESPHome、その他のIoTデバイス用のメッシュネットワーク"
           },
           "bluetooth": {
             "main": "Bluetooth",
@@ -2915,7 +3065,6 @@
           "leave_beta": "ベータチャネルから退出",
           "skipped": "スキップ",
           "update_in_progress": "更新中",
-          "no_area": "エリアなし",
           "update_integrations_not_loaded": {
             "description": "更新を提供する統合が読み込まれていません。後でもう一度お試しください。"
           }
@@ -3002,6 +3151,8 @@
           "state": {
             "update_available": "更新利用可能",
             "updating": "更新中...",
+            "installing": "インストール中...",
+            "uninstalling": "アンインストール中...",
             "installed": "インストール済み",
             "not_installed": "未インストール",
             "not_available": "利用不可"
@@ -3255,7 +3406,9 @@
           },
           "installed": {
             "search": "{number} {number,plural,other{アプリ}}を検索",
-            "no_apps": "まだアプリを1つもインストールしていません。ここをクリックして利用可能なアプリを閲覧してください。",
+            "empty_header": "最初のアプリをインストールしましょう",
+            "empty_text": "アプリは Home Assistant と並行して追加ソフトウェアを実行します。たとえばファイルエディタ、MQTT ブローカー、メディアサーバーなどです。ご自宅に合うアプリをアプリストアで見つけてください。",
+            "no_results": "検索条件に一致するアプリはありません",
             "add_app": "アプリをインストール",
             "app_stopped": "アプリは停止中",
             "app_update_available": "更新利用可能",
@@ -3344,6 +3497,8 @@
             "temperature_entity_description": "エリアの温度を表すセンサーです。",
             "humidity_entity": "湿度センサー",
             "humidity_entity_description": "エリアの湿度を表すセンサーです。",
+            "occupancy_entity": "占有センサー",
+            "occupancy_entity_description": "エリアが使用中かどうかを示すPIRセンサーまたはmmWaveセンサーです。",
             "related_entities_section": "関連センサー"
           },
           "delete": {
@@ -3357,12 +3512,17 @@
             "integrations_page": "統合ページ",
             "no_areas": "まだエリアがありません！",
             "other_areas": "その他のエリア",
-            "create_area": "エリアを作成",
-            "create_floor": "階を作成",
             "area_reorder_failed": "エリアの並べ替えに失敗しました",
             "area_move_failed": "エリアの移動に失敗しました",
             "floor_reorder_failed": "階の並べ替えに失敗しました",
             "reorder": "並べ替え",
+            "add_dialog": {
+              "title": "ご自宅に追加",
+              "floor": "階",
+              "floor_description": "一階などのエリアのグループです。",
+              "area": "エリア",
+              "area_description": "キッチンなどの部屋または空間です。"
+            },
             "floor": {
               "edit_floor": "階を編集",
               "delete_floor": "階を削除",
@@ -3430,7 +3590,7 @@
               "more_locations": "さらに場所を確認",
               "manage_network_storage": "ストレージを管理",
               "ha_cloud_backup": "{home_assistant_cloud}バックアップ",
-              "ha_cloud_description": "暗号化されたバックアップを外部に保存します。ローカルバックアップにアクセスできなくなった場合に最適です。クラウドには最大5GBの1件のバックアップが保存され、古いバックアップは自動的に削除されます。"
+              "ha_cloud_description": "暗号化されたバックアップを外部に保存します。ローカルバックアップにアクセスできなくなった場合に最適です。Home Assistant Link は最大5GBのバックアップを1件だけ保存し、古いバックアップは自動的に削除されます。"
             },
             "encryption_key": {
               "title": "暗号化キー",
@@ -3494,8 +3654,8 @@
                   "custom": "カスタム"
                 },
                 "ha_cloud_alert": {
-                  "title": "Home Assistant Cloud は同期できません",
-                  "description": "このバックアップを Home Assistant Cloud に同期するには、Home Assistant の設定データを追加してください。"
+                  "title": "Home Assistant Link は同期できません",
+                  "description": "Home Assistant の設定データを追加して、このバックアップを Home Assistant Link に同期してください。"
                 }
               },
               "data": {
@@ -3696,7 +3856,7 @@
             },
             "custom_retention": "カスタム保持期間",
             "custom_retention_label": "以下のみ保持",
-            "retention_description": "最大バックアップ数、または保持する日数に基づきます。",
+            "retention_description": "最大バックアップ数、または保持する日数に基づきます。自動バックアップにのみ適用され、保存されているロケーション内でのみ適用されます。",
             "retention_presets": {
               "global": "グローバル設定を使用",
               "copies_3": "バックアップ3件",
@@ -3876,12 +4036,13 @@
             "save_error": "設定の保存エラー: {error}",
             "retention_for_this_system": "このシステムの保持期間",
             "retention_for_location": "{location} の保持期間",
+            "retention_inactive": "このロケーションには自動バックアップが保存されないため、保持設定は一時停止されています。このロケーションにすでにあるバックアップは、削除するまで保持されます。このロケーションで自動バックアップを再有効化すると、保持設定が再び適用されます。",
             "not_found": "見つかりません",
             "not_found_description": "'‘{backupId}’' に一致する場所は見つかりません",
             "error": "場所の詳細を取得できませんでした",
             "configuration": {
               "title": "設定",
-              "cloud_description": "Home Assistant Cloud バックアップではバックアップは1つだけ保存されます。最も古いバックアップは削除されます。"
+              "cloud_description": "Home Assistant Link のバックアップは1件だけ保存されます。最も古いバックアップは削除されます。"
             },
             "encryption": {
               "title": "暗号化",
@@ -3889,7 +4050,7 @@
               "location_encrypted": "この場所へのバックアップは暗号化されます",
               "location_unencrypted": "この場所へのバックアップは暗号化されません",
               "location_encrypted_description": "暗号化キーでバックアップを暗号化することで、データはプライベートかつ安全になります。",
-              "location_encrypted_cloud_description": "Home Assistant Cloud はプライバシー重視のクラウドです。そのため、暗号化されたバックアップのみを受け付け、当社はお客様の暗号化キーを保存しません。",
+              "location_encrypted_cloud_description": "Home Assistant Link はプライバシー重視です。そのため、暗号化されたバックアップのみを受け付け、暗号化キーは保存しません。",
               "location_encrypted_cloud_learn_more": "詳細",
               "location_unencrypted_description": "バックアップはプライベートかつ安全に保ってください。",
               "encryption_turn_on": "有効にする",
@@ -3906,15 +4067,17 @@
           },
           "agents": {
             "cloud_agent_description": "注: 保持設定に関係なく最新のバックアップのみを保存し、最大サイズは5GBです。",
-            "cloud_agent_no_subcription": "現在、有効な Home Assistant Cloud サブスクリプションはありません。",
+            "cloud_agent_no_subcription": "現在、有効な Home Assistant Link サブスクリプションはありません。",
             "network_mount_agent_description": "追加ストレージ",
             "unavailable_agents": "利用不可の保存先",
             "no_agents": "保存先が設定されていません",
             "encryption_turned_off": "暗号化はオフです",
             "local_agent": "このシステム",
+            "location_settings": "ロケーション設定",
             "retention_all": "すべてのバックアップを保持",
             "retention_backups": "{count} {count,plural,other{バックアップ}}を保持",
-            "retention_days": "{count} {count,plural,other{日}}を保持"
+            "retention_days": "{count} {count,plural,other{日}}を保持",
+            "retention_inactive": "保持期間は一時停止中"
           },
           "backups": {
             "header": "マイバックアップ",
@@ -4038,17 +4201,22 @@
               "description2": "エンティティがデバイスに属している場合でも、そのデバイスとの実際の通信は行われません。",
               "entity": "エンティティ",
               "state": "状態",
+              "current_state": "現在の状態",
+              "set_failed": "状態を設定できませんでした",
+              "discard_title": "変更を破棄しますか？",
+              "discard_text": "設定中だった状態はまだ設定されていません。",
+              "search": "エンティティ、状態、属性を検索",
+              "no_matches": "一致するエンティティはありません",
+              "attribute": "属性",
+              "attribute_filter_hint": "属性名または値、あるいは name:value。* は任意に一致します。",
+              "raw_state": "生の状態",
+              "copy_entity_id": "エンティティIDをコピー",
+              "visual": "ビジュアル",
+              "yaml": "YAML",
+              "history": "履歴",
               "attributes": "属性",
               "state_attributes": "状態属性（YAML、任意）",
-              "set_state": "状態を設定",
-              "current_entities": "現在のエンティティ状態",
-              "filter_entities": "エンティティをフィルタ",
-              "filter_states": "状態をフィルタ",
-              "filter_attributes": "属性をフィルタ",
-              "no_entities": "エンティティなし",
-              "more_info": "詳細",
-              "alert_entity_field": "エンティティは必須フィールドです",
-              "copy_id": "IDをクリップボードにコピー"
+              "set_state": "状態を設定"
             },
             "templates": {
               "title": "テンプレート",
@@ -4059,6 +4227,7 @@
               "editor": "テンプレートエディター",
               "result": "結果",
               "result_placeholder": "テンプレートの結果はここに表示されます。",
+              "copy_result": "結果をコピー",
               "layout_stacked": "ドラッグしてサイズ変更、クリックして積み重ね表示",
               "layout_side_by_side": "ドラッグしてサイズ変更、クリックして横並び表示",
               "reset": "デモテンプレートにリセット",
@@ -4170,7 +4339,9 @@
                   "valid": "設定によって Home Assistant の開始が妨げられることはありません！",
                   "invalid": "設定が無効です！",
                   "warnings": "設定の警告",
-                  "errors": "設定のエラー"
+                  "errors": "設定のエラー",
+                  "copy_warnings": "警告をコピー",
+                  "copy_errors": "エラーをコピー"
                 }
               }
             },
@@ -4395,7 +4566,9 @@
               "power_to": "電力網への送電電力",
               "energy_sensors_needed": "導入・出力エネルギーを追跡するには、エネルギーセンサーが必要です。",
               "imported_energy_name": "{name} 導入エネルギー",
-              "exported_energy_name": "{name} 出力エネルギー"
+              "exported_energy_name": "{name} 出力エネルギー",
+              "imported_power_name": "{name} 受電電力",
+              "exported_power_name": "{name} 送電電力"
             },
             "flow_dialog": {
               "from": {
@@ -4430,6 +4603,8 @@
               "capacity_sensor": "バッテリー容量センサー",
               "capacity_sensor_helper": "Wh、kWh、またはMWhで使用可能なバッテリー容量を報告するセンサー。残りのエネルギーや生涯充電エネルギーではなく、総容量を使用してください。充電状態の合成値に重み付けするために使用します。",
               "capacity_helper": "使用可能なバッテリー容量（kWh）。複数の異なるサイズのバッテリーがある場合に、合成充電状態に重み付けするために使用します。",
+              "discharged_power_name": "{name} 放電電力",
+              "charged_power_name": "{name} 充電電力",
               "directions": {
                 "from_grid": {
                   "title": "系統からの充電",
@@ -4503,7 +4678,8 @@
           "tabs": {
             "electricity": "電力",
             "gas": "ガス",
-            "water": "水"
+            "water": "水",
+            "heat": "熱"
           },
           "solar": {
             "title": "太陽光パネル",
@@ -4644,6 +4820,7 @@
               "create_title": "{count,plural,other{エネルギーセンサーを作成しますか？}}",
               "use_title": "{count,plural,other{既存のエネルギーセンサーを使用しますか？}}",
               "create_item": "Home Assistant は {name} を作成でき、これが {rate} からエネルギーを計算します。",
+              "create_items": "Home Assistant は {first} と {second} を作成でき、これらは {rate} からエネルギーを計算します。",
               "use_item": "{total} はすでに {rate} からエネルギーを計算しています。",
               "sensor_name": "{name} エネルギー"
             },
@@ -4663,6 +4840,91 @@
               "create_item": "Home Assistant は {name} を作成でき、これが {rate} から水体積を計算します。",
               "use_item": "{total} はすでに {rate} から水体積を計算しています。",
               "sensor_name": "{name} 水"
+            }
+          },
+          "suggestions": {
+            "title": "{count,plural,other{# メーターは}}まだエネルギーダッシュボードにありません",
+            "sub": "各メーターの所属先を選んで追加するか、閉じてください。",
+            "slot": "次として追加",
+            "add": "追加",
+            "dismiss": "閉じる",
+            "dismiss_failed": "このメーターを閉じられませんでした",
+            "dismiss_all": "すべて閉じる",
+            "dismiss_all_failed": "これらのメーターを閉じられませんでした",
+            "show_more": "{count} 件さらに表示",
+            "show_dismissed": "閉じたメーターを表示 ({count})",
+            "hide_dismissed": "閉じたメーターを非表示",
+            "dismissed": "閉じた",
+            "dismissed_title": "閉じたメーター",
+            "dismissed_sub": "メーターを復元して再び提案させるか、すぐに追加してください。",
+            "restore": "復元",
+            "restore_failed": "このメーターを復元できませんでした",
+            "load_failed": "エネルギーダッシュボードにまだ含まれていないメーターを確認できませんでした。",
+            "slots": {
+              "grid_import": "系統消費電力",
+              "grid_export": "系統への逆潮流",
+              "solar": "太陽光発電量",
+              "battery_charge": "バッテリー充電",
+              "battery_discharge": "バッテリー放電",
+              "gas": "ガス消費量",
+              "water": "水消費量",
+              "device": "個別デバイス"
+            }
+          },
+          "device_consumption_heat": {
+            "title": "個別暖房デバイス",
+            "sub": "個別デバイスの暖房使用量を追跡することで、Home Assistant がデバイスごとに暖房使用量を内訳表示できるようになります。",
+            "dialog": {
+              "header": "暖房デバイスを追加",
+              "device_consumption_energy": "デバイス暖房消費エネルギー",
+              "device_consumption_power": "デバイス暖房電力",
+              "selected_stat_intro": "{unit} のいずれかでデバイスの暖房使用量を測定するセンサーを選択してください。",
+              "included_in_device_helper": "このデバイスが別のデバイス（たとえば熱量計で測定されるラジエーター）によってすでにカウントされている場合、上位デバイスを選択すると暖房の重複追跡を防げます。"
+            }
+          },
+          "fixed_costs": {
+            "title": "固定費",
+            "sub": "基本料金など、使用量に依存しない費用を追跡します。各固定費は期間の開始時に加算されます。",
+            "add_fixed_cost": "固定費を追加",
+            "delete_fixed_cost": "固定費を削除",
+            "delete_confirm_title": "固定費を削除しますか？",
+            "delete_confirm_text": "{name} は完全に削除されます。",
+            "amount_per_period": {
+              "day": "{amount} /日",
+              "month": "{amount} /月",
+              "year": "{amount} /年"
+            },
+            "dialog": {
+              "header": "固定費を設定",
+              "amount_type": "金額",
+              "amount_number": "固定額を使用",
+              "amount_entity": "現在の金額を持つエンティティを使用",
+              "amount_number_label": "固定額",
+              "amount_number_helper": "還元金またはクレジットには負の金額を使用してください。",
+              "amount_entity_label": "現在の金額を持つエンティティ",
+              "amount_entity_helper": "このエンティティの状態が各期間の金額になります。単位は `{currency}` または `{currency}/{period}` である必要があります。",
+              "period": "期間",
+              "period_day": "毎日",
+              "period_month": "毎月",
+              "period_year": "毎年",
+              "period_helper": "金額は各期間の開始時に加算されます。たとえば、日次の費用なら深夜0時、月次の費用なら毎月1日に加算されます。"
+            }
+          },
+          "heat": {
+            "title": "暖房消費量",
+            "sub": "Home Assistant に、地域熱供給網などによる自宅への暖房供給を監視させます。",
+            "learn_more": "開始方法の詳細",
+            "delete_heat_source": "熱源を削除",
+            "add_heat_source": "熱源を追加",
+            "dialog": {
+              "header": "暖房消費量を設定",
+              "paragraph": "熱エネルギーを測定するセンサーを使って、自宅への暖房供給量を追跡します。",
+              "entity_para": "{unit} のいずれかで暖房消費量を測定するセンサーを選択してください。",
+              "cost_para": "Home Assistant が消費した暖房の費用をどのように追跡するかを選択してください。",
+              "cost_entity_helper": "{currency}/(有効なエネルギー単位)（たとえば {currency}/kWh または {currency}/GJ）の単位を持つ任意のエンティティを使用でき、自動的に変換されます。",
+              "heat_usage": "暖房消費量",
+              "heat_power": "暖房電力",
+              "power_para": "自宅へ供給される熱電力を測定するセンサーを選択してください。これは任意です。"
             }
           }
         },
@@ -4926,10 +5188,10 @@
           "description": "Home Assistant からデータを取得する必要があるとき（たとえばテキスト読み上げやその他のホスト型メディアを再生するとき）に、Home Assistant が他のデバイスと共有すべきウェブサイトアドレスを設定します。",
           "internal_url_label": "ローカルネットワーク",
           "external_url_label": "インターネット",
-          "external_use_ha_cloud": "Home Assistant Cloud を使用",
-          "manage_ha_cloud": "Home Assistant Cloud を管理",
-          "external_get_ha_cloud": "どこにいても Home Assistant に接続するための迅速で安全な方法をお探しなら、今日 Home Assistant Cloud の試用版を開始してください。ご購入はすべて Home Assistant の開発を支援します。",
-          "ha_cloud_remote_not_enabled": "現在、Home Assistant Cloud のリモート接続は有効になっていません。",
+          "external_use_ha_cloud": "Home Assistant Link を使用",
+          "manage_ha_cloud": "Home Assistant Link を管理",
+          "external_get_ha_cloud": "どこにいても Home Assistant に素早く安全につながる方法をお探しなら、今日 Home Assistant Link のトライアルを開始してください。ご購入はすべて Home Assistant の開発を支援します。",
+          "ha_cloud_remote_not_enabled": "現在、Home Assistant Link のリモート接続は有効になっていません。",
           "internal_url_automatic": "自動",
           "internal_url_https_error_title": "ローカルネットワーク URL が無効です",
           "internal_url_https_error_description": "Home Assistant で HTTPS 証明書を設定しています。つまり、内部 URL は証明書の対象となるドメインに設定する必要があります。",
@@ -5027,7 +5289,7 @@
             "options_title": "オプション",
             "options_description": "ネットワークルートを管理し、デバイスを削除します",
             "network_info_title": "ネットワーク情報",
-            "network_info_description": "ドライバー、サーバー、ホームIDの詳細を表示します",
+            "network_info_description": "ドライバー、サーバー、ホームID、RF地域の詳細を表示",
             "visualization_description": "ネットワークトポロジーとデバイス接続を可視化します",
             "statistics_description": "アダプターとネットワーク通信の統計を表示します",
             "logs_description": "Z-Wave ログを表示してダウンロードします",
@@ -5038,6 +5300,7 @@
             "driver_version": "ドライバーバージョン",
             "server_version": "サーバーバージョン",
             "home_id": "ホームID",
+            "rf_region": "RF地域",
             "server_url": "サーバーURL",
             "devices": "{count} {count,plural,other{デバイス}}",
             "device_count": "{count} {count,plural,other{デバイス}}",
@@ -5121,6 +5384,7 @@
             "node_ready": "準備完了",
             "device_config": "設定",
             "reinterview_device": "再インタビュー",
+            "refresh_values": "値を更新",
             "rebuild_routes": "ルート再構築",
             "update_firmware": "更新",
             "highest_security": "最高セキュリティ",
@@ -5618,6 +5882,34 @@
           "picker": {
             "title": "Z-Wave ネットワークを選択",
             "no_entries": "Z-Wave ネットワークは設定されていません。まず Z-Wave インテグレーションを設定してください。"
+          },
+          "rf_regions": {
+            "europe": "ヨーロッパ",
+            "usa": "USA",
+            "australia_new_zealand": "オーストラリア/ニュージーランド",
+            "hong_kong": "香港",
+            "india": "インド",
+            "israel": "イスラエル",
+            "russia": "ロシア",
+            "china": "中国",
+            "usa_long_range": "USA（Long Range）",
+            "europe_long_range": "ヨーロッパ（Long Range）",
+            "japan": "日本",
+            "korea": "韓国",
+            "unknown": "不明",
+            "default_eu": "デフォルト（ヨーロッパ）"
+          },
+          "refresh_node_values": {
+            "title": "デバイスの値を更新",
+            "introduction": "{device} に現在の値を報告するよう依頼します。Home Assistant 内の値が古くなっている場合に使用してください。これは再インタビューよりも速く、再インタビューではデバイスがサポートする内容も再発見されます。",
+            "values_to_refresh": "更新する値",
+            "all_values": "すべての値",
+            "battery_device_warning": "電池駆動のデバイスは起動中のみ応答します。デバイスを起動する方法については、デバイスのマニュアルを参照してください。",
+            "start_refresh": "値を更新",
+            "capabilities_failed": "このデバイスのコマンドクラスを読み込めなかったため、すべての値のみを更新できます: {error}",
+            "sending": "{device} に値を更新するよう依頼しています。",
+            "refresh_failed": "{device} の値を更新できませんでした。",
+            "refresh_requested": "{device} に現在の値を報告するよう依頼しました。デバイスから報告されるにつれて、値は Home Assistant で更新されます。"
           }
         },
         "logs": {
@@ -5746,7 +6038,7 @@
                 "debug": "デバッグ",
                 "set_as_preferred": "優先に設定",
                 "add_streaming_wake_word": "ストリーミングウェイクワードを追加",
-                "no_cloud_message": "クラウド音声サービスを使用するには、有効なクラウドサブスクリプションが必要です。",
+                "no_cloud_message": "音声サービスを利用するには、有効な Home Assistant Link サブスクリプションが必要です。",
                 "no_cloud_action": "購読する",
                 "form": {
                   "conversation_engine": "会話エージェント",
@@ -5889,6 +6181,7 @@
             }
           },
           "satellite_wizard": {
+            "title": "音声サテライトの設定",
             "skip": "スキップ",
             "not_available": "音声アシスタントは利用できません。",
             "update": {
@@ -5926,8 +6219,8 @@
               },
               "options": {
                 "cloud": {
-                  "label": "Home Assistant Cloud",
-                  "description": "音声処理を高速でプライベートなクラウドにオフロードします。最高の精度と最も幅広い言語サポートを提供します。Home Assistant Cloud は音声処理を含むサブスクリプションサービスです。"
+                  "label": "Home Assistant Link",
+                  "description": "音声処理を高速でプライベートなサーバーにオフロードします。最高の精度と幅広い言語対応を提供します。Home Assistant Link は音声処理を含むサブスクリプションサービスです。"
                 },
                 "focused_local": {
                   "label": "集中型ローカル処理",
@@ -5968,7 +6261,7 @@
               "no_selection": "エリアを選択してください"
             },
             "cloud": {
-              "title": "Home Assistant Cloud の力"
+              "title": "Home Assistant Link の力"
             },
             "local": {
               "title": "アプリのインストール",
@@ -6050,15 +6343,21 @@
             },
             "triggers": {
               "no_triggers": "トリガーなし",
-              "unknown_trigger": "不明なトリガー"
+              "unknown_trigger": "不明なトリガー",
+              "required": "トリガーを選択してください。",
+              "not_supported": "このデバイスにはトリガーがありません。別のデバイスを選択してください。"
             },
             "conditions": {
               "no_conditions": "条件なし",
-              "unknown_condition": "不明な条件"
+              "unknown_condition": "不明な条件",
+              "required": "条件を選択してください。",
+              "not_supported": "このデバイスには条件がありません。別のデバイスを選択してください。"
             },
             "actions": {
               "no_actions": "アクションなし",
-              "unknown_action": "不明なアクション"
+              "unknown_action": "不明なアクション",
+              "required": "アクションを選択してください。",
+              "not_supported": "このデバイスにはアクションがありません。別のデバイスを選択してください。"
             }
           },
           "entities": {
@@ -6344,7 +6643,12 @@
               "no_category": "カテゴリなし",
               "add_label": "ラベルを追加",
               "enable": "有効にする",
-              "disable": "無効にする"
+              "disable": "無効にする",
+              "delete_selected": {
+                "confirm_title": "選択した自動化を削除しますか？",
+                "confirm_text": "{count,plural,other{選択した {count} 件の自動化は完全に削除されます。}}",
+                "failed": "{count,plural,other{{count} 件の自動化を削除できませんでした。}} automations.yaml に保存されている自動化のみ削除できます。"
+              }
             },
             "empty_header": "自動化を開始",
             "empty_text_1": "自動化により、Home Assistant がご自宅内外で起きる出来事に自動的に応答します。",
@@ -6377,6 +6681,7 @@
             "run": "アクションを実行",
             "show_trace": "トレース",
             "show_info": "詳細",
+            "about_item": "{name} について",
             "default_name": "新しい自動化",
             "missing_name": "名前がない自動化は保存できません",
             "traces_not_available": "履歴を追跡するには自動化にIDが必要です。トレースで利用できるようにするには、自動化にIDを追加してください。",
@@ -6400,6 +6705,7 @@
             "edit_yaml": "YAMLで編集",
             "edit_ui": "ビジュアルエディタで編集",
             "sidebar_label": "項目エディタ",
+            "sidebar_subtitle": "{name} · {type}",
             "copy_to_clipboard": "クリップボードにコピー",
             "unknown_entity": "不明なエンティティ",
             "edit_unknown_device": "不明なデバイスにはエディタを使用できません",
@@ -6853,7 +7159,7 @@
                 "zone": {
                   "description": {
                     "picker": "誰か（または何か）がゾーン内にいるかどうかを確認します。",
-                    "full": "{entity} {numberOfEntities,plural,other{が}} {zone} {numberOfZones,plural,other{つのゾーン}}内にいる場合"
+                    "full": "{entity} {numberOfEntities,plural,other{が}} {zone} {numberOfZones,plural,other{ゾーン}} 内にいる場合"
                   }
                 }
               },
@@ -7048,6 +7354,9 @@
                 },
                 "wait_for_trigger": {
                   "label": "トリガーを待機",
+                  "on_complete": "完了時",
+                  "on_timeout": "タイムアウト時",
+                  "branches_need_timeout": "これらのアクションには、\"タイムアウト時に続行\" を有効にしたタイムアウトが必要です。タイムアウトを設定して有効にするか、これらのアクションを削除してください。",
                   "description": {
                     "picker": "トリガーを待機して、一連のアクションを実行します。",
                     "wait_for_a_trigger": "トリガーを待機",
@@ -7133,8 +7442,6 @@
               }
             },
             "alias": "名前",
-            "move_up": "上へ移動",
-            "move_down": "下へ移動",
             "home": "ホーム",
             "unassigned": "未割り当て",
             "blocks": "ブロック対象",
@@ -7228,6 +7535,34 @@
             "paste_confirm": {
               "title": "貼り付けた自動化",
               "text": "自動化をどのように貼り付けますか？"
+            },
+            "errors": {
+              "label": "問題",
+              "problems_found": "{count,plural,other{# 件の問題が見つかりました}}",
+              "save_failed": "保存失敗: {problems}",
+              "target_required": "少なくとも1つのターゲットを選択してください。",
+              "target_invalid": "一部のターゲットは無効です。削除するか置き換えてください。",
+              "device_required": "デバイスを選択してください。",
+              "field_message": "{field}: {message}",
+              "validation": {
+                "allowed_at_most_one_of": "これらのオプションは1つだけ使用してください: {keys}。",
+                "allowed_one_of": "これらのオプションはちょうど1つだけ使用してください: {keys}。",
+                "expected_boolean": "オンまたはオフを選択してください。",
+                "expected_duration": "期間を入力してください。",
+                "expected_duration_detailed": "0:05:00 のような期間を入力してください。",
+                "not_a_valid_option": "このオプションはここではサポートされていません。",
+                "not_a_valid_value": "この値は無効です。",
+                "range_max": "{max} 以下の値を入力してください。",
+                "range_max_exclusive": "{max} より小さい値を入力してください。",
+                "range_min": "{min} 以上の値を入力してください。",
+                "range_min_exclusive": "{min} より大きい値を入力してください。",
+                "required": "このフィールドは必須です。",
+                "required_field": "{field} は必須です。",
+                "required_any_of": "これらのオプションのうち少なくとも1つを入力してください: {keys}。",
+                "required_one_of": "これらのオプションのうちちょうど1つを入力してください: {keys}。",
+                "value_not_empty": "このフィールドは空にできません。",
+                "value_one_of": "これらの値のうち1つを選択してください: {values}。"
+              }
             }
           }
         },
@@ -7293,6 +7628,9 @@
             "community_forums": "コミュニティフォーラムでブループリントを表示",
             "url": "ブループリントのアドレス",
             "raw_blueprint": "ブループリントの内容",
+            "raw_blueprint_description": "インポートする前にコードを確認してください。",
+            "view_raw_blueprint": "表示",
+            "view_raw_blueprint_label": "ブループリントの内容を表示",
             "importing": "ブループリントを読み込中…",
             "import_btn": "プレビュー",
             "saving": "ブループリントをインポート中…",
@@ -7329,7 +7667,14 @@
             "empty_text": "スクリプトとは、ダッシュボードやオートメーションから実行できる、または音声でトリガーできる一連のアクションです。たとえば、遅延後に寝室の照明を徐々に点灯させてブラインドを開ける「起床ルーチン」スクリプトなどです。",
             "search": "{number} {number,plural,other{スクリプト}}を検索",
             "migrate_script": "スクリプトを移行しますか？",
-            "migrate_script_description": "このスクリプトを移行すると、UIから編集できるようになります。移行して保存した後、古いスクリプトを設定ファイルから手動で削除する必要があります。このスクリプトを移行しますか？"
+            "migrate_script_description": "このスクリプトを移行すると、UIから編集できるようになります。移行して保存した後、古いスクリプトを設定ファイルから手動で削除する必要があります。このスクリプトを移行しますか？",
+            "bulk_actions": {
+              "delete_selected": {
+                "confirm_title": "選択したスクリプトを削除しますか？",
+                "confirm_text": "{count,plural,other{選択した {count} 件のスクリプトは完全に削除されます。}}",
+                "failed": "{count,plural,other{{count} 件のスクリプトを削除できませんでした。}} scripts.yaml に保存されているスクリプトのみ削除できます。"
+              }
+            }
           },
           "editor": {
             "alias": "名前",
@@ -7466,9 +7811,9 @@
         "cloud": {
           "description_login": "ログイン済み、接続中",
           "description_not_login": "ログインしていません",
-          "description_features": "外出中でも家を操作でき、AlexaおよびGoogle Homeと連携できます",
+          "description_features": "自宅外からシステムにアクセスできます。Google Home と Alexa で自宅を操作できます。",
           "login": {
-            "title": "クラウドログイン",
+            "title": "Home Assistant Link ログイン",
             "hero_title": "あなたの住まいのためのツール、オープンホームへの支援",
             "hero_lead": "Home Assistant をより活用できる簡単で安全かつプライベートな方法であり、その開発に資金を提供する最も簡単な方法です。",
             "trial_note": "1か月間無料でお試しいただけます。事前に支払い情報は不要です。",
@@ -7513,7 +7858,7 @@
           },
           "register": {
             "headline": "無料トライアルを開始",
-            "information": "Home Assistant Cloud で1か月間の無料トライアルを始めるには、アカウントを作成してください。支払い情報は不要です。",
+            "information": "Home Assistant Link で1か月間の無料トライアルを始めるには、アカウントを作成してください。支払い情報は不要です。",
             "terms_notice": "アカウントを作成することで、当社の {terms} および {privacy_policy} に同意したことになります。",
             "link_terms_conditions": "利用規約",
             "link_privacy_policy": "プライバシーポリシー",
@@ -7537,7 +7882,7 @@
           "account": {
             "thank_you_title": "ありがとうございます！",
             "getting_renewal_date": "更新日を取得中…",
-            "funding_note": "すべてのクラウドサブスクリプション料金は Open Home Foundation に充てられ、フルタイムの開発者が Home Assistant プロジェクトの独立性を維持しながら開発を続けられるようになります。プライベートエクイティなし、広告なし、データ収集なし。",
+            "funding_note": "すべてのHome Assistant LinkサブスクリプションはOpen Home Foundationに資金を提供し、フルタイムの開発者がHome Assistantプロジェクトを独立した状態で維持し開発できるようにします。プライベートエクイティなし、広告なし、データ収集なし。",
             "email": "メール",
             "show_email": "メールを表示",
             "hide_email": "メールを非表示",
@@ -7550,19 +7895,19 @@
             "download_support_package": "サポートパッケージをダウンロード",
             "support_package_generating_preview": "プレビュー生成中",
             "support_package_privacy_warning": "このファイルにはご自宅に関する個人データが含まれる場合があります。検証されていない相手や信頼できない相手と共有しないでください。",
-            "reset_cloud_data": "クラウドデータをリセット",
-            "reset_data_confirm_title": "クラウドデータをリセットしますか？",
-            "reset_data_confirm_text": "これにより、クラウド設定がすべてリセットされます。リモート接続、Google Home、Amazon Alexa 連携が含まれます。この操作は取り消せません。",
+            "reset_cloud_data": "Home Assistant Linkデータをリセット",
+            "reset_data_confirm_title": "Home Assistant Linkデータをリセットしますか？",
+            "reset_data_confirm_text": "これにより、Home Assistant Linkの設定がすべてリセットされます。リモート接続、Google Home、Amazon Alexaの連携が含まれます。この操作は取り消せません。",
             "reset": "リセット",
-            "reset_data_failed": "クラウドデータのリセットに失敗しました",
+            "reset_data_failed": "Home Assistant Linkデータのリセットに失敗しました",
             "thank_you_note": "あなたのような方々のおかげで、皆さんに優れたホームオートメーション体験を提供できています。",
             "nabu_casa_account": "Nabu Casaアカウント",
-            "connection_status": "クラウド接続状態",
+            "connection_status": "Home Assistant Link接続ステータス",
             "manage_account": "アカウント管理",
             "sign_out": "サインアウト",
             "sign_out_confirm": "サインアウトしてもよろしいですか？",
             "integrations": "インテグレーション",
-            "integrations_introduction": "Home Assistant Cloudの連携機能を使用すると、Home Assistantインスタンスをインターネット上に公開することなく、クラウドサービスと接続できます。",
+            "integrations_introduction": "Home Assistant Linkの連携機能を使うと、Home Assistantインスタンスをインターネット上で公開せずにオンラインサービスと接続できます。",
             "integrations_introduction2": "ウェブサイトで確認してください：",
             "integrations_link_all_features": "利用可能なすべての機能",
             "tip_moved_voice_assistants": "Google Home と Amazon Alexa の設定をお探しですか？それらは新しい音声アシスタントページに移動しました。",
@@ -7571,7 +7916,6 @@
             "fetching_subscription": "サブスクリプションを取得中…",
             "remote": {
               "title": "リモートアクセス",
-              "card_title": "リモート接続",
               "connected": "接続済み",
               "not_connected": "接続なし",
               "reconnecting": "接続されていません。再接続を試みています。",
@@ -7579,7 +7923,7 @@
               "cerificate_loading": "証明書を読み込み中です。",
               "cerificate_loaded": "証明書を読み込みました。検証を待っています。",
               "cerificate_error": "証明書の生成中にエラーが発生しました。ログを確認してください。",
-              "info": "Home Assistant Cloudは、外出先からインスタンスへ安全にリモートアクセスできるようにします。リモートアクセスとこれらの設定の詳細については、セキュリティドキュメントをご覧ください。",
+              "info": "Home Assistant Linkは、外出中にインスタンスへ安全にリモートアクセスできるようにします。リモートアクセスとこれらの設定の詳細については、当社のセキュリティドキュメントをご覧ください。",
               "info_instance_will_be_available": "インスタンスはNabu Casa URLで利用できるようになります。",
               "link_learn_how_it_works": "仕組みを確認",
               "security_options": "セキュリティオプション",
@@ -7594,18 +7938,18 @@
             "not_connected": "接続なし",
             "overview": {
               "trial_title": "無料試用版",
-              "trial_text": "クラウド機能を維持するには、試用期間終了前に支払い方法を追加してください。",
+              "trial_text": "トライアル終了前に支払い方法を追加して、Home Assistant Link機能を維持してください。",
               "add_payment": "支払い方法を追加",
               "expired_title": "サブスクリプション期限切れ",
               "expired_text": "リモートアクセス、バックアップ、音声機能を復元するには、サブスクリプションを更新してください。",
               "renew": "サブスクリプションを更新",
               "canceled_title": "サブスクリプション取消済み",
-              "canceled_text": "サブスクリプションは取消済みです。{date} までクラウド機能を利用できます。",
+              "canceled_text": "サブスクリプションはキャンセルされました。{date}までHome Assistant Link機能を利用できます。",
               "resubscribe": "再登録",
-              "features_title": "クラウド機能",
+              "features_title": "Home Assistant Link機能",
               "features_intro": "Home Assistant の魅力を最大限に活用できます。開発資金にもなります。どこからでも自宅に安全にアクセスでき、音声アシスタントを追加でき、オフサイトバックアップを保持できます。Home Assistant を手がけたチームが構築しています。",
               "feature_remote": "リモートアクセス",
-              "feature_backups": "クラウドバックアップ",
+              "feature_backups": "外部バックアップ",
               "feature_voice": "音声",
               "feature_voice_sub": "テキスト読み上げと音声認識",
               "feature_companion": "コンパニオンアプリ",
@@ -7623,39 +7967,39 @@
               "inactive": "非アクティブ",
               "preparing": "準備中",
               "error": "エラー",
-              "no_cloud_backup": "クラウドバックアップなし",
+              "no_cloud_backup": "外部バックアップなし",
               "backup_failed": "バックアップ失敗",
               "last_backup": "最終バックアップ：{relative}"
             },
             "onboarding": {
-              "ready_title": "Home Assistant Cloud の準備完了",
+              "ready_title": "Home Assistant Linkの準備完了",
               "ready_text": "サブスクリプションにより、Home Assistant をより強力でプライバシー重視、接続性の高いものにする機能が利用できるようになります。今すぐ設定するか、いつでも戻ってきてください。",
               "start_setup": "設定を開始",
               "review_later": "後で確認",
               "chip_remote": "リモートアクセス",
-              "chip_backups": "クラウドバックアップ",
+              "chip_backups": "外部バックアップ",
               "chip_voice": "音声アシスタント",
               "chip_streaming": "よりスムーズなストリーミング",
-              "dialog_title": "Home Assistant Cloud を最大限に活用しましょう",
-              "dialog_intro": "Home Assistant Cloud にはいくつかの機能があります。いつでも、ご自身のペースで設定でき、いつでもここに戻って来られます。",
+              "dialog_title": "Home Assistant Linkを最大限に活用しましょう",
+              "dialog_intro": "Home Assistant Linkにはいくつかの機能があります。いつでもご自身のペースで設定でき、後からいつでもここに戻って来られます。",
               "done": "完了",
               "turn_on": "有効にする",
               "turn_off": "オフにする",
               "remote_title": "リモートアクセス",
               "remote_helper": "どこからでも自宅にアクセス",
               "remote_body": "ポートフォワーディングや VPN なしで、任意のデバイスから Home Assistant に安全にアクセスできます。",
-              "backup_title": "クラウドバックアップ",
+              "backup_title": "外部バックアップ",
               "backup_helper": "バックアップのオフサイトコピー",
-              "backup_none_body": "まだバックアップの設定はされていません。まずバックアップを作成し、その後でクラウドに暗号化されたコピーを保存するために戻ってきてください。",
+              "backup_none_body": "まだバックアップは設定されていません。まずバックアップを作成してから、戻ってきてHome Assistant Linkで暗号化されたコピーを保存してください。",
               "backup_set_up": "バックアップを設定",
               "backup_body": "最新バックアップの暗号化済みオフサイトコピーを保持します。初回起動時に復元できる状態です。",
               "voice_title": "音声アシスタント",
               "voice_helper": "Alexa、Google、および Home Assistant 音声",
-              "voice_body": "お好みの方法でご自宅に話しかけてください。Home Assistant Cloud が、Assist 向けの高速かつプライベートな音声機能をすぐに利用できるようにし、Amazon Alexa または Google Home を追加することもできます。",
+              "voice_body": "ご自宅とお好みの方法で会話できます。Home Assistant Linkにより、Assist用の高速でプライベートな音声機能がすぐに使えるほか、Amazon AlexaまたはGoogle Homeを追加できます。",
               "streaming_title": "よりスムーズなストリーミング",
               "streaming_helper": "より高速で信頼性の高いカメラ映像",
               "streaming_body": "セキュアな接続を介して、カメラ映像と Music Assistant の再生をより高速かつ信頼性の高いものにします。",
-              "ha_cloud_title": "Home Assistant Cloud",
+              "ha_cloud_title": "Home Assistant Link",
               "ha_cloud_sub": "Assist 向けの高速で自然なテキスト読み上げおよび音声認識",
               "included": "含まれる",
               "learn_more": "詳細",
@@ -7672,12 +8016,12 @@
               "google_bullet2": "カメラ映像を Nest Hub ディスプレイにキャスト"
             },
             "backup": {
-              "title": "クラウドバックアップ",
-              "card_title": "クラウドバックアップについて",
-              "cloud_info": "Home Assistant Cloud 上に暗号化済みの Home Assistant バックアップを保存する選択肢があります。これはサブスクリプションに含まれており、追加料金はかかりません。",
-              "cloud_info_one_backup": "暗号化済みバックアップが 1 件、クラウドに保存されています。新しいバックアップが作成されると、古いバージョンは自動的に削除されます。",
+              "title": "外部バックアップ",
+              "card_title": "外部バックアップについて",
+              "cloud_info": "Home Assistantの暗号化バックアップをHome Assistant Link上に保存するオプションがあります。これはサブスクリプションに含まれており、追加料金はかかりません。",
+              "cloud_info_one_backup": "暗号化バックアップが1つ外部に保存されます。新しいバックアップが作成されると、古いバージョンは自動的に削除されます。",
               "cloud_info_size_limit": "バックアップの最大サイズは 5 GB です。この上限を超えると通知が届きます。",
-              "cloud_info_encrypted": "クラウドに保存されるバックアップは常に暗号化されます。暗号化キーは緊急キットに含まれています。",
+              "cloud_info_encrypted": "外部に保存されるバックアップは常に暗号化されます。暗号化キーは緊急キットに含まれています。",
               "cloud_info_no_access": "Nabu Casa はお客様のデータや暗号化キーにアクセスできません。",
               "link_learn_more": "詳細",
               "configure": "設定",
@@ -7689,8 +8033,8 @@
               "backup_not_encrypted": "暗号化なし",
               "next_backup": "次回バックアップ {relative_time}",
               "no_next_backup": "自動バックアップは予定されていません",
-              "setup_card_title": "クラウドバックアップを設定",
-              "setup_info": "まだクラウドへの自動バックアップを設定していません。自動バックアップを設定して、Home Assistant を安全に保ちましょう。"
+              "setup_card_title": "外部バックアップを設定",
+              "setup_info": "まだ自動外部バックアップは設定されていません。Home Assistantを安全に保つために、自動バックアップを設定してください。"
             },
             "assist": {
               "card_title": "アシスト",
@@ -7733,7 +8077,7 @@
               "manage": "管理",
               "disable_hook_error_msg": "Webhook を無効にできませんでした:",
               "companion_title": "コンパニオンアプリの Webhook",
-              "companion_info": "Home Assistant アプリは、接続する各デバイス用にこれらの Webhook を 1 つずつ自動的に作成します。クラウドサブスクリプションがある場合、これらはクラウドフックになり、スマートフォンからどこからでも位置情報やセンサーの更新を自宅に送信できます。",
+              "companion_info": "Home Assistantアプリは、接続する各デバイス用にこれらの1つを自動的に作成します。Home Assistant Linkサブスクリプションでは、それらがクラウドフックになるため、スマートフォンからどこからでも位置情報やセンサーの更新情報をご自宅に送信できます。",
               "about_title": "Webhook でできること",
               "about_info": "外部サービスから Home Assistant にデータを送ってオートメーションをトリガーできます。各 Webhook には専用の秘密 URL があり、開放ポートはありません。",
               "example_camera": "Netatmo カメラが動きを検知すると、Home Assistant が即座に反応します。連携によって独自の Webhook が自動的に設定されます。",
@@ -7746,7 +8090,7 @@
             "companion": {
               "title": "コンパニオンアプリ",
               "connected_title": "自宅を離れても接続を維持",
-              "connected_intro": "Home Assistant Cloud を利用すると、Home Assistant アプリが外出中でもご自宅と通信し続けるため、自動化が依存するデータはどこにいても最新のままになります。",
+              "connected_intro": "Home Assistant Linkを使用すると、Home Assistantアプリが外出中でもご自宅と通信を続けるため、自動化が依存するデータがどこにいても最新の状態に保たれます。",
               "bullet_sensors": "外出中でも、センサー情報と位置情報は最新のままです。",
               "bullet_presence": "\"家を出たばかり\" などの在席状態に基づく自動化は、外出中も実行され続けます。",
               "bullet_alerts": "\"バッテリー残量低下\" など、スマートフォンに依存するアラートは時間通りに発報され続けます。",
@@ -7754,7 +8098,7 @@
               "bullet_push": "プッシュ通知は別途送信されます。Apple と Google によって配信され、この接続がなくてもスマートフォンに届きます。",
               "learn_more": "詳細",
               "webhook_title": "自動ウェブフック",
-              "webhook_info_one": "Home Assistant アプリを設定すると、ウェブフックが自動的に登録されます。クラウドサブスクリプションを利用している場合、それはクラウドフックとなり、Home Assistant Cloud 上でホストされる一意の秘密 URL になります。",
+              "webhook_info_one": "Home Assistantアプリを設定すると、ウェブフックが自動的に登録されます。Home Assistant Linkサブスクリプションでは、それがクラウドフック、つまりHome Assistant Link上でホストされる一意のシークレットURLになります。",
               "webhook_info_two": "スマートフォンはこれを使って、ポートを開いたりインスタンスを公開したりせずに、どこからでも位置情報とセンサー更新情報を自宅へ送信します。Webhooks の下に一覧表示されます。自分で管理する必要はありません。"
             },
             "stt": {
@@ -7770,7 +8114,7 @@
             },
             "alexa": {
               "title": "Alexa",
-              "info": "Home Assistant Cloud 用の Alexa 連携により、任意の Alexa 対応デバイスからすべての Home Assistant デバイスを操作できます。",
+              "info": "Home Assistant Link用のAlexa連携を使うと、任意のAlexa対応デバイスからHome Assistantデバイスをすべて操作できます。",
               "enable_ha_skill": "Home Assistant の Alexa スキルを有効にする",
               "config_documentation": "設定ドキュメント",
               "enable_state_reporting": "状態レポートを有効にする",
@@ -7784,7 +8128,7 @@
             },
             "google": {
               "title": "Google Home",
-              "info": "Home Assistant Cloud 用の Google Home 連携により、任意の Google Home 対応デバイスから、すべての Home Assistant デバイスを操作できるようになります。",
+              "info": "Home Assistant Link用のGoogle Home連携を使うと、任意のGoogle Home対応デバイスからHome Assistantデバイスをすべて操作できます。",
               "http_use_ssl_warning_title": "ローカル通信利用不可",
               "http_use_ssl_warning_text": "HTTP 連携用に SSL 証明書を設定しているため、Google デバイスは Home Assistant とローカルで通信できません。",
               "config_documentation": "設定ドキュメント",
@@ -7799,7 +8143,7 @@
               "manual_config": "configuration.yaml でエンティティフィルターを設定しているため、UI から公開エンティティを編集することはできません。",
               "enter_pin_error": "PIN を保存できません:",
               "not_configured_title": "Google Home の設定を続ける",
-              "not_configured_text": "Google Home の使用を開始するには、スマートフォンの Google Home アプリで 'Home Assistant Cloud by Nabu Casa' サービスを追加してください。",
+              "not_configured_text": "Google Homeを使い始めるには、スマートフォンのGoogle Homeアプリで「Nabu CasaによるHome Assistant Link」サービスを追加してください。",
               "expose_new_entities": "新しいエンティティを公開",
               "expose_new_entities_info": "新しいエンティティを自動的に Google Home に公開しますか？セキュリティデバイスとして分類されていない対応デバイスを公開します。"
             }
@@ -7815,10 +8159,10 @@
           "dialog_already_connected": {
             "heading": "Home Assistant に他のアカウントがリンクされています",
             "info_backups": {
-              "title": "Home Assistant Cloud バックアップ",
-              "description": "続行すると、クラウドバックアップが上書きされる可能性があります。続行する前に、Nabu Casa アカウントページから現在のバックアップをダウンロードすることを強くお勧めします。"
+              "title": "Home Assistant Linkバックアップ",
+              "description": "続行すると、Home Assistant Linkバックアップが上書きされる可能性があります。続行する前に、Nabu Casaアカウントページから現在のバックアップをダウンロードすることを強くお勧めします。"
             },
-            "description": "別のインスタンスが現在、お使いの Home Assistant Cloud アカウントに接続されていることが確認されました。Home Assistant Cloud アカウントは一度に1つの Home Assistant インスタンスにのみサインインできます。ここでログインすると、もう一方のインスタンスとそのクラウドサービスが切断され、再接続するには実際にその場にいる必要があります。Nabu Casa サポートでは、切断された Home Assistant インスタンスをリモートで再接続することはできません。",
+            "description": "別のインスタンスが現在あなたのHome Assistant Linkアカウントに接続されていることに気づきました。Home Assistant Linkアカウントは一度に1つのHome Assistantインスタンスにのみサインインできます。ここでログインすると、もう一方のインスタンスとそのHome Assistant Linkサービスが切断され、再接続するには実際にその場にいる必要があります。Nabu Casaサポートは、切断されたHome Assistantインスタンスをリモートで再接続することはできません。",
             "other_home_assistant": "他の Home Assistant",
             "instance_name": "インスタンス名",
             "instance_version": "インスタンスバージョン",
@@ -7982,9 +8326,15 @@
         "integrations": {
           "caption": "インテグレーション",
           "description": "サービスまたはデバイスとの連携を管理します",
+          "search_section": {
+            "brand": "ブランド",
+            "category": "カテゴリ",
+            "integration": "統合",
+            "helper": "ヘルパー"
+          },
           "integration": "連携",
           "discovered": "検出済み",
-          "discovered_devices": "{count,plural,other{# 件の検出済みデバイス}}",
+          "discovered_devices": "{count} {count,plural,other{デバイス}}",
           "manage_discovered": "検出済みデバイスを管理",
           "manage_discovered_description": "以前に検出されたデバイスを無視するか設定します",
           "disabled": "無効",
@@ -7992,7 +8342,7 @@
           "new_flow": "{integration} の別のインスタンスを設定します",
           "attention": "注意が必要です",
           "configured": "設定済み",
-          "new": "ブランドを選択",
+          "add_device_or_integration": "デバイスまたは統合を追加",
           "confirm_new": "{integration} を設定しますか？",
           "add_integration": "連携を追加",
           "no_integrations": "連携はまだ1つも設定されていないようです。下のボタンを押して最初の連携を追加しましょう！",
@@ -8011,7 +8361,15 @@
           "rename_input_label": "エントリ名",
           "search": "連携を検索",
           "filters_disabled_hidden": "フィルター、{number} 無効 {number,plural,other{統合}} 非表示",
-          "search_brand": "ブランド名を検索",
+          "all_integrations": "すべての統合",
+          "add_a_device": "デバイスを追加",
+          "browse": "参照",
+          "all_brands": "すべてのブランド",
+          "featured": "おすすめ",
+          "search_all": "すべてのブランドと統合を検索",
+          "search_show_more": "{count}件をさらに表示",
+          "subcategories": "サブカテゴリ",
+          "search_no_results": "「{term}」の結果はありません",
           "search_helper": "ヘルパーを検索",
           "add_zwave_js_device": "Z-Wave デバイスを追加",
           "add_zha_device": "Zigbee デバイスを追加",
@@ -8021,6 +8379,7 @@
           "confirm_add_discovered": "これらの検出済みデバイスを追加しますか？",
           "config_entry": {
             "devices": "{count} {count,plural,other{デバイス}}",
+            "delete_confirm_dependents": "{integrations} {count,plural,other{は{name}に依存しており、動作しなくなる可能性があります。}}",
             "health": {
               "menu": "正常性",
               "title": "{title} の正常性",
@@ -8031,9 +8390,9 @@
               "entities": "{available} の {total} エンティティ利用可能",
               "entities_link": "エンティティを表示",
               "and_more": "および {count} 件以上",
-              "repairs": "{count,plural,=0{{integration} の未解決の修復はありません} other{# 件の未解決の修復（{integration}）}}",
+              "repairs": "{count,plural,=0{{integration}の未解決の修復はありません} other{#件の未解決の修復が{integration}にあります}}",
               "repairs_link": "修復を表示",
-              "logs": "{errors,plural,other{# 件のエラー}} と {warnings,plural,other{# 件の警告}} が最近のログ内の {integration} から記録されています",
+              "logs": "{errors,plural,other{#件のエラー}}および{warnings,plural,other{#件の警告}}が最近のログ内の{integration}から記録されています",
               "logs_link": "ログを表示",
               "setup_time": "{integration} の起動には {seconds} s かかりました",
               "setup_time_fast": "{integration} の起動には 0.1 s 未満かかりました",
@@ -8041,7 +8400,8 @@
                 "ok": "すべて問題なさそうです。",
                 "warning": "いくつか確認が必要です。",
                 "error": "この統合に問題があります。"
-              }
+              },
+              "system_health": "{integration}によって報告されました"
             },
             "entities": "{count} {count,plural,other{エンティティ}}",
             "services": "{count} {count,plural,other{サービス}}",
@@ -8097,6 +8457,7 @@
             "custom_overwrites_core": "コアコンポーネントを置き換えるカスタムインテグレーション",
             "depends_on_cloud": "インターネットが必要",
             "yaml_only": "このインテグレーションはUIから設定できません",
+            "yaml_label": "YAML",
             "no_config_flow": "このインテグレーションはUIから設定されませんでした",
             "disabled_polling": "更新データの自動ポーリングを無効化",
             "debug_logging_enabled": "デバッグログ有効",
@@ -8140,7 +8501,7 @@
             },
             "marketplace_uninstall": {
               "title": "{name} もアンインストールしますか？",
-              "text": "{name} はマーケットプレイスから提供されたものです。ファイルはシステム上に残り、アンインストールするまでマーケットプレイスが更新を確認し続けます。",
+              "text": "{name}は{marketplace}から提供されたものです。そのファイルはシステム上に残り、{marketplace}はアンインストールするまで更新を確認し続けます。",
               "confirm": "アンインストール",
               "dismiss": "保持",
               "failed": "アンインストールに失敗しました。詳細は Home Assistant のログを確認してください。"
@@ -8202,6 +8563,7 @@
             "helper_area": "このヘルパーはデバイスの一部ではないため、エリアに追加できます。",
             "error": "エラー",
             "could_not_load": "設定フローを読み込めませんでした",
+            "manifest_error": "{integration}を読み込めませんでした",
             "not_loaded": "インテグレーションを読み込めませんでした。Home Assistant を再起動してみてください。",
             "supported_brand_flow": "{supported_brand} デバイスのサポートは {flow_domain_name} によって提供されます。続行しますか？",
             "missing_zwave_zigbee_title": "{integration} は設定されていません",
@@ -8224,13 +8586,29 @@
           },
           "ignore": {
             "ignore": "無視",
+            "ignore_all": "すべて無視",
+            "ignore_all_title": "検出済みのものをすべて無視しますか？",
+            "ignore_all_text": "これらの{number}統合を設定しないのは本当ですか？フィルターメニューで「無視した統合を表示」を選択すると、この操作を取り消せます。",
+            "ignore_all_failed_title": "統合の無視に失敗しました",
+            "ignore_all_failed_text": "1つ以上の統合を無視できませんでした。",
             "confirm_ignore_title": "{name} の検出を無視しますか？",
-            "confirm_ignore": "この連携を設定しないことにしてもよろしいですか？右上のオーバーフローメニューで「無視されている連携を表示」を選ぶと、この操作を取り消せます。",
+            "confirm_ignore": "この統合を設定しないでよろしいですか？フィルターメニューで「無視した統合を表示」を選択すると、元に戻せます。",
             "show_ignored": "無視されている連携を表示",
             "ignored": "無視済み",
             "confirm_delete_ignore_title": "{name} の無視を解除しますか？",
             "confirm_delete_ignore": "これにより、検出されたときにこの連携が検出済み連携一覧に再び表示されるようになります。再起動が必要になる場合や、時間がかかる場合があります。",
             "stop_ignore": "無視を停止"
+          },
+          "browse_by": {
+            "label": "参照方法: {value}",
+            "brand": "ブランド",
+            "category": "カテゴリ"
+          },
+          "connection": {
+            "label": "接続: {value}",
+            "all": "すべて",
+            "local": "ローカル",
+            "cloud": "クラウド"
           }
         },
         "users": {
@@ -8354,6 +8732,7 @@
           "status_online": "オンライン",
           "status_offline": "オフライン",
           "my_network_title": "私のネットワーク",
+          "show_map": "マップを表示",
           "devices": "{count,plural,other{# デバイス}}",
           "device_count": "{count,plural,other{# デバイス}}",
           "entity_count": "{count,plural,other{# エンティティ}}",
@@ -8369,7 +8748,79 @@
           "stop_listening": "監視停止",
           "message_received": "メッセージ {id} を {topic} で {time} に受信:",
           "qos": "QoS",
-          "retain": "保持"
+          "retain": "保持",
+          "visualization": {
+            "header": "MQTTマップ",
+            "toggle_tree_layout": "ツリー表示",
+            "show_more_info": "詳細情報を表示",
+            "go_to_device": "デバイスへ移動",
+            "show_config": "設定を表示",
+            "not_loaded": "MQTTは読み込まれていません。",
+            "not_supported": "Home Assistantのこのバージョンでは、まだMQTTマップはサポートされていません。",
+            "broker": "ブローカー",
+            "connected": "接続中",
+            "disconnected": "切断",
+            "source": "ソース",
+            "source_yaml": "YAML",
+            "source_discovery": "その他の検出項目",
+            "source_subentries": "UIで追加",
+            "device": "デバイス",
+            "child_device": "子デバイス",
+            "no_linked_device": "リンクされたデバイスなし",
+            "entity": "エンティティ",
+            "artifact_device_trigger": "デバイストリガー",
+            "artifact_tag": "タグ",
+            "subscribe_topic": "購読トピック",
+            "publish_topic": "公開トピック",
+            "unavailable": "利用不可",
+            "version": "バージョン",
+            "topic_count": "{count,plural,other{#件のトピック}}",
+            "select_topic": "選択してライブメッセージを表示",
+            "state": "状態",
+            "node_id": "ノードID",
+            "last_received": "最終受信",
+            "last_sent": "最終送信",
+            "config_view": {
+              "discovery_topic": "ディスカバリトピック",
+              "device_discovery_topic": "デバイスディスカバリトピック",
+              "origin": "起源",
+              "support": "サポート",
+              "show_as_yaml": "YAMLとして表示",
+              "copy_config": "設定をコピー",
+              "device_config": "デバイス設定",
+              "device_discovery_payload": "デバイスディスカバリペイロード",
+              "discovery_payload": "ディスカバリペイロード",
+              "entity_config": "エンティティ設定",
+              "copy_discovery_topic": "ディスカバリトピックをコピー",
+              "no_config": "この項目の既知の設定はありません。",
+              "no_unique_id": "このエンティティにはYAML内のunique_idがないため、設定を表示できません。",
+              "yaml_device": "このデバイスは、そのエンティティのYAML設定でセットアップされています。",
+              "subentry_device": "このデバイスはUIで追加されました。",
+              "reconfigure_subentry": "デバイスを再設定",
+              "load_failed": "設定を読み込めませんでした。"
+            },
+            "topic_view": {
+              "listening": "QoS {qos} でリスニング中",
+              "qos": "QoS {qos}",
+              "not_listening": "リスニングしていません",
+              "live": "ライブ",
+              "messages": "{count,plural,other{# メッセージ}}",
+              "no_messages": "まだメッセージは受信していません。新しいメッセージはここにリアルタイムで表示されます。",
+              "no_messages_sent": "まだメッセージは送信していません。新しいメッセージはここにリアルタイムで表示されます。",
+              "retained": "保持",
+              "payload": "ペイロード",
+              "pretty_print": "JSONを整形",
+              "copy_payload": "ペイロードをコピー",
+              "changes": "前回のメッセージからの変更点",
+              "no_previous": "比較する前回のメッセージがありません。",
+              "unchanged": "ペイロードに変更はありませんでした。",
+              "change_added": "追加",
+              "change_removed": "削除",
+              "change_changed": "変更",
+              "change_previous": "前",
+              "change_current": "現在"
+            }
+          }
         },
         "infrared": {
           "title": "赤外線",
@@ -8634,6 +9085,9 @@
             "options_description": "デバイス動作とネットワークタイムアウトを設定",
             "network_info_title": "ネットワーク情報",
             "network_info_description": "チャンネルとコーディネータの詳細を表示",
+            "network_health_title": "ネットワークの健全性",
+            "network_health_description": "デバイスの信号強度と到達可能性を確認します",
+            "network_health_attention": "{count,plural,other{# デバイスに注意が必要}}",
             "backup_restore_title": "バックアップと復元",
             "backup_restore_description_short": "Zigbee ネットワークバックアップをダウンロードまたは移行",
             "backup_restore_description": "Zigbee アダプタをバックアップまたは復元します。バックアップにはネットワーク情報のみ含まれます。",
@@ -8815,6 +9269,37 @@
             "channel_has_been_changed": "ネットワークチャンネルが変更されました",
             "devices_will_rejoin": "デバイスは時間をかけてネットワークに再参加します。数分かかる場合があります。",
             "channel_auto": "スマート"
+          },
+          "network_health": {
+            "title": "ネットワークの健全性",
+            "loading_error": "デバイス一覧の読み込みに失敗しました",
+            "network_title": "お使いの Zigbee ネットワーク",
+            "snapshot": "お使いの Zigbee ネットワークのスナップショットです。信号強度はよく変化するため、1つの弱い値だけでは問題ありません。",
+            "signal_strong": "{count} 強い",
+            "signal_fair": "{count} 普通",
+            "signal_weak": "{count} 弱い",
+            "signal_offline": "{count} オフライン",
+            "updated": "更新済み {relative_time}",
+            "lqi_value": "LQI {lqi}",
+            "attention_title": "{count,plural,other{# デバイスに注意が必要}}",
+            "worth_a_look": "確認する価値あり",
+            "no_devices": "デバイスなし",
+            "via_router": "{router} 経由",
+            "last_seen": "最終確認 {time}",
+            "joined": "参加 {time}",
+            "power_mains": "主電源",
+            "power_battery": "電池",
+            "offline": "オフライン",
+            "setup_unfinished": "セットアップ未完了",
+            "weak_signal": "信号が弱い",
+            "weak_signal_count": "{count,plural,other{# デバイスが信号弱}}",
+            "weak_signal_advice": "通常は問題ありません。間に主電源駆動のデバイスを置くと改善します。",
+            "weak_signal_tip": "通常は問題ありません。信号が弱いデバイスとそのルーターの間に主電源駆動のデバイスを置くと、リンクが安定します。",
+            "low_battery": "電池残量低下",
+            "low_battery_count": "{count,plural,other{# デバイスが電池残量低下}}",
+            "low_battery_advice": "デバイスがオフラインになる前に電池を交換してください。",
+            "low_battery_tip": "電池残量は突然下がることがあります。信号が弱いと電池がより早く消耗します。",
+            "show_map": "地図を表示"
           }
         },
         "matter": {
@@ -8844,7 +9329,7 @@
             "set_wifi_credentials_description": "Matter デバイス用の Wi-Fi 認証情報を設定します",
             "set_wifi_credentials_action": "設定",
             "set_thread_credentials": "Thread認証情報を設定",
-            "set_thread_credentials_description": "Matter デバイス用のThread運用データセットを設定します",
+            "set_thread_credentials_description": "Matter デバイスのアクティブ運用データセットを設定",
             "set_thread_credentials_action": "設定",
             "prompts": {
               "network_name": {
@@ -8868,8 +9353,8 @@
                 "confirm": "デバイスを受け入れる"
               },
               "set_thread": {
-                "title": "Thread運用を設定",
-                "input_label": "データセット",
+                "title": "Thread認証情報を設定",
+                "input_label": "アクティブ運用データセット（TLV）",
                 "confirm": "Threadを設定"
               }
             }
@@ -9246,6 +9731,7 @@
             "open": "未処理",
             "wep": "WEP",
             "wpa": "WPA-PSK",
+            "wpa3": "WPA3-SAE",
             "wifi": "Wi-Fi",
             "wifi_password": "Wi-Fi パスワード",
             "warning": "Wi-Fi、IP アドレス、またはゲートウェイアドレスを変更すると、接続が失われる可能性があります！",
@@ -9315,6 +9801,7 @@
               "ssl_certificate": "SSL証明書パス",
               "ssl_key": "SSLキーパス",
               "ssl_peer_certificate": "SSLピア証明書パス",
+              "ssl_peer_certificate_remote": "リモートアクセスにはクライアント証明書が必要",
               "ssl_profile": "SSLプロファイル",
               "cors_allowed_origins": "CORS許可オリジン",
               "use_x_forwarded_for": "X-Forwarded-Forを信頼",
@@ -9329,7 +9816,8 @@
               "server_host": "バインドするIPアドレスまたはホスト名。空のままにするとすべてのインターフェースでリスニングします。",
               "ssl_certificate": "TLS証明書への絶対パス（例: /ssl/fullchain.pem）。",
               "ssl_key": "TLS秘密キーへの絶対パス（例: /ssl/privkey.pem）。",
-              "ssl_peer_certificate": "安全な接続にはHome Assistantがクライアント証明書を要求する必要がある場合の、クライアント証明書への絶対パス。",
+              "ssl_peer_certificate": "クライアント証明書に署名する認証局への絶対パスです。SSLが設定されている場合、Home Assistant ではローカル接続でもこれらの証明書が必要です。",
+              "ssl_peer_certificate_remote": "Home Assistant Link 経由のリモートアクセスではクライアント証明書が必要です。SSLピア証明書が必要です。",
               "ssl_profile": "Mozillaサーバー側TLSプロファイル。従うガイドラインのバージョンにちなんで名付けられています。",
               "cors_allowed_origins": "クロスオリジンリクエストを行えるオリジン。スキームを含めて指定してください。例: https://example.com.",
               "use_x_forwarded_for": "リバースプロキシの背後ではX-Forwarded-Forヘッダーを信頼します。以下の信頼できるプロキシ一覧が必要です。",
@@ -9367,10 +9855,10 @@
           },
           "database": {
             "title": "データベース",
-            "description": "データベースを分析して、どのテーブル、エンティティ、統計が最も多くの容量を使用しているかを確認します。",
+            "description": "データベース内で最も容量を使用しているテーブル、エンティティ、統計を確認します。",
             "analyzing": "データベースを分析中です。大規模なデータベースでは時間がかかる場合があります...",
-            "analyze": "分析",
-            "analyze_again": "再分析",
+            "calculate": "計算",
+            "recalculate": "再計算",
             "as_of": "{time}時点",
             "tables": "テーブル",
             "other_tables": "その他のテーブル",
@@ -9646,7 +10134,11 @@
             "devices": "デバイス",
             "other_devices": "その他のデバイス",
             "active_alerts": "アクティブなアラート",
-            "activity": "活動履歴"
+            "activity": "活動履歴",
+            "edit_favorites": "お気に入りを編集",
+            "edit_alerts": "アクティブなアラートを編集",
+            "add_favorites": "お気に入りを追加",
+            "add_alert_entities": "エンティティを追加"
           },
           "original-states": {
             "empty_state_title": "ようこそ、おうちへ",
@@ -9748,11 +10240,14 @@
               "named_battery_charged": "{name} 充電済み",
               "named_battery_discharged": "{name} 放電済み",
               "named_grid_imported": "{name} 受電済み",
-              "named_grid_exported": "{name} 送電済み"
+              "named_grid_exported": "{name} 送電済み",
+              "heat_total": "熱合計"
             },
             "energy_devices_graph": {
               "energy_usage": "エネルギー",
               "previous_energy_usage": "前回のエネルギー",
+              "consumption": "消費量",
+              "previous_consumption": "前回の消費量",
               "total_energy_usage": "合計",
               "change_chart_type": "グラフの種類を変更",
               "untracked_consumption": "追跡対象外の消費量",
@@ -9769,6 +10264,7 @@
             "energy_usage_graph": {
               "total_consumed": "合計 {num} kWh",
               "total_usage": "{num} kWh",
+              "total_cost": "ネットグリッドコスト {cost}",
               "combined_from_grid": "グリッド",
               "consumed_solar": "太陽光",
               "consumed_battery": "バッテリー",
@@ -9780,7 +10276,8 @@
               "total_produced": "合計発電量 {num} kWh"
             },
             "energy_gas_graph": {
-              "total_consumed": "合計 {num} {unit}"
+              "total_consumed": "合計 {num} {unit}",
+              "total_cost": "総コスト {cost}"
             },
             "solar_consumed_gauge": {
               "card_indicates_solar_energy_used": "このカードは、あなたが発電した太陽光エネルギーのうち、系統へ送電せずに自宅で使用された量を示します。",
@@ -9816,7 +10313,8 @@
               "solar": "太陽光",
               "low_carbon": "低炭素",
               "battery": "バッテリー",
-              "go_to_energy_dashboard": "エネルギーダッシュボードへ移動"
+              "go_to_energy_dashboard": "エネルギーダッシュボードへ移動",
+              "heat": "熱"
             },
             "carbon_consumed_gauge": {
               "card_indicates_energy_used": "このカードは、自宅で消費した電力のうち、太陽光、風力、原子力などの非化石燃料を使って発電された電力の割合を示します。高いほど良いです！",
@@ -9900,7 +10398,7 @@
           "exit_edit_mode": "完了",
           "close": "閉じる",
           "add": "Home Assistant に追加",
-          "add_device": "デバイスを追加",
+          "add_device_or_integration": "デバイスまたは統合を追加",
           "create_automation": "自動化処理を作成",
           "create_area": "エリアを作成",
           "create_area_success": "エリアを作成しました",
@@ -10084,6 +10582,8 @@
             "pick_card": "ダッシュボードに追加",
             "pick_card_title": "{name} に追加するカードを選択してください",
             "toggle_editor": "エディタの切り替え",
+            "enlarge": "拡大",
+            "shrink": "縮小",
             "unsaved_changes": "未保存の変更があります",
             "confirm_cancel": "キャンセルしてもよろしいですか？",
             "show_visual_editor": "ビジュアルエディタを表示",
@@ -10099,6 +10599,7 @@
             "cut_to_clipboard": "カードをクリップボードに切り取りました",
             "paste": "貼り付け",
             "paste_error": "カードの貼り付け中にエラーが発生しました",
+            "preview_error": "カードを更新できません",
             "replaced": "カードを置き換えました",
             "duplicate": "重複",
             "move": "ビューへ移動",
@@ -10112,6 +10613,9 @@
             "tab_config": "設定",
             "tab_visibility": "公開範囲",
             "tab_layout": "レイアウト",
+            "tab_essentials": "基本",
+            "tab_appearance": "外観",
+            "tab_extras": "追加設定",
             "paste_condition": "条件を貼り付け",
             "layout": {
               "recommended_size": "推奨サイズを使用",
@@ -10174,6 +10678,7 @@
             "save": "管理を開始"
           },
           "action-editor": {
+            "about": "{name} について",
             "navigation_path": "ナビゲーションパス",
             "url_path": "URLパス",
             "start_listening": "リスニングを開始",
@@ -10187,6 +10692,10 @@
               "assist": "アシスト",
               "url": "URL",
               "none": "なし"
+            },
+            "descriptions": {
+              "hold_action": "長押しするか、マウスでクリックして長押ししたとき。",
+              "double_tap_action": "素早く2回タップまたはクリックしたとき。単独のタップは、2回目のタップを待つため、少し遅れて反応します。"
             }
           },
           "condition-editor": {
@@ -10335,7 +10844,7 @@
               "median": "中央値",
               "description": "このカードは、特定のエリアのエンティティを自動的に表示します。",
               "display_type": "表示タイプ",
-              "image_tap_action": "画像タップ動作",
+              "image_tap_action": "画像をタップしたとき",
               "display_type_options": {
                 "compact": "コンパクト",
                 "icon": "エリアアイコン",
@@ -10449,6 +10958,7 @@
               "max_devices": "親ごとの最大デバイス数",
               "max_devices_description": "この上限を超えるデバイスは「その他」ノードにグループ化され、小さいものから順に配置されます。上限は階やエリアごとではなく、上位デバイスごとに適用されます。既定値は20です。",
               "show_values": "値を表示",
+              "show_untracked": "追跡対象外の消費量を表示",
               "layout": "グラフの方向",
               "layout_directions": {
                 "auto": "自動",
@@ -10535,12 +11045,12 @@
               "collection_key": "エネルギーカードコレクションキー",
               "collection_key_description": "任意のキーで、エネルギーカードのコレクションを一致する日付ピッカーに接続します。このダッシュボード上のキーのないエネルギーカードは自動的に相互リンクされます。",
               "combine_sources": "ソースを結合",
-              "double_tap_action": "ダブルタップ動作",
+              "double_tap_action": "ダブルタップ時",
               "entities": "エンティティ",
               "entity": "エンティティ",
               "expand_legend": "凡例を展開",
               "fit_mode": "フィットモード",
-              "hold_action": "長押し動作",
+              "hold_action": "長押し時",
               "hours_to_show": "表示時間数",
               "days_to_show": "表示日数",
               "icon": "アイコン",
@@ -10559,7 +11069,7 @@
               "show_name": "名前を表示",
               "show_state": "状態を表示",
               "show_last_changed": "最終変更を表示",
-              "tap_action": "タップ動作",
+              "tap_action": "タップ時",
               "time_format": "時刻形式",
               "interactions": "操作",
               "title": "タイトル",
@@ -10604,10 +11114,8 @@
               },
               "badges": "バッジ",
               "entity_config": {
-                "name_helper": "状態コンテンツで選択されている場合に表示",
                 "visibility": "公開範囲",
-                "visibility_explanation": "以下のすべての条件が満たされたときにエンティティが表示されます。条件が設定されていない場合、エンティティは常に表示されます。",
-                "state_content": "状態コンテンツ"
+                "visibility_explanation": "以下のすべての条件が満たされたときにエンティティが表示されます。条件が設定されていない場合、エンティティは常に表示されます。"
               },
               "button_config": {
                 "text": "テキスト",
@@ -10788,9 +11296,6 @@
                 "digital": "デジタル",
                 "analog": "アナログ"
               },
-              "time_formats": {
-                "auto": "ユーザー設定を使用"
-              },
               "time_zones": {
                 "auto": "ユーザー設定を使用"
               }
@@ -10818,7 +11323,7 @@
               "display_order": "表示順",
               "due_date_period": "期限",
               "due_date_period_helper": "選択した期間内に期限がある項目だけにフィルタリングします。",
-              "item_tap_action": "項目タップ動作",
+              "item_tap_action": "項目タップ時",
               "sort_modes": {
                 "none": "デフォルト",
                 "manual": "手動",
@@ -10858,9 +11363,6 @@
             "entity-filter": {
               "name": "エンティティフィルター",
               "description": "このカードでは、特定の状態にあるときにのみ追跡したいエンティティの一覧を定義できます。"
-            },
-            "entity-row": {
-              "secondary_info": "補足情報"
             },
             "gauge": {
               "name": "ゲージ",
@@ -10947,6 +11449,7 @@
                 "solar": "太陽光",
                 "battery": "バッテリー",
                 "gas": "ガス",
+                "heat": "熱",
                 "water": "水",
                 "home": "自宅"
               }
@@ -11065,12 +11568,23 @@
               "description": "このカードでは、エンティティをすばやく確認できます。エンティティのオン/オフ切り替え、詳細情報ダイアログの表示、カスタムアクションのトリガーが可能です。",
               "color": "色",
               "color_helper": "非アクティブ状態（たとえばオフまたは閉じている状態）は色付けされません。",
-              "icon_tap_action": "アイコンタップ動作",
-              "icon_hold_action": "アイコン長押し動作",
-              "icon_double_tap_action": "アイコンダブルタップ動作",
+              "tap_action": "カードタップ時",
+              "hold_action": "カード長押し時",
+              "double_tap_action": "カードダブルタップ時",
+              "icon_tap_action": "アイコンタップ時",
+              "icon_hold_action": "アイコン長押し時",
+              "icon_double_tap_action": "アイコンダブルタップ時",
+              "tap_action_description": "機能以外の場所をカード上でタップまたはクリックしたとき。アイコンも含まれますが、アイコンに独自のタップ動作がある場合は除きます。",
+              "hold_action_description": "機能以外の場所でカードを押して長押ししたとき、またはマウスでクリックして長押ししたとき。アイコンも含まれますが、アイコンがタップ、長押し、ダブルタップで何もしない場合に限ります。",
+              "double_tap_action_description": "機能以外の場所でカードを素早く2回タップまたはクリックしたとき。アイコンも含まれますが、アイコンがタップ、長押し、ダブルタップで何もしない場合に限ります。その場合、単独のタップはカードが2回目のタップを待つため、少し遅れて反応します。",
+              "icon_tap_action_description": "アイコンをタップまたはクリックしたとき。デフォルトでは、照明やスイッチなどオン/オフできるエンティティを切り替えたり、ボタンを押したり、シーンを有効にしたりします。他のエンティティの場合、アイコンをタップするとカードをタップしたときと同じ動作になります。",
+              "icon_hold_action_description": "アイコンを押して長押ししたとき、またはマウスでクリックして長押ししたとき。",
+              "icon_double_tap_action_description": "アイコンを素早く2回タップまたはクリックしたとき。その場合、アイコンの単独のタップはアイコンが2回目のタップを待つため、少し遅れて反応します。",
               "show_entity_picture": "エンティティ画像を表示",
               "hide_state": "状態を非表示",
               "state_content": "状態コンテンツ",
+              "primary": "主要情報",
+              "secondary": "副次情報",
               "features_position": "機能の位置",
               "features_position_helper_vertical": "コンテンツレイアウトが縦方向の場合、常に下部に表示されます",
               "content_layout": "コンテンツレイアウト",
@@ -11083,6 +11597,28 @@
               "content_layout_options": {
                 "horizontal": "横方向",
                 "vertical": "縦方向"
+              },
+              "sections": {
+                "icon_color": {
+                  "name": "アイコンと色"
+                },
+                "structure": {
+                  "name": "構造"
+                },
+                "more": {
+                  "name": "その他"
+                }
+              },
+              "data_description": {
+                "show_entity_picture": "エンティティに画像がある場合、アイコンを置き換える"
+              },
+              "selector": {
+                "content_layout": {
+                  "options_description": {
+                    "horizontal": "アイコンを名前の横に表示する",
+                    "vertical": "アイコンを名前の上に表示する"
+                  }
+                }
               }
             },
             "vertical-stack": {
@@ -11118,6 +11654,43 @@
                 "medium": "中",
                 "large": "大"
               }
+            },
+            "water-devices-detail-graph": {
+              "name": "デバイス水詳細グラフ",
+              "description": "このカードは、時間の経過に伴う各デバイスの水使用量を表示します。"
+            },
+            "water-devices-graph": {
+              "name": "デバイス水グラフ",
+              "description": "このカードは各デバイスの水使用量を表示し、使用量順に並べ替えられます。"
+            },
+            "gas-devices-graph": {
+              "name": "デバイスガスグラフ",
+              "description": "このカードは各デバイスのガス使用量を表示し、使用量順に並べ替えられます。"
+            },
+            "gas-devices-detail-graph": {
+              "name": "デバイスガス詳細グラフ",
+              "description": "このカードは、時間の経過に伴う各デバイスのガス使用量を表示します。"
+            },
+            "heat-devices-graph": {
+              "name": "デバイス熱グラフ",
+              "description": "このカードは各デバイスの熱使用量を表示し、使用量順に並べ替えられます。"
+            },
+            "heat-devices-detail-graph": {
+              "name": "デバイス熱詳細グラフ",
+              "description": "このカードは、時間の経過に伴う各デバイスの熱使用量を表示します。"
+            },
+            "heat-sankey": {
+              "name": "熱サンキーグラフ",
+              "description": "このカードは、サンキーグラフでご自宅の熱消費の分布を示します。"
+            },
+            "timer-list": {
+              "name": "タイマーリスト",
+              "description": "このカードでは、タイマーリスト内のタイマーを開始、一時停止、キャンセルできます。",
+              "hide_create": "タイマー追加ボタンを非表示"
+            },
+            "energy-heat-graph": {
+              "name": "熱消費グラフ",
+              "description": "このカードは、供給源ごとの熱消費量を示します。"
             }
           },
           "elements": {
@@ -11132,12 +11705,20 @@
               "name": "エンティティ",
               "description": "エンティティバッジで、エンティティの概要をすばやく確認できます。",
               "show_entity_picture": "エンティティ画像を表示",
-              "state_content": "状態コンテンツ",
+              "label": "ラベル",
+              "content": "コンテンツ",
               "displayed_elements": "表示要素",
+              "tap_action_description": "バッジをタップまたはクリックしたとき。",
+              "hold_action_description": "バッジを押して長押ししたとき、またはマウスでクリックして長押ししたとき。",
+              "double_tap_action_description": "バッジを素早く2回タップまたはクリックしたとき。その場合、バッジが2回目のタップを待つため、単独のタップは少し遅れて反応します。",
               "displayed_elements_options": {
                 "icon": "アイコン",
                 "name": "名前",
                 "state": "状態"
+              },
+              "data_description": {
+                "label": "コンテンツの上に表示される小さなテキスト。コンテンツが空の場合は表示されません。",
+                "show_icon": "オフにすると、バッジにはテキストのみが表示される"
               }
             },
             "generic": {
@@ -11445,6 +12026,12 @@
               "trend-graph": {
                 "label": "トレンドグラフ",
                 "detail": "詳細を表示"
+              },
+              "time-set": {
+                "label": "時刻設定"
+              },
+              "timer-progress": {
+                "label": "タイマー進捗"
               }
             }
           },
@@ -11590,6 +12177,7 @@
             "copied_to_clipboard": "バッジをクリップボードにコピーしました",
             "cut_to_clipboard": "バッジをクリップボードに切り取りました",
             "paste_error": "バッジの貼り付け中にエラーが発生しました",
+            "preview_error": "バッジを更新できません",
             "replaced": "バッジを置き換えました"
           },
           "move_section": {
@@ -11864,7 +12452,17 @@
           "primary_color": "プライマリカラー",
           "accent_color": "アクセントカラー",
           "reset": "カラーをリセット",
-          "use_default": "デフォルトテーマを使用"
+          "use_default": "デフォルトテーマを使用",
+          "mode_set_by_theme": {
+            "light": "\"{theme}\"にはライトモードのみあります",
+            "dark": "\"{theme}\"にはダークモードのみあります",
+            "none": "\"{theme}\"は色が固定されており、ライトモードとダークモードを切り替えません"
+          },
+          "colors_set_by_theme": {
+            "both": "両方の色は\"{theme}\"によって設定されます",
+            "primary": "プライマリ色は\"{theme}\"によって設定されます",
+            "accent": "アクセント色は\"{theme}\"によって設定されます"
+          }
         },
         "dashboard": {
           "header": "ダッシュボード",
@@ -11982,8 +12580,12 @@
             "system": "システムロケールを使用",
             "DMY": "日-月-年",
             "MDY": "月-日-年",
-            "YMD": "年-月-日"
-          }
+            "YMD": "年-月-日",
+            "custom": "カスタム"
+          },
+          "custom_label": "カスタム日付形式",
+          "custom_preview": "プレビュー: {date}",
+          "custom_invalid": "YYYYまたはYY、MMまたはM、DDまたはDをそれぞれ1回ずつ使用してください。これらを-、/、.、またはスペースで区切ってください。"
         },
         "first_weekday": {
           "header": "週の始まりの曜日",
@@ -12005,7 +12607,8 @@
         "information": "詳細",
         "delete_confirm_title": "{name} を削除しますか？",
         "delete_confirm_text": "このリストとそのすべての項目を削除してもよろしいですか？",
-        "restart_confirm": "このToDoリストの削除を完了するには、Home Assistant を再起動してください"
+        "restart_confirm": "このToDoリストの削除を完了するには、Home Assistant を再起動してください",
+        "no_list_can_add_items": "あなたのToDoリストではどれも項目を追加できません"
       },
       "page-authorize": {
         "initializing": "初期化中",
@@ -12195,6 +12798,8 @@
           "location_name_default": "ホーム",
           "address_label": "住所を検索",
           "search_results": "検索結果",
+          "selected_location": "選択済み {location}",
+          "location_detected": "IPアドレスで位置情報を検出しました",
           "button_detect": "検出",
           "finish": "次へ"
         },
@@ -12241,7 +12846,7 @@
               "action": "バックアップを復元",
               "encryption": {
                 "label": "暗号化",
-                "description_cloud": "Home Assistant Cloud はプライバシー重視のクラウドです。当社はお客様の暗号化キーを保存しません。保存した暗号化キーを入力するか、ダウンロード済みの緊急キットを使用してください。"
+                "description_cloud": "Home Assistant Linkはプライバシー重視です。暗号化キーは保存しません。保存した暗号化キーを入力するか、ダウンロード済みの緊急キットを使用してください。"
               }
             }
           },
@@ -12253,14 +12858,14 @@
             "text": "復元処理をキャンセルしてオンボーディングに戻りますか？"
           },
           "ha-cloud": {
-            "description": "Home Assistant Cloud バックアップから復元します。",
+            "description": "Home Assistant Linkバックアップから復元します",
             "no_cloud_backup": "バックアップなし",
-            "no_cloud_backup_description": "この Home Assistant Cloud アカウントには保存されているバックアップがありません。クラウドバックアップの仕組みについて詳しくは、Nabu Casa のウェブサイトをご覧ください。",
-            "sign_out_progress": "Home Assistant クラウドからサインアウト中...",
-            "sign_out_success": "Home Assistant クラウドからサインアウトしました",
-            "sign_out_error": "Home Assistant クラウドからのサインアウトに失敗しました",
+            "no_cloud_backup_description": "このHome Assistant Linkアカウントにはバックアップが保存されていません。Home Assistant Linkバックアップの仕組みについて詳しくは、Nabu Casaのウェブサイトをご覧ください。",
+            "sign_out_progress": "Home Assistant Linkからサインアウト中...",
+            "sign_out_success": "Home Assistant Linkからサインアウトしました",
+            "sign_out_error": "Home Assistant Linkからのサインアウトに失敗しました",
             "learn_more": "詳細",
-            "sign_in_description": "Nabu Casa アカウントにサインインして、Home Assistant Cloud バックアップを復元してください。"
+            "sign_in_description": "Nabu Casaアカウントにサインインして、Home Assistant Linkバックアップを復元してください"
           },
           "options": {
             "title": "復元方法",
@@ -12289,7 +12894,8 @@
           "electricity": "電力",
           "gas": "ガス",
           "water": "水道",
-          "now": "現在"
+          "now": "現在",
+          "heat": "熱"
         },
         "setup": {
           "next": "次へ",
@@ -12320,12 +12926,14 @@
           "power_sankey_title": "現在の電力フロー",
           "water_flow_sankey_title": "現在の水フロー",
           "gas_flow_sankey_title": "現在のガス流量",
+          "heat_sankey_title": "熱の流れ",
           "power_sources_graph_title": "電力プロファイル",
           "energy_grid_balance_title": "系統エネルギーバランス",
           "energy_grid_neutrality_gauge_title": "系統中立性ゲージ",
           "energy_solar_consumed_gauge_title": "太陽光発電消費量ゲージ",
           "energy_self_sufficiency_gauge_title": "自給率ゲージ",
-          "energy_carbon_consumed_gauge_title": "炭素消費量ゲージ"
+          "energy_carbon_consumed_gauge_title": "炭素消費量ゲージ",
+          "energy_heat_graph_title": "熱消費量"
         }
       },
       "history": {
@@ -12345,12 +12953,11 @@
         "error_no_data": "まずデータソースをいくつか選択する必要があります。"
       },
       "marketplace": {
-        "title": "マーケットプレイス",
-        "not_loaded": "マーケットプレイスは利用できません。復旧モードでは読み込まれず、起動に失敗した場合も読み込まれません。詳細は Home Assistant ログを確認してください。",
-        "load_failed": "マーケットプレイスのデータを読み込めませんでした: {error}",
+        "not_loaded": "{marketplace}は利用できません。復旧モードでは読み込まれず、起動に失敗した場合も読み込まれません。詳細はHome Assistantログを確認してください。",
+        "load_failed": "{marketplace}のデータを読み込めませんでした: {error}",
         "warning": {
-          "title": "マーケットプレイスからインストールする前に",
-          "intro": "マーケットプレイスのアイテムはコミュニティ貢献者によって作成されたもので、Home Assistantプロジェクトによるレビューは受けていません。他のソフトウェアのプラグインと同じように扱ってください。",
+          "title": "{marketplace}からインストールする前に",
+          "intro": "{marketplace}の項目はコミュニティ貢献者によって作成されたもので、Home Assistantプロジェクトによるレビューは受けていません。他のソフトウェアのプラグインと同じように扱ってください。",
           "risks_title": "インストールするものは次のことがあり得ます",
           "mindful_title": "ですので、注意してください",
           "understand": "リスクを理解し、同意します",
@@ -12386,8 +12993,8 @@
         },
         "dashboard": {
           "search": "{number} {number,plural,other{リポジトリ}}を検索",
-          "empty_header": "まだマーケットプレイスに何もありません",
-          "empty_text": "マーケットプレイスはコミュニティカタログから一覧を取得しますが、まだ到達できませんでした。一覧は読み込まれるとここに表示されます。",
+          "empty_header": "{marketplace}にはまだ何もありません",
+          "empty_text": "{marketplace}の一覧はコミュニティカタログから取得されますが、まだ到達できていません。読み込まれると、ここに一覧が表示されます。",
           "no_data": "検索条件とフィルターに一致するリポジトリはありません",
           "repository_not_found": "リポジトリが見つかりません"
         },
@@ -12396,10 +13003,10 @@
           "github": "GitHubリポジトリ",
           "no_repositories": "リンクからリポジトリをまだ追加していません。",
           "remove_title": "{name} を一覧から削除しますか？",
-          "remove_text": "マーケットプレイスには表示されなくなります。後で再び追加できます。",
+          "remove_text": "{marketplace}にはもう表示されません。後で再度追加できます。",
           "remove_installed": "先にアンインストールしてください",
           "remove_selected_title": "選択したリポジトリを削除しますか？",
-          "remove_selected_text": "{count,plural,other{選択した {count} 件のリポジトリは、もうマーケットプレイスに表示されません。後で再び追加できます。}}",
+          "remove_selected_text": "{count,plural,other{{count}で選択したリポジトリは {marketplace} にもう表示されません。後で再度追加できます。}}",
           "remove_failed_title": "削除失敗",
           "remove_failed": "一部のリポジトリを削除できませんでした。"
         },
@@ -12407,7 +13014,7 @@
           "connect": "GitHubに接続",
           "add_repository_needs_github": "カスタムリポジトリ {repository} を追加するには GitHub に接続し、その後リンクを再度開いてください。",
           "rate_limited_title": "GitHub の制限に達しました",
-          "rate_limited": "GitHub 接続なしでは、マーケットプレイスが GitHub にアクセスできる頻度に制限があります。後でもう一度試すか、より高い制限を得るために GitHub に接続してください。"
+          "rate_limited": "GitHub接続なしでは、{marketplace}がGitHubにアクセスできる頻度が制限されます。後でもう一度試すか、GitHubに接続して上限を引き上げてください。"
         },
         "column": {
           "name": "リポジトリ名",
@@ -12419,17 +13026,21 @@
           "status": "ステータス",
           "type": "タイプ",
           "source": "ソース",
+          "integration_categories": "カテゴリ",
+          "connectivity": "接続性",
           "last_updated": "活動履歴",
           "actions": "操作"
         },
         "filters": {
           "status": "ステータス",
           "type": "タイプ",
-          "source": "ソース"
+          "source": "ソース",
+          "integration_category": "カテゴリ",
+          "connectivity": "接続性"
         },
         "dialog_custom_repositories": {
           "title": "GitHubリンクから追加",
-          "intro": "まだマーケットプレイスにないものを、GitHub上のそのページから直接追加できます。マーケットプレイスのすべての項目と同様に、これはコミュニティによって作成されたもので、Home Assistant プロジェクトによるテストやレビューは受けていません。",
+          "intro": "{marketplace}にまだないものを、GitHub上のそのページから直接追加できます。{marketplace}のすべての項目と同様に、これもコミュニティによって作成されたもので、Home Assistantプロジェクトによるテストやレビューは受けていません。",
           "link": "GitHubリンク",
           "link_helper": "GitHub上のそのページのアドレスです。例: https://github.com/owner/name",
           "type": "タイプ",
@@ -12546,9 +13157,9 @@
           },
           "uninstall": {
             "title": "{name} をアンインストールしますか？",
-            "message": "これにより、マーケットプレイスがそれ用にインストールしたファイルが削除されます。",
+            "message": "これにより、{marketplace}がそれ用にインストールしたファイルが削除されます。",
             "selected_title": "選択したリポジトリをアンインストールしますか？",
-            "selected": "{count,plural,other{選択した {count} リポジトリがアンインストールされます。これにより、マーケットプレイスがそれらのためにインストールしたファイルが削除されます。}}",
+            "selected": "{count,plural,other{{count}で選択したリポジトリがアンインストールされます。これにより、{marketplace}がそれら用にインストールしたファイルが削除されます。}}",
             "selected_in_use": "{count,plural,other{選択した {count} リポジトリ}}がアンインストールされます。{in_use,plural,other{そのうち # 件のセットアップ}}は、デバイスとエンティティごとに削除されます。この操作は取り消せません。",
             "check_failed_title": "リポジトリを確認できませんでした",
             "check_failed": "一部の選択済みリポジトリのセットアップを検証できませんでした。",
@@ -12556,17 +13167,17 @@
             "failed": "一部のリポジトリをアンインストールできませんでした。"
           },
           "disabled": {
-            "title": "マーケットプレイスは無効です",
+            "title": "{marketplace}は無効です",
             "reason": {
-              "invalid_token": "GitHub 接続がもう機能しません。GitHub に再接続するには、マーケットプレイス統合を再設定してください。",
-              "rate_limit": "GitHub API のレート制限に達しました。制限がリセットされると、マーケットプレイスは再び動作します。",
-              "removed": "マーケットプレイス統合は削除されています。",
-              "unknown": "マーケットプレイスは利用できません。詳細は Home Assistant のログを確認してください。"
+              "invalid_token": "GitHub接続がもう機能していません。GitHubに再接続するには、{marketplace}統合を再設定してください。",
+              "rate_limit": "GitHub APIのレート制限に達しました。制限がリセットされると、{marketplace} は再び動作します。",
+              "removed": "{marketplace} インテグレーションは削除されました。",
+              "unknown": "{marketplace} は利用できません。詳細については Home Assistant ログを確認してください。"
             }
           },
           "in_use": {
             "title": "{name} は使用中です",
-            "message": "{name} はまだ設定されており、その設定はマーケットプレイスがインストールしたファイル上で実行されています。それらのファイルがなければ、読み込みに失敗してデバイスやエンティティが残ってしまいます。先に削除するか、マーケットプレイスに削除させて {name} をアンインストールさせてください。",
+            "message": "{name} はまだ設定されており、その設定は {marketplace} がインストールしたファイル上で実行されます。これらのファイルがないと、読み込みに失敗してデバイスとエンティティが残ってしまいます。先に削除するか、{marketplace} に削除させて {name} をあなたの代わりにアンインストールさせてください。",
             "ignored": "無視",
             "view_integration": "統合を表示",
             "delete_and_uninstall": "削除してアンインストール",
@@ -12585,11 +13196,11 @@
           }
         },
         "entry": {
-          "disabled": "マーケットプレイスは無効です。使用するには統合ページで有効にしてください。",
+          "disabled": "{marketplace}は無効です。使用するには統合ページで有効にしてください。",
           "open_integration": "統合ページを開く",
-          "failed": "マーケットプレイスを読み込めませんでした。詳細は Home Assistant ログを確認してください。",
-          "failed_reason": "マーケットプレイスを読み込めませんでした: {reason}",
-          "retrying": "マーケットプレイスはまだ開始できません。しばらくしてから再試行します"
+          "failed": "{marketplace}を読み込めませんでした。詳細はHome Assistantログを確認してください。",
+          "failed_reason": "{marketplace}を読み込めませんでした: {reason}",
+          "retrying": "{marketplace}はまだ開始できません。しばらくしてから再試行します"
         },
         "my": {
           "not_supported": "このリダイレクトはサポートされていません。サポートされているリダイレクトと導入されたバージョンについては {link} を確認してください。",
@@ -12597,7 +13208,7 @@
           "error": "不明なエラーが発生しました",
           "repository_not_found": "リポジトリ {repository} が見つかりません",
           "add_repository_title": "カスタムリポジトリを追加",
-          "add_repository_description": "カスタムリポジトリ {repository} をマーケットプレイスに追加しますか？"
+          "add_repository_description": "カスタムリポジトリ {repository} を {marketplace} に追加しますか？"
         },
         "repository_menu": {
           "dismiss_new": "新規を閉じる",
@@ -12627,6 +13238,15 @@
       "media-browser": {
         "error": {
           "player_not_exist": "メディアプレーヤー{name}は存在しません"
+        },
+        "collection": {
+          "create": "コレクションを作成",
+          "delete": "コレクションを削除",
+          "delete_confirm_title": "コレクションを削除しますか？",
+          "delete_confirm_text": "{name} は完全に削除されます。メディアファイルは元の場所に残ります。",
+          "delete_failed": "コレクションの削除に失敗しました",
+          "edit": "コレクションを編集",
+          "open_failed": "コレクション設定の開封に失敗しました"
         }
       },
       "map": {
@@ -12648,6 +13268,27 @@
         "no_targets": "すべてのアクティビティを表示しています。絞り込むには対象を追加してください。",
         "no_results": "現在の選択範囲ではアクティビティがありません。対象、フィルター、時間範囲を変更してみてください。",
         "error_no_data": "選択した時間範囲内で、選択した対象のアクティビティはありません。"
+      },
+      "climate": {
+        "editor": {
+          "title": "表示するエンティティを編集",
+          "load_failed": "気候ページの設定の読み込みに失敗しました",
+          "save_failed": "気候ページの設定の保存に失敗しました"
+        }
+      },
+      "light": {
+        "editor": {
+          "title": "表示するエンティティを編集",
+          "load_failed": "照明ページの設定の読み込みに失敗しました",
+          "save_failed": "照明ページの設定の保存に失敗しました"
+        }
+      },
+      "maintenance": {
+        "editor": {
+          "title": "表示エンティティを編集",
+          "load_failed": "メンテナンスページの設定の読み込みに失敗しました",
+          "save_failed": "メンテナンスページの設定の保存に失敗しました"
+        }
       }
     },
     "errors": {
@@ -12658,6 +13299,7 @@
         "configuration_error": "設定エラー",
         "configuration_warning": "設定警告",
         "configuration_error_reason": "設定が無効です。詳細についてはログを確認してください。",
+        "entity_required": "エンティティを指定してください",
         "no_type_provided": "型が指定されていません。",
         "editor_not_supported": "この設定ではビジュアルエディターはサポートされていません",
         "key_missing": "必須キー '‘{key}’' がありません。",
@@ -12669,7 +13311,7 @@
       },
       "supervisor": {
         "title": "Supervisorパネルを読み込めませんでした！",
-        "wait": "開始したばかりの場合は、Supervisor に起動するための十分な時間を与えたことを確認してください。",
+        "wait": "ホストを再起動したばかりの場合は、Supervisorが起動するのに十分な時間を確保してください。",
         "ask": "助けを求める",
         "reboot": "ホストを再起動してみてください。",
         "observer": "オブザーバーを確認してください。",
@@ -12677,6 +13319,7 @@
       }
     },
     "sidebar": {
+      "title": "サイドバー",
       "external_app_configuration": "アプリ設定",
       "sidebar_toggle": "サイドバー切り替え",
       "edit_sidebar": "サイドバー編集",
